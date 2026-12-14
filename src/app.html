@@ -162,6 +162,8 @@ figure{margin:18px 0}figure img{width:100%;background:#fff;border:1px solid var(
 .film .fabb .an{font:500 13px var(--font);color:var(--nmuted);margin-top:10px}
 /* schermo grande, con la partitura sopra (lo schermo intero del sistema la nasconderebbe) */
 .film .fov{display:none}
+.film .fvbig{all:unset;position:absolute;right:8px;top:8px;z-index:3;width:44px;height:44px;line-height:44px;text-align:center;cursor:pointer;font:700 20px var(--font);color:#fff;background:rgba(20,25,43,.6);border:1px solid rgba(217,179,106,.5)}
+.film.big .fvbig{display:none}.film .fv video{cursor:pointer}
 .film.big{position:fixed;inset:0;z-index:60;margin:0;border:0;max-width:none;background:#000;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .film.big>:not(.fov):not(.fv):not(.fbar){display:none}
@@ -869,7 +871,7 @@ window.addEventListener('online',()=>abbPush());
 function filmHTML(b){const D=tsec(b.dur||'0:00')||1,S=b.sezioni||[],M=b.suonati||[],pct=x=>(Math.max(0,Math.min(1,tsec(x)/D))*100).toFixed(2);
  return`<div class="film" data-src="${esc(b.src)}" data-f="${esc(JSON.stringify({dur:b.dur,t0:b.t0||'',S,M}))}"><div class="fhd"><span>Il video integrale</span><b>${S.length} sezioni · ${M.length} momenti suonati</b><span class="ts">${esc(b.dur||'')}</span></div>
  <div class="fov"><button data-ox aria-label="Esci dallo schermo intero">✕</button><button data-ob aria-label="Indietro di 5 secondi">⟲5</button><button data-op aria-label="Play o pausa">▶</button><button data-omv="-1" aria-label="Momento suonato precedente">‹ ♪</button><button data-omv="1" aria-label="Momento suonato successivo">♪ ›</button><button data-oloop aria-label="Ripeti il momento suonato">Loop</button><button data-osc aria-label="Partitura">♫</button><button data-ospd aria-label="Velocità">100%</button><span class="ot"></span></div>
- <div class="fv"><video playsinline preload="none"></video><div class="fsc"><div class="sh"></div><div class="sb"></div></div></div>
+ <div class="fv"><video playsinline webkit-playsinline preload="none"></video><button class="fvbig" data-fvbig aria-label="Schermo intero">⛶</button><div class="fsc"><div class="sh"></div><div class="sb"></div></div></div>
  <div class="fbar">${S.map((s,i)=>`<i class="fs ${i%2?'b':''}" data-s="${i}" style="left:${pct(s.da)}%;width:${(pct(s.a||b.dur)-pct(s.da)).toFixed(2)}%"><b>${i+1}</b></i>`).join('')}${M.map((m,i)=>`<i class="fm" data-m="${i}" title="${esc(m.da+'–'+m.a)}" style="left:${pct(m.da)}%;width:${Math.max(.6,pct(m.a)-pct(m.da)).toFixed(2)}%"></i>`).join('')}<i class="fp"></i></div>
  <div class="ctl"><button class="btn sm" data-fplay>▶ Play</button><span class="seg sp"><button data-r=".5">50%</button><button data-r=".75">75%</button><button data-r="1" class="on">100%</button></span><button class="btn sm" data-fb title="Indietro di 5 secondi">⟲ 5 s</button>
   <button class="btn sm" data-mv="-1" title="Momento suonato precedente">‹ ♪</button><button class="btn sm" data-mv="1" title="Momento suonato successivo">♪ ›</button><button class="btn sm" data-floop title="Ripeti il momento suonato">⟲ Loop</button>
@@ -881,7 +883,7 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
  /* t0: il file comincia dopo la sigla, a quel minuto del player del corso; i tempi della lezione restano quelli del player */
  v=O?new Proxy(V0,{get(t,k){if(k==='currentTime')return t.currentTime+O;if(k==='duration')return t.duration?t.duration+O:t.duration;const x=t[k];return typeof x==='function'?x.bind(t):x},set(t,k,val){if(k==='currentTime')t.currentTime=Math.max(0,val-O);else t[k]=val;return true}}):V0,S=F.sezioni||F.S,M=F.M,K=FILMCTX?FILMCTX.key:'',SC=FILMCTX?FILMCTX.scores:[];
  let ready=null,loop=null,curS=-1,curM=-1,big=false,abbM=-1,scIdx=0,scList='',showTx=false;v.preservesPitch=true;v.webkitPreservesPitch=true;
- const fvp=el.querySelector('.fv');const load=()=>ready=ready||(el.classList.add('wait'),fvp.dataset.p='Carico il video…',mediaURL(el.dataset.src,'video/mp4',pc=>{fvp.dataset.p=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%'})).then(u=>{v.src=u;if(!big)v.setAttribute('controls','');el.classList.remove('wait','ko');el.classList.add('ok');return u},
+ const fvp=el.querySelector('.fv');const load=()=>ready=ready||(el.classList.add('wait'),fvp.dataset.p='Carico il video…',mediaURL(el.dataset.src,'video/mp4',pc=>{fvp.dataset.p=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%'})).then(u=>{v.src=u;el.classList.remove('wait','ko');el.classList.add('ok');return u},
   e=>{ready=null;el.classList.remove('wait');el.classList.add('ko');toast('Il video non si è caricato: tocca di nuovo ▶ per riprovare');throw e});
  const D=()=>v.duration||tsec(F.dur||'1');
  const mS=i=>[tsec(M[i].da),tsec(M[i].a)];
@@ -951,7 +953,7 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
  el.querySelector('[data-floop]').onclick=()=>{if(loop){loop=null;tick(true);return}const t=v.currentTime||0;let i=momAt(t);if(i<0)i=M.findIndex(m=>tsec(m.da)>=t);if(i>=0)playM(i)};
  el.querySelector('[data-fsco]').onclick=()=>{if(!ctxScores().length){toast(SC.length?'Nessuna partitura abbinata qui: usa «🔗 Abbina partitura» sotto il video':'Questa lezione non ha partiture nel PDF');return}el.classList.toggle('sco');showTx=false;scList='';drawSc()};
  el.querySelector('[data-fbig]').onclick=()=>{big=!big;el.classList.toggle('big',big);document.documentElement.classList.toggle('filmbig',big);el.querySelector('[data-fbig]').classList.toggle('on',big);
-  if(big)V0.removeAttribute('controls');else if(ready)V0.setAttribute('controls','');ovSync();setTimeout(drawSc,60)};
+  V0.removeAttribute('controls');ovSync();setTimeout(drawSc,60)};
  /* schermo intero: comandi essenziali sopra il video (in orizzontale di lato), mai sulla tastiera; il ⛶ nativo dell'iPhone apre questo */
  const ov=x=>el.querySelector('.fov '+x),click=x=>el.querySelector(x).click();
  function ovSync(){if(!big)return;ov('[data-op]').textContent=v.paused?'▶':'❚❚';ov('[data-oloop]').classList.toggle('on',!!loop);
@@ -961,7 +963,11 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
  el.querySelectorAll('.fov [data-omv]').forEach(b=>b.onclick=()=>el.querySelector('.ctl [data-mv="'+b.dataset.omv+'"]').click());
  ov('[data-oloop]').onclick=()=>{click('[data-floop]');setTimeout(ovSync,50)};ov('[data-osc]').onclick=()=>{click('[data-fsco]');setTimeout(ovSync,50)};
  ov('[data-ospd]').onclick=()=>{const r=v.playbackRate||1,n=r>.9?.75:r>.6?.5:1;el.querySelector('.ctl [data-r="'+(n===1?'1':n===.75?'.75':'.5')+'"]').click();setTimeout(ovSync,50)};
- V0.addEventListener('click',()=>{if(big)click('[data-fplay]')});
+ V0.addEventListener('click',()=>click('[data-fplay]'));el.querySelector('[data-fvbig]').onclick=e=>{e.stopPropagation();click('[data-fbig]')};
+ /* iPhone girato in orizzontale mentre il video suona: si apre da solo lo schermo intero con i comandi */
+ let autoBig=false;const rot=()=>{if(!el.isConnected)return;const land=innerWidth>innerHeight&&innerHeight<540;
+  if(land&&!big&&!V0.paused){autoBig=true;click('[data-fbig]')}else if(!land&&big&&autoBig){autoBig=false;click('[data-fbig]')}};
+ addEventListener('orientationchange',()=>setTimeout(rot,350));addEventListener('resize',()=>setTimeout(rot,350));
  ['play','pause','timeupdate','ratechange'].forEach(e=>V0.addEventListener(e,ovSync));
  V0.addEventListener('webkitbeginfullscreen',()=>{const was=!V0.paused;setTimeout(()=>{try{V0.webkitExitFullscreen()}catch(e){}if(!big)click('[data-fbig]');if(was)setTimeout(()=>V0.play().catch(()=>{}),300)},60)});
  document.addEventListener('keydown',e=>{if(big&&e.key==='Escape')click('[data-fbig]')});
