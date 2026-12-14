@@ -610,6 +610,7 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
  .prac .pb{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.prac .pb button{width:100%;padding:12px 6px;font-size:14px;white-space:nowrap}.prac .pb button:last-child:nth-child(even){grid-column:1/-1}.prac .pb .pbig{grid-column:1/-1;padding:14px}
  #app{padding-bottom:96px}}
 .lessons li.lsec{display:block;cursor:default;background:none;border:0;box-shadow:none;padding:18px 4px 6px;font:800 13px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.lessons li.lsec:first-child{padding-top:4px}
+.film.wait .fv{min-height:200px}.film.wait .fv::after{content:attr(data-p);position:absolute;inset:0;display:grid;place-items:center;color:#f3ead6;font:700 16px var(--font);background:rgba(20,25,43,.85);pointer-events:none}
 .film.wait .fhd b::after{content:' · ⏳ caricamento del video…'}.film.ko .fhd b::after{content:' · non caricato, tocca ▶ per riprovare';color:#c0392b}
 </style>
 </head>
@@ -661,9 +662,15 @@ async function unlock(pw,silent){
  catch(e){if(!silent)$('#ge').textContent='Password non corretta.';LS.set('pw',null)}}
 /* encrypted media: fetch .enc, decrypt with same password, make blob URL */
 const blobCache={};
-function mediaURL(src,type){
+function mediaURL(src,type,onp){
  if(!/\.enc$/.test(src))return Promise.resolve(src);
- return blobCache[src]=blobCache[src]||(async()=>{const r=await fetch(src);if(!r.ok)throw new Error('HTTP '+r.status);let raw=new Uint8Array(await r.arrayBuffer());
+ return blobCache[src]=blobCache[src]||(async()=>{const r=await fetch(src);if(!r.ok)throw new Error('HTTP '+r.status);let raw;
+  const tot=+r.headers.get('content-length')||0;
+  if(onp&&tot&&r.body&&r.body.getReader){raw=new Uint8Array(tot);const rd=r.body.getReader();let got=0,last=-1;
+   for(;;){const {done,value}=await rd.read();if(done)break;if(got+value.length>raw.length){const b=new Uint8Array(Math.max(raw.length*2,got+value.length));b.set(raw.subarray(0,got));raw=b}raw.set(value,got);got+=value.length;
+    const pc=Math.min(99,Math.floor(got/tot*100));if(pc!==last){last=pc;try{onp(pc)}catch(e){}}}
+   if(got!==raw.length)raw=raw.slice(0,got);try{onp(100)}catch(e){}}
+  else raw=new Uint8Array(await r.arrayBuffer());
   let {pt}=await decBytes(raw,PW);raw=null;const b=new Blob([pt],{type});pt=null;return URL.createObjectURL(b)})().catch(e=>{delete blobCache[src];throw e})}
 /* i video interi sono grandi (80–90 MB): uscendo da una lezione si liberano, altrimenti su iPhone/iPad la memoria finisce e il video dopo non si carica */
 function freeVideos(keep){for(const k of Object.keys(blobCache)){if(!/\.mp4\.enc$/.test(k)||(keep&&keep.includes(k)))continue;const p=blobCache[k];delete blobCache[k];
@@ -874,7 +881,7 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
  /* t0: il file comincia dopo la sigla, a quel minuto del player del corso; i tempi della lezione restano quelli del player */
  v=O?new Proxy(V0,{get(t,k){if(k==='currentTime')return t.currentTime+O;if(k==='duration')return t.duration?t.duration+O:t.duration;const x=t[k];return typeof x==='function'?x.bind(t):x},set(t,k,val){if(k==='currentTime')t.currentTime=Math.max(0,val-O);else t[k]=val;return true}}):V0,S=F.sezioni||F.S,M=F.M,K=FILMCTX?FILMCTX.key:'',SC=FILMCTX?FILMCTX.scores:[];
  let ready=null,loop=null,curS=-1,curM=-1,big=false,abbM=-1,scIdx=0,scList='',showTx=false;v.preservesPitch=true;v.webkitPreservesPitch=true;
- const load=()=>ready=ready||(el.classList.add('wait'),mediaURL(el.dataset.src,'video/mp4')).then(u=>{v.src=u;if(!big)v.setAttribute('controls','');el.classList.remove('wait','ko');el.classList.add('ok');return u},
+ const fvp=el.querySelector('.fv');const load=()=>ready=ready||(el.classList.add('wait'),fvp.dataset.p='Carico il video…',mediaURL(el.dataset.src,'video/mp4',pc=>{fvp.dataset.p=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%'})).then(u=>{v.src=u;if(!big)v.setAttribute('controls','');el.classList.remove('wait','ko');el.classList.add('ok');return u},
   e=>{ready=null;el.classList.remove('wait');el.classList.add('ko');toast('Il video non si è caricato: tocca di nuovo ▶ per riprovare');throw e});
  const D=()=>v.duration||tsec(F.dur||'1');
  const mS=i=>[tsec(M[i].da),tsec(M[i].a)];
