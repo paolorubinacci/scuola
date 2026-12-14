@@ -9,6 +9,6 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open(FONTS).then(async c=>{const hit=await c.match(r);const net=fetch(r).then(x=>{if(x.ok||x.type==='opaque')c.put(r,x.clone());return x}).catch(()=>hit);return hit||net}));return}
  if(u.origin!==location.origin)return;
  const key=u.pathname.replace(/^\//,'')||'./';
- if(NET_FIRST(u.pathname)){e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(c=>c.put(key===''?'./':key,y))}return x}).catch(async()=>(await caches.match(key,{ignoreSearch:true}))||(await caches.match('./'))||Response.error()));return}
+ if(NET_FIRST(u.pathname)){e.respondWith(fetch(r.mode==='navigate'?new Request(r.url,{cache:'no-store',credentials:'same-origin'}):new Request(r,{cache:'no-store'})).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(c=>c.put(key===''?'./':key,y))}return x}).catch(async()=>(await caches.match(key,{ignoreSearch:true}))||(await caches.match('./'))||Response.error()));return}
  e.respondWith(caches.match(key,{ignoreSearch:true}).then(hit=>hit||fetch(r)))});
 self.addEventListener('message',e=>{if(e.data==='status')caches.open(V).then(c=>c.match('__complete')).then(x=>x?x.json():null).then(s=>e.source.postMessage({offline:s}))});
