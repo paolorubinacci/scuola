@@ -615,7 +615,10 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 /* ================= data (filled after decrypt) ================= */
 let DATA={courses:[]};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LS={get(k,d){try{const v=localStorage.getItem('scuola-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('scuola-'+k,JSON.stringify(v))}catch(e){}}};
+/* PREFK: impostazioni che seguono Paolo su tutti i dispositivi (metronomo, ritmi, obiettivo, mix delle tracce, lettore video) */
+const PREFK=k=>/^(metro|rhythm|goal|autoPrac|film-r|film-fit|film-sz|asc-.+)$/.test(k);
+const LS={q:0,get(k,d){try{const v=localStorage.getItem('scuola-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('scuola-'+k,JSON.stringify(v))}catch(e){}
+ if(!LS.q&&PREFK(k)){const t=LS.get('pref-t',{});t[k]=Date.now();try{localStorage.setItem('scuola-pref-t',JSON.stringify(t))}catch(e){}try{prefSoon()}catch(e){}}}};
 
 /* ================= crypto gate ================= */
 function b2u(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
@@ -657,7 +660,7 @@ new MutationObserver(()=>applyNola(document)).observe(document.getElementById('a
 function boot(){$('#gate').remove();
  try{const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   if(app&&!location.hash&&!sessionStorage.getItem('aperta')){const c=nolaCourse();if(c)history.replaceState(null,'','#'+c.id)}sessionStorage.setItem('aperta','1')}catch(e){}
- render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}progBoot().finally(()=>syncProg().catch(()=>{}))}
+ render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}progBoot().finally(()=>keySync().catch(()=>{}).finally(()=>{syncPending().catch(()=>{});syncProg().catch(()=>{});try{loadDiario().then(()=>{try{updStreak()}catch(e){}}).catch(()=>{})}catch(e){}}))}
 function progress(){return LS.get('done',{})}
 /* lezioni fatte: ora si salva il momento (conta nei giorni di fila); le vecchie spunte senza data valgono da oggi */
 (()=>{const p=LS.get('done',{});let ch=false;for(const k in p)if(p[k]===true){p[k]=Date.now();ch=true}if(ch)LS.set('done',p)})();
@@ -1578,10 +1581,10 @@ async function ghCommit(tok,files,change,msg,say,dels){const tree0=[];
   try{await gh('/git/refs/heads/main',{method:'PATCH',body:JSON.stringify({sha:nc.sha})},tok);return cat}catch(e){if(e.status!==422)throw e}}
  throw new Error('Il repository è stato aggiornato nello stesso momento: riprova.')}
 function tokHTML(){const t=ghTok();return`<details class="ghk" ${t?'':'open'}><summary>${t?'✓ Chiave GitHub salvata su questo dispositivo':'Chiave GitHub · serve una volta sola'}</summary>
- <p class="note">Serve per pubblicare dal sito. Si crea qui: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">https://github.com/settings/personal-access-tokens/new</a> · nome «Scuola», <b>Only select repositories → scuola</b>, permesso <b>Contents: Read and write</b>. Resta salvata solo su questo dispositivo.</p>
+ <p class="note">Serve per pubblicare dal sito. Si crea qui: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">https://github.com/settings/personal-access-tokens/new</a> · nome «Scuola», <b>Only select repositories → scuola</b>, permesso <b>Contents: Read and write</b>. Va inserita <b>una volta su ogni dispositivo</b> (iPhone, iPad, computer) e anche <b>dentro l'app installata</b> sulla schermata Home, che non vede quella di Safari.</p>
  <input type="password" name="tok" placeholder="github_pat_…" autocomplete="off"></details>`}
 async function needTok(f,say){const t=(f.elements.tok&&f.elements.tok.value.trim())||ghTok();if(!t){const d=f.querySelector('.ghk');if(d)d.open=true;say('Inserisci la chiave GitHub (vedi sopra).');return null}
- say('Controllo la chiave GitHub…');await gh('',{},t);if(f.elements.tok&&f.elements.tok.value.trim()){LS.set('gh',t);setTimeout(()=>syncProg(true).catch(()=>{}),500)}return t}
+ say('Controllo la chiave GitHub…');await gh('',{},t);if(f.elements.tok&&f.elements.tok.value.trim()){LS.set('gh',t);LS.set('key-bad',0);setTimeout(()=>{syncPending().catch(()=>{});syncProg(true).catch(()=>{})},500)}return t}
 const ghErr=err=>/^40[134]/.test(err.message)?'La chiave GitHub non funziona: controlla che abbia «Contents: Read and write» sul repository scuola.':'Errore: '+err.message;
 
 /* ---- «Carica»: qualsiasi file sui brani. Riconosce tipo, brano, titolo e categoria; Paolo controlla e pubblica ---- */
@@ -2101,15 +2104,20 @@ async function progBoot(){const x=await idbGet('prog');if(x){const L=LS.get('don
 function progSoon(){clearTimeout(progT);syncProg(true).then(st=>{progShow();
   toast(st==='ok'||st==='same'?'✓ Salvata: la ritrovi anche su iPad e iPhone':st==='nokey'?'Salvata solo su questo dispositivo: collega la chiave GitHub nel Diario per ritrovarla ovunque':'Salvata sul dispositivo; la invio a GitHub appena c\'è connessione')}).catch(()=>{})}
 function progShow(){const el=$('#progStat');if(!el)return;const t=ghTok(),at=LS.get('prog-ok',0);
- el.innerHTML=!t?'Le lezioni fatte restano solo su questo dispositivo. <a href="#diario">Collega la chiave GitHub</a> per ritrovarle su iPad e iPhone.':at?'✓ Lezioni fatte sincronizzate su tutti i dispositivi · '+new Date(at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'Sincronizzo le lezioni fatte…'}
+ el.innerHTML=LS.get('key-bad',0)?'⚠ La chiave GitHub è scaduta: quello che fai resta solo qui. <a href="#diario">Inseriscine una nuova nel Diario</a>.':!t?'⚠ Questo dispositivo non è collegato: quello che fai resta solo qui. <a href="#diario">Inserisci la chiave GitHub nel Diario</a> per ritrovarlo su iPhone e iPad.':at?'✓ Lezioni fatte sincronizzate su tutti i dispositivi · '+new Date(at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'Sincronizzo le lezioni fatte…'}
 function progRender(){if(!location.hash||DATA.courses.some(c=>'#'+c.id===location.hash)){const y=scrollY;render();scrollTo(0,y)}}
-let progGet=0;function syncProg(push){if(progBusy)return push?progBusy.then(()=>syncProg(true)):progBusy;if(!push&&Date.now()-progGet<20000)return Promise.resolve('same');progGet=Date.now();return progBusy=(async()=>{const t=ghTok();if(!t)return 'nokey';if(navigator.onLine===false)return 'offline';
+let progGet=0;function syncProg(push){if(progBusy)return push?progBusy.then(()=>syncProg(true)):progBusy;if(!push&&Date.now()-progGet<20000)return Promise.resolve('same');progGet=Date.now();return progBusy=(async()=>{let t=ghTok();if(!t)return 'nokey';if(navigator.onLine===false)return 'offline';
  for(let i=0;i<4;i++){
   let R={done:{},del:{},auto:{}},sha=null;
   const r=await fetch(GHR+'/contents/'+PROG+'?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});
   if(r.ok){const j=await r.json();sha=j.sha;try{R=Object.assign(R,await decJSON(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}catch(e){return 'err'}}
+  else if(r.status===401||r.status===403){if(await keyRefresh()){t=ghTok();continue}return 'nokey'}
   else if(r.status!==404)return 'err';
-  const before=JSON.stringify(R),L=LS.get('done',{}),D=LS.get('done-del',{});
+  R.pref=R.pref||{};const before=JSON.stringify(R),L=LS.get('done',{}),D=LS.get('done-del',{});
+  const PT=LS.get('pref-t',{});let prefCh=false,prefIn=false;
+  for(const k in PT){if(!PREFK(k))continue;const x=R.pref[k];if(!x||x.t<PT[k]){R.pref[k]={v:LS.get(k,null),t:PT[k]};prefCh=true}}
+  for(const k in R.pref){const x=R.pref[k];if(PREFK(k)&&x&&!(PT[k]>=x.t)){LS.q=1;LS.set(k,x.v);LS.q=0;PT[k]=x.t;prefIn=true}}
+  if(prefIn){LS.set('pref-t',PT);prefApply()}
   for(const k in L)R.done[k]=Math.max(R.done[k]||0,L[k]||1);
   for(const k in D)R.del[k]=Math.max(R.del[k]||0,D[k]);
   const me=devId(),la={},old=R.auto[me]||{};R.auto={};
@@ -2119,12 +2127,20 @@ let progGet=0;function syncProg(push){if(progBusy)return push?progBusy.then(()=>
   saveProg(done,del);LS.set('auto-altri',altri);if(ch){try{updStreak()}catch(e){}progRender()}
   const doneCh=JSON.stringify(R.done)!==JSON.stringify(JSON.parse(before).done)||JSON.stringify(R.del)!==JSON.stringify(JSON.parse(before).del);
   const autoCh=Object.keys(old).length>0||Object.keys(JSON.parse(before).auto||{}).length>0;  // una volta sola: cancella i vecchi minuti automatici dal repository
-  if(!doneCh&&!(autoCh&&(push||Date.now()-LS.get('prog-at',0)>20*60e3))){LS.set('prog-ok',Date.now());progShow();return 'same'}
+  if(!doneCh&&!prefCh&&!(autoCh&&(push||Date.now()-LS.get('prog-at',0)>20*60e3))){LS.set('prog-ok',Date.now());progShow();return 'same'}
   const body={message:'Progressi: lezioni fatte e minuti',content:u2b(await encJSON(R)),branch:'main'};if(sha)body.sha=sha;
   const w=await fetch(GHR+'/contents/'+PROG,{method:'PUT',keepalive:true,headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(w.ok){LS.set('prog-at',Date.now());LS.set('prog-ok',Date.now());progShow();return 'ok'}if(w.status!==409&&w.status!==422)return 'err'}return 'err'
+  if(w.ok){LS.set('prog-at',Date.now());LS.set('prog-ok',Date.now());progShow();return 'ok'}if(w.status===401||w.status===403){if(await keyRefresh()){t=ghTok();continue}return 'nokey'}if(w.status!==409&&w.status!==422)return 'err'}return 'err'
  })().finally(()=>{progBusy=null})}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncProg().catch(()=>{});else syncProg(true).catch(()=>{})});
+/* ---- chiave GitHub: se smette di funzionare (scaduta) lo dice chiaramente, invece di salvare in silenzio solo qui ---- */
+async function keyOk(t){try{const r=await fetch(GHR,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},cache:'no-store'});return r.ok?true:(r.status===401||r.status===403)?false:null}catch(e){return null}}
+async function keyRefresh(){const cur=ghTok();if(cur&&await keyOk(cur)===false){LS.set('key-bad',Date.now());try{progShow()}catch(e){}}return false}
+let keyBusy=null;function keySync(){return keyBusy=keyBusy||(async()=>{const t=ghTok();if(!t||navigator.onLine===false)return;const ok=await keyOk(t);
+ if(ok){if(LS.get('key-bad',0)){LS.set('key-bad',0);try{progShow()}catch(e){}}}else if(ok===false)await keyRefresh()})().finally(()=>{keyBusy=null})}
+/* impostazioni arrivate da un altro dispositivo: le applica subito (non mentre suonano) */
+function prefApply(){try{if(!M.playing)Object.assign(M,LS.get('metro',{}),{playing:false})}catch(e){}try{if(!R.playing)Object.assign(R,LS.get('rhythm',{}),{playing:false})}catch(e){}}
+let prefT=0;function prefSoon(){clearTimeout(prefT);prefT=setTimeout(()=>syncProg(true).catch(()=>{}),6000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){keySync().catch(()=>{}).finally(()=>{syncPending().catch(()=>{});syncProg().catch(()=>{})})}else syncProg(true).catch(()=>{})});
 setInterval(()=>syncProg().catch(()=>{}),5*60e3);
 window.addEventListener('hashchange',()=>{if(!location.hash||DATA.courses.some(c=>'#'+c.id===location.hash))syncProg().catch(()=>{})});
 
