@@ -234,6 +234,12 @@ figure .fvl button{all:unset;cursor:pointer;font:700 13px var(--font);color:#fff
 .kbw[hidden]{display:none}
 figure.kbf .sc{position:relative;background:#fff;border:1px solid var(--nline);padding-bottom:50px}
 figure.kbf .sc img{border:0;display:block}
+.scw{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;background:#fff}
+.scin{position:relative;width:max(100%,980px)}@media(min-width:760px){.scin{width:100%}}.scin img{width:100%;height:100%;display:block;border:0!important}
+.scur{position:absolute;top:0;bottom:0;left:0;width:22px;margin-left:-11px;background:rgba(201,154,46,.34);opacity:0;pointer-events:none}.scur.on{opacity:1}
+.kb .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px}
+.kb .stn{display:flex;align-items:center;justify-content:center;gap:14px;font:700 14px var(--font);padding:4px 0 8px}.kb .stn span{min-width:120px;text-align:center}
+.kb .stn button{width:44px;height:44px;border:1px solid var(--line);background:#fff;color:inherit;font-size:22px;cursor:pointer}.kb .stn button:disabled{opacity:.3}
 .kbt{position:absolute;right:8px;bottom:6px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--navy,#1d2b4f);background:#fff;color:var(--navy,#1d2b4f);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .kbt small{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--gold,#c9a24a);color:#fff;font:700 11px/18px var(--font);text-align:center}
 .kbt.on{background:var(--navy,#1d2b4f);color:#fff}
@@ -809,13 +815,13 @@ function flowHTML(l){const B=l.blocks||[],hide=l.kbHide??(l.n>=7);if(!hide)retur
   if(b.t==='img'||b.t==='kb'){let j=b.t==='img'?i+1:i;const ks=[];while(B[j]&&B[j].t==='kb')ks.push(B[j++]);
    if(!ks.length){h+=blockHTML(b);continue}
    const id='kbw'+(kbwN++),lab=ks.length>1?'Mostra le tastiere':'Mostra la tastiera';
-   if(b.t==='img')h+=`<figure class="kbf"><div class="sc"><img ${/\.enc$/.test(b.src)?'data-enc':'src'}="${esc(b.src)}" alt="${esc(b.cap||'')}" loading="lazy"><button class="kbt" data-kbw="${id}" aria-expanded="false" aria-label="${lab}" title="${lab}">${KBI}${ks.length>1?`<small>${ks.length}</small>`:''}</button></div><figcaption>${esc(b.cap||'')}</figcaption></figure>`;
-   else h+=`<button class="btn sm kbtl" data-kbw="${id}" aria-expanded="false">${KBI} ${lab}</button>`;
+   if(b.t==='img')h+=`<figure class="kbf"><div class="sc">${b.wide?`<div class="scw" data-sc="${esc(b.src)}"><div class="scin" style="aspect-ratio:${b.w}/${b.h}"><img data-enc="${esc(b.src)}" alt="${esc(b.cap||'')}"><i class="scur"></i></div></div>`:`<img ${/\.enc$/.test(b.src)?'data-enc':'src'}="${esc(b.src)}" alt="${esc(b.cap||'')}" loading="lazy">`}<button class="kbt" data-kbw="${id}" aria-expanded="false" aria-label="${lab}" title="${lab}">${KBI}${ks.length>1?`<small>${ks.length}</small>`:''}</button></div><figcaption>${esc(b.cap||'')}</figcaption></figure>`;
+   else h+=`<button class="btn sm kbtl" data-kbw="${id}" aria-expanded="false"${ks[0].btn?` data-lab="${esc(ks[0].btn)}"`:''}>${KBI} ${esc(ks[0].btn||lab)}</button>`;
    h+=`<div class="kbw" id="${id}" hidden>${ks.map(kbHTML).join('')}</div>`;i=j-1;continue}
   h+=blockHTML(b)}return h}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-kbw]');if(!t)return;const w=document.getElementById(t.dataset.kbw);if(!w)return;
  const show=w.hidden;if(!show&&kbActive)kbActive();w.hidden=!show;
- document.querySelectorAll(`[data-kbw="${t.dataset.kbw}"]`).forEach(x=>{x.classList.toggle('on',show);x.setAttribute('aria-expanded',show);const l=show?(w.children.length>1?'Nascondi le tastiere':'Nascondi la tastiera'):(w.children.length>1?'Mostra le tastiere':'Mostra la tastiera');x.title=l;x.setAttribute('aria-label',l);if(x.classList.contains('kbtl'))x.innerHTML=KBI+' '+l});
+ document.querySelectorAll(`[data-kbw="${t.dataset.kbw}"]`).forEach(x=>{x.classList.toggle('on',show);x.setAttribute('aria-expanded',show);const l=show?(w.children.length>1?'Nascondi le tastiere':'Nascondi la tastiera'):(w.children.length>1?'Mostra le tastiere':'Mostra la tastiera');x.title=l;x.setAttribute('aria-label',l);if(x.classList.contains('kbtl'))x.innerHTML=KBI+' '+(x.dataset.lab?(show?'Chiudi · ':'')+esc(x.dataset.lab):l)});
  if(show)w.querySelectorAll('canvas').forEach(c=>c.dispatchEvent(new Event('resize')))});
 function blockHTML(b){
  const pr=b.practice?practiceBtn(b.practice):'';
@@ -1013,6 +1019,7 @@ let kbN=0,kbActive=null;
 function kbHTML(b){const id='kb'+(kbN++);KB[id]=b;
  return`<div class="kb" data-k="${id}"><div class="kh"><span class="tag">Tastiera</span><b>${esc(b.title||'')}</b></div>
  <div class="legend">${esc((b.legend||[])[0]||'Mano destra')}<i style="background:var(--blue)"></i> · ${esc((b.legend||[])[1]||'Mano sinistra')}<i style="background:var(--coral)"></i></div>
+ ${b.strip&&b.score?`<div class="strip">${b.score.map((c,i)=>`<div class="scw" data-st="${i}"${i?' hidden':''}><div class="scin" style="aspect-ratio:${c.w}/${c.h}"><img data-enc="${esc(c.src)}" alt="Partitura"><i class="scur"></i></div></div>`).join('')}<div class="stn"><button data-stp="-1" aria-label="Rigo precedente">‹</button><span></span><button data-stp="1" aria-label="Rigo seguente">›</button></div></div>`:''}
  <canvas></canvas><div class="prog"><i></i></div>
  <div class="kc"><button class="play" aria-label="Play">▶</button>
  <span class="seg">${[['0','Straight'],['1','Swing']].map(([v,l])=>`<button data-sw="${v}" class="${(+v===(b.swing?1:0))?'on':''}">${l}</button>`).join('')}</span>
@@ -1039,19 +1046,32 @@ function initKb(el){
   for(let m=a;m<=z;m++)if(isBlack(m)){const x=pos[m-1]+ww*.71,on=st.on.get(m);ctx.fillStyle=on?(on==='R'?'#2f7bf6':'#ff6a4d'):'#1d2433';ctx.fillRect(x,0,ww*.58,H*.6)}}
  function upd(){el.querySelector('.kbpm').textContent=Math.round(base*st.sp)+' bpm';el.querySelector('.kn').textContent=b.key===null?(st.tr?(st.tr>0?'+':'')+st.tr+' st':'Originale'):keyName()+(st.tr?` (${st.tr>0?'+':''}${st.tr})`:'');draw()}
  function bpm(){return base*st.sp}
- function stop(){if(st.playing)cutBus();st.playing=false;TICK.del(st.timer);cancelAnimationFrame(st.raf);st.on.clear();el.querySelector('.play').classList.remove('on');el.querySelector('.play').textContent='▶';el.querySelector('.prog i').style.width='0';draw();if(kbActive===stop)kbActive=null}
+ /* partitura che segue la tastiera: cursore sulla nota che suona; sul telefono la partitura scorre da sola */
+ const SC=b.score||[],strip=el.querySelector('.strip');let from=0,cs=-1;
+ const scEl=i=>strip?strip.querySelector(`[data-st="${i}"]`):document.querySelector(`.kbf [data-sc="${SC[i].src}"]`);
+ function stShow(i){cs=i;if(!strip)return;strip.querySelectorAll('[data-st]').forEach((x,k)=>x.hidden=k!==i);const c=SC[i],a=c.b0/(b.beats||4)+1;strip.querySelector('.stn span').textContent=`Battute ${a}–${a+c.len/(b.beats||4)-1}`;
+  strip.querySelectorAll('[data-stp]').forEach(x=>x.disabled=x.dataset.stp==='1'?i===SC.length-1:i===0)}
+ const off=c=>strip?c.b0:0;
+ function cur(beat){if(!SC.length)return;let i=SC.findIndex(c=>beat<off(c)+c.len);if(i<0)i=SC.length-1;if(strip&&i!==cs)stShow(i);
+  const w=scEl(i);if(!w)return;const M=SC[i].map,q=beat-off(SC[i])+.01;let k=0;while(k<M.length-1&&M[k+1][0]<=q)k++;const u=w.querySelector('.scur'),x=M[k][1];
+  if(w._x===x&&u.classList.contains('on'))return;w._x=x;u.style.left=x*100+'%';u.classList.add('on');
+  const W=w.scrollWidth;if(W>w.clientWidth+4){const px=x*W,l=w.scrollLeft,v=w.clientWidth;if(px<l+v*.12||px>l+v*.72)w.scrollTo({left:Math.max(0,px-v*.22),behavior:'smooth'})}}
+ function curOff(){SC.forEach((c,i)=>{const w=scEl(i);if(w){w._x=null;w.querySelector('.scur').classList.remove('on')}})}
+ if(strip){stShow(0);strip.querySelectorAll('[data-stp]').forEach(x=>x.onclick=()=>{const was=st.playing;if(was)stop();stShow(Math.max(0,Math.min(SC.length-1,cs+ +x.dataset.stp)));from=SC[cs].b0;if(was)start()})}
+ function stop(){if(st.playing)cutBus();curOff();st.playing=false;TICK.del(st.timer);cancelAnimationFrame(st.raf);st.on.clear();el.querySelector('.play').classList.remove('on');el.querySelector('.play').textContent='▶';el.querySelector('.prog i').style.width='0';draw();if(kbActive===stop)kbActive=null}
  async function start(){if(kbActive)kbActive();stopMetro();stopRhythm();ac();const pb=el.querySelector('.play');
   if(!st.ready){pb.textContent='…';await loadPiano(lo+Math.min(0,st.tr)-6,hi+Math.max(0,st.tr)+6);st.ready=true}
-  kbActive=stop;st.playing=true;st.t0=AC.currentTime+.1;st.next=0;
+  kbActive=stop;st.playing=true;st.t0=AC.currentTime+.1-from*60/bpm();st.next=0;
   el.querySelector('.play').classList.add('on');el.querySelector('.play').textContent='■';
   const spb=60/bpm(),SW=x=>{if(!st.sw)return x;const k=Math.floor(x),f=x-k;return k+(f<.5?f*4/3:2/3+(f-.5)*2/3)};
-  const ns=b.notes.filter(n=>!st.hand||n[3]===st.hand).map(n=>{const s=SW(n[0]),e=SW(n[0]+n[1]);return [s,Math.max(.04,e-s),n[2],n[3],n[4]]}).sort((x,y)=>x[0]-y[0]);let i=0,clickB=0;
+  const ns=b.notes.filter(n=>!st.hand||n[3]===st.hand).map(n=>{const s=SW(n[0]),e=SW(n[0]+n[1]);return [s,Math.max(.04,e-s),n[2],n[3],n[4]]}).sort((x,y)=>x[0]-y[0]);let i=0,clickB=0;while(from&&i<ns.length&&ns[i][0]<SW(from)-.01)i++;clickB=from;
   st.timer=TICK.add(()=>{const now=AC.currentTime,until=now+LA();
    while(i<ns.length&&st.t0+ns[i][0]*spb<until){const [s,d,m,h,v]=ns[i];const t=st.t0+s*spb,mm=m+st.tr;pianoNote(t,Math.max(.06,d*spb),mm,v||(h==='L'?.55:.7));
     setTimeout(()=>{st.on.set(mm,h);draw()},Math.max(0,(t-now)*1000));setTimeout(()=>{if(st.on.get(mm)===h){st.on.delete(mm);draw()}},Math.max(0,(t-now+Math.max(.06,d*spb)*.95)*1000));i++}
    while(st.click&&st.t0+clickB*spb<until&&clickB<len){SND.click(st.t0+clickB*spb,clickB%(b.beats||4)===0);clickB++}
-   if(i>=ns.length&&(!st.click||clickB>=len)){if(st.loop){if(st.t0+len*spb<until){st.t0+=len*spb;i=0;clickB=0}}else if(now>st.t0+len*spb+.3)stop()}});
-  const loopf=()=>{if(!st.playing)return;const p=Math.max(0,Math.min(1,(AC.currentTime-st.t0)/(len*60/bpm())));el.querySelector('.prog i').style.width=(p*100)+'%';st.raf=requestAnimationFrame(loopf)};loopf()}
+   if(i>=ns.length&&(!st.click||clickB>=len)){if(st.loop){if(st.t0+len*spb<until){st.t0+=len*spb;i=0;clickB=0;from=0}}else if(now>st.t0+len*spb+.3){stop();from=0;if(strip)stShow(0)}}});
+  const unSW=y=>{const k=Math.floor(y),f=y-k;return k+(f<2/3?f*3/4:.5+(f-2/3)*1.5)};
+  const loopf=()=>{if(!st.playing)return;const p=Math.max(0,Math.min(1,(AC.currentTime-st.t0)/(len*60/bpm())));el.querySelector('.prog i').style.width=(p*100)+'%';if(SC.length)cur(st.sw?unSW(Math.max(0,(AC.currentTime-st.t0)*bpm()/60)%len):Math.max(0,(AC.currentTime-st.t0)*bpm()/60)%len);st.raf=requestAnimationFrame(loopf)};loopf()}
  el.querySelector('.play').onclick=()=>st.playing?stop():start();
  el.querySelectorAll('[data-sp]').forEach(x=>x.onclick=()=>{st.sp=+x.dataset.sp;upd();el.querySelectorAll('[data-sp]').forEach(y=>y.classList.toggle('on',y===x));if(st.playing){stop();start()}});
  el.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>{st.tr=Math.max(-6,Math.min(6,st.tr+ +x.dataset.tr));st.ready=false;upd();if(st.playing){stop();start()}});

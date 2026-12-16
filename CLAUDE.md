@@ -33,6 +33,10 @@ Si usa solo se OGNI esempio del PDF corrisponde con certezza a un momento del vi
    OGNI partitura con note ha la sua tastiera (`kb`) subito dopo l'`img` (anche più di una). Dalla lezione 7 in poi
    (o con `"kbHide":true` sulla lezione) le tastiere sono nascoste: sulla partitura c'è un cerchietto in basso a destra,
    in una fascia sotto le note (non copre mai la partitura), che le mostra/nasconde. Il rendering lo fa da solo.
+   **Partiture lunghe** (più righi, es. il chorus intero della lezione 10): un `img` per rigo con `"wide":true,"w":…,"h":…` (PNG ingrandito 3×;
+   sul telefono si scorre in orizzontale) e subito dopo la sua `kb` a due mani con `"score":[{src,w,h,b0,len,map:[[battito,x 0–1],…]}]`:
+   un cursore segue la partitura mentre suona. In testa una `kb` con tutte le battute, `"strip":true` e `"btn":"…"` (la partitura sta dentro la tastiera).
+   Mai lasciare una partitura lunga senza tastiera: si ingrandisce, si trascrive e si verifica ogni testa di nota sull'immagine.
 4. Mai la stessa cosa in due posti; mai un argomento del PDF spezzato in sezioni diverse; mai un esempio del video
    presentato come se fosse quello del PDF (o viceversa) se non è certo.
 5. «In breve» e «Concetti chiave»: riassumono il video e il PDF tenendoli distinti («nel video…», «nel PDF…»).
