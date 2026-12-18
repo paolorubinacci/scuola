@@ -1,0 +1,36 @@
+# Lettura ottica (Audiveris) di partiture per costruire a mano le tastiere delle lezioni: lavori/<nome>.omr.pdf.enc -> lavori/<nome>.mxl.enc (tools/omr_xml.py)
+name: Lezioni - lettura ottica delle partiture
+on:
+  push:
+    branches: [main]
+    paths: ['lavori/*.omr.pdf.enc']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: omrxml
+  cancel-in-progress: false
+jobs:
+  omr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Audiveris
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/audiveris.sh
+      - run: pip install -q cryptography
+      - env:
+          SCUOLA_PW: ${{ secrets.SCUOLA_PW }}
+        run: python tools/omr_xml.py
+      - run: |
+          git config user.name "Scuola bot"
+          git config user.email "scuola-bot@users.noreply.github.com"
+          git add -A lavori
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Lezioni: lettura ottica delle partiture"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 6; done
