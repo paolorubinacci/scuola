@@ -543,18 +543,19 @@
     "id": "rmilnerp-omr",
     "k": "midi",
     "c": "MIDI",
-    "t": "MIDI da «Trascrizione integrale (Paddy Milner)»",
+    "t": "MIDI da «Trascrizione integrale (Paddy Milner)» · lettura automatica, battute riallineate",
     "f": "rmilnerp/omr.mid.enc",
     "da": "rmilnerp",
     "omr": true,
     "st": "pronto",
     "info": {
-     "note": 1142,
+     "note": 1095,
      "misure": 38,
      "pagine": null,
-     "metro": "5/4",
-     "bpm": 80,
-     "parti": 2
+     "metro": "4/4",
+     "bpm": 100,
+     "parti": 2,
+     "nota": "Lettura ottica con le battute riallineate a 4/4: le note vanno verificate sulla partitura"
     }
    }
   ]
