@@ -489,11 +489,19 @@
     "c": "Registrazione",
     "t": "Dr. John’s Gumbo (1972)",
     "v": "drjohn",
-    "st": "elaborazione",
+    "st": "pronto",
     "tipo": "band",
     "midi_auto": false,
     "pdf_auto": false,
-    "stems": []
+    "stems": [
+     "drums",
+     "bass",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "dur": 165.96,
+    "f": "rdrjohn/mix.mp3.enc"
    },
    {
     "id": "rmilnerv",
@@ -529,7 +537,25 @@
     "v": "milner",
     "f": "rmilnerp/spartito.pdf.enc",
     "st": "pronto",
-    "omr": "attesa"
+    "omr": "fatto"
+   },
+   {
+    "id": "rmilnerp-omr",
+    "k": "midi",
+    "c": "MIDI",
+    "t": "MIDI da «Trascrizione integrale (Paddy Milner)»",
+    "f": "rmilnerp/omr.mid.enc",
+    "da": "rmilnerp",
+    "omr": true,
+    "st": "pronto",
+    "info": {
+     "note": 1142,
+     "misure": 38,
+     "pagine": null,
+     "metro": "5/4",
+     "bpm": 80,
+     "parti": 2
+    }
    }
   ]
  }
