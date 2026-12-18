@@ -39,7 +39,8 @@ Si usa solo se OGNI esempio del PDF corrisponde con certezza a un momento del vi
    Mai lasciare una partitura lunga senza tastiera: si ingrandisce, si trascrive e si verifica ogni testa di nota sull'immagine.
 4. Mai la stessa cosa in due posti; mai un argomento del PDF spezzato in sezioni diverse; mai un esempio del video
    presentato come se fosse quello del PDF (o viceversa) se non è certo.
-5. «In breve» e «Concetti chiave»: riassumono il video e il PDF tenendoli distinti («nel video…», «nel PDF…»).
+5. «pratica»: ogni lezione ha `"pratica":[…]`, le cose su cui ci si può esercitare (dal video e dal PDF, brevi): diventano le scelte di «Su cosa ti sei esercitato?» e «Cosa stai registrando?».
+6. «In breve» e «Concetti chiave»: riassumono il video e il PDF tenendoli distinti («nel video…», «nel PDF…»).
 
 Il video integrale: H.264 720p circa 1 Mbps, `-movflags +faststart`, tastiera di Soundslice compresa; sotto i 95 MB; cifrato con `tools/scuola.py enc`.
 **Niente sigla** (regola di Paolo, 25/11/2026): il video comincia dopo i titoli iniziali del corso e finisce prima di quelli finali.
