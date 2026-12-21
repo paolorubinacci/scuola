@@ -604,15 +604,17 @@
     "stems": [
      "drums",
      "bass",
+     "guitar",
      "piano",
      "vocals",
      "other"
     ],
-    "st": "elaborazione",
+    "st": "pronto",
     "midi_auto": false,
     "pdf_auto": false,
     "dur": 451.77,
-    "f": "rclearya/mix.mp3.enc"
+    "f": "rclearya/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    }
   ]
  },
@@ -654,15 +656,17 @@
     "stems": [
      "drums",
      "bass",
+     "guitar",
      "piano",
      "vocals",
      "other"
     ],
-    "st": "elaborazione",
+    "st": "pronto",
     "midi_auto": false,
     "pdf_auto": false,
     "dur": 255.42,
-    "f": "rclearya/mix.mp3.enc"
+    "f": "rclearya/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    }
   ]
  },
@@ -701,10 +705,20 @@
     "c": "Registrazione live",
     "t": "Audio del video · The Last Waltz (1976)",
     "tipo": "band",
-    "stems": [],
-    "st": "elaborazione",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
     "midi_auto": false,
-    "pdf_auto": false
+    "pdf_auto": false,
+    "dur": 186.2,
+    "f": "rdrjohna/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    }
   ]
  }
