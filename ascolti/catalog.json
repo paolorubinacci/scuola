@@ -600,10 +600,18 @@
     "c": "Registrazione live",
     "t": "Audio del video · Crescent City Blues & BBQ Festival 2022",
     "tipo": "band",
-    "stems": [],
-    "st": "elaborazione",
+    "stems": [
+     "drums",
+     "bass",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
     "midi_auto": false,
-    "pdf_auto": false
+    "pdf_auto": false,
+    "dur": 451.77,
+    "f": "rclearya/mix.mp3.enc"
    }
   ]
  },
@@ -641,10 +649,18 @@
     "c": "Registrazione live",
     "t": "Audio del video · Nord Live, Jon Cleary Sessions",
     "tipo": "band",
-    "stems": [],
-    "st": "elaborazione",
+    "stems": [
+     "drums",
+     "bass",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
     "midi_auto": false,
-    "pdf_auto": false
+    "pdf_auto": false,
+    "dur": 255.42,
+    "f": "rclearya/mix.mp3.enc"
    }
   ]
  }
