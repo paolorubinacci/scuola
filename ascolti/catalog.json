@@ -592,7 +592,8 @@
     "f": "rclearyv/video.mp4.enc",
     "poster": "rclearyv/poster.jpg.enc",
     "dur": 451.77,
-    "st": "pronto"
+    "st": "pronto",
+    "tracce": "rclearya"
    },
    {
     "id": "rclearya",
@@ -607,7 +608,7 @@
      "vocals",
      "other"
     ],
-    "st": "pronto",
+    "st": "elaborazione",
     "midi_auto": false,
     "pdf_auto": false,
     "dur": 451.77,
@@ -641,7 +642,8 @@
     "f": "rclearyv/video.mp4.enc",
     "poster": "rclearyv/poster.jpg.enc",
     "dur": 255.4,
-    "st": "pronto"
+    "st": "pronto",
+    "tracce": "rclearya"
    },
    {
     "id": "rclearya",
@@ -656,11 +658,53 @@
      "vocals",
      "other"
     ],
-    "st": "pronto",
+    "st": "elaborazione",
     "midi_auto": false,
     "pdf_auto": false,
     "dur": 255.42,
     "f": "rclearya/mix.mp3.enc"
+   }
+  ]
+ },
+ "suchanight": {
+  "t": "Such a Night",
+  "a": "Dr. John",
+  "al": "",
+  "anno": "",
+  "ton": "Fa",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "video",
+  "agg": "2026-12-21",
+  "tag": [
+   "Da vedere",
+   "Piano e basso"
+  ],
+  "studio": [
+   "Da guardare per vedere come si comporta il piano New Orleans con il basso."
+  ],
+  "r": [
+   {
+    "id": "rdrjohnv",
+    "k": "video",
+    "c": "Live",
+    "t": "Dr. John · Such a Night · The Last Waltz (1976)",
+    "f": "rdrjohnv/video.mp4.enc",
+    "poster": "rdrjohnv/poster.jpg.enc",
+    "dur": 186.2,
+    "st": "pronto",
+    "tracce": "rdrjohna"
+   },
+   {
+    "id": "rdrjohna",
+    "k": "audio",
+    "c": "Registrazione live",
+    "t": "Audio del video · The Last Waltz (1976)",
+    "tipo": "band",
+    "stems": [],
+    "st": "elaborazione",
+    "midi_auto": false,
+    "pdf_auto": false
    }
   ]
  }

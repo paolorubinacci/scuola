@@ -318,6 +318,17 @@ body.p-tools .fab:not(.fl),body.p-lib .fab.fl{display:none}
 .litem .lt2{flex:1;min-width:0;cursor:pointer}.litem .lt2 b{display:block;font:700 14px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .litem .lt2 small{display:block;font:500 12px var(--font);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lchip{display:inline-flex;gap:4px;margin-top:5px;flex-wrap:wrap}.lchip button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font:600 11px var(--font);color:var(--ink);cursor:pointer}
+.vwrap{position:relative}.vwrap video{display:block;width:100%}
+.vso{position:absolute;top:46%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}.vso.l{left:10px}.vso.r{right:10px}
+.vs{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.vs i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;line-height:1;color:#fff;background:rgba(15,27,45,.6);border:2px solid #d9b36a;box-shadow:0 2px 10px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.vs span{font:700 11px var(--font);color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}
+.vs.off i{background:linear-gradient(135deg,transparent 46%,#e05a4f 46%,#e05a4f 54%,transparent 54%),rgba(15,27,45,.45);border-color:rgba(255,255,255,.35);filter:grayscale(.9);opacity:.75}
+.vs.off span{opacity:.7;text-decoration:line-through}
+.vsall{all:unset;cursor:pointer;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;background:#d9b36a;color:#1b2440;font:800 12px var(--font);padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.vsm{position:absolute;top:48px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.72);color:#fff;font:600 12px var(--font);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.vsh{margin:0;padding:8px 12px;font:500 13px var(--font);color:rgba(250,246,236,.82)}
+@media (max-width:600px){.vso{gap:6px}.vso.l{left:6px}.vso.r{right:6px}.vs i{width:36px;height:36px;font-size:17px}.vs span{display:none}.vsall{top:6px;padding:5px 10px;font-size:11px}.vsm{top:38px}}
 .lchip button.s{border-style:dashed;color:var(--muted)}.lchip .ton{display:inline-flex;align-items:center;border:1px solid #d9b36a;background:#fff8e6;border-radius:999px;padding:3px 10px;font:800 11px var(--font);color:#5b4310}.lchip button.pin{border-color:var(--blue);color:var(--blue)}
 .litem .go2{flex:none;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;padding:6px}
 .lplay{flex:none;border-top:1px solid var(--line);padding:8px 12px;background:var(--surf)}
@@ -1275,7 +1286,7 @@ function ascCat(force){if(force){CAT=null;GRX=null}return CAT=CAT||(async()=>{co
  if(t&&navigator.onLine!==false){try{const r=await fetch(GHR+'/contents/ascolti/catalog.json?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github.raw+json'}});if(r.ok)c=await r.json()}catch(e){}}
  if(!c){try{const r=await fetch('ascolti/catalog.json',{cache:'no-store'});c=r.ok?await r.json():{}}catch(e){c={}}}
  Object.values(c).forEach(x=>{x.r=x.r||[]});return c})()}
-const STN={drums:'Batteria',bass:'Basso',piano:'Piano',vocals:'Voce',other:'Altro'};
+const STN={drums:'Batteria',bass:'Basso',guitar:'Chitarra',piano:'Piano',vocals:'Voce',other:'Altro'};
 const normA=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const words=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(Boolean);
 /* le quattro sezioni di un brano */
@@ -1491,7 +1502,7 @@ function tabAscolto(el,c,id,x,list,base){
  el.innerHTML=`<p class="hint">${list.length>1?'Scegli la registrazione da ascoltare. ':''}${list.some(r=>r.k!=='sp')?'Usa il loop A-B e la velocità per studiare un passaggio'+(list.some(r=>(r.stems||[]).length)?'; con «Tracce separate» isoli il piano':'')+'.':''}${list.some(r=>r.k==='yt')?' Le registrazioni da YouTube si ascoltano dal video incorporato; per separare le tracce serve il file MP3 del brano.':''}${list.some(r=>r.k==='audio'&&r.st==='pronto'&&!(r.stems||[]).length)?' Per togliere la voce o isolare il piano in una registrazione senza tracce separate: ✎ → «Separa le tracce adesso».':''}</p>
  <div class="reclist">${list.map(r=>`<div class="res sel ${r.id===cur?'on':''}" data-pick="${r.id}">${resHead(c,id,r,(r.stems||[]).length?' · tracce separate':'')}${stato(r)}${(r.avvisi||[]).map(a=>`<div class="rst">${esc(a)}</div>`).join('')}</div>`).join('')}</div><div id="stp"></div>`;
  const play=rid=>{ascStop();const r=list.find(q=>q.id===rid);if(!r||r.st!=='pronto')return;cur=rid;el.querySelectorAll('[data-pick]').forEach(d=>d.classList.toggle('on',d.dataset.pick===rid));
-  if(r.k==='yt')ytAudio($('#stp'),r);else if(r.k==='sp')spEmbed($('#stp'),r);else stemPlayer($('#stp'),base+rid,{stems:r.stems||[],dur:r.dur||0})};
+  if(r.k==='yt')ytAudio($('#stp'),r);else if(r.k==='sp')spEmbed($('#stp'),r);else stemPlayer($('#stp'),base+rid,{stems:r.stems||[],dur:r.dur||0,sep:r.sep})};
  el.querySelectorAll('[data-pick]').forEach(d=>d.onclick=()=>play(d.dataset.pick));bindEd(el,c,id,x);if(cur)play(cur)}
 function tabSpartiti(el,c,id,x,list,base){
  const own=list.filter(r=>!r.auto),auto=list.filter(r=>r.auto);
@@ -1541,6 +1552,55 @@ async function ytAudio(el,r,o){o=o||{};const st={A:null,B:null,loop:false,dead:f
   q('[data-yB]').onclick=()=>{const t=P.getCurrentTime();if(st.A!=null&&t>st.A+.2){st.B=t;st.loop=true}ab()};
   q('[data-yl]').onclick=()=>{if(st.A!=null&&st.B!=null)st.loop=!st.loop;else{st.A=st.B=null;st.loop=false}ab()}}}
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m&&m[1]};
+/* ---- tracce separate sul video: pallini in sovrimpressione (piano e batteria a destra, chitarra e basso a sinistra).
+   Tutti accesi = audio del video. Se ne spegni uno: video muto e suonano le tracce scelte, agganciate al tempo del video.
+   Al 100% Web Audio (si accende e spegne all'istante); rallentato, un mix delle tracce scelte che rallenta senza cambiare intonazione. */
+const VSICO={piano:'🎹',drums:'🥁',guitar:'🎸',bass:'𝄢',vocals:'🎤',other:'♪'};
+let VSTEMS=[];function vsDestroyAll(){VSTEMS.forEach(d=>{try{d()}catch(e){}});VSTEMS=[]}
+window.addEventListener('hashchange',vsDestroyAll);
+function videoStems(wrap,v,id,stems,info){
+ const on={};stems.forEach(k=>on[k]=true);let dead=false;
+ const L=['guitar','bass','other'].filter(k=>stems.includes(k)),R=['piano','drums','vocals'].filter(k=>stems.includes(k));
+ const btn=k=>`<button type="button" class="vs" data-vk="${k}" aria-label="${STN[k]}" aria-pressed="true"><i>${VSICO[k]||'♪'}</i><span>${STN[k]}</span></button>`;
+ wrap.insertAdjacentHTML('beforeend',`<div class="vso l">${L.map(btn).join('')}</div><div class="vso r">${R.map(btn).join('')}</div><button type="button" class="vsall" hidden>↺ Tutti gli strumenti</button><div class="vsm" hidden></div>`);
+ const msg=t=>{const m=wrap.querySelector('.vsm');m.hidden=!t;m.textContent=t||''};
+ const E={bufs:null,loading:null,srcs:[],gains:{},t0:0,off:0,kind:null};
+ const slow=new Audio();slow.setAttribute('playsinline','');slow.preservesPitch=true;slow.webkitPreservesPitch=true;let slowURL=null,slowKey=null;
+ const allOn=()=>stems.every(k=>on[k]);
+ function load(){return E.loading=E.loading||(async()=>{ac();let n=0;msg('Preparo le tracce… 0/'+stems.length);
+  const sr=(info.dur||0)>300?24000:32000;let dc;try{dc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,sr)}catch(e){dc=AC}
+  const bufs={};for(const k of stems){const u=await mediaURL(id+'/'+k+'.mp3.enc','audio/mpeg');const ab=await (await fetch(u)).arrayBuffer();
+   bufs[k]=await new Promise((ok,ko)=>{const r=dc.decodeAudioData(ab,ok,ko);if(r&&r.then)r.then(ok,ko)});if(dead)return;msg(`Preparo le tracce… ${++n}/${stems.length}`)}
+  E.bufs=bufs;stems.forEach(k=>{const g=AC.createGain();g.gain.value=on[k]?1:0;g.connect(MASTER);E.gains[k]=g});msg('')})().catch(e=>{E.loading=null;msg('Tracce non disponibili: '+e.message);throw e})}
+ function gains(){stems.forEach(k=>{const g=E.gains[k];if(g)g.gain.setTargetAtTime(on[k]?1:0,AC.currentTime,.012)})}
+ function stop(){E.srcs.forEach(s=>{try{s.stop()}catch(e){}try{s.disconnect()}catch(e){}});E.srcs=[];slow.pause();E.kind=null}
+ function mixKey(){return stems.map(k=>on[k]?1:0).join('')}
+ function makeMix(){const key=mixKey();if(key===slowKey&&slowURL)return slowURL;
+  const b0=E.bufs[stems[0]],n=Math.max(...stems.map(k=>E.bufs[k].length)),sr=b0.sampleRate,Lc=new Float32Array(n),Rc=new Float32Array(n);
+  stems.forEach(k=>{if(!on[k])return;const b=E.bufs[k],c0=b.getChannelData(0),c1=b.numberOfChannels>1?b.getChannelData(1):c0;for(let i=0;i<b.length;i++){Lc[i]+=c0[i];Rc[i]+=c1[i]}});
+  const dv=new DataView(new ArrayBuffer(44+n*4)),w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');dv.setUint32(4,36+n*4,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*4,true);
+  for(let i=0,o=44;i<n;i++,o+=4){dv.setInt16(o,Math.max(-1,Math.min(1,Lc[i]))*32767,true);dv.setInt16(o+2,Math.max(-1,Math.min(1,Rc[i]))*32767,true)}
+  if(slowURL)URL.revokeObjectURL(slowURL);slowURL=URL.createObjectURL(new Blob([dv],{type:'audio/wav'}));slowKey=key;return slowURL}
+ async function start(){if(dead||allOn()||!E.bufs||v.paused)return;stop();if(AC.state!=='running'){try{await AC.resume()}catch(e){}}
+  const r=v.playbackRate||1;
+  if(r===1){const when=AC.currentTime+.05,off=Math.max(0,v.currentTime+.05);stems.forEach(k=>{const s=AC.createBufferSource();s.buffer=E.bufs[k];s.connect(E.gains[k]);s.start(when,off);E.srcs.push(s)});E.t0=when;E.off=off;E.kind='web'}
+  else{const u=makeMix();if(slow.src!==u){slow.src=u;await new Promise(z=>{slow.onloadedmetadata=z;setTimeout(z,1500)})}slow.playbackRate=r;slow.preservesPitch=true;slow.webkitPreservesPitch=true;try{slow.currentTime=v.currentTime}catch(e){}await slow.play().catch(()=>{});E.kind='slow'}}
+ const tm=setInterval(()=>{if(dead||!E.kind||v.paused)return;
+  if(E.kind==='web'){const p=E.off+(AC.currentTime-E.t0);if(AC.currentTime>E.t0&&Math.abs(p-v.currentTime)>.06)start()}
+  else if(Math.abs(slow.currentTime-v.currentTime)>.15){try{slow.currentTime=v.currentTime}catch(e){}}},400);
+ ['play','playing','seeked','ratechange'].forEach(ev=>v.addEventListener(ev,()=>{if(!allOn())start()}));
+ ['pause','waiting','ended','seeking'].forEach(ev=>v.addEventListener(ev,stop));
+ function draw(){wrap.querySelectorAll('[data-vk]').forEach(b=>{const k=b.dataset.vk;b.classList.toggle('off',!on[k]);b.setAttribute('aria-pressed',on[k]?'true':'false')});wrap.querySelector('.vsall').hidden=allOn()}
+ wrap.querySelectorAll('[data-vk]').forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const k=b.dataset.vk;ac();if(AC.state!=='running'){try{await AC.resume()}catch(e2){}}
+  on[k]=!on[k];draw();
+  if(allOn()){stop();v.muted=false;return}
+  try{await load()}catch(e2){on[k]=true;draw();return}if(dead)return;
+  v.muted=true;gains();if(E.kind==='slow'||!E.kind)start();else if(v.playbackRate!==1)start()});
+ v.addEventListener('volumechange',()=>{if(!v.muted&&!allOn()){stems.forEach(k=>on[k]=true);draw();stop()}});
+ wrap.querySelector('.vsall').onclick=e=>{e.stopPropagation();stems.forEach(k=>on[k]=true);draw();stop();v.muted=false};
+ const destroy=()=>{dead=true;clearInterval(tm);stop();try{slow.removeAttribute('src');slow.load()}catch(e){}if(slowURL)URL.revokeObjectURL(slowURL);Object.values(E.gains).forEach(g=>{try{g.disconnect()}catch(e){}});E.bufs=null};
+ VSTEMS.push(destroy);return destroy}
 function tabVideo(el,c,id,x,list,base){
  if(!list.length){el.innerHTML=`<div class="empty">Ancora nessun video. Aggiungi esecuzioni live, tutorial o interviste: un file video o un link YouTube.</div>`;return}
  const cats=[...VCAT,...new Set(list.map(r=>r.c).filter(k=>!VCAT.includes(k)))].filter(k=>list.some(r=>(r.c||'Video')===k));
@@ -1548,7 +1608,7 @@ function tabVideo(el,c,id,x,list,base){
  bindEd(el,c,id,x);
  list.filter(r=>r.k==='video'&&r.poster&&r.st==='pronto').forEach(r=>mediaURL(base+r.poster,'image/jpeg').then(b=>{const t=el.querySelector(`[data-v="${r.id}"] .vt`);if(t)t.insertAdjacentHTML('afterbegin',`<img src="${b}" alt="">`)}).catch(()=>{}));
  /* lettore: si apre sotto il video scelto, si chiude con ✕ (o toccando di nuovo lo stesso video) */
- const closeV=()=>{el.querySelectorAll('.vp').forEach(o=>{const v=o.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}o.remove()});el.querySelectorAll('.vc.on').forEach(c2=>c2.classList.remove('on'))};
+ const closeV=()=>{vsDestroyAll();el.querySelectorAll('.vp').forEach(o=>{const v=o.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}o.remove()});el.querySelectorAll('.vc.on').forEach(c2=>c2.classList.remove('on'))};
  el.querySelectorAll('[data-v]').forEach(d=>d.onclick=async e=>{if(e.target.closest('.ed'))return;const r=list.find(q=>q.id===d.dataset.v);if(r.st!=='pronto')return;
   const was=d.classList.contains('on');closeV();if(was)return;d.classList.add('on');
   const p=document.createElement('div');p.className='vp';
@@ -1557,9 +1617,11 @@ function tabVideo(el,c,id,x,list,base){
   requestAnimationFrame(()=>p.scrollIntoView({behavior:'smooth',block:'start'}));const box=p.querySelector('.vpb');
   if(r.k==='yt'){box.innerHTML=`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(r.u)}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vpc"><span class="note">La velocità si cambia dall'ingranaggio ⚙︎ del video.</span><a class="btn sm" href="${esc(r.u)}" target="_blank" rel="noopener">Apri su YouTube</a></div>`;return}
   try{const b=await mediaURL(base+r.f,'video/mp4');if(!p.isConnected)return;
-   box.innerHTML=`<video src="${b}" controls playsinline autoplay></video><div class="vpc"><span class="seg">${[.5,.75,1].map(s=>`<button data-vs="${s}" class="${s===1?'on':''}">${s===1?'100%':s*100+'%'}</button>`).join('')}</span><button class="btn sm" data-vb>⟲ 5 s</button></div>`;
+   const TR=r.tracce&&x.r.find(q=>q.id===r.tracce&&q.st==='pronto'&&(q.stems||[]).length);
+   box.innerHTML=`<div class="vwrap"><video src="${b}" controls playsinline autoplay></video></div>${TR?'<p class="vsh">Tocca i pallini sul video per togliere o rimettere gli strumenti.</p>':''}<div class="vpc"><span class="seg">${[.5,.75,1].map(s=>`<button data-vs="${s}" class="${s===1?'on':''}">${s===1?'100%':s*100+'%'}</button>`).join('')}</span><button class="btn sm" data-vb>⟲ 5 s</button></div>`;
    const v=p.querySelector('video');v.preservesPitch=true;p.querySelectorAll('[data-vs]').forEach(b2=>b2.onclick=()=>{v.playbackRate=+b2.dataset.vs;p.querySelectorAll('[data-vs]').forEach(y=>y.classList.toggle('on',y===b2))});
-   p.querySelector('[data-vb]').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-5)}}
+   p.querySelector('[data-vb]').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-5)};
+   if(TR)videoStems(p.querySelector('.vwrap'),v,base+TR.id,TR.stems,TR)}
   catch(err){box.innerHTML='<div class="note">Video non ancora disponibile: riprova tra un minuto (serve la connessione).</div>'}})}
 /* la struttura del brano: griglia degli accordi, una casella per battuta (dal corso), più la partitura del PDF se c'è */
 function formaHTML(f){if(!f)return'';const n0=[0];return`<div class="asec">La struttura</div>${f.nota?`<p class="atext" style="margin-top:0">${f.nota}</p>`:''}
@@ -2001,7 +2063,7 @@ async function stemPlayer(el,id,info){
   `<div class="presets">${[['Tutto','all'],...(info.stems.includes('piano')?[['Solo piano','p'],['Senza piano · suoni tu','np']]:[]),['Basso + batteria','bd'],['Senza voce','nv']].map(([n,k])=>`<button class="chip" data-pre="${k}">${n}</button>`).join('')}</div>
   <div class="stems">${info.stems.map(k=>`<div class="stem ${audible(k)?'':'off'}"><button class="nm" data-tog="${k}"><i></i>${STN[k]}</button><input type="range" data-vol="${k}" min="0" max="1.5" step="0.05" value="${st.vol[k]}"><button class="so ${st.solo===k?'on':''}" data-solo="${k}">S</button></div>`).join('')}</div>
   ${info.stems.includes('piano')?'':'<div class="note">In questo brano il piano non è separato: lo trovi dentro «Altro».</div>'}
-  <div class="note">Separazione automatica (Demucs): nelle registrazioni vecchie gli strumenti si sentono un po\' anche nelle altre tracce.</div>`;
+  <div class="note">Separazione automatica (${esc(info.sep||'Demucs')}): nelle registrazioni vecchie gli strumenti si sentono un po\' anche nelle altre tracce.</div>`;
   el.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const k=b.dataset.tog;if(st.solo){st.solo=null}else st.on[k]=!st.on[k];save();tracksChanged();drawStems()});
   el.querySelectorAll('[data-solo]').forEach(b=>b.onclick=()=>{const k=b.dataset.solo;st.solo=st.solo===k?null:k;tracksChanged();drawStems()});
   el.querySelectorAll('[data-vol]').forEach(b=>b.oninput=()=>{st.vol[b.dataset.vol]=+b.value;save();tracksChanged()});
@@ -2249,7 +2311,7 @@ let progGet=0;function syncProg(push){if(progBusy)return push?progBusy.then(()=>
   if(w.ok){LS.set('prog-at',Date.now());LS.set('prog-ok',Date.now());progShow();return 'ok'}if(w.status===401||w.status===403){if(await keyRefresh()){t=ghTok();continue}return 'nokey'}if(w.status!==409&&w.status!==422)return 'err'}return 'err'
  })().finally(()=>{progBusy=null})}
 /* ---- chiave GitHub: se smette di funzionare (scaduta) lo dice chiaramente, invece di salvare in silenzio solo qui ---- */
-async function keyOk(t){try{const r=await fetch(GHR,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},cache:'no-store'});return r.ok?true:(r.status===401||r.status===403)?false:null}catch(e){return null}}
+async function keyOk(t){try{const r=await fetch(GHR,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},cache:'no-store'});if(r.ok)return true;if(r.status===401)return false;/* 403: puo' essere solo un limite temporaneo di richieste, non una chiave scaduta */if(r.status===403){const rem=r.headers.get('x-ratelimit-remaining');if(rem==='0'||r.headers.get('retry-after'))return null;try{const j=await r.clone().json();if(/rate limit|secondary/i.test(j.message||''))return null}catch(e){}return false}return null}catch(e){return null}}
 async function keyRefresh(){const cur=ghTok();if(cur&&await keyOk(cur)===false){LS.set('key-bad',Date.now());try{progShow()}catch(e){}}return false}
 let keyBusy=null;function keySync(){return keyBusy=keyBusy||(async()=>{const t=ghTok();if(!t||navigator.onLine===false)return;const ok=await keyOk(t);
  if(ok){if(LS.get('key-bad',0)){LS.set('key-bad',0);try{progShow()}catch(e){}}}else if(ok===false)await keyRefresh()})().finally(()=>{keyBusy=null})}

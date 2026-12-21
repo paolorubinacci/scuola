@@ -27,6 +27,8 @@ DEMUCS_PY = os.environ.get('DEMUCS_PY', sys.executable)
 TR_PY = os.environ.get('TR_PY', sys.executable)
 MSCORE = os.environ.get('MSCORE', 'mscore3')
 OMR_PY = os.environ.get('OMR_PY', sys.executable)
+SEP_PY = os.environ.get('SEP_PY')  # python con audio-separator (BS-RoFormer SW)
+SEP_USATO = [None]
 CAT = os.path.join(ROOT, 'ascolti', 'catalog.json')
 
 
@@ -51,11 +53,28 @@ def dur(f):
 
 
 def separa(wav, out):
+    """tracce separate: BS-RoFormer SW (jarredou; 6 tracce, molto piu' pulito di Demucs su piano e chitarra);
+    se non e' disponibile o fallisce, Demucs htdemucs_6s (chitarra dentro «Altro»)"""
+    if SEP_PY:
+        try:
+            o = os.path.join(out, 'rof')
+            os.makedirs(o, exist_ok=True)
+            p = subprocess.run([SEP_PY, os.path.join(ROOT, 'tools', 'separa_rof.py'), wav, o], capture_output=True, text=True, timeout=10800)
+            sys.stderr.write(p.stderr[-3000:])
+            st = json.loads(p.stdout.strip().splitlines()[-1])['stems']
+            m = {k: st[k] for k in ('drums', 'bass', 'guitar', 'piano', 'vocals', 'other') if k in st}
+            if len(m) >= 5:
+                print('separazione BS-RoFormer SW', sorted(m), flush=True)
+                SEP_USATO[0] = 'BS-RoFormer SW'
+                return m
+        except Exception:
+            traceback.print_exc()
     sh(DEMUCS_PY, '-m', 'demucs', '-n', 'htdemucs_6s', '-o', out, wav)
     d = os.path.join(out, 'htdemucs_6s', os.path.splitext(os.path.basename(wav))[0])
     other = os.path.join(d, 'other_all.wav')
     sh('ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(d, 'other.wav'), '-i', os.path.join(d, 'guitar.wav'),
        '-filter_complex', 'amix=inputs=2:normalize=0', other)
+    SEP_USATO[0] = 'Demucs'
     return {'drums': f'{d}/drums.wav', 'bass': f'{d}/bass.wav', 'piano': f'{d}/piano.wav',
             'vocals': f'{d}/vocals.wav', 'other': other}
 
@@ -146,9 +165,10 @@ def audio(bid, x, r, tmp):
             p = os.path.join(tmp, k + '.mp3')
             sh('ffmpeg', '-loglevel', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', br, p)
             enc_file(p, os.path.join(d, r['id'], k + '.mp3.enc'))
-        r['stems'] = [k for k in ('drums', 'bass', 'piano', 'vocals', 'other') if k in stems]
+        r['stems'] = [k for k in ('drums', 'bass', 'guitar', 'piano', 'vocals', 'other') if k in stems]
         r['dur'] = dur(wav)
         r['f'] = r['id'] + '/mix.mp3.enc'
+        if stems: r['sep'] = SEP_USATO[0]
         trascrizione(bid, x, r, stems.get('piano', wav), tmp)
         os.remove(src)
     else:
@@ -159,8 +179,9 @@ def audio(bid, x, r, tmp):
                 p = os.path.join(tmp, k + '.mp3')
                 sh('ffmpeg', '-loglevel', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', '128k', p)
                 enc_file(p, os.path.join(d, r['id'], k + '.mp3.enc'))
-            r['stems'] = [k for k in ('drums', 'bass', 'piano', 'vocals', 'other') if k in stems]
+            r['stems'] = [k for k in ('drums', 'bass', 'guitar', 'piano', 'vocals', 'other') if k in stems]
             r['tipo'] = 'band'
+            r['sep'] = SEP_USATO[0]
             r.pop('separa', None)
         if r.get('rifai'):  # rifai la trascrizione: dall'audio gia' pubblicato (traccia del piano se c'e')
             k = 'piano' if 'piano' in (r.get('stems') or []) else 'mix'
