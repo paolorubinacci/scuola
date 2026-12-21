@@ -329,6 +329,9 @@ body.p-tools .fab:not(.fl),body.p-lib .fab.fl{display:none}
 .vsm{position:absolute;top:48px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.72);color:#fff;font:600 12px var(--font);padding:5px 11px;border-radius:999px;white-space:nowrap}
 .vsh{margin:0;padding:8px 12px;font:500 13px var(--font);color:rgba(250,246,236,.82)}
 @media (max-width:600px){.vso{gap:6px}.vso.l{left:6px}.vso.r{right:6px}.vs i{width:36px;height:36px;font-size:17px}.vs span{display:none}.vsall{top:6px;padding:5px 10px;font-size:11px}.vsm{top:38px}}
+.cmpk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font:500 15px/1.4 var(--font);cursor:pointer}.cmpk:first-of-type{border-top:0}.cmpk input{width:20px;height:20px;margin-top:1px;flex:none}
+.syncb{margin-left:6px;vertical-align:middle}
+.gcard textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:500 15px var(--font);resize:vertical;box-sizing:border-box}
 .lchip button.s{border-style:dashed;color:var(--muted)}.lchip .ton{display:inline-flex;align-items:center;border:1px solid #d9b36a;background:#fff8e6;border-radius:999px;padding:3px 10px;font:800 11px var(--font);color:#5b4310}.lchip button.pin{border-color:var(--blue);color:var(--blue)}
 .litem .go2{flex:none;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;padding:6px}
 .lplay{flex:none;border-top:1px solid var(--line);padding:8px 12px;background:var(--surf)}
@@ -715,7 +718,7 @@ new MutationObserver(()=>applyNola(document)).observe(document.getElementById('a
 function boot(){$('#gate').remove();
  try{const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   if(app&&!location.hash&&!sessionStorage.getItem('aperta')){const c=nolaCourse();if(c)history.replaceState(null,'','#'+c.id)}sessionStorage.setItem('aperta','1')}catch(e){}
- render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}progBoot().finally(()=>keySync().catch(()=>{}).finally(()=>{syncPending().catch(()=>{});syncProg().catch(()=>{});try{loadDiario().then(()=>{try{updStreak()}catch(e){}autoChiudi();oggiLoad()}).catch(()=>{})}catch(e){}}))}
+ render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}progBoot().finally(()=>{giorniMigra().catch(()=>{})}).finally(()=>keySync().catch(()=>{}).finally(()=>{syncPending().catch(()=>{});syncProg().catch(()=>{});try{loadDiario().then(()=>{try{updStreak()}catch(e){}autoChiudi();oggiLoad()}).catch(()=>{})}catch(e){}}))}
 function progress(){return LS.get('done',{})}
 /* lezioni fatte: ora si salva il momento (conta nei giorni di fila); le vecchie spunte senza data valgono da oggi */
 (()=>{const p=LS.get('done',{});let ch=false;for(const k in p)if(p[k]===true){p[k]=Date.now();ch=true}if(ch)LS.set('done',p)})();
@@ -734,14 +737,35 @@ function sessions(){const loc=LS.get('log',[]),ids=new Set(loc.map(e=>e.id).filt
  return loc.concat(((DIARIO&&DIARIO.voci)||[]).filter(v=>!ids.has(v.id)))}
 /* i minuti contano SOLO dalle sessioni salvate (timer o metronomo): niente più conteggio automatico di video, brani, tastiera */
 function autoMs(){return {}}
-function activeDays(){const days=new Set(sessions().filter(e=>e.ms>0).map(e=>dayKey(e.at)));
- Object.entries(autoMs()).forEach(([k,ms])=>{if(ms>=60000)days.add(k)});
- Object.values(progress()).forEach(v=>{if(typeof v==='number')days.add(dayKey(v))});return days}
-function streakDays(){const days=activeDays();let n=0,d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
-function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
-function weekMin(){const w0=weekStart();let ms=sessions().filter(e=>e.at>=w0).reduce((a,e)=>a+(e.ms||0),0);
- Object.entries(autoMs()).forEach(([k,v])=>{const [y,m,d]=k.split('-').map(Number);if(new Date(y,m-1,d).getTime()>=w0)ms+=v});return Math.round(ms/60000)}
-function todayMin(){const k=dayKey(Date.now());return Math.round((sessions().filter(e=>dayKey(e.at)===k).reduce((a,e)=>a+(e.ms||0),0)+(autoMs()[k]||0))/60000)}
+/* ---- pratica: si salva SOLO quanto tempo fai ogni giorno (niente più sessioni una per una).
+   giorni = {"2026-12-21":{m:{<dispositivo>:ms},n:"cosa hai fatto",nt:quando}}; la giornata finisce alle 5 di mattina.
+   Ogni dispositivo scrive solo i suoi minuti: unendo i dispositivi si prende il massimo per ognuno, così non si perde e non si conta due volte nulla. */
+const GCUT=5*3600e3;const gday=at=>dayKey((at||Date.now())-GCUT);
+function GG(){return LS.get('giorni',{})||{}}
+function gMs(k){const g=GG()[k];return g?Object.values(g.m||{}).reduce((a,b)=>a+(b||0),0):0}
+function gSave(G){LS.set('giorni',G);idbSet('giorni',G);progGet=0;clearTimeout(gSave.t);gSave.t=setTimeout(()=>syncProg(true).catch(()=>{}),1500)}
+function addPractice(ms,at){if(!(ms>0))return;const G=GG(),k=gday(at),me=devId();G[k]=G[k]||{m:{}};G[k].m=G[k].m||{};G[k].m[me]=(G[k].m[me]||0)+ms;gSave(G)}
+function setNota(k,n){const G=GG();G[k]=G[k]||{m:{}};G[k].m=G[k].m||{};G[k].n=n;G[k].nt=Date.now();gSave(G)}
+function mergeGiorni(A,B){A=A||{};B=B||{};const out={};
+ [...new Set([...Object.keys(A),...Object.keys(B)])].sort(kSort).forEach(k=>{const a=A[k]||{},b=B[k]||{},m={};
+  [...new Set([...Object.keys(a.m||{}),...Object.keys(b.m||{})])].sort().forEach(d=>m[d]=Math.max((a.m||{})[d]||0,(b.m||{})[d]||0));
+  const g={m},w=(a.nt||0)>=(b.nt||0)?a:b;if(w.n!=null&&w.n!==''){g.n=w.n;g.nt=w.nt||0}out[k]=g});return out}
+function kTime(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getTime()}
+function kSort(a,b){return kTime(a)-kTime(b)}
+function minTxt(ms){const m=Math.round(ms/60000);return m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min'}
+function activeDays(){const days=new Set(Object.keys(GG()).filter(k=>gMs(k)>=60000));
+ Object.values(progress()).forEach(v=>{if(typeof v==='number')days.add(gday(v))});return days}
+function streakDays(){const days=activeDays();let n=0,d=new Date(Date.now()-GCUT);if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function weekStart(){const d=new Date(Date.now()-GCUT);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function weekMin(){const w0=weekStart();return Math.round(Object.keys(GG()).filter(k=>kTime(k)>=w0).reduce((a,k)=>a+gMs(k),0)/60000)}
+function todayMin(){return Math.round(gMs(gday())/60000)}
+/* una volta per dispositivo: le vecchie sessioni diventano minuti per giorno (nella voce «storico») */
+async function giorniMigra(){if(LS.get('giorni-v1',0))return;let voci=[],ok=false;
+ if(ghTok()){try{await loadDiario(true);voci=(DIARIO&&DIARIO.voci)||[];ok=true}catch(e){}}
+ const loc=LS.get('log',[]),ids=new Set(voci.map(v=>v.id)),old={};
+ voci.concat(loc.filter(e=>!e.id||!ids.has(e.id))).forEach(e=>{if(e.ms>0){const k=gday(e.at);old[k]=(old[k]||0)+e.ms}});
+ const G=GG();for(const k in old){G[k]=G[k]||{m:{}};G[k].m=G[k].m||{};G[k].m.storico=Math.max(G[k].m.storico||0,old[k])}
+ if(ok){LS.set('dqueue',[]);LS.set('giorni-v1',Date.now())}gSave(G);try{updStreak();progRender()}catch(e){}}
 function updStreak(){const s=streakDays(),el=$('#streak');el.hidden=!s;el.textContent='🔥 '+s+(s===1?' giorno':' giorni')}
 function theme(n){$('#app').className=n||''}
 function nextLesson(c){const done=progress();return c.lessons.find(l=>!done[c.id+'-'+l.n])}
@@ -763,14 +787,14 @@ function renderHome(){
  $('#app').innerHTML=`<div class="wrap"><section class="hero"><div class="eyebrow">Ciao Paolo</div><h1>La tua <em>scuola</em> di musica</h1><p>Videocorsi, esercizi e strumenti per fare pratica ogni giorno.</p></section>
  <div class="stats"><div class="stat goal" id="goalStat"><b>${wm}<small style="font-size:13px;font-weight:600"> / ${goal} min</small></b><span>pratica questa settimana<span class="wk"> · da lunedì</span></span><div class="meter"><i style="width:${Math.min(100,wm/goal*100)}%"></i></div></div>
  <div class="stat"><b>${streakDays()} 🔥</b><span>giorni di fila</span></div><div class="stat"><b>${tot}</b><span>lezioni completate</span></div></div>
- ${oggiHTML()}<div class="prac" id="homePrac"></div>
+ ${oggiHTML()}${seraHTML()}<div class="prac" id="homePrac"></div><p class="small muted" id="progStat" style="margin:10px 2px 0"></p>
  <div class="sec-t">I miei corsi</div>
  <div class="grid">${DATA.courses.map(c=>{const n=c.lessons.length,d=c.lessons.filter(l=>done[c.id+'-'+l.n]).length,nx=nextLesson(c);
   return`<div class="course ${esc(c.theme||'')}" data-go="${c.id}"><div class="band"><div class="eyebrow">${esc(c.kind||'Videocorso')}</div><h2 class="nt">${esc(c.title)}</h2></div><div class="body"><div class="meta">${esc(c.sub)}</div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><div class="next"><span>${d} / ${n} lezioni</span>${nx?`<b>Continua · Lezione ${nx.n} ›</b>`:'<b>Completato ✓</b>'}</div></div></div>`}).join('')}
   <div class="course soon"><div class="eyebrow">Prossimamente</div><h2>Altri corsi in arrivo</h2><div class="meta">Qui aggiungeremo i prossimi videocorsi.</div></div></div>
  <div class="foot">Scuola · Paolo Rubinacci · area privata</div></div>`;window.scrollTo(0,0);
  drawPrac();$('#goalStat').style.cursor='pointer';$('#goalStat').onclick=()=>go('diario');
- if(!DIARIO&&!diarioLoading)loadDiario().then(()=>{if(!location.hash)renderHome()}).catch(()=>{});document.querySelectorAll('.oggi [data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.go)});
+ const se=$('#sera');if(se)seraBind(se,gday(),()=>{if(!location.hash)renderHome()});progShow();document.querySelectorAll('.oggi [data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.go)});
 }
 function renderCourse(c){
  theme(c.theme?'t-'+c.theme.replace(/^.*\s/,''):'');$('#crumb').textContent=c.title;updStreak();const done=progress();
@@ -2194,7 +2218,9 @@ function tempiMax(t){return Math.max(0,...tempiCompact(t).map(x=>x.bpm))||null}
 /* tempo raggiunto in QUESTA sessione: il più alto tenuto almeno 20 s in tutto (prima il metronomo, poi i ritmi); se nessuno, quello a cui ti sei fermato */
 function tempiReached(t){t=t||[];for(const met of [true,false]){const l=t.filter(x=>(x.s==='Metronomo')===met);if(!l.length)continue;const tot={};l.forEach(x=>tot[x.bpm]=(tot[x.bpm]||0)+x.sec);
  const ok=Object.keys(tot).filter(b=>tot[b]>=20).map(Number);return ok.length?Math.max(...ok):l[l.length-1].bpm}return null}
-function timerFinish(){timerPause();dStore();const tp=tempiCompact(D.tempi);sessionModal({ms:tNow(),what:D.what||lessonWhat()||(tp.length?[...new Set(tp.map(x=>x.s))].join(' + '):''),lez:D.lez||(LESSON&&LESSON.l.n),tempi:tp,raw:D.tempi||[],fromTimer:true})}
+function timerFinish(){timerPause();dStore();const ms=tNow();timerReset();LS.set('sessDraft',null);
+ if(ms>=30000){addPractice(ms);toast(`✓ Salvati ${minTxt(ms)} · oggi ${minTxt(gMs(gday()))}`)}else toast('Meno di 30 secondi: non salvato');
+ afterSave();if(seraOra()&&!(GG()[gday()]||{}).n)setTimeout(seraModal,700)}
 let pracWL=null;function pracWake(){try{if(D.start&&!pracWL&&navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen').then(w=>{pracWL=w;w.addEventListener('release',()=>{pracWL=null})}).catch(()=>{});else if(!D.start&&pracWL){pracWL.release();pracWL=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pracWake()});
 function pracChanged(){pracWake();drawFab();drawPrac();drawMini();live();if(curTab==='diary')paneDiary();updStreak()}
@@ -2219,7 +2245,7 @@ function drawPrac(){const run=!!D.start,has=tNow()>0;
  const lp=$('#lesPrac');if(lp&&LESSON){const mine=D.lez===LESSON.l.n||!D.what;lp.innerHTML=`<b>${run?`⏱ <span data-tnow>${hms(tNow())}</span> · pratica in corso${D.what&&!mine?' ('+esc(D.what)+')':''}`:has?`⏱ <span data-tnow>${hms(tNow())}</span> · pratica in pausa`:'Fai pratica mentre segui la lezione: il tempo va nel diario'}</b>
   ${run?`<button class="on" data-pr="pause">❚❚ Pausa</button><button class="sec" data-pr="fine">■ Fine e salva</button>`:`<button data-pr="startL">▶ ${has?'Riprendi':'Avvia la pratica'}</button>${has?'<button class="sec" data-pr="fine">■ Fine e salva</button>':''}`}<button class="sec" data-pr="met">${M.playing?'■ Metronomo':'♩ Metronomo'}</button>`}
  document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const k=b.dataset.pr;
-  if(k==='start')timerStart();else if(k==='startL')timerStart({what:lessonWhat(),lez:LESSON&&LESSON.l.n});else if(k==='pause')timerPause();else if(k==='fine')timerFinish();else if(k==='met'){if(M.playing)stopMetro();else{openTools('metro',true);startMetro()}drawPrac()}else if(k==='add')sessionModal({ms:0,what:lessonWhat(),lez:LESSON&&LESSON.l.n,manual:true})})}
+  if(k==='start')timerStart();else if(k==='startL')timerStart({what:lessonWhat(),lez:LESSON&&LESSON.l.n});else if(k==='pause')timerPause();else if(k==='fine')timerFinish();else if(k==='met'){if(M.playing)stopMetro();else{openTools('metro',true);startMetro()}drawPrac()}else if(k==='add')addModal()})}
 const PLAY=new Set();
 
 /* ---- diario sincronizzato ---- */
@@ -2273,16 +2299,18 @@ async function progPullPublic(){if(navigator.onLine===false)return;try{let r=awa
  if(!r.ok)r=await fetch(PROG+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const X=await decJSON(new Uint8Array(await r.arrayBuffer()));if(!X)return;
  const L=LS.get('done',{}),m=mergeProg(L,LS.get('done-del',{}),X.done||{},X.del||{});
  if(JSON.stringify(m.done)!==JSON.stringify(L)){saveProg(m.done,m.del);try{updStreak()}catch(e){}try{progRender()}catch(e){}}
+ if(X.giorni){const GM=mergeGiorni(X.giorni,GG());if(JSON.stringify(GM)!==JSON.stringify(mergeGiorni(GG(),{}))){LS.set('giorni',GM);idbSet('giorni',GM);try{updStreak()}catch(e){}}}
  const PT=LS.get('pref-t',{});let pin=false;for(const k in (X.pref||{})){const x=X.pref[k];if(PREFK(k)&&x&&!(PT[k]>=x.t)){LS.q=1;LS.set(k,x.v);LS.q=0;PT[k]=x.t;pin=true}}if(pin){LS.set('pref-t',PT);prefApply()}}catch(e){}}
 function mergeProg(A,Ad,B,Bd){const all={},dl={};[A,B].forEach(x=>{for(const k in x||{})all[k]=Math.max(all[k]||0,x[k]||1)});[Ad,Bd].forEach(x=>{for(const k in x||{})dl[k]=Math.max(dl[k]||0,x[k])});
  const done={},del={};for(const k in all)if(!(dl[k]>=all[k]))done[k]=all[k];for(const k in dl)if(dl[k]>=(all[k]||0))del[k]=dl[k];return {done,del}}
 function saveProg(done,del){LS.set('done',done);LS.set('done-del',del);idbSet('prog',{done,del})}
 /* all'avvio: riprende le spunte anche se la memoria rapida dell'app le ha perse */
-async function progBoot(){const x=await idbGet('prog');if(x){const L=LS.get('done',{}),m=mergeProg(L,LS.get('done-del',{}),x.done,x.del);if(JSON.stringify(m.done)!==JSON.stringify(L)){saveProg(m.done,m.del);try{updStreak()}catch(e){}progRender()}else idbSet('prog',m)}else saveProg(LS.get('done',{}),LS.get('done-del',{}))}
+async function progBoot(){try{const g=await idbGet('giorni');if(g){const GM=mergeGiorni(g,GG());LS.set('giorni',GM)}}catch(e){}
+ const x=await idbGet('prog');if(x){const L=LS.get('done',{}),m=mergeProg(L,LS.get('done-del',{}),x.done,x.del);if(JSON.stringify(m.done)!==JSON.stringify(L)){saveProg(m.done,m.del);try{updStreak()}catch(e){}progRender()}else idbSet('prog',m)}else saveProg(LS.get('done',{}),LS.get('done-del',{}))}
 function progSoon(){clearTimeout(progT);syncProg(true).then(st=>{progShow();
   toast(st==='ok'||st==='same'?'✓ Salvata: la ritrovi anche su iPad e iPhone':st==='nokey'?'Salvata solo su questo dispositivo: collega la chiave GitHub nel Diario per ritrovarla ovunque':'Salvata sul dispositivo; la invio a GitHub appena c\'è connessione')}).catch(()=>{})}
 function progShow(){const el=$('#progStat');if(!el)return;const t=ghTok(),at=LS.get('prog-ok',0);
- el.innerHTML=LS.get('key-bad',0)?'⚠ La chiave GitHub è scaduta: quello che fai resta solo qui. <a href="#diario">Inseriscine una nuova nel Diario</a>.':!t?'⚠ Questo dispositivo non è collegato: quello che fai resta solo qui. <a href="#diario">Inserisci la chiave GitHub nel Diario</a> per ritrovarlo su iPhone e iPad.':at?'✓ Lezioni fatte sincronizzate su tutti i dispositivi · '+new Date(at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'Sincronizzo le lezioni fatte…'}
+ el.innerHTML=(LS.get('key-bad',0)?'⚠ La chiave GitHub è scaduta: quello che fai resta solo qui. <a href="#diario">Inseriscine una nuova nel Diario</a>.':!t?'⚠ Questo dispositivo non è collegato: quello che fai resta solo qui. <a href="#diario">Inserisci la chiave GitHub nel Diario</a> per ritrovarlo su iPhone e iPad.':at?'✓ Lezioni e pratica sincronizzate su tutti i dispositivi · '+new Date(at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'Sincronizzo le lezioni fatte…')+(t?' <button type="button" class="btn sm syncb" data-syncnow>⟳ Sincronizza adesso</button>':'')}
 function progRender(){if(!location.hash||DATA.courses.some(c=>'#'+c.id===location.hash)){const y=scrollY;render();scrollTo(0,y)}}
 let progGet=0;function syncProg(push){if(progBusy)return push?progBusy.then(()=>syncProg(true)):progBusy;if(!push&&Date.now()-progGet<20000)return Promise.resolve('same');progGet=Date.now();return progBusy=(async()=>{let t=ghTok();if(!t){await progPullPublic();return 'nokey'}if(navigator.onLine===false)return 'offline';
  for(let i=0;i<4;i++){
@@ -2291,7 +2319,9 @@ let progGet=0;function syncProg(push){if(progBusy)return push?progBusy.then(()=>
   if(r.ok){const j=await r.json();sha=j.sha;try{R=Object.assign(R,await decJSON(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}catch(e){return 'err'}}
   else if(r.status===401||r.status===403){if(await keyRefresh()){t=ghTok();continue}await progPullPublic();return 'nokey'}
   else if(r.status!==404){await progPullPublic();return 'err'}
-  R.pref=R.pref||{};const before=JSON.stringify(R),L=LS.get('done',{}),D=LS.get('done-del',{});
+  R.pref=R.pref||{};const gPrima=JSON.stringify(mergeGiorni(R.giorni,{})),GLo=GG(),GM=mergeGiorni(R.giorni,GLo);R.giorni=GM;const gCh=JSON.stringify(GM)!==gPrima;
+  if(JSON.stringify(GM)!==JSON.stringify(mergeGiorni(GLo,{}))){LS.set('giorni',GM);idbSet('giorni',GM);try{updStreak()}catch(e){}try{progRender();if(location.hash==='#diario')renderDiario()}catch(e){}}
+  const before=JSON.stringify(R),L=LS.get('done',{}),D=LS.get('done-del',{});
   const PT=LS.get('pref-t',{});let prefCh=false,prefIn=false;
   for(const k in PT){if(!PREFK(k))continue;const x=R.pref[k];if(!x||x.t<PT[k]){R.pref[k]={v:LS.get(k,null),t:PT[k]};prefCh=true}}
   for(const k in R.pref){const x=R.pref[k];if(PREFK(k)&&x&&!(PT[k]>=x.t)){LS.q=1;LS.set(k,x.v);LS.q=0;PT[k]=x.t;prefIn=true}}
@@ -2305,8 +2335,8 @@ let progGet=0;function syncProg(push){if(progBusy)return push?progBusy.then(()=>
   saveProg(done,del);LS.set('auto-altri',altri);if(ch){try{updStreak()}catch(e){}progRender()}
   const doneCh=JSON.stringify(R.done)!==JSON.stringify(JSON.parse(before).done)||JSON.stringify(R.del)!==JSON.stringify(JSON.parse(before).del);
   const autoCh=Object.keys(old).length>0||Object.keys(JSON.parse(before).auto||{}).length>0;  // una volta sola: cancella i vecchi minuti automatici dal repository
-  if(!doneCh&&!prefCh&&!(autoCh&&(push||Date.now()-LS.get('prog-at',0)>20*60e3))){LS.set('prog-ok',Date.now());progShow();return 'same'}
-  const body={message:'Progressi: lezioni fatte e minuti',content:u2b(await encJSON(R)),branch:'main'};if(sha)body.sha=sha;
+  if(!doneCh&&!prefCh&&!gCh&&!(autoCh&&(push||Date.now()-LS.get('prog-at',0)>20*60e3))){LS.set('prog-ok',Date.now());progShow();return 'same'}
+  const body={message:'Progressi: lezioni fatte e minuti di pratica',content:u2b(await encJSON(R)),branch:'main'};if(sha)body.sha=sha;
   const w=await fetch(GHR+'/contents/'+PROG,{method:'PUT',keepalive:true,headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
   if(w.ok){LS.set('prog-at',Date.now());LS.set('prog-ok',Date.now());progShow();return 'ok'}if(w.status===401||w.status===403){if(await keyRefresh()){t=ghTok();continue}return 'nokey'}if(w.status!==409&&w.status!==422)return 'err'}return 'err'
  })().finally(()=>{progBusy=null})}
@@ -2404,6 +2434,35 @@ function syncModal(){const sh=document.createElement('div');sh.className='modal'
   catch(err){btn.disabled=false;say(ghErr(err))}}}
 function afterSave(){updStreak();drawPrac();if(curTab==='diary')paneDiary();if(location.hash==='#diario')renderDiario();else if(!location.hash)renderHome()}
 
+/* ---- sincronizza adesso: unisce questo dispositivo con GitHub e con gli altri (per ogni cosa tiene la versione più completa) ---- */
+async function syncNow(btn){if(!ghTok())return syncModal();if(btn){btn.disabled=true;btn.textContent='⟳ Sincronizzo…'}
+ try{LS.set('key-bad',0);await keySync().catch(()=>{});progGet=0;if(progBusy)await progBusy.catch(()=>{});const r=await syncProg(true).catch(()=>'err');
+  const n=Object.keys(LS.get('done',{})).length,g=Object.keys(GG()).filter(k=>gMs(k)>=60000).length;
+  toast(r==='ok'||r==='same'?`✓ Sincronizzato · ${n} ${n===1?'lezione fatta':'lezioni fatte'} · ${g} giorni di pratica · oggi ${minTxt(gMs(gday()))}`:r==='nokey'?'⚠ La chiave GitHub non funziona: inseriscine una nuova nel Diario':r==='offline'?'Sei offline: sincronizzo appena torna la connessione':'⚠ Sincronizzazione non riuscita: riprova tra un momento');
+  afterSave();try{progRender()}catch(e){}progShow()}finally{if(btn&&btn.isConnected){btn.disabled=false;btn.textContent='⟳ Sincronizza adesso'}}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-syncnow]');if(b){e.preventDefault();syncNow(b)}});
+/* ---- aggiungi a mano: solo giorno e minuti ---- */
+function addModal(){const sh=document.createElement('div');sh.className='modal';const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),oggi=new Date(Date.now()-GCUT);
+ sh.innerHTML=`<form class="af box sess"><div class="lbl">Aggiungi pratica a mano</div>
+ <div class="two"><div><label>Giorno</label><input type="date" name="day" value="${iso(oggi)}" max="${iso(oggi)}"></div><div><label>Minuti</label><input type="number" name="min" min="1" max="600" inputmode="numeric" placeholder="es. 30"></div></div>
+ <button class="go" type="submit">Aggiungi</button><div class="row2"><button type="button" class="btn sm" data-x>Annulla</button></div><div class="note" data-m></div></form>`;
+ document.body.appendChild(sh);const f=sh.querySelector('form'),close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector('[data-x]').onclick=close;
+ f.onsubmit=e=>{e.preventDefault();const min=+f.elements.min.value;if(!(min>0)){sh.querySelector('[data-m]').textContent='Scrivi quanti minuti hai fatto.';return}
+  const [y,m,d]=f.elements.day.value.split('-').map(Number);addPractice(min*60000,new Date(y,m-1,d,12).getTime());toast(`✓ Aggiunti ${minTxt(min*60000)}`);close();afterSave()};
+ setTimeout(()=>{if(innerWidth>700)f.elements.min.focus()},100)}
+/* ---- la sera: «com'è andata oggi?» — una nota per giornata, scritta da te ---- */
+function seraOra(){const h=new Date().getHours();return h>=20||h<5}
+function seraForm(k){const g=GG()[k]||{},dm=LS.get('domani',{})||{},dmOk=dm.testo&&dm.t&&gday(dm.t)===k;
+ return`<label class="lbl">Cosa hai fatto oggi</label><textarea data-snota rows="3" placeholder="Scrivi o detta col microfono 🎤 della tastiera">${esc(g.n||'')}</textarea>
+ <label class="lbl" style="margin-top:10px;display:block">Domani voglio esercitarmi su… (lo ritrovi aprendo la Scuola)</label><textarea data-sdom rows="2" placeholder="Facoltativo">${esc(dmOk?dm.testo:'')}</textarea>`}
+function seraSave(root,k){const n=root.querySelector('[data-snota]').value.trim(),dm=root.querySelector('[data-sdom]').value.trim();
+ setNota(k,n);if(dm){const o=LS.get('domani',{})||{};if(dm!==(o.testo||''))LS.set('domani',{testo:dm,t:Date.now()})}toast('✓ Salvato nel diario')}
+function seraHTML(){const k=gday(),ms=gMs(k);if(!seraOra()||!ms||(GG()[k]||{}).n)return'';
+ return`<section class="gcard sera" id="sera"><h3>🌙 Com’è andata oggi?</h3><p class="small muted" style="margin:0 0 8px">Oggi hai fatto <b>${minTxt(ms)}</b>. Aggiornami su cosa hai fatto: lo scrivo nel diario.</p>${seraForm(k)}<div class="row"><button class="btn gold" data-ssave>Salva</button></div></section>`}
+function seraBind(root,k,after){const b=root.querySelector('[data-ssave]');if(b)b.onclick=()=>{seraSave(root,k);if(after)after()}}
+function seraModal(){const k=gday(),sh=document.createElement('div');sh.className='modal';
+ sh.innerHTML=`<div class="af box sess"><div class="lbl">🌙 Com’è andata oggi? · ${minTxt(gMs(k))}</div>${seraForm(k)}<button class="go" type="button" data-ssave>Salva nel diario</button><div class="row2"><button type="button" class="btn sm" data-x>Più tardi</button></div></div>`;
+ document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector('[data-x]').onclick=close;seraBind(sh,k,()=>{close();afterSave()})}
 /* ---- pulsanti sempre a portata: pratica e registrazione ---- */
 function drawFab(){const b=$('#fPrac');if(!b)return;b.classList.toggle('on',!!D.start);b.textContent=D.start?'■ '+hms(tNow()):tNow()>0?'⏱ Riprendi':'⏱ Pratica';b.title=D.start?'Finisci e salva la pratica':'Avvia la pratica'}
 $('#fPrac').onclick=()=>{if(D.start)timerFinish();else timerStart({what:lessonWhat(),lez:LESSON&&LESSON.l.n})};
@@ -2436,31 +2495,29 @@ function recModal(){if(RECORDING)return;const sh=document.createElement('div');s
   const v={id:'v'+Date.now().toString(36),at:Date.now(),ms:Math.max(60000,Math.round(dur/60000)*60000),what:'● '+f.elements.what.value.trim(),bpm:null,note:'',lez:lz?lz.n:null,reg:ext};
   let t=null;try{t=f.elements.tok&&f.elements.tok.value.trim()?await needTok(f,say):ghTok()}catch(err){t=null}
   if(!t||navigator.onLine===false){go.disabled=false;say('Per salvare la registrazione nel diario serve la connessione e la chiave GitHub. Intanto puoi riascoltarla qui.');return}
-  try{const l=LS.get('log',[]);l.push({id:v.id,at:v.at,ms:v.ms,what:v.what});LS.set('log',l);
+  try{
    await ghCommitDiario(t,[{path:`diario/voci/${v.id}.json.enc`,label:'la registrazione',u8:await encJSON(v)},{path:`diario/registrazioni/${v.id}.${ext}.enc`,label:'l’audio',u8:await encBytes(new Uint8Array(await blob.arrayBuffer()))}],
     idx=>{idx.voci.push({id:v.id,at:v.at})},'Diario: registrazione del '+new Date(v.at).toLocaleDateString('it-IT'),say);
-   if(DIARIO){DIARIO.voci.unshift(v);LS.set('diario-cache',DIARIO)}toast('✓ Registrazione salvata nel diario');close();afterSave()}
+   if(DIARIO){DIARIO.voci.unshift(v);LS.set('diario-cache',DIARIO)}addPractice(v.ms,v.at);toast('✓ Registrazione salvata nel diario');close();afterSave()}
   catch(err){go.disabled=false;say(ghErr(err))}}}
 async function regPlay(btn){const [id,ext]=btn.dataset.reg.split('|');btn.disabled=true;btn.textContent='Carico…';
  try{const u=await rawGet('diario/registrazioni/'+id+'.'+ext+'.enc',true);if(!u)throw 0;const {pt}=await decBytes(u,PW);const a=document.createElement('audio');a.controls=true;
   a.src=URL.createObjectURL(new Blob([pt],{type:ext==='webm'?'audio/webm':'audio/mp4'}));btn.replaceWith(a);a.play().catch(()=>{})}catch(e){btn.disabled=false;btn.textContent='⚠️ Non trovata, riprova'}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(b){e.preventDefault();regPlay(b)}});
 /* ---- pannello Strumenti › Diario: timer + ultime sessioni ---- */
-function paneDiary(){const run=!!D.start,has=tNow()>0,last=sessions().slice().sort((a,b)=>b.at-a.at).slice(0,6);
+function paneDiary(){const run=!!D.start,has=tNow()>0;
  $('#pane').innerHTML=`<div class="pane">
  <div class="timer" data-tnow>${hms(tNow())}</div>
- <p class="small muted" style="text-align:center;margin:0 0 6px">${run?'Pratica in corso'+(D.what?' · '+esc(D.what):''):has?'In pausa':'Avvia il timer quando cominci a suonare'}</p>
+ <p class="small muted" style="text-align:center;margin:0 0 6px">${run?'Pratica in corso':has?'In pausa':'Avvia il timer quando cominci a suonare'}</p>
  <div class="row">${run?`<button class="btn" id="tP">❚❚ Pausa</button>`:`<button class="btn gold" id="tS">▶ ${has?'Riprendi':'Inizia la pratica'}</button>`}${has?'<button class="btn" id="tF">■ Fine e salva</button>':''}</div>
- <div class="row"><button class="btn sm" id="tAdd">＋ Aggiungi a mano</button><button class="btn sm" id="tDia">📖 Apri il diario</button><button class="btn sm" id="tDay">🌙 Chiudi la giornata</button></div>
+ <div class="row"><button class="btn sm" id="tAdd">＋ Aggiungi a mano</button><button class="btn sm" id="tDia">📖 Apri il diario</button><button class="btn sm" id="tDay">🌙 Com’è andata oggi</button></div>
  <div class="row"><button class="btn ${M.playing?'on':''}" id="tMet">${M.playing?'■ Ferma il metronomo':'♩ Metronomo '+M.bpm+' bpm'}</button><button class="btn sm" id="tMin2">▁ Riduci: timer e metronomo insieme</button></div>
- <div class="lbl">Questa settimana · ${weekMin()} min · oggi ${todayMin()} min</div>
- <ul class="log">${last.map(e=>`<li><b>${esc(e.what||'Pratica')}</b>${e.bpm?` · ${e.bpm} bpm`:''} · ${Math.round((e.ms||0)/60000)} min<div class="d">${new Date(e.at).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}${e.note?' · '+esc(e.note):''}</div></li>`).join('')||'<li class="muted">Ancora nessuna sessione salvata.</li>'}</ul>
- <p class="small muted">I minuti si contano anche da soli mentre usi metronomo, ritmi, tastiera, brani e video (quando il timer è fermo).</p></div>`;
+ <div class="lbl">Oggi ${minTxt(gMs(gday()))} · questa settimana ${minTxt(weekMin()*60000)}</div>
+ <p class="small muted">Si salva solo il tempo di ogni giorno. La sera ti chiedo cosa hai fatto e lo scrivo nel diario.</p></div>`;
  const q=x=>$('#pane').querySelector(x);
  if(q('#tS'))q('#tS').onclick=()=>timerStart({what:lessonWhat(),lez:LESSON&&LESSON.l.n});if(q('#tP'))q('#tP').onclick=timerPause;if(q('#tF'))q('#tF').onclick=timerFinish;
  q('#tMet').onclick=()=>{M.playing?stopMetro():startMetro();paneDiary()};q('#tMin2').onclick=()=>setMini(true);
- q('#tAdd').onclick=()=>sessionModal({ms:0,what:lessonWhat(),lez:LESSON&&LESSON.l.n,manual:true});q('#tDia').onclick=()=>{if(innerWidth<700)closeTools();go('diario')};q('#tDay').onclick=()=>{if(innerWidth<700)closeTools();go('diario');setTimeout(()=>{const b=$('#gClose');if(b){b.scrollIntoView({block:'center'});b.click()}else toast('Non ci sono sessioni da chiudere')},900)}}
-
+ q('#tAdd').onclick=addModal;q('#tDia').onclick=()=>{if(innerWidth<700)closeTools();go('diario')};q('#tDay').onclick=()=>{if(innerWidth<700)closeTools();seraModal()}}
 /* ---- «Chiudi la giornata»: riassunto del giorno + compiti per il futuro; i vocali si cancellano solo dopo l'approvazione ---- */
 const ymd=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dTxt=d=>new Date(d+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
@@ -2549,32 +2606,36 @@ function gBind(){const A=$('#app');
 
 /* ---- pagina Diario ---- */
 async function renderDiario(){theme('');$('#crumb').textContent='Diario di pratica';updStreak();
- const draw=()=>{const Dg=DIARIO||{voci:[],elab:{},sett:{}},loc=LS.get('log',[]),ids=new Set(Dg.voci.map(v=>v.id));
-  const all=Dg.voci.concat(loc.filter(e=>!e.id||!ids.has(e.id)).map(e=>Object.assign({local:true},e))).sort((a,b)=>b.at-a.at);
-  const weeks={};all.forEach(v=>{(weeks[settimanaDi(v.at)]=weeks[settimanaDi(v.at)]||[]).push(v)});
-  const auto=autoMs(),pending=LS.get('dqueue',[]).length;
-  const wtxt=w=>{const l=weeks[w],d0=new Date(Math.min(...l.map(v=>v.at)));const mon=new Date(d0);mon.setDate(d0.getDate()-((d0.getDay()+6)%7));const sun=new Date(mon);sun.setDate(mon.getDate()+6);
-   return`${mon.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} – ${sun.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}`};
-  const mech=l=>{const by={},mx={};l.forEach(v=>{const k=v.what||'Pratica';by[k]=(by[k]||0)+(v.ms||0);const b=v.bpm||tempiMax(v.tempi);if(b)mx[k]=Math.max(mx[k]||0,b)});
-   return Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,ms])=>`– ${k}: ${Math.round(ms/60000)} min${mx[k]?' · fino a '+mx[k]+' bpm':''}`).join('\n')};
-  $('#app').innerHTML=`<section class="chero"><div class="wrap"><div class="eyebrow">Scuola</div><h1>Diario di pratica</h1><p>Le tue sessioni, le note e i messaggi vocali, settimana per settimana</p></div></section><div class="wrap">
-  <div class="stats"><div class="stat"><b>${weekMin()}<small style="font-size:13px;font-weight:600"> min</small></b><span>questa settimana</span></div><div class="stat"><b>${streakDays()} 🔥</b><span>giorni di fila</span></div><div class="stat"><b>${todayMin()}<small style="font-size:13px;font-weight:600"> min</small></b><span>oggi</span></div></div>
+ const draw=()=>{const G=GG(),k0=gday(),keys=Object.keys(G).filter(k=>gMs(k)>0||G[k].n).sort(kSort).reverse();
+  const wk=k=>{const d=new Date(kTime(k));d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()},weeks=[];
+  keys.forEach(k=>{const w=wk(k);let x=weeks.find(q=>q.w===w);if(!x)weeks.push(x={w,l:[]});x.l.push(k)});
+  const wtxt=w=>{const a=new Date(w),b=new Date(w);b.setDate(a.getDate()+6);return a.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+' – '+b.toLocaleDateString('it-IT',{day:'numeric',month:'short'})};
+  const dtxt=k=>new Date(kTime(k)).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  $('#app').innerHTML=`<section class="chero"><div class="wrap"><div class="eyebrow">Scuola</div><h1>Diario di pratica</h1><p>Quanto ti eserciti ogni giorno e, la sera, cosa hai fatto</p></div></section><div class="wrap">
+  <div class="stats"><div class="stat"><b>${minTxt(gMs(k0))}</b><span>oggi</span></div><div class="stat"><b>${minTxt(weekMin()*60000)}</b><span>questa settimana</span></div><div class="stat"><b>${streakDays()} 🔥</b><span>giorni di fila</span></div></div>
   <div class="prac" id="homePrac"></div>
-  ${gHTML()}
-  ${pending||!ghTok()?`<div class="note">${pending?`<b>${pending} ${pending===1?'sessione salvata':'sessioni salvate'} solo su questo dispositivo.</b> `:''}${ghTok()?'':'Questo dispositivo non è ancora collegato a GitHub. '}<button class="btn sm" id="dSync" style="margin-top:8px">🔑 ${ghTok()?'Sincronizza adesso':'Collega GitHub e sincronizza'}</button></div>`:''}
-  ${Object.keys(weeks).sort().reverse().map(w=>{const l=weeks[w],tot=Math.round(l.reduce((a,v)=>a+(v.ms||0),0)/60000),rc=Dg.sett[w];
-   return`<div class="dweek">Settimana ${wtxt(w)}<small>${tot} min · ${l.length} ${l.length===1?'sessione':'sessioni'}</small></div>
-   <div class="drecap"><div class="lbl">${rc?'Diario di viaggio della settimana':'Riepilogo'}</div>${esc(rc?rc.testo:mech(l))}</div>
-   ${Object.values(Dg.giorni||{}).filter(g=>g.stato==='approvata'&&settimanaDi(new Date(g.d+'T12:00').getTime())===w).sort((a,b)=>a.d<b.d?1:-1).map(g=>`<div class="dent gday"><div class="dh"><b>🌙 Giornata chiusa</b><span>${dTxt(g.d)}</span></div><div class="dx">${esc(g.riassunto||'')}</div>${(g.compiti||[]).length?`<div class="dw">📝 Compiti aggiunti: ${g.compiti.map(esc).join(' · ')}</div>`:''}</div>`).join('')}
-   ${l.map(v=>{const e=Dg.elab[v.id]||{};if(v.giorno)return`<div class="dent"><div class="dh"><b>${esc(v.what||'Pratica')}</b><span>${new Date(v.at).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})} · ${Math.round((v.ms||0)/60000)} min${v.bpm?' · '+v.bpm+' bpm':''}</span></div>${v.tempi&&v.tempi.length?`<div class="dw">♩ ${esc(tempiTxt(v.tempi))}</div>`:''}${v.note?`<details class="dt"><summary>Le tue note</summary>${esc(v.note)}</details>`:''}</div>`;return`<div class="dent"><div class="dh"><b>${esc(v.what||'Pratica')}</b><span>${new Date(v.at).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})} · ${Math.round((v.ms||0)/60000)} min${v.bpm?' · '+v.bpm+' bpm':''}${v.local?' · solo su questo dispositivo':''}</span></div>${v.tempi&&v.tempi.length?`<div class="dw">♩ ${esc(tempiTxt(v.tempi))}</div>`:''}
-    ${e.ordinato?`<div class="dx">${esc(e.ordinato)}</div>`:v.note?`<div class="dx">${esc(v.note)}</div>`:''}
-    ${v.reg?`<button class="btn sm" data-reg="${v.id}|${v.reg}" style="margin:6px 0">▶ Ascolta la registrazione</button>`:''}
-    ${v.audio?(e.trascr?`<details class="dt"><summary>🎙 Messaggio vocale · trascrizione</summary>${esc(e.trascr)}</details>`:e.err?`<div class="dw">⚠️ ${esc(e.err)}</div>`:'<div class="dw">🎙 Messaggio vocale: trascrizione in arrivo (qualche minuto)</div>'):''}
-    ${e.ordinato&&v.note?`<details class="dt"><summary>Le tue note originali</summary>${esc(v.note)}</details>`:''}</div>`}).join('')}`}).join('')||'<div class="empty">Ancora nessuna sessione. Avvia la pratica qui sopra, oppure aggiungi a mano quella che hai già fatto oggi.</div>'}
-
-  <div class="row"><button class="btn sm" id="dRel">↻ Aggiorna</button><button class="btn sm" data-go="home">‹ Home</button></div><div class="foot"></div></div>`;
-  drawPrac();gBind();if($('#dSync'))$('#dSync').onclick=syncModal;$('#dRel').onclick=async()=>{$('#dRel').textContent='…';await loadDiario(true).catch(()=>{});if(location.hash==='#diario')draw()}};
- draw();window.scrollTo(0,0);try{await loadDiario();if(location.hash==='#diario')draw();gPoll()}catch(e){}}
+  <p class="small muted" id="progStat" style="margin:10px 2px 14px"></p>${ghTok()?'':`<div class="row"><button class="btn sm gold" id="dKey">🔑 Collega GitHub e sincronizza</button></div>`}
+  <section class="gcard" id="dOggi"><h3>${seraOra()?'🌙 Com’è andata oggi?':'Oggi'} · ${minTxt(gMs(k0))}</h3>${seraForm(k0)}<div class="row"><button class="btn gold" data-ssave>Salva</button></div></section>
+  <div id="dComp"></div>
+  ${weeks.map(x=>{const tot=x.l.reduce((a,k)=>a+gMs(k),0);return`<div class="dweek">Settimana ${wtxt(x.w)}<small>${minTxt(tot)}</small></div>
+   ${x.l.filter(k=>k!==k0).map(k=>{const g=G[k];return`<div class="dent" data-dk="${k}"><div class="dh"><b>${esc(dtxt(k))}</b><span>${minTxt(gMs(k))}</span></div>
+    ${g.n?`<div class="dx">${esc(g.n)}</div>`:''}<button class="btn sm" data-dedit="${k}" style="margin-top:6px">${g.n?'✎ Modifica':'＋ Scrivi cosa hai fatto'}</button></div>`}).join('')}`}).join('')||'<div class="empty">Ancora nessun giorno di pratica. Avvia la pratica qui sopra, oppure aggiungi a mano quella che hai già fatto.</div>'}
+  <div class="sec-t" style="margin-top:22px">Le tue registrazioni</div><div id="dReg"><button class="btn sm" id="dRegB">● Mostra le registrazioni</button></div>
+  <div class="row" style="margin-top:18px"><button class="btn sm" data-go="home">‹ Home</button></div><div class="foot"></div></div>`;
+  drawPrac();progShow();seraBind($('#dOggi'),k0,draw);if($('#dKey'))$('#dKey').onclick=syncModal;
+  document.querySelectorAll('[data-dedit]').forEach(b=>b.onclick=()=>{const k=b.dataset.dedit,box=b.closest('.dent');
+   box.innerHTML=`<div class="dh"><b>${esc(dtxt(k))}</b><span>${minTxt(gMs(k))}</span></div><textarea data-en rows="3" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:500 15px var(--font)">${esc((GG()[k]||{}).n||'')}</textarea><div class="row"><button class="btn sm gold" data-es>Salva</button><button class="btn sm" data-ec>Annulla</button></div>`;
+   box.querySelector('[data-es]').onclick=()=>{setNota(k,box.querySelector('[data-en]').value.trim());toast('✓ Salvato');draw()};box.querySelector('[data-ec]').onclick=draw});
+  $('#dRegB').onclick=async()=>{$('#dRegB').textContent='Carico…';try{await loadDiario();const l=((DIARIO&&DIARIO.voci)||[]).filter(v=>v.reg).sort((a,b)=>b.at-a.at);
+   $('#dReg').innerHTML=l.map(v=>`<div class="dent"><div class="dh"><b>${esc(v.what||'Registrazione')}</b><span>${new Date(v.at).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</span></div><button class="btn sm" data-reg="${v.id}|${v.reg}" style="margin:6px 0">▶ Ascolta</button></div>`).join('')||'<p class="small muted">Ancora nessuna registrazione: usa «● Registra».</p>';
+   document.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>regPlay(b))}catch(e){$('#dRegB').textContent='Riprova'}};
+  compitiDraw()};
+ draw();window.scrollTo(0,0);syncProg().then(()=>{}).catch(()=>{})}
+/* compiti (cose che hai detto di voler esercitare): si spuntano */
+async function compitiDraw(){const el=$('#dComp');if(!el)return;let l=(DIARIO&&DIARIO.compiti)||LS.get('compiti-cache',null);
+ const show=()=>{const a=(l||[]).filter(c=>!c.fatto);el.innerHTML=a.length?`<section class="gcard"><h3>📝 Da esercitare</h3>${a.map(c=>`<label class="cmpk"><input type="checkbox" data-cid="${c.id}"> ${esc(c.t)}</label>`).join('')}</section>`:'';
+  el.querySelectorAll('[data-cid]').forEach(i=>i.onchange=()=>{const nl=l.map(c=>c.id===i.dataset.cid?Object.assign({},c,{fatto:true}):c);l=nl;LS.set('compiti-cache',nl);cSalva(nl,'Diario: compito fatto');show()})};
+ show();try{const u=await rawGet('diario/compiti.json.enc',true);if(u){l=(await decJSON(u)).lista||[];LS.set('compiti-cache',l);if(DIARIO)DIARIO.compiti=l;if(el.isConnected)show()}}catch(e){}}
 
 /* ================= tools sheet ================= */
 /* pannello flottante: grande per regolare, ridotto (▁) a una finestrella in basso a destra; ✕ o trascina giù per chiudere.
