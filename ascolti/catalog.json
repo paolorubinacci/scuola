@@ -412,7 +412,8 @@
     "t": "Guernica · On Stoicism (Peter Trachtenberg, su «Junco Partner»)",
     "u": "https://www.guernicamag.com/on-stoicism/"
    }
-  ]
+  ],
+  "ton": "Sol"
  },
  "somebodychangedthelock": {
   "t": "Somebody Changed the Lock",
@@ -561,6 +562,89 @@
      "parti": 2,
      "nota": "Lettura ottica con le battute riallineate a 4/4: le note vanno verificate sulla partitura"
     }
+   }
+  ],
+  "ton": "Si♭"
+ },
+ "junkieblues": {
+  "t": "Junkie Blues",
+  "a": "Jon Cleary",
+  "al": "",
+  "anno": "",
+  "ton": "Fa",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "video",
+  "agg": "2026-12-21",
+  "tag": [
+   "Da vedere",
+   "Piano e basso"
+  ],
+  "studio": [
+   "Da guardare per vedere come si comporta il piano New Orleans con il basso."
+  ],
+  "r": [
+   {
+    "id": "rclearyv",
+    "k": "video",
+    "c": "Live",
+    "t": "Jon Cleary & The Absolute Monster Gentlemen · Crescent City Blues & BBQ Festival 2022",
+    "f": "rclearyv/video.mp4.enc",
+    "poster": "rclearyv/poster.jpg.enc",
+    "dur": 451.77,
+    "st": "pronto"
+   },
+   {
+    "id": "rclearya",
+    "k": "audio",
+    "c": "Registrazione live",
+    "t": "Audio del video · Crescent City Blues & BBQ Festival 2022",
+    "tipo": "band",
+    "stems": [],
+    "st": "elaborazione",
+    "midi_auto": false,
+    "pdf_auto": false
+   }
+  ]
+ },
+ "zulucoconuts": {
+  "t": "Zulu Coconuts",
+  "a": "Jon Cleary",
+  "al": "",
+  "anno": "",
+  "ton": "Sol",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "video",
+  "agg": "2026-12-21",
+  "tag": [
+   "Da vedere",
+   "Piano e basso"
+  ],
+  "studio": [
+   "Da guardare per vedere come si comporta il piano New Orleans con il basso."
+  ],
+  "r": [
+   {
+    "id": "rclearyv",
+    "k": "video",
+    "c": "Live",
+    "t": "Nord Live · Jon Cleary Sessions · Funk Headquarters, New Orleans, marzo 2025",
+    "f": "rclearyv/video.mp4.enc",
+    "poster": "rclearyv/poster.jpg.enc",
+    "dur": 255.4,
+    "st": "pronto"
+   },
+   {
+    "id": "rclearya",
+    "k": "audio",
+    "c": "Registrazione live",
+    "t": "Audio del video · Nord Live, Jon Cleary Sessions",
+    "tipo": "band",
+    "stems": [],
+    "st": "elaborazione",
+    "midi_auto": false,
+    "pdf_auto": false
    }
   ]
  }
