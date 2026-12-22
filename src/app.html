@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<title>Scuola · Paolo Rubinacci</title>
+<title>Nola School · Paolo Rubinacci</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nola School"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tinos:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap">
 <style>
+@font-face{font-family:"BarlowSC";src:url("fonts/BarlowSemiCondensed-700.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"NolaMardiGras";src:url("fonts/NolaMardiGras.ttf") format("truetype");font-display:swap}
 :root{--bg:#ffffff;--surf:#f3f7fc;--surf2:#e8f0fb;--ink:#0f1b2d;--muted:#5d6b80;--line:#dfe7f2;
 --blue:#2f7bf6;--blue2:#e7f0ff;--sky:#8cc2ff;--coral:#ff6a4d;--coral2:#fff0ec;--green:#17a673;--red:#e2483a;
@@ -28,8 +29,8 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 /* header */
 header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:var(--safe-t)}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
-.brand{font:800 20px var(--font);letter-spacing:-.02em;cursor:pointer;display:flex;align-items:center;gap:8px}
-.brand i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--sky));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:14px}
+.brand{white-space:nowrap;font:800 20px var(--font);letter-spacing:-.02em;cursor:pointer;display:flex;align-items:center;gap:8px}
+.brand i{width:30px;height:30px;box-shadow:0 0 0 1px #9ba6ac;background:linear-gradient(#1f479f 0 0) 0 0/100% 3px no-repeat,linear-gradient(#1f479f 0 0) 0 100%/100% 3px no-repeat,#fdfdfa;display:inline-flex;align-items:center;justify-content:center;color:#1f479f;font:700 20px/1 "BarlowSC","Arial Narrow",sans-serif;font-style:normal}
 .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted)}
 .streak{font:700 13px var(--font);background:var(--coral2);color:var(--coral);border-radius:999px;padding:6px 10px;white-space:nowrap}
 /* home */
@@ -69,6 +70,80 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .t-nola .chero h1{font-family:"NolaMardiGras",Georgia,serif;font-weight:400;font-size:clamp(32px,9vw,52px);line-height:1.08;margin:6px 0 6px}
 .t-nola .chero .eyebrow{color:var(--gold2)}
 .t-nola .chero p{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:rgba(250,246,236,.82)}
+/* ================= home «Nola School»: una facciata di New Orleans. Ogni porta è una stanza della scuola, con i suoi colori;
+   la lunetta sopra la porta ha un vetro per lezione (acceso = fatta) o per brano; il nome è scritto con le piastrelle bianche e blu dei marciapiedi della città.
+   Bianco e blu sono solo della home: così non somiglia a nessuno dei corsi. ================= */
+.t-home{--blu:#1f479f;--blu2:#e9eefb;--ard:#26313a;--muro:#e6ecee;--marc:#c3ccd0;--fuga:#9ba6ac;--tile:"BarlowSC","Barlow Semi Condensed","Arial Narrow",sans-serif;color:var(--ard)}
+.street{background:var(--muro);overflow:hidden;padding-top:var(--safe-t)}
+body.home header.top,body.home .fab.fl,body.home .fab.fp{display:none}
+.fac{max-width:1120px;margin:0 auto;padding:34px 28px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 34px}
+.door{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;min-width:0;position:relative;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.door:focus-visible{outline:3px solid var(--blu);outline-offset:6px}
+.door .fan{display:block;padding:0 0 5px}.door .fan svg{display:block;width:100%;height:auto;overflow:visible}
+.door .fan .arc{fill:#fff}.door .fan .v{fill:var(--p2);stroke:var(--p);stroke-width:2.2}.door .fan .v.on{fill:var(--luce)}.door .fan .hub{fill:var(--p)}
+.door .fr{display:flex;flex-direction:column;flex:1;border:8px solid #fff;border-bottom:0;background:var(--p);color:#fff}
+.door .lv{position:relative;height:118px;background:var(--luce);perspective:620px;display:flex;flex:none}
+.door .lv i{flex:1;background:repeating-linear-gradient(180deg,rgba(0,0,0,.34) 0 2px,rgba(0,0,0,0) 2px 7px,rgba(255,255,255,.16) 7px 8px) var(--p);border:9px solid var(--p);box-shadow:inset 0 0 0 1px rgba(0,0,0,.28);transition:transform .3s cubic-bezier(.4,0,.6,1)}
+.door .lv i:first-child{transform-origin:0 50%;border-right-width:7px}.door .lv i:last-child{transform-origin:100% 50%;border-left-width:7px;margin-left:1px}
+.door.apre .lv i:first-child{transform:rotateY(-78deg)}.door.apre .lv i:last-child{transform:rotateY(78deg)}
+.door .pl{display:flex;flex-direction:column;gap:5px;flex:1;padding:14px 14px 18px;border-top:1px solid rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.door .pl b{font:400 27px/1.06 "NolaMardiGras",Georgia,serif;text-wrap:balance}
+.door .pl em{font:600 15px/1.3 var(--font);font-style:normal;color:rgba(255,255,255,.88)}
+.door .pl small{font:600 14px/1.3 var(--font);color:var(--luce);margin-top:auto;padding-top:8px}
+.door .gr{height:9px;margin:0 -9px;background:#aeb9be;box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+.d-nola{--p:#1b2440;--p2:#34406a;--luce:#e2b963}.d-jc{--p:#0d4350;--p2:#28616e;--luce:#f0a392}.d-rep{--p:#432a5e;--p2:#604680;--luce:#d9c0f2}.d-gro{--p:#7d2d22;--p2:#9c4a3c;--luce:#ffcf9e}
+.walk{background:var(--marc);border-top:1px solid #a9b4b9;padding:16px 16px 18px;display:flex;justify-content:center}
+.tiles{display:flex;gap:2px;margin:0;padding:2px;background:var(--fuga);--t:clamp(26px,6.9vw,56px);font:700 calc(var(--t)*.7)/1 var(--tile)}
+.tiles i{width:var(--t);height:var(--t);display:grid;place-items:center;font-style:normal;color:var(--blu);padding-bottom:.04em;
+ background:linear-gradient(var(--blu) 0 0) 0 0/100% 7% no-repeat,linear-gradient(var(--blu) 0 0) 0 100%/100% 7% no-repeat,linear-gradient(var(--blu) 0 0) 0 11%/100% 2.2% no-repeat,linear-gradient(var(--blu) 0 0) 0 89%/100% 2.2% no-repeat,linear-gradient(135deg,#fefefb,#f0f2ef)}
+.tiles i.sp{width:calc(var(--t)*.5)}
+.hbelow{max-width:1120px;margin:0 auto;padding:30px 28px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:start}
+.hbelow h2{font:700 26px/1.1 var(--tile);color:var(--blu);margin:0 0 10px}
+.t-home .hoggi p{margin:0;font:600 17px/1.55 var(--font);white-space:pre-line;color:var(--ard)}
+.t-home .hoggi details{margin-top:12px}.t-home .hoggi summary{font:600 14px/1.4 var(--font);color:var(--blu);cursor:pointer;padding:6px 0}.t-home .hoggi details p{font:500 14px/1.55 var(--font);color:var(--muted)}
+.t-home .hfine{margin-top:20px;padding-top:14px;border-top:2px solid var(--blu)}.t-home .hfine b{display:block;font:700 16px/1.25 var(--font);color:var(--blu);margin-bottom:4px}.t-home .hfine span{font:500 15px/1.5 var(--font)}
+.t-home .hcon{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;margin-top:16px;background:var(--blu);color:#fff;font:700 15px var(--font)}
+.t-home .prac{display:block;border:0;border-radius:0;padding:0;margin:0;background:none}
+.t-home .prac .pt{font:700 54px/1 var(--tile);letter-spacing:0;color:var(--ard);margin:0 0 14px;display:block}.t-home .prac .pt small{display:block;font:600 14px/1.3 var(--font);color:var(--muted);margin-top:4px}
+.t-home .prac .pb{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.t-home .prac .pb button{width:100%;border-radius:0;min-height:46px;padding:10px 8px;font-size:15px;white-space:nowrap}
+.t-home .prac .pbig{background:var(--blu);grid-column:1/-1}.t-home .prac .psec{border-color:#b9c4c9}
+.t-home .hwk{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:18px;font:600 14px/1.4 var(--font);color:var(--ard)}.t-home .hwk .mt{display:block;height:8px;background:var(--blu2);margin-top:7px}.t-home .hwk .mt u{display:block;height:100%;background:var(--blu)}
+.t-home .hgi{font:600 15px/1.4 var(--font);margin:12px 0 0}.t-home .gcard{border-radius:0;margin-top:20px}.t-home #progStat{margin:14px 0 0!important}
+.t-home .foot{padding:30px 0 70px}
+@media (max-width:820px){.fac{grid-template-columns:1fr 1fr;gap:20px 16px;padding:20px 16px 0;max-width:560px}.door .fan{max-width:62%;margin:0 auto;width:100%}.door .fr{border-width:6px;border-bottom:0}.door .lv{height:44px}.door .lv i{border-width:6px}.door .pl{padding:10px 11px 12px;gap:3px}.door .pl b{font-size:21px}.door .pl em{font-size:13px}.door .pl small{font-size:13px;padding-top:5px}.door .gr{height:7px;margin:0 -7px}
+ .walk{padding:12px 8px 13px}.hbelow{display:block;padding:22px 18px 0;max-width:560px}.hbelow>*+*{margin-top:30px}}
+@media (max-height:480px) and (min-width:560px){.fac{grid-template-columns:repeat(4,1fr);gap:0 14px;max-width:none;padding:16px 16px 0}.door .fan{max-width:58%;margin:0 auto;width:100%}.door .fr{border-width:5px;border-bottom:0}.door .lv{height:34px}.door .lv i{border-width:5px}.door .pl{padding:9px 9px 10px;gap:2px}.door .pl b{font-size:18px}.door .pl em,.door .pl small{font-size:12.5px}.walk{padding:9px 8px 10px}.tiles{--t:34px}}
+@media (prefers-reduced-motion:reduce){.door .lv i{transition:none}}
+/* Repertorio: non appartiene a un corso solo, quindi ha i suoi colori (viola notte) */
+.t-nola.t-rep{--navy:#432a5e;--gold:#8a63ad;--gold2:#d9c0f2;--wine:#6a2a6e;--paper:#fdfcfe;--cream:#f7f3fb;--cream2:#ece4f4;--nline:#ddd0ea;--nmuted:#756a80}
+.t-nola.t-rep .cosmo{background:radial-gradient(ellipse 70% 60% at 50% 52%,#5a3c80 0%,#38224f 58%,#211331 100%)}
+/*GROOVE>*/
+.t-nola.t-gr{--navy:#7d2d22;--gold:#b0573f;--gold2:#ffcf9e;--wine:#7d2d22;--paper:#fffdfb;--cream:#fbf3ec;--cream2:#f4e4d8;--nline:#e8d3c4;--nmuted:#7d6a60;font-family:var(--font)}
+.grh2{font:400 26px/1.1 "NolaMardiGras",Georgia,serif;color:var(--navy);margin:28px 0 10px}
+.grl{border-top:1px solid var(--nline)}
+.grv{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:12px 2px;border-bottom:1px solid var(--nline);touch-action:manipulation}
+.grv .vav{flex:none;width:58px;height:58px;font-size:18px}.grv span{flex:1;min-width:0}.grv b{display:block;font:700 18px/1.25 var(--font);color:var(--ink)}.grv em{font:500 15px/1.35 var(--font);color:var(--nmuted)}.grv small{font:600 14px/1.4 var(--font);color:var(--navy);text-align:right;flex:none}
+.gri{display:flex;align-items:stretch;border-bottom:1px solid var(--nline)}.gri button{all:unset;cursor:pointer;touch-action:manipulation}.gri button:first-child{flex:1;padding:13px 2px}.gri b{display:block;font:700 17px/1.3 var(--font);color:var(--navy)}.gri span{font:500 14px/1.4 var(--font);color:var(--nmuted)}.gri .grx{width:48px;text-align:center;color:var(--nmuted);font-size:16px}
+.grp{display:flex;align-items:center;gap:16px;background:var(--navy);color:#fff;padding:14px 18px 14px 14px;margin:22px 0 18px;position:sticky;top:calc(56px + var(--safe-t));z-index:6}
+.grplay{all:unset;cursor:pointer;flex:none;width:68px;height:68px;background:var(--gold2);color:var(--navy);display:grid;place-items:center;touch-action:manipulation}.grplay svg{width:30px;height:30px}.grplay:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.grt{flex:1;min-width:0}.grt b{display:block;font:700 20px/1.2 var(--font)}.grt span{display:block;font:500 14px/1.35 var(--font);color:var(--gold2);margin-top:3px}
+.grn{flex:none;text-align:center;min-width:76px}.grn b{display:block;font:700 44px/.95 "BarlowSC","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}.grn span{display:flex;gap:5px;justify-content:center;margin-top:8px}.grn i{width:12px;height:12px;background:rgba(255,255,255,.25)}.grn i.on{background:#fff}.grn i.on:first-child{background:var(--gold2)}
+.grr{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--nline)}.grr .lb{font:600 15px/1.3 var(--font);color:var(--nmuted)}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}.seg2 button,.grsp button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;min-width:44px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--nline);background:#fff;font:600 15px/1.1 var(--font);color:var(--ink);touch-action:manipulation}
+.seg2 button.on{background:var(--navy);border-color:var(--navy);color:#fff}.seg2.ton{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.seg2.ton button{padding:0;min-width:0;font-size:14px}.seg2 button:focus-visible,.grsp button:focus-visible,.grbs button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.grsp{display:flex;align-items:center;gap:10px}.grsp button{font-size:24px;flex:none}.grsp b{min-width:72px;text-align:center;font:700 18px/1.15 var(--font);font-variant-numeric:tabular-nums}.grsp b small{display:block;font:600 12px/1.2 var(--font);color:var(--nmuted)}.grsp input{flex:1;min-width:60px;accent-color:var(--navy)!important;height:44px}
+.grg{margin:22px 0 6px}.grs{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;padding:9px 0;border-bottom:1px solid var(--nline);align-items:start}
+.grsn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:5px 8px 6px;border-left:4px solid var(--nline);touch-action:manipulation}.grsn b{display:block;font:700 15px/1.25 var(--font);color:var(--navy)}.grsn small{font:500 13px/1.3 var(--font);color:var(--nmuted)}.grsn.on{border-left-color:var(--navy);background:var(--cream2)}
+.grbs{display:grid;grid-template-columns:repeat(var(--c,8),minmax(0,1fr));gap:3px}.grbs button{all:unset;box-sizing:border-box;cursor:pointer;height:44px;text-align:center;font:600 14px/44px var(--font);background:var(--cream);color:var(--nmuted);font-variant-numeric:tabular-nums;touch-action:manipulation}
+.grbs button.in{background:#e9b48f;color:#4d1a12}.grbs button.ora{background:var(--navy);color:#fff}
+.grnote{font:500 14px/1.5 var(--font);color:var(--nmuted);margin:12px 0}
+.grd{border-top:1px solid var(--nline);margin-top:14px;font-family:var(--font)}.grd summary{cursor:pointer;font:700 15px/1.4 var(--font);color:var(--navy);padding:13px 0}.grd p{font:500 15px/1.5 var(--font);margin:0 0 10px}.grd audio{width:100%;margin:4px 0 10px}
+.grm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grm .btn{border-radius:0;justify-content:center;min-height:50px}.grm .btn b{font-variant-numeric:tabular-nums;color:var(--navy)}
+.grnm{display:block;font:600 14px var(--font);color:var(--nmuted);margin:12px 0}.grnm input{display:block;width:100%;margin-top:5px;padding:12px;font:500 16px var(--font);border:1px solid var(--nline);background:#fff!important;border-radius:0!important}.grck{display:flex;align-items:center;gap:10px;font:500 15px/1.4 var(--font);min-height:44px}.grck input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.t-gr .btn{border-radius:0;min-height:44px}.t-nola.t-gr .btn.gold{background:var(--navy);border-color:var(--navy);color:#fff}
+body.gro .fab.fl,body.gro .fab.fp{display:none}.t-gr .foot{padding-bottom:120px}
+@media (max-width:640px){.seg2.ton{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.seg2.ton button{font-size:15px}.grr{grid-template-columns:1fr;gap:6px}.grs{grid-template-columns:1fr;gap:6px}.grp{margin:14px -18px 10px;padding:10px 16px 10px 12px;gap:12px}.grplay{width:60px;height:60px}.grt b{font-size:17px}.grt span{font-size:13px}.grn{min-width:64px}.grn b{font-size:36px}.seg2 button{padding:0 11px}.grv small{font-size:13px}}
+/*<GROOVE*/
 /* corso di Jon Cleary: stesso disegno, altri colori */
 .t-nola.t-jc{--paper:#fbfcfb;--cream:#f0f5f4;--cream2:#e4edee;--nink:#1c2426;--nmuted:#5c6b6e;--nline:#cfdcde;--navy:#0d4350;--gold:#c8462f;--gold2:#ee9c8a;--wine:#6d2348}
 .course.nola.jc .band{background:#0d4350;color:#f4f8f7;border-bottom-color:#d9573f}.course.nola.jc .band .eyebrow{color:#f2a08c}
@@ -679,7 +754,7 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
   <div class="err" id="ge"></div>
 </div></div>
 
-<header class="top"><div class="wrap"><div class="brand" data-go="home"><i>♪</i>Scuola</div><div class="crumb" id="crumb"></div><span class="streak" id="streak" hidden></span></div></header>
+<header class="top"><div class="wrap"><div class="brand" data-go="home" role="button" aria-label="Nola School, torna alla home"><i>N</i>Nola School</div><div class="crumb" id="crumb"></div><span class="streak" id="streak" hidden></span></div></header>
 <main id="app"></main>
 
 <div class="fab fl"><button class="libb" id="openLib">♫ Libreria</button></div>
@@ -748,8 +823,9 @@ function applyNola(root){root.querySelectorAll('.t-nola .nt, .course.nola .nt').
 if(document.fonts){document.fonts.load('20px NolaMardiGras').then(f=>{NOLA=f.length>0&&document.fonts.check('20px NolaMardiGras');document.body.classList.toggle('nola-on',NOLA);applyNola(document)}).catch(()=>{})}
 new MutationObserver(()=>applyNola(document)).observe(document.getElementById('app'),{childList:true});
 function boot(){$('#gate').remove();
+ /* l'app si apre sulla home. Chi l'ha installata prima ha ancora l'indirizzo «#nola» come pagina iniziale: alla prima apertura lo tolgo */
  try{const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-  if(app&&!location.hash&&!sessionStorage.getItem('aperta')){const c=nolaCourse();if(c)history.replaceState(null,'','#'+c.id)}sessionStorage.setItem('aperta','1')}catch(e){}
+  if(app&&location.hash==='#nola'&&!sessionStorage.getItem('aperta'))history.replaceState(null,'',location.pathname);sessionStorage.setItem('aperta','1')}catch(e){}
  render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}progBoot().finally(()=>{giorniMigra().catch(()=>{})}).finally(()=>keySync().catch(()=>{}).finally(()=>{syncPending().catch(()=>{});syncProg().catch(()=>{});try{loadDiario().then(()=>{try{updStreak()}catch(e){}autoChiudi();oggiLoad()}).catch(()=>{})}catch(e){}}))}
 function progress(){return LS.get('done',{})}
 /* lezioni fatte: ora si salva il momento (conta nei giorni di fila); le vecchie spunte senza data valgono da oggi */
@@ -757,6 +833,7 @@ function progress(){return LS.get('done',{})}
 function render(){
  ascStop();freeVideos();
  LESSON=null;if(location.hash==='#diario')return renderDiario();
+ {const gm=location.hash.match(/^#groove(?:-([a-z0-9]+)-([a-z0-9]+))?$/);if(gm)return renderGroove(gm[1]?gm[1]+'/'+gm[2]:null)}
  const h=location.hash.slice(1),am=h.match(/^(.+?)-ascolti(?:-([a-z0-9]+)(?:-(modifica|carica|v_[a-z0-9_]+))?)?$/);
  if(am){const ac_=DATA.courses.find(x=>x.id===am[1]);if(ac_)return renderAscolti(ac_,am[2],am[3])}
  const [cid,lid]=h.split('-l');const c=DATA.courses.find(x=>x.id===cid);
@@ -799,7 +876,7 @@ async function giorniMigra(){if(LS.get('giorni-v1',0))return;let voci=[],ok=fals
  const G=GG();for(const k in old){G[k]=G[k]||{m:{}};G[k].m=G[k].m||{};G[k].m.storico=Math.max(G[k].m.storico||0,old[k])}
  if(ok){LS.set('dqueue',[]);LS.set('giorni-v1',Date.now())}gSave(G);try{updStreak();progRender()}catch(e){}}
 function updStreak(){const s=streakDays(),el=$('#streak');el.hidden=!s;el.textContent='🔥 '+s+(s===1?' giorno':' giorni')}
-function theme(n){$('#app').className=n||''}
+function theme(n){$('#app').className=n||'';document.body.classList.toggle('home',n==='t-home');document.body.classList.toggle('gro',/t-gr/.test(n||''))}
 /* theme «nola jc» -> classi t-nola t-jc: la seconda cambia solo i colori */
 const tcls=c=>(c.theme||'').split(/\s+/).filter(Boolean).map(x=>'t-'+x).join(' ');
 function nextLesson(c){const done=progress();return c.lessons.find(l=>!done[c.id+'-'+l.n])}
@@ -815,20 +892,36 @@ function oggiHTML(){const c=nolaCourse()||DATA.courses[0];if(!c)return'';const n
  return`<section class="oggi"><div class="og-h"><span>Oggi</span>${nx?`<button data-go="${c.id}-l${nx.n}">Lezione ${nx.n} ›</button>`:''}</div>
   ${ob?`<div class="og-ob"><small>Obiettivo della settimana</small><b>${esc(ob.testo)}</b></div>`:''}
   <div class="og-b"><small>Oggi voglio esercitarmi su</small>${oggi}</div></section>`}
+/* lunetta: n vetri a raggiera, accesi quelli per cui on(i) è vero */
+function lunetta(n,on){n=Math.max(1,n);const cx=100,cy=100,R=91,r=n>12?30:26,pt=(q,a)=>[(cx-q*Math.cos(a)).toFixed(2),(cy-q*Math.sin(a)).toFixed(2)].join(' ');
+ return`<svg viewBox="0 0 200 100" aria-hidden="true"><path class="arc" d="M0 100A100 100 0 0 1 200 100Z"/>${Array.from({length:n},(_,i)=>{const a=i/n*Math.PI,b=(i+1)/n*Math.PI;return`<path class="v${on(i)?' on':''}" d="M${pt(r,a)}L${pt(R,a)}A${R} ${R} 0 0 1 ${pt(R,b)}L${pt(r,b)}A${r} ${r} 0 0 0 ${pt(r,a)}Z"/>`}).join('')}<path class="hub" d="M${cx-r} ${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}Z"/></svg>`}
+function porta(cls,to,n,on,t,who,nota){return`<button class="door ${cls}" data-porta="${esc(to)}"><span class="fan">${lunetta(n,on)}</span><span class="fr"><span class="lv"><i></i><i></i></span><span class="pl"><b class="nt">${esc(t)}</b><em>${esc(who)}</em><small>${esc(nota)}</small></span></span><span class="gr"></span></button>`}
+function homeOggi(){const c=nolaCourse()||DATA.courses[0],nx=c&&nextLesson(c),dm=domaniOggi();
+ const fine=(((DIARIO&&DIARIO.compiti)||LS.get('diario-cache',{}).compiti)||[]).filter(x=>!x.fatto&&x.entro&&x.entro>=ymd(Date.now()));
+ const ob=OBIETTIVO&&OBIETTIVO.testo&&(!OBIETTIVO.fino||OBIETTIVO.fino>=ymd(Date.now()))?OBIETTIVO:null;
+ const gg=d=>new Date(d+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'});
+ return`<h2>${esc(dm&&dm.quando&&gday(dm.t)===gday()?dm.quando:'Oggi')}</h2>${dm?`<p>${esc(dm.testo)}</p>${dm.prima?`<details><summary>Il piano che avevi detto prima</summary><p>${esc(dm.prima)}</p></details>`:''}`:nx?`<p>La prossima lezione da fare: ${nx.n}, ${esc(nx.title)}</p>`:'<p>Hai completato il corso.</p>'}
+ ${nx?`<button class="hcon" data-go="${c.id}-l${nx.n}">Apri la lezione ${nx.n}</button>`:''}
+ ${ob?`<div class="hfine"><b>Obiettivo della settimana</b><span>${esc(ob.testo)}</span></div>`:''}
+ ${fine.map(x=>`<div class="hfine"><b>Entro il ${esc(gg(x.entro))}</b><span>${esc(x.breve||x.t)}</span></div>`).join('')}`}
 function renderHome(){
- pfToken++;theme('');$('#crumb').textContent='';updStreak();
- const done=progress(),goal=LS.get('goal',150),wm=weekMin(),tot=DATA.courses.reduce((a,c)=>a+c.lessons.filter(l=>done[c.id+'-'+l.n]).length,0);
- $('#app').innerHTML=`<div class="wrap"><section class="hero"><div class="eyebrow">Ciao Paolo</div><h1>La tua <em>scuola</em> di musica</h1><p>Videocorsi, esercizi e strumenti per fare pratica ogni giorno.</p></section>
- <div class="stats"><div class="stat goal" id="goalStat"><b>${wm}<small style="font-size:13px;font-weight:600"> / ${goal} min</small></b><span>pratica questa settimana<span class="wk"> · da lunedì</span></span><div class="meter"><i style="width:${Math.min(100,wm/goal*100)}%"></i></div></div>
- <div class="stat"><b>${streakDays()} 🔥</b><span>giorni di fila</span></div><div class="stat"><b>${tot}</b><span>lezioni completate</span></div></div>
- ${oggiHTML()}${seraHTML()}<div class="prac" id="homePrac"></div><p class="small muted" id="progStat" style="margin:10px 2px 0"></p>
- <div class="sec-t">I miei corsi</div>
- <div class="grid">${DATA.courses.map(c=>{const n=c.lessons.length,d=c.lessons.filter(l=>done[c.id+'-'+l.n]).length,nx=nextLesson(c);
-  return`<div class="course ${esc(c.theme||'')}" data-go="${c.id}"><div class="band"><div class="eyebrow">${esc(c.kind||'Videocorso')}</div><h2 class="nt">${esc(c.title)}</h2></div><div class="body"><div class="meta">${esc(c.sub)}</div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><div class="next"><span>${d} / ${n} lezioni</span>${nx?`<b>Continua · Lezione ${nx.n} ›</b>`:'<b>Completato ✓</b>'}</div></div></div>`}).join('')}
-  <div class="course soon"><div class="eyebrow">Prossimamente</div><h2>Altri corsi in arrivo</h2><div class="meta">Qui aggiungeremo i prossimi videocorsi.</div></div></div>
- <div class="foot">Scuola · Paolo Rubinacci · area privata</div></div>`;window.scrollTo(0,0);
- drawPrac();$('#goalStat').style.cursor='pointer';$('#goalStat').onclick=()=>go('diario');
- const se=$('#sera');if(se)seraBind(se,gday(),()=>{if(!location.hash)renderHome()});progShow();document.querySelectorAll('.oggi [data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.go)});
+ pfToken++;theme('t-home');$('#crumb').textContent='';updStreak();
+ const done=progress(),goal=LS.get('goal',150),wm=weekMin(),nb=LS.get('nbrani',0);
+ $('#app').innerHTML=`<section class="street"><div class="fac">${DATA.courses.map(c=>{const n=c.lessons.length,d=c.lessons.filter(l=>done[c.id+'-'+l.n]).length;
+   return porta((c.theme||'').includes('jc')?'d-jc':'d-nola',c.id,n,i=>done[c.id+'-'+c.lessons[i].n],c.title,String(c.sub||'').split('·')[0].trim(),d===n?'Finito':d?`${d} lezioni fatte su ${n}`:`${n} lezioni`)}).join('')}
+  ${porta('d-rep','nola-ascolti',nb||7,()=>true,'Repertorio','I brani e i maestri',nb?nb+' brani':'I tuoi brani')}
+  ${porta('d-gro','groove',4,()=>true,'Groove','Batteria e basso in loop','Suona sopra la band')}</div>
+  <div class="walk"><h1 class="tiles" aria-label="Nola School">${[...'NOLA SCHOOL'].map(q=>q===' '?'<i class="sp"></i>':`<i aria-hidden="true">${q}</i>`).join('')}</h1></div></section>
+ <div class="hbelow"><section class="hoggi" id="hOggi">${homeOggi()}</section>
+  <section><h2>Pratica</h2><div class="prac" id="homePrac"></div>
+   <button class="hwk" id="goalStat">${wm} minuti su ${goal} questa settimana<span class="mt"><u style="width:${Math.min(100,wm/goal*100)}%"></u></span></button>
+   ${streakDays()?`<p class="hgi">🔥 ${streakDays()} ${streakDays()===1?'giorno':'giorni'} di fila</p>`:''}${seraHTML()}<p class="small muted" id="progStat"></p></section></div><div class="foot"></div>`;window.scrollTo(0,0);
+ drawPrac();$('#goalStat').onclick=()=>go('diario');
+ document.querySelectorAll('[data-porta]').forEach(b=>b.onclick=()=>{if(b.classList.contains('apre'))return;b.classList.add('apre');const to=b.dataset.porta;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go(to);setTimeout(()=>{if(b.isConnected)go(to)},290)});
+ const se=$('#sera');if(se)seraBind(se,gday(),()=>{if(!location.hash)renderHome()});progShow();
+ ascCat().then(k=>{const n=Object.keys(k).length,b=document.querySelector('.d-rep');LS.set('nbrani',n);if(b){b.querySelector('.fan').innerHTML=lunetta(n,()=>true);b.querySelector('small').textContent=n+' brani'}}).catch(()=>{});
+ if(!DIARIO)loadDiario().then(()=>{const o=$('#hOggi');if(o)o.innerHTML=homeOggi()}).catch(()=>{});
 }
 function renderCourse(c){
  theme(tcls(c));$('#crumb').textContent=c.title;updStreak();const done=progress();
@@ -1395,24 +1488,24 @@ function verPic(bid,v,el){if(!v||!v.img||!el)return;mediaURL('ascolti/'+bid+'/'+
 function guessVer(x,txt){const w=' '+words(txt).join(' ')+' ';const v=VERS(x).find(v=>{const a=words(v.a);return a.length&&a.some(p=>p.length>3&&w.includes(' '+p+' '))});return v?v.id:''}
 function cardHTML(c,id,x){const n=[['ascolto','registrazion','e','i'],['spartiti','spartit','o','i'],['video','video','','']].map(([k,w,s1,sn])=>{const m=count(x,k);return m?`${m} ${w}${m===1?s1:sn}`:''}).filter(Boolean);
  const err=x.r.some(r=>r.st==='errore'),has=count(x,'ascolto')>0;
- return`<div class="atr ${has?'has':''}" data-go="${c.id}-ascolti-${id}"><div class="h"><span class="pl">${has?'▶':'♪'}</span><div style="flex:1;min-width:0"><div class="tt">${esc(x.t)}</div><div class="ar">${VERS(x).length?VERS(x).length+' versioni':esc(artistsTxt(x))}${x.al?' · '+esc(x.al):''}${x.anno?' · '+esc(x.anno):''}${x.ton?' · in '+esc(x.ton):''}</div></div>
+ return`<div class="atr ${has?'has':''}" data-go="${c.id}-ascolti-${id}"><div class="h"><span class="pl">${has?'▶':'♪'}</span><div style="flex:1;min-width:0"><div class="tt">${esc(x.t)}</div><div class="ar">${VERS(x).length?VERS(x).length+(VERS(x).length===1?' versione':' versioni'):esc(artistsTxt(x))}${x.al?' · '+esc(x.al):''}${x.anno?' · '+esc(x.anno):''}${x.ton?' · in '+esc(x.ton):''}</div></div>
  ${busy(x)?'<span class="badge p">In preparazione</span>':err?'<span class="badge e">Errore</span>':''}</div>
  ${VERS(x).length?`<div class="vdots">${VERS(x).map((v,i)=>`<span style="--pc:${PCOL[i%PCOL.length]}"><i data-vpic="${id}|${v.id}">${esc(initials(v.a))}</i>${esc(v.a)}</span>`).join('')}</div>`:''}
  <div class="chips">${(n.length?n:['Ancora nessun file']).map(t=>`<span class="chip s">${t}</span>`).join('')}${x.storia?'<span class="chip s">Storia</span>':''}</div></div>`}
 async function renderAscolti(c,tid,mode){
- theme(tcls(c));updStreak();$('#crumb').textContent=c.title+' · Repertorio';
+ theme('t-nola t-rep');updStreak();$('#crumb').textContent='Repertorio';
  const cat=await ascCat();
  if(tid==='nuovo')return ascUpload(c,null,cat);
  if(tid==='scheda')return ascForm(c,null,{},cat);
  if(tid&&cat[tid])return mode==='modifica'?ascForm(c,tid,cat[tid],cat):mode==='carica'?ascUpload(c,tid,cat):VERS(cat[tid]).length?ascCosmo(c,tid,cat[tid],mode&&mode.slice(0,2)==='v_'?mode.slice(2):null):ascTrack(c,tid,cat[tid]);
  const ids=Object.keys(cat).sort((a,b)=>String(cat[b].agg||'').localeCompare(String(cat[a].agg||''))||cat[a].t.localeCompare(cat[b].t));
  const groups=Object.entries(LCAT).map(([k,n])=>[n,ids.filter(i=>catOf(cat[i]).k===k)]).filter(g=>g[1].length);
- $('#app').innerHTML=`<section class="chero"><div class="wrap"><div class="eyebrow">${esc(c.title)}</div><h1 class="nt">Repertorio</h1><p>Ogni brano è un compagno di viaggio: un piccolo mondo da esplorare, versione per versione</p></div></section><div class="wrap">
+ $('#app').innerHTML=`<section class="chero"><div class="wrap"><h1 class="nt">Repertorio</h1><p>Ogni brano è un compagno di viaggio: un piccolo mondo da esplorare, versione per versione</p></div></section><div class="wrap">
  <button class="addb" data-go="${c.id}-ascolti-nuovo"><b>＋</b><span><strong>Carica file</strong><small>Audio, video, PDF, MIDI o un link: li metto io nel brano giusto</small></span></button>
  ${groups.map(([n,l])=>`<div class="asec">${esc(n)}</div><div class="alist">${l.map(k=>cardHTML(c,k,cat[k])).join('')}</div>`).join('')||'<div class="empty">Ancora nessun brano.</div>'}
  <div class="asec">Discografia consigliata · dal PDF della lezione 1</div>
  <div class="adiscs">${ASC.disco.map(d=>`<p class="adisc"><b>${esc(d.a)}</b>${d.n||d.al?' — ':''}${d.n?esc(d.n)+' ':''}${(d.al||[]).map(a=>`<i>${esc(a)}</i>`).join(', ')}</p>`).join('')}</div>
- <div class="row"><button class="btn sm" data-go="${c.id}-ascolti-scheda">＋ Nuovo brano senza file</button><button class="btn sm" data-go="${c.id}">‹ ${esc(c.title)}</button></div><div class="foot"></div></div>`;window.scrollTo(0,0);
+ <div class="row"><button class="btn sm" data-go="${c.id}-ascolti-scheda">＋ Nuovo brano senza file</button><button class="btn sm" data-go="home">‹ Home</button></div><div class="foot"></div></div>`;window.scrollTo(0,0);
  document.querySelectorAll('[data-vpic]').forEach(el=>{const [b,v]=el.dataset.vpic.split('|');verPic(b,VERS(cat[b]).find(q=>q.id===v),el)})}
 
 /* ---- pagina del brano: sezioni Ascolto · Spartiti e MIDI · Video · Scheda ---- */
@@ -1447,7 +1540,7 @@ function verKinds(x,vid){const l=x.r.filter(r=>verOf(x,r)===vid),k=[];
  if(l.some(SEZ[0][2]))k.push('♫');if(l.some(SEZ[2][2]))k.push('▶');if(l.some(r=>r.k==='pdf'||r.k==='img'))k.push('𝄞');if(l.some(r=>r.k==='midi'))k.push('⌨');return k}
 function looseRes(x){const V=VERS(x);return x.r.filter(r=>{const w=verOf(x,r);return!w||!V.some(v=>v.id===w)})}
 async function ascCosmo(c,id,x,want){
- theme(tcls(c));ascStop();
+ theme('t-nola t-rep');ascStop();
  const V=VERS(x);let sel=want&&(want==='_'||V.some(v=>v.id===want))?want:ASCVER[id]&&(ASCVER[id]==='_'||V.some(v=>v.id===ASCVER[id]))?ASCVER[id]:(V.find(v=>x.r.some(r=>verOf(x,r)===v.id))||V[0]).id;
  const co=catOf(x),lz=lezOf(id,x);
  $('#app').innerHTML=`<section class="cosmo"><div class="wrap ch"><div class="eyebrow">Repertorio · ${esc(LCAT[co.k])}</div>
@@ -1706,7 +1799,7 @@ function tabVideo(el,c,id,x,list,base){
   try{const u=await mediaURL(base+r.f,'video/mp4',pc=>{ld.querySelector('span').textContent=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%';ld.querySelector('b').style.width=pc+'%'});if(!st.isConnected||!box._on)return;
    v.src=u;const im=st.querySelector('img');if(im&&im.src)v.poster=im.src;ld.remove();if(im)im.replaceWith(v);else st.prepend(v);
    const TR=r.tracce&&x.r.find(q=>q.id===r.tracce&&q.st==='pronto'&&(q.stems||[]).length);
-   videoCtl(box,st,v,r);if(TR){box.insertAdjacentHTML('beforeend','<p class="vsh">Tocca i pallini sul video per togliere o rimettere gli strumenti: anche a schermo intero.</p>');videoStems(st,v,base+TR.id,TR.stems,TR)}
+   videoCtl(box,st,v,r);if(TR){box.insertAdjacentHTML('beforeend','<p class="vsh">Tocca i pallini sul video per togliere o rimettere gli strumenti: anche a schermo intero. <button class="btn sm" data-go="groove-'+id+'-'+TR.id+'">Groove in loop ›</button></p>');videoStems(st,v,base+TR.id,TR.stems,TR)}
    v.play().catch(()=>{})}
   catch(err){if(!st.isConnected)return;ld.remove();box._on=true;reset(r);toast('Il video non si è caricato: controlla la connessione e tocca di nuovo «Guarda»')}};
  list.forEach(r=>{if(r.dati)return mountTut(card(r).querySelector('.vfilm'),id,r,base);if(r.k==='video'&&r.st==='pronto')poster(r);const g=card(r).querySelector('.vgo');if(g)g.onclick=()=>open(r)})}
@@ -2099,7 +2192,7 @@ async function stemPlayer(el,id,info){
  <div class="ab" data-ab></div>
  ${info.stems.length?'<div class="modes"><button data-mode="mix">Originale</button><button data-mode="stems">Tracce separate</button></div>':''}
  <div data-stems></div>
- <div class="row2"><button class="btn sm" data-back>⟲ 5 s</button><button class="btn sm" data-a>A</button><button class="btn sm" data-b>B</button><button class="btn sm" data-loop>Loop A-B</button>
+ <div class="row2"><button class="btn sm" data-back>⟲ 5 s</button><button class="btn sm" data-a>A</button><button class="btn sm" data-b>B</button><button class="btn sm" data-loop>Loop A-B</button>${info.stems.includes('drums')&&/^ascolti\//.test(id)?`<button class="btn sm" data-go="groove-${id.split('/').slice(1).join('-')}">Groove in loop ›</button>`:''}
  <span class="seg">${[.5,.7,.85,1].map(r=>`<button data-rate="${r}" class="${r===1?'on':''}">${r===1?'100%':Math.round(r*100)+'%'}</button>`).join('')}</span></div>
  <div class="note" data-msg></div></div>`;
  const q=s=>el.querySelector(s),msg=t=>q('[data-msg]').textContent=t;
@@ -2192,6 +2285,176 @@ async function stemPlayer(el,id,info){
  el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(st.mode===b.dataset.mode)return;st.mode=b.dataset.mode;drawStems();
   if(st.mode==='stems')loadStems().catch(()=>{});restart()});
  drawStems();drawAB();upd(0)}
+
+/*GROOVE>*/
+/* ================= Groove: la batteria (e il basso) di una registrazione, in loop su battute intere =================
+   groove/griglie.json.enc (tools/griglia.py): per ogni registrazione i battiti (Beat This!), le battute e le sezioni.
+   Il loop: 1) i bordi si agganciano al colpo vero della batteria (precisione di circa 1 ms) e si allineano tra loro;
+   2) si incolla la fine con quello che nella registrazione veniva PRIMA dell'inizio, così la ripartenza è continua;
+   3) velocità e tonalità con Rubber Band R3 (vendor/rubberband), lasciando gli attacchi della batteria com'erano;
+   4) suona in Web Audio, dove il loop è esatto al campione. */
+const GRF='groove/griglie.json.enc',GMF='groove/miei.json.enc',GRT=['Do','Re♭','Re','Mi♭','Mi','Fa','Sol♭','Sol','La♭','La','Si♭','Si'];
+const GR={dec:{},buf:{},w:null,job:{},n:0,st:null};let GRIG=null;
+function grGriglie(){return GRIG=GRIG||(async()=>{const r=await fetch(GRF);if(!r.ok)throw new Error('HTTP '+r.status);return decJSON(new Uint8Array(await r.arrayBuffer()))})().catch(e=>{GRIG=null;return {}})}
+/* i miei groove e le correzioni del primo tempo: subito sul dispositivo, poi su GitHub (cifrati) */
+function grMiei(){const m=LS.get('groove',{});return{loop:m.loop||{},corr:m.corr||{}}}
+function grUnisci(a,b){const o={loop:{},corr:{}};for(const q of ['loop','corr'])for(const x of [a[q]||{},b[q]||{}])for(const k in x)if(!o[q][k]||(x[k].t||0)>(o[q][k].t||0))o[q][k]=x[k];return o}
+let grBusy=null;
+function grSync(){return grBusy=(grBusy||Promise.resolve()).then(async()=>{const t=ghTok(),sporco=LS.get('groove-dirty',0);
+ if(!t||!sporco){const u=await rawGet(GMF,true);if(u){const m=grUnisci(await decJSON(u),grMiei());LS.set('groove',m)}return sporco?'nokey':'ok'}
+ if(navigator.onLine===false)return 'offline';
+ for(let i=0;i<4;i++){let R={},sha=null;const r=await fetch(GHR+'/contents/'+GMF+'?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});
+  if(r.ok){const j=await r.json();sha=j.sha;R=await decJSON(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))}else if(r.status!==404)return 'err';
+  const M2=grUnisci(R,grMiei()),body={message:'Groove: i miei loop',content:u2b(await encJSON(M2)),branch:'main'};if(sha)body.sha=sha;
+  const w=await fetch(GHR+'/contents/'+GMF,{method:'PUT',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(w.ok){LS.set('groove',M2);if(LS.get('groove-dirty',0)===sporco)LS.set('groove-dirty',0);return 'ok'}if(w.status!==409&&w.status!==422)return 'err'}return 'err'}).catch(()=>'err')}
+function grSet(q,id,v,zitto){const m=grMiei();m[q][id]=Object.assign({},v,{t:Date.now()});LS.set('groove',m);LS.set('groove-dirty',Date.now());
+ clearTimeout(grSet.t);grSet.t=setTimeout(()=>grSync().then(r=>{if(!zitto)toast(r==='ok'?'✓ Salvato: lo ritrovi anche sugli altri dispositivi':r==='nokey'?'Salvato su questo dispositivo. Per ritrovarlo ovunque serve la chiave GitHub (nel Diario)':'Salvato qui; lo invio appena c’è connessione')}),700)}
+window.addEventListener('online',()=>{if(LS.get('groove-dirty',0))grSync()});
+/* ---- audio ---- */
+async function grDec(k,stem){const key=k+'/'+stem;return GR.dec[key]=GR.dec[key]||(async()=>{ac();const u=await mediaURL('ascolti/'+key+'.mp3.enc','audio/mpeg'),ab=await (await fetch(u)).arrayBuffer(),sr=AC.sampleRate;
+ let dc;try{dc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,sr)}catch(e){dc=AC}
+ const b=await new Promise((ok,ko)=>{const r=dc.decodeAudioData(ab,ok,ko);if(r&&r.then)r.then(ok,ko)}),L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):null,n=b.length;
+ let d=0,e=1e-9;if(R)for(let i=0;i<n;i+=37){d+=(L[i]-R[i])**2;e+=L[i]**2+R[i]**2}
+ const i16=x=>{const o=new Int16Array(n);for(let i=0;i<n;i++)o[i]=Math.max(-1,Math.min(1,x[i]))*32767;return o};
+ return{sr:b.sampleRate,n,ch:R&&d/e>2e-4?[i16(L),i16(R)]:[i16(L)]}})().catch(e=>{delete GR.dec[key];throw e})}
+function grTaglia(d,a,b){return d.ch.map(c=>{const o=new Float32Array(b-a);for(let i=Math.max(a,0);i<Math.min(b,d.n);i++)o[i-a]=c[i]/32768;return o})}
+function grWorker(){const w=new Worker('vendor/rubberband/stira.js');w.onmessage=e=>{const j=GR.job[e.data.id];if(!j)return;delete GR.job[e.data.id];e.data.err?j[1](new Error(e.data.err)):j[0](e.data.ch)};
+ w.onerror=()=>{for(const i in GR.job)GR.job[i][1](new Error('Rubber Band non si è caricato'));GR.job={};grLibera()};return w}
+function grLibera(){(GR.w||[]).forEach(w=>w.terminate());GR.w=null}
+/* due worker: batteria e basso si preparano insieme */
+function grStira(ch,sr,ratio,semi,batt,fine){GR.w=GR.w||[grWorker(),grWorker()];
+ return new Promise((ok,ko)=>{const id=++GR.n;GR.job[id]=[ok,ko];GR.w[batt?0:1].postMessage({id,ch,sr,ratio,semi,batt,fine},ch.map(c=>c.buffer))})}
+/* gli attacchi della batteria, a passi di circa 1 ms: di quanti dB sale il suono in 6 ms */
+function grAttacchi(d){const h=Math.round(d.sr/1000),n=Math.floor(d.n/h),L=new Float32Array(n),c0=d.ch[0],c1=d.ch[1]||c0;let mx=0;
+ for(let i=0;i<n;i++){let q=0;for(let j=i*h;j<(i+1)*h;j+=2){const y=(c0[j]+c1[j])/65536;q+=y*y}L[i]=q*2/h;if(L[i]>mx)mx=L[i]}
+ const fl=mx*1e-5;for(let i=0;i<n;i++)L[i]=10*Math.log10(L[i]+fl);const N=new Float32Array(n);for(let i=3;i<n-3;i++)N[i]=Math.max(0,L[i+3]-L[i-3]);return{N,L,ft:h/d.sr}}
+function grPicco(A,t,w){const a=Math.max(4,Math.round((t-w)/A.ft)),b=Math.min(A.N.length-4,Math.round((t+w)/A.ft));let m=0;for(let i=a;i<=b;i++)if(A.N[i]>m)m=A.N[i];if(m<6)return null;
+ for(let i=a;i<=b;i++)if(A.N[i]>=m*.7){while(i<b&&A.N[i+1]>A.N[i])i++;let s=i+3;while(s>i-5&&A.L[s]-A.L[s-1]<1.5)s--;while(s>i-6&&A.L[s-1]-A.L[s-2]>1.5)s--;return{t:(s-1)*A.ft,f:m}}return null}
+/* scarto tra i battiti riconosciuti e i colpi veri (mediana), poi ogni battuta sul suo colpo */
+function grAggancia(st){const {A,g}=st,o=[];g.b.forEach(t=>{const p=grPicco(A,t,.07);if(p&&p.f>9)o.push(p.t-t)});o.sort((a,b)=>a-b);st.dl=o.length>8?o[o.length>>1]:0;
+ st.tb=g.b.map(t=>t+st.dl);const sp=st.sposta||0;st.bars=g.bars.map(i=>i+sp).filter(i=>i>=0&&i<g.b.length);
+ st.r=st.bars.map(i=>{const t=st.tb[i],p=grPicco(A,t,.034);return p&&p.f>8?p.t:t})}
+/* fine del loop allineata all'inizio: confronto gli attacchi dopo l'inizio con quelli dopo la fine */
+function grAllinea(A,s,e,w,len){const L=Math.round((len||.9)/A.ft),i0=Math.round((s-.04)/A.ft),j0=Math.round((e-.04)/A.ft),W=Math.round(w/A.ft);let best=-1,bl=0;
+ const sm=(i)=>(A.N[i-2]||0)+2*(A.N[i-1]||0)+3*(A.N[i]||0)+2*(A.N[i+1]||0)+(A.N[i+2]||0);
+ for(let l=-W;l<=W;l++){let c=0;for(let q=0;q<L;q++){const a=A.N[i0+q];if(a>4)c+=a*sm(j0+q+l)}c*=1-.5*(l/W)**2;if(c>best){best=c;bl=l}}return best>0?e+bl*A.ft:e}
+function grPunti(st){if(st.man){return[Math.max(0,st.man.s-.005),st.man.e-.005]}
+ const s=st.r[st.da],j=st.da+st.n,e0=j<st.r.length?st.r[j]:st.r[st.r.length-1]+(st.r[st.r.length-1]-st.r[st.r.length-2])*(j-st.r.length+1);
+ const netto=grPicco(st.A,e0,.004);return[Math.max(0,s-.005),grAllinea(st.A,s,e0,netto&&netto.f>9?.01:.03)-.005]}
+const grKey=(st,stem,P)=>[st.k,stem,P[0].toFixed(4),P[1].toFixed(4),st.rate,stem==='drums'?0:st.semi].join('|');
+async function grBuf(st,stem,P,bozza){const key=grKey(st,stem,P);if(GR.buf[key])return GR.buf[key];
+ const d=await grDec(st.k,stem),sr=d.sr,pre=Math.round(.35*sr),a=Math.round(P[0]*sr),b=Math.round(P[1]*sr),ratio=1/st.rate,semi=stem==='drums'?0:st.semi;
+ let x=grTaglia(d,a-pre,b+Math.round(.12*sr));if(ratio!==1||semi)x=await grStira(x,sr,ratio,semi,stem==='drums',!bozza);
+ const p=Math.round(pre*ratio),N=Math.round((b-a)*ratio),xf=Math.round((stem==='drums'?.01:.03)*sr),o=AC.createBuffer(x.length,N,sr);let pk=0;
+ x.forEach((c,q)=>{const y=o.getChannelData(q);y.set(c.subarray(p,p+N));for(let j=0;j<xf;j++){const g=j/xf*Math.PI/2;y[N-xf+j]=(c[p+N-xf+j]||0)*Math.cos(g)+(c[p-xf+j]||0)*Math.sin(g)}for(let i=0;i<N;i+=3)if(Math.abs(y[i])>pk)pk=Math.abs(y[i])});
+ o._pk=pk;if(bozza&&(ratio!==1||semi))return o;const ks=Object.keys(GR.buf);if(ks.length>7)delete GR.buf[ks[0]];return GR.buf[key]=o}
+function grClic(st,P,N,sr){const o=AC.createBuffer(1,N,sr),y=o.getChannelData(0),R=1/st.rate,uni=new Set(st.bars);
+ st.tb.forEach((t,i)=>{const j=st.bars.indexOf(i),q=j>=0?st.r[j]:t;if(q<P[0]-.001||q>P[1]-.03)return;const p=Math.round((q-P[0])*R*sr),f=uni.has(i)?1760:1100,v=uni.has(i)?.6:.32;for(let k=0;k<sr*.035&&p+k<N;k++)y[p+k]+=Math.sin(2*Math.PI*f*k/sr)*Math.exp(-k/sr*150)*v});return o}
+function grFerma(st,rapido){const S=st.set;st.set=null;if(!S)return;try{S.g.gain.cancelScheduledValues(AC.currentTime);S.g.gain.setValueAtTime(1,AC.currentTime);S.g.gain.linearRampToValueAtTime(0,AC.currentTime+(rapido?.03:.06))}catch(e){}S.src.forEach(s=>{try{s.stop(AC.currentTime+.09)}catch(e){}});setTimeout(()=>{try{S.g.disconnect()}catch(e){}},200)}
+/* (ri)costruisce il loop; se sta già suonando, il nuovo entra nello stesso punto della battuta */
+async function grVai(st,daCapo){const tk=++st.tk;
+ /* se servono calcoli lunghi (altra velocità o tonalità), prima una versione veloce per suonare quasi subito, poi quella migliore, che entra nello stesso punto */
+ if(st.rate!==1||st.semi){const P=grPunti(st),qq=st.on.mix?['mix']:['drums','bass'].filter(k=>st.on[k]&&(k!=='bass'||st.hasBass));
+  if(qq.some(k=>!GR.buf[grKey(st,k,P)])){if(GR.w&&Object.keys(GR.job).length){for(const i in GR.job)GR.job[i][1](new Error('annullato'));GR.job={};grLibera()}
+   const ok=await grMonta(st,tk,daCapo,true);if(!ok||tk!==st.tk||st.dead)return;return grMonta(st,tk,false,false)}}
+ return grMonta(st,tk,daCapo,false)}
+async function grMonta(st,tk,daCapo,bozza){if(!st.set||bozza)st.wait=true;grStato(st);ac();if(AC.state!=='running')AC.resume().catch(()=>{});
+ try{const P=grPunti(st),quali=st.on.mix?['mix']:['drums','bass'].filter(k=>st.on[k]&&(k!=='bass'||st.hasBass)),bufs=await Promise.all(quali.map(k=>grBuf(st,k,P,bozza)));
+  if(tk!==st.tk||st.dead)return;const sr=AC.sampleRate,N=bufs.length?bufs[0].length:Math.round((P[1]-P[0])/st.rate*sr),dur=N/(bufs.length?bufs[0].sampleRate:sr);
+  const g=AC.createGain();g.connect(MASTER);const when=AC.currentTime+.07,sel=P.join();let off=0;const V=st.set;
+  if(V&&!daCapo&&V.sel===sel)off=(((when-V.t0)/V.dur)%1+1)%1*dur;
+  const pk=Math.max(.05,...bufs.map(b=>b._pk)),lv=st.on.mix?1:Math.max(1,Math.min(3.2,.8/pk));
+  const src=bufs.map(b=>{const s=AC.createBufferSource(),v=AC.createGain();v.gain.value=lv;s.buffer=b;s.loop=true;s.connect(v);v.connect(g);s.start(when,off);return s});
+  if(st.on.clic){const s=AC.createBufferSource();s.buffer=grClic(st,P,N,bufs.length?bufs[0].sampleRate:sr);s.loop=true;s.connect(g);s.start(when,off);src.push(s)}
+  if(!src.length){st.wait=false;grFerma(st);grStato(st);return}
+  if(V){g.gain.setValueAtTime(0,when-.02);g.gain.linearRampToValueAtTime(1,when+.03)}grFerma(st);
+  st.set={src,g,t0:when-off,dur,sel,P,ctx:AC};st.wait=false;PLAY.add('groove');grStato(st);if(!st.raf)grGiro(st);return true}
+ catch(e){if(tk===st.tk&&!(bozza===false&&st.set)){st.wait=false;st.err='Non riesco a preparare il loop: '+e.message;grStato(st)}}}
+function grStop(st){st.tk++;st.wait=false;grFerma(st);PLAY.delete('groove');cancelAnimationFrame(st.raf);st.raf=0;grStato(st)}
+/* ---- pagine ---- */
+function grTitolo(x,r){const v=VERS(x).find(q=>q.id===verOf(x,r));return v?v.a:artistsTxt(x)||x.a||''}
+function grNome(st){if(st.nome)return st.nome;if(st.man)return'Il mio pezzo';const S=st.g.sez.find(s=>st.da>=s.i&&st.da<s.i+s.n);if(!S)return'Battuta '+(st.da+1);if(S.i===st.da&&S.n===st.n)return S.nome;const a=st.da-S.i+1,z=a+st.n-1;return S.nome+(st.n===1?', battuta '+a:z<=S.n?`, battute ${a}–${z}`:', da battuta '+a)}
+async function renderGroove(k){theme('t-nola t-gr');updStreak();const cat=await ascCat(),gri=await grGriglie();if(!/^#groove/.test(location.hash))return;
+ const all=[];Object.entries(cat).forEach(([b,x])=>x.r.forEach(r=>{if(r.k==='audio'&&r.st==='pronto'&&(r.stems||[]).includes('drums')&&!(gri[b+'/'+r.id]||{}).no)all.push({k:b+'/'+r.id,b,x,r,g:gri[b+'/'+r.id]})}));
+ const one=k&&all.find(q=>q.k===k);if(one)return grPagina(one);
+ $('#crumb').textContent='Groove';
+ const miei=()=>Object.entries(grMiei().loop).filter(([,l])=>!l.via&&all.some(a=>a.k===l.k)).sort((a,b)=>b[1].t-a[1].t);
+ const mHTML=()=>{const m=miei();return m.length?`<h2 class="grh2">I miei groove</h2><div class="grl">${m.map(([id,l])=>{const a=all.find(q=>q.k===l.k);return`<div class="gri"><button data-lp="${id}"><b>${esc(l.nome)}</b><span>${esc(a.x.t)}, ${esc(grTitolo(a.x,a.r))}${l.n?` · ${l.n} battute`:''}${l.rate&&l.rate!==1?` · ${Math.round(l.rate*100)}%`:''}</span></button><button class="grx" data-lx="${id}" aria-label="Elimina ${esc(l.nome)}">✕</button></div>`}).join('')}</div>`:''};
+ $('#app').innerHTML=`<section class="chero"><div class="wrap"><h1 class="nt">Groove</h1><p>La batteria dei dischi, da sola o con il basso, in loop su battute intere</p></div></section><div class="wrap"><div id="grM">${mHTML()}</div>
+ <h2 class="grh2">Scegli una registrazione</h2><div class="grl">${all.map(a=>{const s=a.g&&a.g.sez&&a.g.sez.length?a.g.sez.filter(q=>q.n>1):[],ch=s.find(q=>/^(chorus|strofa|sezione a)/i.test(q.nome)&&!/intro/.test(q.tag||''));
+  return`<button class="grv" data-go="groove-${a.b}-${a.r.id}"><i class="vav" data-pic="${a.k}">${esc(initials(grTitolo(a.x,a.r)))}</i><span><b>${esc(a.x.t)}</b><em>${esc(grTitolo(a.x,a.r))}</em></span><small>${a.g&&a.g.ton?'in '+esc(a.g.ton)+'<br>':''}${a.g?Math.round(a.g.bpm)+' al minuto'+(ch?'<br>'+(/^c/i.test(ch.nome)?'chorus di ':/^s[^t]/i.test(ch.nome)?'sezioni di ':'strofe di ')+ch.n:''):'da preparare'}</small></button>`}).join('')}</div>
+ <div class="row"><button class="btn sm" data-go="home">‹ Home</button></div><div class="foot"></div></div>`;window.scrollTo(0,0);
+ all.forEach(a=>{const el=document.querySelector(`[data-pic="${a.k}"]`);verPic(a.b,VERS(a.x).find(q=>q.id===verOf(a.x,a.r)),el)});
+ const bind=()=>{document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{const l=grMiei().loop[b.dataset.lp];GR.apri=l;go('groove-'+l.k.replace('/','-'))});
+  document.querySelectorAll('[data-lx]').forEach(b=>b.onclick=()=>{const l=grMiei().loop[b.dataset.lx];if(!confirm('Eliminare «'+l.nome+'»?'))return;grSet('loop',b.dataset.lx,Object.assign({},l,{via:1}),true);$('#grM').innerHTML=mHTML();bind()})};bind();
+ grSync().then(()=>{if($('#grM')){$('#grM').innerHTML=mHTML();bind()}})}
+async function grPagina({k,b,x,r,g}){const ap=GR.apri&&GR.apri.k===k?GR.apri:null;GR.apri=null;const chi=grTitolo(x,r),miaCorr=grMiei().corr[k];
+ g=g||{b:[],bars:[],sez:[],bpm:0};const st=GR.st={k,g,da:0,n:0,man:null,nome:null,rate:1,semi:0,on:{drums:true,bass:false,clic:false,mix:false},hasBass:(r.stems||[]).includes('bass'),sposta:miaCorr?miaCorr.sp||0:0,tk:0,set:null,dead:false,A:null,bars:g.bars,wait:true};
+ const s0=g.sez.find(s=>s.n>=4&&!/intro|finale/i.test(s.nome+' '+(s.tag||'')))||g.sez.find(s=>s.n>=4)||{i:0,n:Math.min(8,Math.max(1,g.bars.length-1))};st.da=s0.i;st.n=s0.n;
+ if(ap){Object.assign(st,{nome:ap.nome,rate:ap.rate||1,semi:ap.semi||0,on:Object.assign({},st.on,ap.on||{})});if(ap.man)st.man=ap.man;else{st.da=ap.da;st.n=ap.n}}
+ const ton=GRT.indexOf(g.ton||''),nb=g.bars.length;
+ $('#crumb').textContent='Groove · '+x.t;
+ $('#app').innerHTML=`<section class="chero"><div class="wrap"><h1 class="nt">${esc(x.t)}</h1><p>${esc(chi)}${g.ton?', in '+esc(g.ton):''}${g.bpm?', '+(g.m===2?'in 2, ':'')+'circa '+Math.round(g.bpm)+' al minuto':''}</p></div></section>
+ <div class="wrap grw"><div class="grp" id="grP"><button class="grplay" data-pp aria-label="Suona">${GOI}</button><div class="grt"><b data-nome></b><span data-sub></span></div><div class="grn" aria-hidden="true"><b data-bar>–</b><span data-pips></span></div></div>
+ <div class="grctl"><div class="grr"><span class="lb">Senti</span><div class="seg2" data-on><button data-k="drums">Batteria</button>${st.hasBass?'<button data-k="bass">Basso</button>':''}<button data-k="clic">Clic</button><button data-k="mix">Tutta la band</button></div></div>
+  <div class="grr"><span class="lb">Velocità</span><div class="grsp"><button data-v="-.05" aria-label="Più lento">−</button><b data-vel></b><button data-v=".05" aria-label="Più veloce">+</button><input type="range" min="50" max="125" step="1" data-vr aria-label="Velocità"></div></div>
+  ${ton>=0&&st.hasBass?`<div class="grr" data-tonr><span class="lb">Tonalità del basso</span><div class="seg2 ton">${GRT.map((t,i)=>`<button data-t="${i}">${t}</button>`).join('')}</div></div>`:''}
+  ${nb?`<div class="grr"><span class="lb">Quante battute</span><div class="seg2" data-len></div></div>`:''}</div>
+ ${nb?`<div class="grg" id="grG"></div>`:'<p class="grnote">In questa registrazione le battute non sono ancora riconosciute: scegli tu da dove a dove, qui sotto.</p>'}
+ ${g.nota?`<p class="grnote">${esc(g.nota)}</p>`:''}
+ <div class="row"><button class="btn gold" data-salva>Salva questo groove</button><button class="btn" data-gp></button></div>
+ ${nb?`<details class="grd"><summary>L’uno non cade al posto giusto?</summary><p>Accendi «Clic» per controllare: il suono più acuto è l’uno. Se è spostato, muovi tutte le battute di un battito.</p><div class="row"><button class="btn sm" data-sp="-1">‹ Un battito prima</button><button class="btn sm" data-sp="1">Un battito dopo ›</button><span class="small muted" data-spn></span></div></details>`:''}
+ <details class="grd"${nb?'':' open'}><summary>Scelgo io da dove a dove</summary><p>Fai partire il brano e tocca i due pulsanti al volo: non serve essere precisi, il loop lo rifinisco io sul colpo della batteria.</p>
+  <audio data-au controls preload="none" playsinline></audio>
+  <div class="grm"><button class="btn" data-m="s">Comincia qui <b data-ms>–</b></button><button class="btn" data-m="e">Finisce qui <b data-me>–</b></button></div>
+  <label class="grnm">Come lo chiamo?<input type="text" data-mn maxlength="40" placeholder="Chorus, strofa, stop time…"></label>
+  ${nb?'<label class="grck"><input type="checkbox" data-mb checked> Aggancia alle battute intere più vicine</label>':''}
+  <div class="row"><button class="btn gold" data-mk>Metti in loop</button></div></details>
+ <div class="row"><button class="btn sm" data-go="groove">‹ Groove</button><button class="btn sm" data-go="nola-ascolti-${b}">Apri il brano ›</button></div><div class="foot"></div></div>`;window.scrollTo(0,0);
+ const A=$('#app'),q=s=>A.querySelector(s);st.el=A;
+ ASCP={destroy(){st.dead=true;grStop(st);GR.dec={};GR.buf={};grLibera();GR.job={};const au=q('[data-au]');if(au)au.pause();if(GR.st===st)GR.st=null}};
+ const cambia=dc=>{grDisegna(st);if(st.set||st.wait&&st.vuole)grVai(st,dc)};st.cambia=cambia;
+ q('[data-pp]').onclick=()=>{if(st.set||st.vuole&&st.wait){st.vuole=false;grStop(st)}else{const au=q('[data-au]');if(au)au.pause();if(kbActive)kbActive();if(M.playing)stopMetro();st.vuole=true;ac();if(st.A||!nb&&st.man)grVai(st,true);else grStato(st)}};
+ q('[data-on]').onclick=e=>{const t=e.target.closest('[data-k]');if(!t)return;const n=t.dataset.k;st.on[n]=!st.on[n];if(n==='mix'&&st.on.mix)st.on.drums=true;if((n==='drums'||n==='bass')&&st.on.mix){st.on.mix=false;st.on[n]=true}if(!st.on.drums&&!st.on.bass&&!st.on.mix&&!st.on.clic)st.on.drums=true;cambia()};
+ let vt;const vel=v=>{st.rate=Math.round(Math.max(.5,Math.min(1.25,v))*100)/100;grDisegna(st);clearTimeout(vt);vt=setTimeout(()=>cambia(),260)};
+ A.querySelectorAll('[data-v]').forEach(z=>z.onclick=()=>vel(st.rate+ +z.dataset.v));q('[data-vr]').oninput=e=>vel(+e.target.value/100);
+ A.querySelectorAll('[data-t]').forEach(z=>z.onclick=()=>{let s=(+z.dataset.t-ton+12)%12;if(s>6)s-=12;st.semi=s;if(!st.on.bass&&!st.on.mix)st.on.bass=true;cambia()});
+ const L=q('[data-len]');if(L)L.onclick=e=>{const t=e.target.closest('[data-n]');if(!t)return;st.man=null;st.nome=null;if(t.dataset.n==='sez'){const S=g.sez.find(s=>st.da>=s.i&&st.da<s.i+s.n);if(S){st.da=S.i;st.n=S.n}}else if(t.dataset.n==='fino'){st.fino=!st.fino;grDisegna(st);return}else st.n=Math.min(+t.dataset.n,Math.max(1,nb-1-st.da));st.fino=false;cambia(true)};
+ const G=q('#grG');if(G)G.onclick=e=>{const z=e.target.closest('[data-s]'),w=e.target.closest('[data-b]');if(!z&&!w)return;st.nome=null;
+  if(z){const S=g.sez[+z.dataset.s];st.da=S.i;st.n=S.n}else{const j=+w.dataset.b;if(st.fino&&j>=st.da&&!st.man){st.n=j-st.da+1}else{const S=g.sez.find(s=>st.da>=s.i&&st.da<s.i+s.n&&s.n===st.n);st.da=j;const T=g.sez.find(s=>j>=s.i&&j<s.i+s.n);if(S||st.man)st.n=Math.min(4,T?T.i+T.n-j:4);st.n=Math.max(1,Math.min(st.n,nb-1-j))}}
+  st.fino=false;st.man=null;cambia(true)};
+ A.querySelectorAll('[data-sp]').forEach(z=>z.onclick=()=>{let n=st.sposta+ +z.dataset.sp;const m=g.m||4;if(n>=m)n-=m;if(n<=-m)n+=m;st.sposta=n;grSet('corr',k,{sp:n},true);if(st.A)grAggancia(st);cambia(true)});
+ q('[data-salva]').onclick=()=>{const n=prompt('Come lo chiamo?',grNome(st));if(!n||!n.trim())return;grSet('loop','g'+Date.now().toString(36),{k,nome:n.trim(),da:st.man?undefined:st.da,n:st.man?st.man.n||undefined:st.n,man:st.man||undefined,rate:st.rate,semi:st.semi,on:st.on});st.nome=n.trim();grDisegna(st)};
+ const gp=q('[data-gp]'),gpD=()=>{gp.textContent=D.start?'■ Fine della pratica':'⏱ Avvia la pratica'};gp.onclick=()=>{if(D.start)timerFinish();else timerStart({what:'Groove · '+x.t});setTimeout(gpD,60)};gpD();
+ /* a mano */
+ const au=q('[data-au]'),mm={s:null,e:null};mediaURL('ascolti/'+k+'/mix.mp3.enc','audio/mpeg').then(u=>{if(!st.dead)au.src=u}).catch(()=>{});au.onplay=()=>{if(st.set){st.vuole=false;grStop(st)}};
+ A.querySelectorAll('[data-m]').forEach(z=>z.onclick=()=>{mm[z.dataset.m]=au.currentTime;q('[data-m'+z.dataset.m+']').textContent=fmt(au.currentTime)});
+ q('[data-mk]').onclick=async()=>{if(mm.s==null||mm.e==null||mm.e<mm.s+.8)return toast('Segna prima l’inizio e poi la fine');au.pause();const nome=q('[data-mn]').value.trim();st.vuole=true;st.wait=true;st.nome=nome||null;grStato(st);if(!st.A)await st.pronto;
+  const ck=q('[data-mb]');if(ck&&ck.checked){const near=t=>{let b=0;st.r.forEach((v,i)=>{if(Math.abs(v-t)<Math.abs(st.r[b]-t))b=i});return b};const a=near(mm.s),z=near(mm.e);st.man=null;st.da=a;st.n=Math.max(1,z-a)}
+  else{const p=grPicco(st.A,mm.s,.12),s=p?p.t:mm.s;const e=grAllinea(st.A,s,mm.e,.15,1.4);st.man={s,e}}
+  st.fino=false;grDisegna(st);await grVai(st,true);$('#grP').scrollIntoView({behavior:'smooth',block:'center'})};
+ grDisegna(st);
+ st.pronto=grDec(k,'drums').then(d=>{if(st.dead)return;st.A=grAttacchi(d);if(nb)grAggancia(st);st.wait=false;if(st.vuole)grVai(st,true);else grStato(st);if(st.hasBass)grDec(k,'bass').catch(()=>{})}).catch(e=>{st.wait=false;st.err='Non riesco a caricare la batteria: '+e.message;grStato(st)})}
+function grDisegna(st){const q=s=>st.el.querySelector(s),g=st.g;if(!q('.grp'))return;
+ st.el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k==='mix'?st.on.mix:!!st.on[b.dataset.k]&&!(st.on.mix&&b.dataset.k!=='clic')));
+ q('[data-vel]').innerHTML=`${Math.round(st.rate*100)}%${g.bpm?`<small>${Math.round(g.bpm*st.rate)} al minuto</small>`:''}`;q('[data-vr]').value=Math.round(st.rate*100);
+ const ton=GRT.indexOf(g.ton||'');st.el.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t===((ton+st.semi)%12+12)%12));
+ const S=g.sez.find(s=>st.da>=s.i&&st.da<s.i+s.n),L=q('[data-len]');
+ if(L){const tutto=S&&!st.man&&S.i===st.da&&S.n===st.n;L.innerHTML=(S?`<button data-n="sez" class="${tutto?'on':''}">Tutto: ${S.n}</button>`:'')+[1,2,4,8,12,16].filter(n=>st.da+n<g.bars.length&&!(S&&S.i===st.da&&S.n===n)).map(n=>`<button data-n="${n}" class="${!st.man&&!tutto&&st.n===n?'on':''}">${n}</button>`).join('')+`<button data-n="fino" class="${st.fino?'on':''}">${st.fino?'Tocca l’ultima battuta':'Fino a…'}</button>`}
+ const G=q('#grG');if(G)G.innerHTML=g.sez.map((s,i)=>`<div class="grs"><button class="grsn${!st.man&&s.i===st.da&&s.n===st.n?' on':''}" data-s="${i}"><b>${esc(s.nome)}</b><small>${s.n} ${s.n===1?'battuta':'battute'}${s.tag?', '+esc(s.tag):''}</small></button><div class="grbs" style="--c:${s.n%8===0||s.n%4?8:4}">${Array.from({length:s.n},(_,j)=>{const b=s.i+j;return`<button data-b="${b}" class="${!st.man&&b>=st.da&&b<st.da+st.n?'in':''}" aria-label="${esc(s.nome)}, battuta ${j+1}">${j+1}</button>`}).join('')}</div></div>`).join('');
+ const sn=q('[data-spn]');if(sn)sn.textContent=st.sposta?`Spostato di ${Math.abs(st.sposta)} ${Math.abs(st.sposta)===1?'battito':'battiti'} ${st.sposta>0?'dopo':'prima'}`:'';grStato(st)}
+function grStato(st){const q=s=>st.el&&st.el.querySelector(s);if(!st.el||!q('.grp'))return;const on=!!st.set,m=st.g.m||4;
+ q('[data-pp]').innerHTML=on||st.vuole&&st.wait?PAI:GOI;q('[data-pp]').setAttribute('aria-label',on?'Ferma':'Suona');q('.grp').classList.toggle('on',on);
+ q('[data-nome]').textContent=grNome(st);const S=st.man?0:st.n;
+ q('[data-sub]').textContent=st.err?st.err:st.wait&&st.vuole?(st.rate!==1||st.semi?'Preparo il loop a questa velocità…':'Preparo il loop…'):S?`${S} ${S===1?'battuta':'battute'} in loop`:st.man?`${(st.man.e-st.man.s).toFixed(1)} secondi in loop`:'Scegli da dove a dove';st.err=null;
+ if(!on){q('[data-bar]').textContent=S||'–';q('[data-pips]').innerHTML='<i></i>'.repeat(m);st.el.querySelectorAll('[data-b].ora').forEach(b=>b.classList.remove('ora'))}}
+function grGiro(st){if(!st.man&&!st.el.querySelector('[data-pips] i'))st.el.querySelector('[data-pips]').innerHTML='<i></i>'.repeat(st.g.m||4);const q=s=>st.el.querySelector(s);let lb=-1,lp=-1;const f=()=>{if(st.dead||!st.set){st.raf=0;return}const V=st.set,p=((AC.currentTime-(AC.outputLatency||0)-V.t0)%V.dur+V.dur)%V.dur*st.rate+V.P[0]+.006;
+  if(!st.man){let j=st.da;while(j<st.da+st.n-1&&st.r[j+1]<=p)j++;const i0=st.bars[j],i1=st.bars[j+1]??i0+(st.g.m||4);let pip=0;for(let i=i0+1;i<i1;i++)if(st.tb[i]<=p)pip=i-i0;
+   if(j!==lb||pip!==lp){q('[data-bar]').textContent=j-st.da+1;st.el.querySelectorAll('[data-pips] i').forEach((e,i)=>e.classList.toggle('on',i===pip));if(j!==lb){st.el.querySelectorAll('[data-b].ora').forEach(b=>b.classList.remove('ora'));const c=q(`[data-b="${j}"]`);if(c)c.classList.add('ora')}lb=j;lp=pip}}
+  else q('[data-pips]').innerHTML='',q('[data-bar]').textContent=Math.floor((p-V.P[0])/(V.P[1]-V.P[0])*100)+'%';
+  st.raf=requestAnimationFrame(f)};st.raf=requestAnimationFrame(f)}
+/*<GROOVE*/
 
 /* ================= schede informative: persone, gruppi, brani, dischi, libri e film citati =================
    Un tocco (o il mouse sopra) sul nome sottolineato apre una scheda breve. Fatti verificati, niente contenuti didattici.
@@ -2324,11 +2587,11 @@ function lessonWhat(){return LESSON?`Lezione ${LESSON.l.n} · ${LESSON.l.title}`
 function drawPrac(){const run=!!D.start,has=tNow()>0;
  const hp=$('#homePrac');if(hp){hp.innerHTML=`<div class="pt"><span data-tnow>${hms(tNow())}</span><small>${run?'pratica in corso':has?'in pausa':`oggi: ${todayMin()} min`}</small></div>
   <div class="pb">${run?`<button class="pbig on" data-pr="pause">❚❚ Pausa</button><button class="psec" data-pr="fine">■ Fine e salva</button>`:has?`<button class="pbig" data-pr="start">▶ Riprendi</button><button class="psec" data-pr="fine">■ Fine e salva</button>`:`<button class="pbig" data-pr="start">▶ Inizia la pratica</button>`}
-  <button class="psec" data-pr="met">${M.playing?'■ Metronomo':'♩ Metronomo'}</button><button class="psec" data-pr="add">＋ Aggiungi a mano</button><button class="psec" data-go="diario">📖 Diario</button></div>`}
+  <button class="psec" data-pr="met">${M.playing?'■ Metronomo':'♩ Metronomo'}</button><button class="psec" data-pr="rec">● Registra</button><button class="psec" data-pr="add">＋ Aggiungi a mano</button><button class="psec" data-go="diario">📖 Diario</button></div>`}
  const lp=$('#lesPrac');if(lp&&LESSON){const mine=D.lez===LESSON.l.n||!D.what;lp.innerHTML=`<b>${run?`⏱ <span data-tnow>${hms(tNow())}</span> · pratica in corso${D.what&&!mine?' ('+esc(D.what)+')':''}`:has?`⏱ <span data-tnow>${hms(tNow())}</span> · pratica in pausa`:'Fai pratica mentre segui la lezione: il tempo va nel diario'}</b>
   ${run?`<button class="on" data-pr="pause">❚❚ Pausa</button><button class="sec" data-pr="fine">■ Fine e salva</button>`:`<button data-pr="startL">▶ ${has?'Riprendi':'Avvia la pratica'}</button>${has?'<button class="sec" data-pr="fine">■ Fine e salva</button>':''}`}<button class="sec" data-pr="met">${M.playing?'■ Metronomo':'♩ Metronomo'}</button>`}
  document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const k=b.dataset.pr;
-  if(k==='start')timerStart();else if(k==='startL')timerStart({what:lessonWhat(),lez:LESSON&&LESSON.l.n});else if(k==='pause')timerPause();else if(k==='fine')timerFinish();else if(k==='met'){if(M.playing)stopMetro();else{openTools('metro',true);startMetro()}drawPrac()}else if(k==='add')addModal()})}
+  if(k==='start')timerStart();else if(k==='startL')timerStart({what:lessonWhat(),lez:LESSON&&LESSON.l.n});else if(k==='pause')timerPause();else if(k==='fine')timerFinish();else if(k==='met'){if(M.playing)stopMetro();else{openTools('metro',true);startMetro()}drawPrac()}else if(k==='rec')$('#fRec').click();else if(k==='add')addModal()})}
 const PLAY=new Set();
 
 /* ---- diario sincronizzato ---- */

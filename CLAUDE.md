@@ -60,6 +60,17 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 **Repertorio · video:** già grandi, un tocco e partono, con la scritta del caricamento; comandi nostri (`videoCtl`), così a schermo intero restano i pallini degli strumenti.
 Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/film.json.enc"` = `{film:{…come sopra…,"intest":"Il tutorial"},testo:[blocchi h e p]}` (cifrato: il catalogo è pubblico). Le caricature stanno solo tra i pianisti del Repertorio (`v[].img`), mai nell'intestazione dei corsi.
 
+## Home, colori e Groove (22/12/2026)
+- **Home** (`renderHome`, `.t-home`): una facciata di New Orleans, una porta per stanza (`porta()`): corsi, Repertorio, Groove. La lunetta ha un vetro per lezione (acceso = fatta).
+  Bianco e blu (piastrelle) sono SOLO della home. Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi, niente riquadri arrotondati.
+  L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`); i compiti con `entro` (e `breve`) compaiono come «Entro il …».
+  In arrivo da Paolo: idee per la mano destra e per la sinistra, divise in categorie (una porta nuova). Niente contenuti inventati.
+- **Groove** (`#groove`, `#groove-<brano>-<reg>`): batteria (e basso) in loop su battute intere.
+  `lavori/battute-*.json.enc` (Beat This!, SongFormer) + `tools/griglie-forma.json` (sezioni controllate a mano) → `python3 tools/griglia.py` → `groove/griglie.json.enc`.
+  Un brano nuovo con tracce separate si analizza da solo (`battute.yml`, dopo «Ascolti»). Poi controlla le sezioni: note del basso per battuta, voce, forma del corso; scrivile in `griglie-forma.json`. Mai dare un nome (strofa, chorus) se non è certo: «Parte 1» e una nota.
+  Nel browser: `grAggancia` (ogni battuta sul colpo vero), `grAllinea` (fine allineata all'inizio), `grBuf` (giunzione continua), `vendor/rubberband/stira.js` (Rubber Band R3, attacchi della batteria copiati dalla registrazione).
+  I loop salvati da Paolo e le correzioni dell'uno: `groove/miei.json.enc` (non toccarlo a mano).
+
 ## Strumenti
 - `SCUOLA_PW=… python3 tools/scuola.py decrypt|build|enc` (password: la dà Paolo; mai scriverla nel repository).
   `src/app.html` è il sorgente; `index.html` si rigenera con `build` dopo `decrypt` (prende i dati delle lezioni da `data.json`, che non si committa).

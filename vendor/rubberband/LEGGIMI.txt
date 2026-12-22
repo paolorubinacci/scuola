@@ -1,0 +1,3 @@
+rubberband.wasm: Rubber Band Library 3.3.0 (Breakfast Quay, https://breakfastquay.com/rubberband/), licenza GPL v2 (LICENSE),
+compilata in WebAssembly dal pacchetto npm rubberband-wasm 3.3.0 (https://github.com/Daninet/rubberband-wasm).
+stira.js: il worker della Scuola che la usa per rallentare i groove e trasporre il basso.
