@@ -6,7 +6,7 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 OUT=sys.argv[1];RW=int(sys.argv[2]) if len(sys.argv)>2 else 760;SPP=int(sys.argv[3]) if len(sys.argv)>3 else 32
 COSA=(sys.argv[4] if len(sys.argv)>4 else 'base').split(',');REPO=os.environ.get('REPO','/home/claude/scuola')
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;C=S.collection
-W,H,ZT=7.6,8.15,6.6;D=16;CZ=4.0
+W,H,ZT=8.2,9.02,7.42;D=16;CZ=4.0
 def srgb(h):
     h=h.lstrip('#');v=[int(h[i:i+2],16)/255 for i in(0,2,4)];return tuple(((c/12.92) if c<=.04045 else ((c+.055)/1.055)**2.4) for c in v)+(1,)
 def mat(n,col,rough=.55,metal=0,em=None,es=0,noise=0,bump=0,scale=6,coat=0):
@@ -67,9 +67,9 @@ PUNTI={}
 def punto(n,x0,x1,z0,z1,y):PUNTI[n]=(x0,x1,z0,z1,y)
 # ---- muro con le aperture
 PX=1.16;PW=1.06;ANTA=1.62;PORTE=[(-PX,'blu','blusc'),(PX,'petr','petrsc')]
-FW=.7;FX=[-1.78,-.89,0,.89,1.78];FZ=(3.72,5.06);LAT=[-3.12,3.12]
+FW=.7;FX=[-1.78,-.89,0,.89,1.78];FZ=(3.44,4.78);LAT=[-3.12,3.12]
 buchi=[sag(x,PW,0,ANTA+PW/2+.02,PW/2-.001) for x,_,_ in PORTE]+[sag(x,FW,*FZ,.2) for x in FX]+[sag(x,.72,.75,2.05,.16) for x in LAT]+[sag(x,.72,*FZ,.2) for x in LAT]
-lastra([[(-6,-.02),(6,-.02),(6,5.5),(-6,5.5)]]+buchi,0,.22,M['muro'],.012)
+lastra([[(-6,-.02),(6,-.02),(6,5.55),(-6,5.55)]]+buchi,0,.22,M['muro'],.012)
 box(-6,6,-.05,0,0,.2,M['marc'],.01)  # zoccolo
 def cornice(p,q,y0=-.055,y1=.05,m='crema'):lastra([p,q],y0,y1,M[m],.012)
 # ---- porte
@@ -111,14 +111,13 @@ def insegna(n,x0,x1,z0,z1,y,m):
     punto(n,x0,x1,z0,z1,y-.05)
 insegna('i1',-PX-1.06,-PX+1.06,2.33,3.02,-.05,'blusc');insegna('i2',PX-1.06,PX+1.06,2.33,3.02,-.05,'petrsc')
 # ---- balcone
-GY=-.85;box(-6,6,GY,0,3.42,3.5,M['crema'],.01);box(-6,6,GY-.02,GY+.06,3.08,3.5,M['crema'],.012);box(-6,6,GY-.06,GY+.06,3.48,3.53,M['ferro'],.01)
-insegna('i3',-2.25,2.25,3.04,3.5,GY-.02,'viola')
+GY=-.85;box(-6,6,GY,0,3.13,3.2,M['crema'],.01);box(-6,6,GY-.02,GY+.06,3.07,3.2,M['crema'],.012);box(-6,6,GY-.05,GY+.06,3.03,3.075,M['crema'],.01);box(-6,6,GY-.06,GY+.06,3.2,3.25,M['ferro'],.01)
 FERRO=[]
 def spir(cx,cz,r,g,v,a0,n=46):return[(cx+v*r*(1-.82*i/n)*math.cos(a0+g*2*math.pi*i/n),GY,cz+r*(1-.82*i/n)*math.sin(a0+g*2*math.pi*i/n)) for i in range(n+1)]
-zb,zt=3.6,4.13;mo=.44;L=[]
+zb,zt=3.32,3.85;mo=.44;L=[]
 for k in range(-9,10):
     c=k*mo
-    L+=[[(c-mo/2,GY,3.53),(c-mo/2,GY,zt)]]
+    L+=[[(c-mo/2,GY,3.25),(c-mo/2,GY,zt)]]
     zc=(zb+zt)/2
     for v in(-1,1):
         L+=[spir(c+v*.098,zc+.11,.092,1.35,v,-math.pi/2),spir(c+v*.098,zc-.11,.092,-1.35,v,math.pi/2),spir(c+v*.165,zc,.045,1.2,-v,0)]
@@ -129,7 +128,7 @@ COL=[-2.33,2.33]
 for x in COL+[-3.75,3.75]:
     curva([(x,GY-.02,-.1),(x,GY-.02,3.1)],M['ferro'],.032);box(x-.07,x+.07,GY-.09,GY+.05,-.1,.12,M['ferro'],.015);cil(x,GY-.02,2.55,.05,.05,M['ferro'])
     for v in(-1,1):
-        q=[(x+v*(.03+.42*math.sin(t*math.pi/40)),GY,3.06-.42*(1-math.cos(math.pi/2-t*math.pi/40))) for t in range(21)]
+        q=[(x+v*(.03+.42*math.sin(t*math.pi/40)),GY,3.02-.42*(1-math.cos(math.pi/2-t*math.pi/40))) for t in range(21)]
         curva([[(x+v*(.02+.4*(1-math.cos(t*math.pi/40))),GY,2.6+.42*math.sin(t*math.pi/40)) for t in range(21)],[(x+v*.15+.085*(1-.8*i/40)*math.cos(i*.22),GY,2.96+.085*(1-.8*i/40)*math.sin(i*.22)) for i in range(41)]],M['ferro'],.011)
 # ---- finestre dei maestri
 def persiana(x0,x1,z0,z1,y=-.035):
@@ -146,15 +145,31 @@ for i,x in enumerate(FX+LAT):
     if i<5:punto('f%d'%(i+1),x-w/2,x+w/2,FZ[0],FZ[1],.1)
     else:
         curva([(x,.1,FZ[0]),(x,.1,FZ[1])],M['crema'],.016)
-        for z in(4.1,4.5,4.85):curva([(x-w/2,.1,z),(x+w/2,.1,z)],M['crema'],.012)
+        for z in(3.82,4.22,4.57):curva([(x-w/2,.1,z),(x+w/2,.1,z)],M['crema'],.012)
         for v in(-1,1):a,b=sorted((x+v*(w/2+.09),x+v*(w/2+.43)));persiana(a,b,FZ[0],FZ[1]-.1)
 for x in LAT:
     box(x-.5,x+.5,.2,.24,.6,2.2,M['blusc'],0)
     cornice(sag(x,.87,.69,2.13,.18),sag(x,.72,.75,2.05,.16),-.045,.04);persiana(x-.355,x-.005,.77,1.93,.03);persiana(x+.005,x+.355,.77,1.93,.03);box(x-.5,x+.5,-.1,.02,.62,.7,M['crema'],.012)
-# ---- cornicione e nome
-box(-6,6,-.24,.3,5.3,5.38,M['crema'],.02);box(-6,6,-.16,.3,5.2,5.3,M['crema'],.02)
-for k in range(-28,29):box(k*.2-.045,k*.2+.045,-.13,0,5.1,5.2,M['crema'],.008)
-lastra([[(-6,5.38),(6,5.38),(6,5.62)]+[(2.75,5.62)]+[(2.75-.0,5.7)]+[(1.9*math.cos(t*math.pi/40)*1.0+ (.75 if t<20 else -.75)*abs(math.cos(t*math.pi/40)),5.7+.72*math.sin(t*math.pi/40)) for t in range(1,40)]+[(-2.75,5.7),(-2.75,5.62),(-6,5.62)]],-.02,.2,M['blusc'],.012)
+# ---- cornicione e frontone
+box(-6,6,-.16,.3,5.43,5.51,M['crema'],.02);box(-6,6,-.25,.3,5.51,5.6,M['crema'],.02)
+for k in range(-30,31):box(k*.2-.045,k*.2+.045,-.13,0,5.33,5.43,M['crema'],.008)
+ALTO=os.environ.get('ALTO','A')  # A: frontone ad arco; B: fascia scura piena fino in cima
+if ALTO=='B':box(-6,6,-.03,.2,5.6,9,mat('fascia','#1b2440',1),0)
+else:
+    for a,b in((-6,-2.2),(2.2,6)):box(a,b,-.03,.2,5.6,5.8,M['blusc'],.01);box(a,b,-.07,.24,5.8,5.86,M['crema'],.012)
+    def prof(d=0):  # frontone: fascia col nome, spalle che salgono in curva, tondo col giglio (d = rientro)
+        n=24;R=.62-d;cz=6.68;a0=.30
+        x1=R*math.cos(a0);z1=cz-R*math.sin(a0);xa=1.86-d;zs=6.3-d
+        sw=[(xa-(xa-x1)*math.sin(t*math.pi/2/n),zs+(z1-zs)*(1-math.cos(t*math.pi/2/n))) for t in range(n+1)]
+        tondo=[(R*math.cos(a),cz+R*math.sin(a)) for a in[-a0+(math.pi/2+a0)*t/n for t in range(n+1)]]
+        dx=[(2.12-d,5.6+d),(2.12-d,zs)]+sw+tondo[1:];return dx+[(-x,z) for x,z in reversed(dx[:-1])]
+    P0=prof();lastra([P0],-.06,.2,M['blusc'],.01)
+    lastra([prof(-.035),prof(.05)],-.13,.21,M['crema'],.016);lastra([prof(.105),prof(.122)],-.075,-.05,M['oro'],.003)
+    def spv(cx,cz,r,v,n=60):return[(cx+v*r*(1-.86*i/n)*math.cos(-math.pi/2+2.9*math.pi*i/n),-.14,cz+r*(1-.86*i/n)*math.sin(-math.pi/2+2.9*math.pi*i/n)) for i in range(n+1)]
+    for v in(-1,1):
+        box(min(v*2.02,v*2.24),max(v*2.02,v*2.24),-.17,.22,5.6,6.36,M['crema'],.015);box(min(v*1.98,v*2.28),max(v*1.98,v*2.28),-.21,.26,6.36,6.42,M['crema'],.015)
+        cil(v*2.13,.02,6.46,.05,.08,M['crema'],seg=32,r2=.035)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=24,radius=.105,location=(v*2.13,.02,6.57));o=bpy.context.object;o.data.materials.append(M['crema']);[setattr(q,'use_smooth',True) for q in o.data.polygons]
 import numpy as np,cv2,potrace
 im=cv2.imread(REPO+'/icons/icon-512.png').astype(int);b,g,r=im[...,0],im[...,1],im[...,2]
 chiaro=(r>200)&(b>190);dorato=(r>110)&(r-b>45)&~chiaro
@@ -174,9 +189,13 @@ def traccia(ma,sc,cx,cz,y0,y1,m,par=None):
 def giglio(cx,cz,h,y,d=.05,m='avorio'):
     s=h/344;traccia(chiaro,s,cx,cz,y-d,y,M[m]);traccia(dorato,s,cx,cz,y-d,y,M['oro'])
 f=bpy.data.fonts.load(REPO+'/fonts/NolaMardiGras.ttf')
-def testo(t,x,z,dim,al):
-    c=bpy.data.curves.new('t','FONT');c.body=t;c.font=f;c.size=dim;c.extrude=.022;c.bevel_depth=.004;c.align_x=al;c.align_y='CENTER';o=bpy.data.objects.new('t',c);C.objects.link(o);c.materials.append(M['oro']);o.rotation_euler=(math.pi/2,0,0);o.location=(x,-.045,z);return o
-giglio(0,5.93,.86,-.02);testo('Nola',-.44,5.82,.56,'RIGHT');testo('School',.44,5.82,.56,'LEFT')
+def testo(t,x,z,larg,y,m='oro',prof=.022,par=None):
+    """scritta centrata davvero sul suo ingombro, larga `larg`"""
+    c=bpy.data.curves.new('t','FONT');c.body=t;c.font=f;c.size=1;c.extrude=prof;c.bevel_depth=.004;o=bpy.data.objects.new('t',c);C.objects.link(o);c.materials.append(M[m]);bpy.context.view_layer.update()
+    b=o.bound_box;x0=min(v[0] for v in b);x1=max(v[0] for v in b);z0=min(v[1] for v in b);z1=max(v[1] for v in b);k=larg/(x1-x0)
+    o.rotation_euler=(math.pi/2,0,0);o.scale=(k,k,1);o.location=(x-k*(x0+x1)/2,y,z-k*(z0+z1)/2);return k*(z1-z0)
+B=ALTO=='B';giglio(0,6.78 if B else 6.72,.86 if B else .8,-.045 if B else -.075);print('nome',testo('Nola School',0,6.02 if B else 5.99,3.9 if B else 3.2,-.06 if B else -.09))
+print('rep',testo('Repertorio',0,5.09,2.5,-.03,'avorio',.03));punto('rep',-1.3,1.3,4.93,5.25,-.03)
 # ---- lampioni a gas
 def lampada(x,z,y=-.2,e=26):
     curva([(x,0,z+.34),(x,y,z+.36),(x,y,z+.26)],M['ferro'],.011);cil(x,y,z+.24,.085,.08,M['ferro'],seg=4,bev=0,r2=.02);cil(x,y,z-.11,.05,.03,M['ferro'],seg=4,bev=0)
@@ -186,7 +205,7 @@ def lampada(x,z,y=-.2,e=26):
 lampada(0,1.72);lampada(-2.12,1.72);lampada(2.12,1.72)
 # ---- marciapiede e strada
 for k in range(-6,7):box(k*1.0-.495,k*1.0+.495,-1.55,0,-.12,-.02,M['marc'],.01)
-box(-6,6,-1.75,-1.56,-.16,-.015,M['marc'],.025);box(-8,8,-9,-1.76,-.3,-.2,M['strada'],0)
+box(-6,6,-1.75,-1.56,-.16,-.015,M['marc'],.025);box(-6,6,-1.79,-1.752,-.2,-.035,M['strada'],.006);box(-8,8,-9,-1.76,-.3,-.2,M['strada'],0)
 # pietre della strada
 random.seed(4);v=[]
 for j in range(16):
@@ -204,12 +223,13 @@ def tamb(x,y,z,r,h,asse='z',m='fusto'):
 def piatto(x,y,z,r,inc=.12):
     o=cil(x,y,z,r,.03,M['ottone'],seg=96,bev=0,r2=.03,par=G);o.rotation_euler=(inc,inc*.6,0);cil(x,y,z+.02,.035,.03,M['ottone'],seg=32,par=G);curva([(x,y,-.17),(x,y,z+.05)],M['cromo'],.01,par=G)
     for k in range(3):a=k*2.09+.5;curva([(x,y,.1),(x+.2*math.cos(a),y+.2*math.sin(a),-.16)],M['cromo'],.008,par=G)
-KX,KY=-1.0,-3.5
-tamb(KX,KY,.13,.29,.34,'y');tamb(KX-.17,KY-.02,.56,.145,.17);tamb(KX+.17,KY-.02,.56,.155,.18);tamb(KX+.5,KY-.05,.16,.2,.34);tamb(KX-.46,KY-.12,.28,.17,.12,m='cromo')
+KX,KY=0,-3.35;R0=.47
+tamb(KX,KY,.31,R0,.36,'y');testo('Groove',KX,.31,.76,KY-.195,'blusc',.004)
+tamb(KX-.24,KY+.02,.93,.17,.2);tamb(KX+.24,KY+.02,.93,.18,.21);tamb(KX+.76,KY-.02,.18,.235,.4);tamb(KX-.74,KY-.08,.34,.2,.14,m='cromo')
+curva([(KX,KY+.05,.7),(KX,KY+.05,.98)],M['cromo'],.014);curva([(KX-.2,KY+.05,.93),(KX+.2,KY+.05,.93)],M['cromo'],.012)
 for a in range(3):
-    t=a*2.09+.5;curva([(KX+.5+.21*math.cos(t),KY-.05+.21*math.sin(t),.2),(KX+.5+.22*math.cos(t),KY-.05+.22*math.sin(t),-.17)],M['cromo'],.008,par=G);curva([(KX-.46,KY-.12,.2),(KX-.46+.18*math.cos(t),KY-.12+.18*math.sin(t),-.16)],M['cromo'],.008,par=G)
-piatto(KX-.68,KY+.05,.55,.17,.03);piatto(KX+.52,KY+.22,.83,.24,-.16);piatto(KX-.42,KY+.25,.86,.2,-.2)
-giglio(KX,.13,.36,KY-.176,.006,'blusc')
+    t=a*2.09+.5;curva([(KX+.76+.245*math.cos(t),KY-.02+.245*math.sin(t),.22),(KX+.76+.255*math.cos(t),KY-.02+.255*math.sin(t),-.17)],M['cromo'],.009);curva([(KX-.74,KY-.08,.24),(KX-.74+.2*math.cos(t),KY-.08+.2*math.sin(t),-.16)],M['cromo'],.009)
+piatto(KX-1.06,KY+.05,.66,.2,.03);piatto(KX+.78,KY+.28,1.1,.28,-.16);piatto(KX-.72,KY+.3,1.13,.25,-.2)
 # contrabbasso
 def basso(cx,y,z0,s,rot):
     e=bpy.data.objects.new('cb',None);C.objects.link(e)
@@ -229,13 +249,10 @@ def basso(cx,y,z0,s,rot):
     curva([[(k*.012-.018,-.145,.38),(k*.016-.024,-.15,.53),(k*.009-.0135,-.118,1.76)] for k in range(4)],M['cromo'],.0022,par=e,res=1)
     e.scale=(s,)*3;e.location=(cx,y,z0);e.rotation_euler=(-.1,rot,0)
 basso(0,-.42,.0,.86,.09)
-# insegna del groove, in piedi sulla strada
-insegna('i4',.02,1.76,-.02,.54,-3.5,'matt')
-for x in(.16,1.62):curva([(x,-3.48,-.17),(x,-3.48,.5)],M['ferro'],.018);curva([(x,-3.7,-.17),(x,-3.3,-.17)],M['ferro'],.016)
-punto('kit',KX-.88,KX+.8,-.15,.92,KY)
+punto('kit',KX-1.3,KX+1.1,-.2,1.2,KY);punto('cb',-.35,.4,.55,1.7,-.42)
 # felci appese
 def felce(x,z,r=.2,y=GY+.12):
-    random.seed(int(x*100));cil(x,y,z,.09,.12,M['ferro'],r2=.11,seg=32);curva([(x,y,z),(x,y,3.4)],M['ferro'],.004)
+    random.seed(int(x*100));cil(x,y,z,.09,.12,M['ferro'],r2=.11,seg=32);curva([(x,y,z),(x,y,3.15)],M['ferro'],.004)
     for k in range(46):
         a=random.uniform(0,6.28);l=random.uniform(.6,1.25)*r;up=random.uniform(.3,1.1);P=[(x+math.cos(a)*l*t,y+math.sin(a)*l*t,z+.05+r*(up*t*1.3-1.75*t*t)) for t in[i/9 for i in range(10)]]
         vs=[];fs=[]
@@ -243,7 +260,7 @@ def felce(x,z,r=.2,y=GY+.12):
             for v in(-1,1):
                 p=Vector(P[i]);d=(Vector(P[i])-Vector(P[i-1])).normalized();n=Vector((-math.sin(a),math.cos(a),0))*v;q=.055*(1-.75*i/10)*(r/.2);b=len(vs);vs+=[p-d*.006,p+n*q+d*q*.5,p+d*.009];fs.append((b,b+1,b+2))
         me=bpy.data.meshes.new('f');me.from_pydata(vs,[],fs);ob('f',me,M['foglia'])
-for x in(-3.1,3.1):felce(x,2.72,.27)
+for x in(-3.1,3.1):felce(x,2.6,.27)
 # ---- luce: tramonto viola, sole basso rosato
 wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;bg=wd.node_tree.nodes['Background'];bg.inputs[0].default_value=srgb('#8f83d6');bg.inputs[1].default_value=.62
 def area(loc,to,size,e,col):
@@ -258,6 +275,8 @@ def q(p):v=w2c(S,cam,Vector(p));return v.x*100,(1-v.y)*100
 json.dump({k:[round(z,3) for z in(*q((x0,y,z1)),*(lambda a,b:(b[0]-a[0],b[1]-a[1]))(q((x0,y,z1)),q((x1,y,z0))))] for k,(x0,x1,z0,z1,y) in PUNTI.items()},open(OUT+'/punti.json','w'))
 def fai(n):S.render.filepath=f'{OUT}/{n}.png';bpy.ops.render.render(write_still=True)
 if 'base' in COSA:fai('base')
+if 'alto' in COSA:
+    S.render.use_border=True;S.render.border_min_x=0;S.render.border_max_x=1;S.render.border_max_y=1;S.render.border_min_y=.76;fai('alto');S.render.use_border=False
 if 'apre' in COSA:
     # solo la fascia delle porte
     P=json.load(open(OUT+'/punti.json'));a,b=P['p1'],P['p2'];S.render.use_border=True;S.render.use_crop_to_border=False

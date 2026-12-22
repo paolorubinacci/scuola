@@ -64,13 +64,15 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 
 ## Home, colori e Groove (22/12/2026)
 - **Home** (`renderHome`, `.t-home`): una casa di New Orleans al tramonto. Tre livelli diversi, mai sullo stesso piano (regola di Paolo, 22/12/2026):
-  le PORTE sono i videocorsi (toccandole si aprono), il BALCONE con i maestri è il Repertorio, la BAND in strada è il Groove. Niente bianco e blu.
-  Le immagini in `casa/` si rifanno con `tools/casa.py` (Blender: `pip install bpy potracer`; `base`, `apre` = 6 fotogrammi delle porte, `ferro` = ringhiera trasparente sopra i maestri);
-  `punti.json` dà le posizioni in % di insegne, porte e finestre. Un corso nuovo = una porta nuova in `PORTE` e una riga in `PO`.
+  le PORTE sono i videocorsi (toccandole si aprono), i MAESTRI alle finestre (con la scritta sopra) il Repertorio, la BAND in strada il Groove (scritto sulla cassa). Niente bianco e blu, niente strisce o cartelli in più.
+  Le immagini in `casa/` si rifanno con `tools/casa.py` (Blender: `pip install bpy potracer`; `base`, `apre` = 6 fotogrammi delle porte, `ferro` = ringhiera trasparente sopra i maestri) e `tools/casa_pubblica.py`;
+  `ALTO=A` = frontone ad arco, `ALTO=B` = fascia scura piena (con `alto` si rifà solo la parte alta). `punti.json` dà le posizioni in % di insegne, porte e finestre. Un corso nuovo = una porta nuova in `PORTE` e una riga in `PO`.
+  I tasti sulla figura hanno `position:absolute` DOPO `all:unset` (che lo toglie): se si cambiano, controllare con `elementFromPoint` che ogni figura apra la sua sezione.
+  Sotto la casa solo l'essenziale (regola di Paolo, 23/12/2026): cosa vuole fare oggi, la prossima lezione, il Diario. Cronometro nella barra; obiettivi e sincronizzazione nel Diario.
   Le caricature arrivano dal catalogo (`v[].img`, cifrate): prima chi non ha una porta; dal sesto in poi alle finestre laterali.
   In alto a sinistra, in ogni pagina: «Indietro» (`indietro()`) e il logo dell'app, che porta alla home. Mai la scritta al posto del logo.
   Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi.
-  L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`); i compiti con `entro` (e `breve`) compaiono come «Entro il …».
+  L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`).
   In arrivo da Paolo: idee per la mano destra e per la sinistra, divise in categorie (una porta nuova). Niente contenuti inventati.
 - **Barra** (`#dock`, `dkDraw`): l'unico posto per gli strumenti, tre icone: tempo (metronomo e groove insieme, un solo numero), pratica (cronometro, registra, diario), brani.
   Su iPhone in basso, si rimpicciolisce scorrendo; su iPad in orizzontale sta in verticale nel margine sinistro. Regola di Paolo (22/12/2026): pochi pulsanti, solo gli essenziali, raggruppati per contesto; mai altri bottoni sparsi sulla pagina.
