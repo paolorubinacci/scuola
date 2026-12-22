@@ -5,13 +5,18 @@
 import sys, os, json, glob, subprocess
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scuola.py')).read().split("cmd=sys.argv[1]")[0])
 cosa, T, solo = sys.argv[1], sys.argv[2], sys.argv[3:]
+manca = solo[1] if solo[:1] == ['--manca'] else None
+if manca: solo = []
+def gia(b, r):
+    f = f'{R}/lavori/battute-{b}-{r}.json.enc'
+    return json.loads(dec(open(f, 'rb').read())) if os.path.exists(f) else {}
 cat = json.load(open(R + '/ascolti/catalog.json'))
 if cosa == 'apri':
     for b, x in cat.items():
         for r in x['r']:
             if r['k'] != 'audio' or r.get('st') != 'pronto' or 'drums' not in (r.get('stems') or []): continue
             if solo and b + '/' + r['id'] not in solo: continue
-            if not solo and os.path.exists(f"{R}/lavori/battute-{b}-{r['id']}.json.enc"): continue
+            if not solo and (manca or 'beat') in gia(b, r['id']): continue
             d = os.path.join(T, b + '__' + r['id']); os.makedirs(d, exist_ok=True)
             for k in ('mix', 'drums'):
                 m = os.path.join(d, k + '.mp3'); open(m, 'wb').write(dec(open(f"{R}/ascolti/{b}/{r['id']}/{k}.mp3.enc", 'rb').read()))
@@ -19,12 +24,11 @@ if cosa == 'apri':
             print(d, flush=True)
 elif cosa == 'chiudi':
     for d in sorted(glob.glob(T + '/*__*')):
-        o = {}
+        b, r = os.path.basename(d).split('__'); n, o = 0, gia(b, r)
         for k in ('beat', 'forma'):
             f = os.path.join(d, k + '.json')
-            if os.path.exists(f): o[k] = json.load(open(f))
-        b, r = os.path.basename(d).split('__')
-        if o: open(f'{R}/lavori/battute-{b}-{r}.json.enc', 'wb').write(enc(json.dumps(o).encode())); print(b, r, list(o), flush=True)
+            if os.path.exists(f): o[k] = json.load(open(f)); n = 1
+        if n: open(f'{R}/lavori/battute-{b}-{r}.json.enc', 'wb').write(enc(json.dumps(o).encode())); print(b, r, list(o), flush=True)
 else:
     for d in sorted(glob.glob(T + '/*__*')):
         b, r = os.path.basename(d).split('__')
