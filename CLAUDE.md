@@ -47,6 +47,14 @@ Il video integrale: H.264 720p circa 1 Mbps, `-movflags +faststart`, tastiera di
 Nel blocco `film` si mette `"t0":"0:05"` = il minuto del player del corso in cui comincia il file: tutti i tempi (sezioni, suonati, trascrizione)
 restano quelli del player del corso, il lettore li converte da solo. `dur` = minuto del player in cui finisce il file.
 
+**C · Corso di Jon Cleary (`cleary`, PianoGroove)** — il file contiene SOLO i passaggi suonati, il parlato è tutto in trascrizione:
+- blocco `film` con `"tagli":[[da,a],…]` (secondi del player del corso): il file è la somma dei tagli, il lettore converte i tempi. Tutti i minuti restano quelli del corso.
+- `sezioni` = i «Lesson Chapters» originali (titoli e minuti dagli screenshot di Paolo). Un capitolo senza tagli porta al testo.
+- `suonati` = un momento per ogni passaggio; nel testo, al punto giusto, un blocco `{"t":"mom","da","a","label","img"}` (stesso `da`) che lo apre a schermo intero.
+- trascrizione integrale aperta (non dietro un bottone); i punti dubbi in `<span class="dub">[… ?]</span>`. Niente testi di canzoni.
+- video accelerati: `p = velocità·t − scarto` (lo scarto si legge dal timer del player); audio riportato a 1x con pedalboard.time_stretch(high_quality=True), video con setpts, 30 fps, ritaglio 2360×1394 → 1280×756.
+- colori in `.t-nola.t-jc` e `.course.nola.jc`.
+
 ## Strumenti
 - `SCUOLA_PW=… python3 tools/scuola.py decrypt|build|enc` (password: la dà Paolo; mai scriverla nel repository).
   `src/app.html` è il sorgente; `index.html` si rigenera con `build` dopo `decrypt` (prende i dati delle lezioni da `data.json`, che non si committa).

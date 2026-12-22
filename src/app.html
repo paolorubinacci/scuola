@@ -61,7 +61,6 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .course.nola .band .eyebrow{color:#d9b36a}
 .course.nola .band h2{font-family:"NolaMardiGras",Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin:6px 0 0}
 .course.nola .body{background:#faf6ec}.course.nola .bar{background:#e6dcc6}.course.nola .bar i{background:#b8893a}.course.nola .next b{color:#6b2737}
-/* ===== New Orleans theme (course + lessons), like the PDF manual ===== */
 .t-nola{--paper:#fffdf8;--cream:#faf6ec;--cream2:#f3ead6;--nink:#24211c;--nmuted:#7c7466;--nline:#e6dcc6;--navy:#1b2440;--gold:#b8893a;--gold2:#d9b36a;--wine:#6b2737;
  background:var(--paper);color:var(--nink);font-family:"Tinos","Liberation Serif","Times New Roman",serif;font-size:17px;min-height:100vh}
 .t-nola .eyebrow{color:var(--gold);font-family:var(--font)}
@@ -70,6 +69,10 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .t-nola .chero h1{font-family:"NolaMardiGras",Georgia,serif;font-weight:400;font-size:clamp(32px,9vw,52px);line-height:1.08;margin:6px 0 6px}
 .t-nola .chero .eyebrow{color:var(--gold2)}
 .t-nola .chero p{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:rgba(250,246,236,.82)}
+/* corso di Jon Cleary: stesso disegno, altri colori */
+.t-nola.t-jc{--paper:#fcfaf6;--cream:#f4f1e8;--cream2:#e7e6d9;--nink:#1f2523;--nmuted:#687069;--nline:#d9dccf;--navy:#12382f;--gold:#b5622f;--gold2:#dd9a68;--wine:#8a3b1f}
+.course.nola.jc .band{background:#12382f;color:#f4f1e8;border-bottom-color:#b5622f}.course.nola.jc .band .eyebrow{color:#dd9a68}
+.course.nola.jc .body{background:#f4f1e8}.course.nola.jc .bar{background:#d9dccf}.course.nola.jc .bar i{background:#b5622f}.course.nola.jc .next b{color:#8a3b1f}
 .lessons{list-style:none;margin:18px 0 40px;padding:0;border-top:1px solid var(--nline)}
 .lessons li{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--nline);padding:14px 4px;cursor:pointer}
 .lessons .num{font-family:"NolaMardiGras",Georgia,serif;font-size:30px;color:var(--gold);width:34px;text-align:center}
@@ -164,7 +167,7 @@ figure{margin:18px 0}figure img{width:100%;background:#fff;border:1px solid var(
 .film .fov{display:none}
 .film .fvbig{all:unset;position:absolute;right:8px;top:8px;z-index:3;width:44px;height:44px;line-height:44px;text-align:center;cursor:pointer;font:700 20px var(--font);color:#fff;background:rgba(20,25,43,.6);border:1px solid rgba(217,179,106,.5)}
 .film.big .fvbig{display:none}.film .fv video{cursor:pointer}
-.film.big{position:fixed;inset:0;z-index:60;margin:0;border:0;max-width:none;background:#000;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
+.film.big{letter-spacing:normal;position:fixed;inset:0;z-index:60;margin:0;border:0;max-width:none;background:#000;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .film.big>:not(.fov):not(.fv):not(.fbar){display:none}
 .film.big .fv{grid-row:2;min-height:0;display:flex;align-items:center;justify-content:center}
@@ -180,6 +183,29 @@ figure{margin:18px 0}figure img{width:100%;background:#fff;border:1px solid var(
  .film.big .fov{grid-column:2;grid-row:1/3;flex-direction:column;justify-content:center;overflow-y:auto;padding:6px}
  .film.big .fov .ot{margin:4px 0 0;text-align:center}}
 html.filmbig{overflow:hidden}
+/* film a ritagli (corso di Jon Cleary) */
+.flow p>.ts.go{all:unset;cursor:pointer;display:inline-block;white-space:nowrap;font:700 11px/1 var(--font);color:var(--wine);border:1px solid var(--gold2);padding:4px 6px;margin-right:7px;vertical-align:2px;background:var(--paper)}
+.film.cut .fvbig{display:none}.film.cut .fcap *{border:0;color:inherit;pointer-events:none}
+.film.cut.big .fv{container-type:size}.film.cut.big video{max-height:100%;aspect-ratio:auto}
+.film.cut.big .fcap{left:calc(max(0px,(100cqw - 169.3cqh)/2) + 10px);bottom:max(0px,(100cqh - 59.06cqw)/2)}
+.dub{color:var(--wine);border-bottom:1px dotted var(--wine);font-style:italic}
+.film .fcap{display:none}
+.film.cut .fcap{display:block;position:absolute;left:10px;bottom:0;z-index:2;font:600 12px/1 var(--font);padding:0 0 6px;color:#fff;opacity:.85;pointer-events:none;letter-spacing:.02em;text-shadow:0 0 4px #000}
+.film.cut video{aspect-ratio:1280/756;max-height:70vh}
+.film.cut [data-fsco],.film.cut .fov [data-osc]{display:none}
+.film.cut .fix u{text-decoration:none;font:600 11px var(--font);color:var(--gold);margin-left:4px}
+.flow h2.cap>span{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+.cimg{width:104px;height:104px;border-radius:50%;object-fit:cover;float:right;margin:0 0 6px 16px;background:rgba(255,255,255,.08)}.course .cimg{width:72px;height:72px;margin:-6px 0 -10px 14px}
+.chero.conf .wrap::after{content:'';display:block;clear:both}@media (max-width:430px){.chero .cimg{width:84px;height:84px}}
+.mom{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:18px 0 22px;border:1px solid var(--nline);border-top:3px solid var(--wine);background:#fff}
+.mom .mi{position:relative;display:block;background:#fff;aspect-ratio:1280/756}
+.mom .mi img{display:block;width:100%;height:100%;object-fit:cover}
+.mom .mt i{flex:none;width:46px;height:46px;text-align:center;background:var(--wine);color:#fff;font:700 17px/46px var(--font)}
+.mom .mt{display:flex;align-items:center;gap:12px;padding:0 14px 0 0;background:var(--cream)}
+.mom .mt b{flex:1;font:700 16px/1.3 "Playfair Display",Georgia,serif;color:var(--navy)}.mom .mt small{font:700 12px var(--font);color:var(--gold);white-space:nowrap}
+.mom:focus-visible{outline:3px solid var(--gold)}
+@media (max-width:640px){.film.cut .fcap{font-size:10px;padding-bottom:3px;left:6px}}
+@media (orientation:landscape) and (max-height:540px){.film.cut .fcap{font-size:11px;padding-bottom:4px}}
 @media (max-width:640px){.film .fsc{left:0;top:0;width:100%!important}.film .fsc.r{right:0}.film .fsc .sh{flex-wrap:nowrap}.film .fsc .sh button{min-width:30px;height:30px;line-height:30px;padding:0 6px}.film .fsc .sh [data-spos]{display:none}}
 .flow p > .ts.go{cursor:pointer}
 /* indice delle sezioni del video: un colpo d'occhio su come è organizzato il discorso */
@@ -768,6 +794,8 @@ async function giorniMigra(){if(LS.get('giorni-v1',0))return;let voci=[],ok=fals
  if(ok){LS.set('dqueue',[]);LS.set('giorni-v1',Date.now())}gSave(G);try{updStreak();progRender()}catch(e){}}
 function updStreak(){const s=streakDays(),el=$('#streak');el.hidden=!s;el.textContent='🔥 '+s+(s===1?' giorno':' giorni')}
 function theme(n){$('#app').className=n||''}
+/* theme «nola jc» -> classi t-nola t-jc: la seconda cambia solo i colori */
+const tcls=c=>(c.theme||'').split(/\s+/).filter(Boolean).map(x=>'t-'+x).join(' ');
 function nextLesson(c){const done=progress();return c.lessons.find(l=>!done[c.id+'-'+l.n])}
 /* ---- scheda «Oggi»: cosa hai imparato, cosa fare oggi (solo dai tuoi compiti, se no la prossima lezione), obiettivo della settimana ---- */
 const OBF='progresso/obiettivo.json.enc';let OBIETTIVO=LS.get('obiettivo',null);
@@ -790,18 +818,21 @@ function renderHome(){
  ${oggiHTML()}${seraHTML()}<div class="prac" id="homePrac"></div><p class="small muted" id="progStat" style="margin:10px 2px 0"></p>
  <div class="sec-t">I miei corsi</div>
  <div class="grid">${DATA.courses.map(c=>{const n=c.lessons.length,d=c.lessons.filter(l=>done[c.id+'-'+l.n]).length,nx=nextLesson(c);
-  return`<div class="course ${esc(c.theme||'')}" data-go="${c.id}"><div class="band"><div class="eyebrow">${esc(c.kind||'Videocorso')}</div><h2 class="nt">${esc(c.title)}</h2></div><div class="body"><div class="meta">${esc(c.sub)}</div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><div class="next"><span>${d} / ${n} lezioni</span>${nx?`<b>Continua · Lezione ${nx.n} ›</b>`:'<b>Completato ✓</b>'}</div></div></div>`}).join('')}
+  return`<div class="course ${esc(c.theme||'')}" data-go="${c.id}"><div class="band">${c.img?`<img class="cimg" data-cimg="${esc(c.img)}" alt="">`:''}<div class="eyebrow">${esc(c.kind||'Videocorso')}</div><h2 class="nt">${esc(c.title)}</h2></div><div class="body"><div class="meta">${esc(c.sub)}</div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><div class="next"><span>${d} / ${n} lezioni</span>${nx?`<b>Continua · Lezione ${nx.n} ›</b>`:'<b>Completato ✓</b>'}</div></div></div>`}).join('')}
   <div class="course soon"><div class="eyebrow">Prossimamente</div><h2>Altri corsi in arrivo</h2><div class="meta">Qui aggiungeremo i prossimi videocorsi.</div></div></div>
  <div class="foot">Scuola · Paolo Rubinacci · area privata</div></div>`;window.scrollTo(0,0);
+ document.querySelectorAll('[data-cimg]').forEach(i=>mediaURL(i.dataset.cimg,'image/jpeg').then(u=>i.src=u).catch(()=>{}));
  drawPrac();$('#goalStat').style.cursor='pointer';$('#goalStat').onclick=()=>go('diario');
  const se=$('#sera');if(se)seraBind(se,gday(),()=>{if(!location.hash)renderHome()});progShow();document.querySelectorAll('.oggi [data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.go)});
 }
 function renderCourse(c){
- theme(c.theme?'t-'+c.theme.replace(/^.*\s/,''):'');$('#crumb').textContent=c.title;updStreak();const done=progress();
- $('#app').innerHTML=`<section class="chero"><div class="wrap"><div class="eyebrow">${esc(c.kind||'Videocorso')}</div><h1 class="nt">${esc(c.title)}</h1><p>${esc(c.sub)}</p></div></section><div class="wrap">
+ theme(tcls(c));$('#crumb').textContent=c.title;updStreak();const done=progress();
+ $('#app').innerHTML=`<section class="chero${c.img?' conf':''}"><div class="wrap">${c.img?`<img class="cimg" data-enc="${esc(c.img)}" alt="">`:''}<div class="eyebrow">${esc(c.kind||'Videocorso')}</div><h1 class="nt">${esc(c.title)}</h1><p>${esc(c.sub)}</p></div></section><div class="wrap">
  ${c===nolaCourse()?oggiHTML():''}<ul class="lessons">${c.lessons.map((l,i)=>`${l.sec&&(i===0||c.lessons[i-1].sec!==l.sec)?`<li class="lsec">${esc(l.sec)}</li>`:''}<li data-go="${c.id}-l${l.n}"><span class="num">${l.n}</span><div><div class="t">${esc(l.title)}</div><div class="d">${esc(l.dur||'')}${l.clips?` · ${l.clips} passaggi suonati`:''}${l.ready?'':' · in preparazione'}</div></div><span class="chk ${done[c.id+'-'+l.n]?'done':''}" data-chk="${c.id}-${l.n}" role="button" title="${done[c.id+'-'+l.n]?'Togli il segno di lezione fatta':'Segna come fatta'}">${done[c.id+'-'+l.n]?'✓ fatta':'○ segna'}</span></li>`).join('')}</ul>
- ${isNola(c)?`<div class="acard" data-go="${c.id}-ascolti"><span class="ic">♫</span><div><b>Repertorio</b><span>Ogni brano è un mondo da esplorare: versioni, ascolti, spartiti, video</span></div></div>`:''}
+ ${DATA.courses.filter(x=>x!==c&&isNola(x)&&isNola(c)).map(x=>`<div class="acard altro ${x.theme.split(' ').slice(1).map(k=>'c-'+k).join(' ')}" data-go="${x.id}"><span class="ic">♪</span><div><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></div></div>`).join('')}
+ ${c===nolaCourse()?`<div class="acard" data-go="${c.id}-ascolti"><span class="ic">♫</span><div><b>Repertorio</b><span>Ogni brano è un mondo da esplorare: versioni, ascolti, spartiti, video</span></div></div>`:''}
  <p class="small muted" id="progStat" style="margin:14px 2px 0"></p><div class="foot"></div></div>`;window.scrollTo(0,0);progShow();
+ document.querySelectorAll('.chero img[data-enc]').forEach(i=>mediaURL(i.dataset.enc,'image/jpeg').then(u=>i.src=u).catch(()=>{}));
  document.querySelectorAll('[data-chk]').forEach(b=>b.onclick=e=>{e.stopPropagation();const key=b.dataset.chk,p=progress(),dl=LS.get('done-del',{});
   if(p[key]){if(!confirm('Togliere il segno di lezione fatta?'))return;delete p[key];dl[key]=Date.now()}else{p[key]=Date.now();delete dl[key]}saveProg(p,dl);progSoon();updStreak();renderCourse(c)});
  document.querySelectorAll('.oggi [data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.go)});if(c===nolaCourse()&&!DIARIO&&!diarioLoading)loadDiario().then(()=>{const o=document.querySelector('.oggi');if(o){o.outerHTML=oggiHTML();document.querySelectorAll('.oggi [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}}).catch(()=>{})}
@@ -820,9 +851,9 @@ function kcHTML(kc){if(!kc||!kc.length)return'';const G=[],by={};kc.forEach(g=>{
  return`<div class="kct"><div class="kk"><i>${ic}</i>${esc(n)}</div><ul>${g.it.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`}).join('')}</div></div>`}
 function renderLesson(c,l){
  if(!l)return go(c.id);
- theme(c.theme?'t-'+c.theme.replace(/^.*\s/,''):'');updStreak();
+ theme(tcls(c));updStreak();
  $('#crumb').textContent=c.title+' · Lezione '+l.n;const key=c.id+'-'+l.n,done=progress()[key];
- let h=`<section class="chero"><div class="wrap"><div class="eyebrow">Lezione ${l.n}${l.sec?' · '+esc(l.sec):''} · ${esc(l.dur||'')}</div><h1 class="nt">${esc(l.title)}</h1><p>${esc(c.title)} · ${esc(c.sub.split('·')[0])}</p></div></section><div class="wrap">`;
+ let h=`<section class="chero"><div class="wrap"><div class="eyebrow">Lezione ${l.n}${l.sec?' · '+esc(l.sec):''} · ${esc(l.dur||'')}</div><h1 class="nt${c.img?' lt':''}">${esc(l.title)}</h1><p>${esc(c.title)} · ${esc(c.sub.split('·')[0])}</p></div></section><div class="wrap">`;
  h+=`<div class="lbar" id="lesPrac"></div>`;
  if(l.brief||l.kc)h+=`<div class="brief"><h3 class="nt">In breve</h3>${l.brief||''}${kcHTML(l.kc)}</div>`;
  FILMCTX={key:c.id+'-'+l.n,scores:filmScores(l.blocks)};
@@ -833,7 +864,7 @@ function renderLesson(c,l){
   <button class="btn sm ${done?'on':''}" id="doneBtn">${done?'✓ Completata':'Segna come fatta'}</button>
   ${next?`<button class="btn sm" data-go="${c.id}-l${next.n}">Lezione ${next.n} ›</button>`:'<span></span>'}</div><div class="foot"></div></div>`;
  $('#app').innerHTML=h;window.scrollTo(0,0);
- LESSON={c,l};LS.set('lastLez',l.n);drawPrac();
+ LESSON={c,l};if(c===(nolaCourse()||c))LS.set('lastLez',l.n);drawPrac();
  $('#doneBtn').onclick=()=>{const p=progress();const dl=LS.get('done-del',{});if(p[key]){delete p[key];dl[key]=Date.now()}else{p[key]=Date.now();delete dl[key];}saveProg(p,dl);progSoon();updStreak();renderLesson(c,l)};
  document.querySelectorAll('.clip[data-src]').forEach(initClip);
  layoutFilm();
@@ -873,6 +904,7 @@ function blockHTML(b){
    <button class="btn sm" data-ab="a">A</button><button class="btn sm" data-ab="b">B</button><button class="btn sm" data-ab="loop">⟲ Loop</button>${pr}</div>`
    :`<div class="noclip">Ritaglio video in arrivo.${pr?' '+pr:''}</div>`}</div>`;
   case'practice':return`<p>${pr}</p>`;
+  case'mom':return`<button class="mom" data-da="${esc(b.da)}"><span class="mi"><img data-enc="${esc(b.img)}" alt=""></span><span class="mt"><i>▶</i><b>${esc(b.label)}</b><small>${esc(fd(b.da))}–${esc(fd(b.a))}</small></span></button>`;
   case'kb':return kbHTML(b);
   default:return''}}
 function practiceBtn(p){return` <button class="pbtn" data-practice='${esc(JSON.stringify(p))}'>♩ ${esc(p.rhythm?(RHY[p.rhythm]?.name||p.label):(p.label||'Metronomo'))} · ${p.bpm} bpm</button>`}
@@ -886,6 +918,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-practice]'
    e durante quel momento il bottone «♫ Partitura» le mostra sopra il video, in alto, lontano dalle mani.
    {t:'film', src, dur, sezioni:[{da,a,titolo,testo?,pdf?:[id]}], suonati:[{da,a,label}]} */
 const tsec=s=>{const p=String(s).split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+(p[1]||0)};
+const fd=x=>String(x).replace(/\.\d+$/,'');   // «0:10.8» -> «0:10» (solo a schermo)
 let FILMCTX=null;   // {key, scores:[{src,cap,sec,secId,quote}]} della lezione aperta
 function filmScores(blocks){const out=[];let inPdf=false,sec='',secId='',quote='';
  for(const b of blocks||[]){if(b.t==='parte'){inPdf=b.id==='pdf';continue}if(!inPdf)continue;
@@ -910,20 +943,23 @@ function abbSet(k,da,list){const A=abbAll(),m=A[k]||{};if(list.length)m[da]=list
  const d=LS.get('abb-dirty',[]);if(!d.includes(k))d.push(k);LS.set('abb-dirty',d);clearTimeout(abbSet.t);
  abbSet.t=setTimeout(()=>abbPush().then(st=>toast(st==='ok'?'✓ Abbinamento salvato: lo ritrovi anche su iPad e iPhone':st==='nokey'?'Salvato su questo dispositivo. Collega la chiave GitHub (nel Diario) per ritrovarlo ovunque':'Salvato sul dispositivo; lo invio a GitHub appena c\'è connessione')),1200)}
 window.addEventListener('online',()=>abbPush());
+/* «tagli» (corso di Jon Cleary): il file contiene SOLO i passaggi suonati, uno dopo l'altro: tagli=[[da,a],…] in secondi del player del corso.
+   Tutti i tempi restano quelli del corso; il lettore li converte. I capitoli solo parlati portano al testo. */
 function filmHTML(b){const D=tsec(b.dur||'0:00')||1,S=b.sezioni||[],M=b.suonati||[],pct=x=>(Math.max(0,Math.min(1,tsec(x)/D))*100).toFixed(2);
- return`<div class="film" data-src="${esc(b.src)}" data-f="${esc(JSON.stringify({dur:b.dur,t0:b.t0||'',S,M}))}"><div class="fhd"><span>Il video integrale</span><b>${S.length} sezioni · ${M.length} momenti suonati</b><span class="ts">${esc(b.dur||'')}</span></div>
+ return`<div class="film${b.tagli?' cut':''}" data-src="${esc(b.src)}" data-f="${esc(JSON.stringify({dur:b.dur,t0:b.t0||'',S,M,C:b.tagli||null}))}"><div class="fhd"><span>${b.tagli?'Tutto quello che suona':'Il video integrale'}</span><b>${S.length} ${b.tagli?'capitoli':'sezioni'} · ${M.length} ${b.tagli?'passaggi suonati':'momenti suonati'}</b><span class="ts">${esc(b.dur||'')}</span></div>
  <div class="fov"><button data-ox aria-label="Esci dallo schermo intero">✕</button><button data-ob aria-label="Indietro di 5 secondi">⟲5</button><button data-op aria-label="Play o pausa">▶</button><button data-omv="-1" aria-label="Momento suonato precedente">‹ ♪</button><button data-omv="1" aria-label="Momento suonato successivo">♪ ›</button><button data-oloop aria-label="Ripeti il momento suonato">Loop</button><button data-osc aria-label="Partitura">♫</button><button data-ospd aria-label="Velocità">100%</button><span class="ot"></span></div>
- <div class="fv"><video playsinline webkit-playsinline preload="none"></video><button class="fvbig" data-fvbig aria-label="Schermo intero">⛶</button><div class="fsc"><div class="sh"></div><div class="sb"></div></div></div>
+ <div class="fv"><video playsinline webkit-playsinline preload="none"></video><button class="fvbig" data-fvbig aria-label="Schermo intero">⛶</button><div class="fcap"></div><div class="fsc"><div class="sh"></div><div class="sb"></div></div></div>
  <div class="fbar">${S.map((s,i)=>`<i class="fs ${i%2?'b':''}" data-s="${i}" style="left:${pct(s.da)}%;width:${(pct(s.a||b.dur)-pct(s.da)).toFixed(2)}%"><b>${i+1}</b></i>`).join('')}${M.map((m,i)=>`<i class="fm" data-m="${i}" title="${esc(m.da+'–'+m.a)}" style="left:${pct(m.da)}%;width:${Math.max(.6,pct(m.a)-pct(m.da)).toFixed(2)}%"></i>`).join('')}<i class="fp"></i></div>
  <div class="ctl"><button class="btn sm" data-fplay>▶ Play</button><span class="seg sp"><button data-r=".5">50%</button><button data-r=".75">75%</button><button data-r="1" class="on">100%</button></span><button class="btn sm" data-fb title="Indietro di 5 secondi">⟲ 5 s</button>
   <button class="btn sm" data-mv="-1" title="Momento suonato precedente">‹ ♪</button><button class="btn sm" data-mv="1" title="Momento suonato successivo">♪ ›</button><button class="btn sm" data-floop title="Ripeti il momento suonato">⟲ Loop</button>
   <button class="btn sm off" data-fsco>♫ Partitura</button><button class="btn sm" data-fbig title="Schermo grande">⛶</button><span class="fnow"></span></div>
  <div class="fnw"><div class="fst"><button data-ps aria-label="Sezione precedente">‹</button><div><small></small><b></b></div><button data-ns aria-label="Sezione successiva">›</button></div><div class="fch"></div><div class="fln"></div></div>
  <div class="fabb"></div>
- <div class="fix"><div class="k">Le sezioni del video</div><ol>${S.map((s,i)=>`<li data-i="${i}"><button data-sx="${i}"><em>${i+1}</em><span>${esc(s.titolo)}</span><small>${esc(s.da)}</small></button></li>`).join('')}</ol></div></div>`}
-function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el.querySelector('video'),
+ <div class="fix"><div class="k">${b.tagli?'I capitoli della lezione':'Le sezioni del video'}</div><ol>${S.map((s,i)=>`<li data-i="${i}"><button data-sx="${i}"><em>${i+1}</em><span>${esc(s.titolo)}${b.tagli&&!b.tagli.some(c=>c[0]<tsec(s.a)&&c[1]>tsec(s.da)+1)?' <u>solo testo</u>':''}</span><small>${esc(fd(s.da))}</small></button></li>`).join('')}</ol></div></div>`}
+function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el.querySelector('video'),C=F.C,
+ toP=x=>{let k=0;for(const [a,b] of C){if(x<k+b-a)return a+x-k;k+=b-a}return C[C.length-1][1]},toF=x=>{let k=0;for(const [a,b] of C){if(x<a)return k+.01;if(x<b)return k+x-a;k+=b-a}return k},
  /* t0: il file comincia dopo la sigla, a quel minuto del player del corso; i tempi della lezione restano quelli del player */
- v=O?new Proxy(V0,{get(t,k){if(k==='currentTime')return t.currentTime+O;if(k==='duration')return t.duration?t.duration+O:t.duration;const x=t[k];return typeof x==='function'?x.bind(t):x},set(t,k,val){if(k==='currentTime')t.currentTime=Math.max(0,val-O);else t[k]=val;return true}}):V0,S=F.sezioni||F.S,M=F.M,K=FILMCTX?FILMCTX.key:'',SC=FILMCTX?FILMCTX.scores:[];
+ v=C?new Proxy(V0,{get(t,k){if(k==='currentTime')return toP(t.currentTime);if(k==='duration')return tsec(F.dur);const x=t[k];return typeof x==='function'?x.bind(t):x},set(t,k,val){if(k==='currentTime')t.currentTime=toF(val);else t[k]=val;return true}}):O?new Proxy(V0,{get(t,k){if(k==='currentTime')return t.currentTime+O;if(k==='duration')return t.duration?t.duration+O:t.duration;const x=t[k];return typeof x==='function'?x.bind(t):x},set(t,k,val){if(k==='currentTime')t.currentTime=Math.max(0,val-O);else t[k]=val;return true}}):V0,S=F.sezioni||F.S,M=F.M,K=FILMCTX?FILMCTX.key:'',SC=FILMCTX?FILMCTX.scores:[];
  let ready=null,loop=null,curS=-1,curM=-1,big=false,abbM=-1,scIdx=0,scList='',showTx=false;v.preservesPitch=true;v.webkitPreservesPitch=true;
  const fvp=el.querySelector('.fv');const load=()=>ready=ready||(el.classList.add('wait'),fvp.dataset.p='Carico il video…',mediaURL(el.dataset.src,'video/mp4',pc=>{fvp.dataset.p=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%'})).then(u=>{v.src=u;el.classList.remove('wait','ko');el.classList.add('ok');return u},
   e=>{ready=null;el.classList.remove('wait');el.classList.add('ko');toast('Il video non si è caricato: tocca di nuovo ▶ per riprovare');throw e});
@@ -933,6 +969,10 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
  const momAt=t=>M.findIndex(m=>t>=tsec(m.da)-.01&&t<tsec(m.a));
  const scrollTo=()=>{const r=v.getBoundingClientRect();if(!big&&(r.top<0||r.bottom>innerHeight))v.scrollIntoView({behavior:'smooth',block:'center'})};
  const seek=async(s,to)=>{await load();v.currentTime=tsec(s);loop=to?[tsec(s),tsec(to)]:null;scrollTo();v.play().catch(()=>{});tick(true)};
+ const parla=i=>C&&!C.some(c=>c[0]<tsec(S[i].a||F.dur)&&c[1]>tsec(S[i].da)+1);
+ /* capitolo solo parlato: si mostra nel pannello e si va al testo */
+ const goS=i=>{if(!parla(i)){if(!C)return seek(S[i].da);const c=C.find(c=>c[1]>tsec(S[i].da)+1);return seek(Math.floor(Math.max(c[0],tsec(S[i].da))/60)+':'+(Math.max(c[0],tsec(S[i].da))%60).toFixed(2))}
+  v.pause();loop=null;curS=i;drawSec();if(S[i].testo)jumpTo(S[i].testo)};
  const playM=async i=>{if(i<0||i>=M.length)return;await load();loop=mS(i);v.currentTime=loop[0];scrollTo();v.play().catch(()=>{});tick(true)};
  /* partiture abbinate al punto in cui si è: il momento in loop, o quello che sta suonando, altrimenti quelle della sezione */
  function ctxScores(){const A=abbGet(K),t=v.currentTime||0;let mi=loop?M.findIndex(m=>Math.abs(tsec(m.da)-loop[0])<.01):momAt(t);
@@ -954,13 +994,14 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
   on('[data-sfit]',()=>{fit=!fit;LS.set('film-fit',fit);drawSc()});on('[data-ssz]',b=>{szI=Math.max(0,Math.min(2,szI+ +b.dataset.ssz));LS.set('film-sz',szI);drawSc()});on('[data-spos]',()=>{right=!right;LS.set('film-r',right);drawSc()})}
  /* pannello della sezione in corso: titolo, ‹ ›, momenti suonati (solo di questa sezione) */
  function drawSec(){const s=S[curS],a=tsec(s.da),z=tsec(s.a||F.dur),A=abbGet(K);
-  el.querySelector('.fst small').textContent=`Sezione ${curS+1} di ${S.length} · ${s.da}–${s.a||F.dur}`;el.querySelector('.fst b').textContent=s.titolo;
+  {const fc=el.querySelector('.fcap');fc.textContent=C?`${curS+1} · ${s.titolo}`:''}
+  el.querySelector('.fst small').textContent=`${C?'Capitolo':'Sezione'} ${curS+1} di ${S.length} · ${fd(s.da)}–${fd(s.a||F.dur)}`;el.querySelector('.fst b').textContent=s.titolo;
   el.querySelectorAll('.fix li').forEach(li=>li.classList.toggle('on',+li.dataset.i===curS));el.querySelectorAll('.fbar .fs').forEach(x=>x.classList.toggle('cur',+x.dataset.s===curS));
   el.querySelector('[data-ps]').disabled=curS<=0;el.querySelector('[data-ns]').disabled=curS>=S.length-1;
   const mm=M.map((m,i)=>[m,i]).filter(([m])=>tsec(m.da)>=a&&tsec(m.da)<z);
-  el.querySelector('.fch').innerHTML=mm.length?mm.map(([m,i])=>`<button data-m="${i}" title="${esc(m.label||'')}">♪ ${esc(m.da)}–${esc(m.a)}${A[m.da]?' ♫':''}</button>`).join(''):'<span class="none">In questa sezione parla soltanto</span>';
+  el.querySelector('.fch').innerHTML=mm.length?mm.map(([m,i])=>`<button data-m="${i}" title="${esc(m.label||'')}">♪ ${esc(fd(m.da))}–${esc(fd(m.a))}${A[m.da]?' ♫':''}</button>`).join(''):`<span class="none">${C?'In questo capitolo parla soltanto: trovi tutto nel testo':'In questa sezione parla soltanto'}</span>`;
   el.querySelectorAll('.fch [data-m]').forEach(b=>b.onclick=()=>playM(+b.dataset.m));
-  el.querySelector('.fln').innerHTML=`${s.testo?`<button data-jump="${esc(s.testo)}">Il testo di questa sezione ›</button>`:''}${(s.pdf||[]).map(id=>{const h=document.getElementById(id);return`<button data-jump="${esc(id)}">Nel PDF › ${esc(h?(h.querySelector('span')||h).textContent.trim():id)}</button>`}).join('')}${SC.length?'<button data-abb>🔗 Abbina partitura</button>':''}`;
+  el.querySelector('.fln').innerHTML=`${s.testo?`<button data-jump="${esc(s.testo)}">${C?'Il testo di questo capitolo':'Il testo di questa sezione'} ›</button>`:''}${(s.pdf||[]).map(id=>{const h=document.getElementById(id);return`<button data-jump="${esc(id)}">Nel PDF › ${esc(h?(h.querySelector('span')||h).textContent.trim():id)}</button>`}).join('')}${SC.length?'<button data-abb>🔗 Abbina partitura</button>':''}`;
   el.querySelectorAll('.fln [data-jump]').forEach(b=>b.onclick=()=>jumpTo(b.dataset.jump));const ab=el.querySelector('[data-abb]');if(ab)ab.onclick=()=>openAbb();
   hiliteM()}
  function hiliteM(){el.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',+b.dataset.m===curM));el.querySelector('[data-floop]').classList.toggle('on',!!loop)}
@@ -995,7 +1036,7 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
  el.querySelector('[data-floop]').onclick=()=>{if(loop){loop=null;tick(true);return}const t=v.currentTime||0;let i=momAt(t);if(i<0)i=M.findIndex(m=>tsec(m.da)>=t);if(i>=0)playM(i)};
  el.querySelector('[data-fsco]').onclick=()=>{if(!ctxScores().length){toast(SC.length?'Nessuna partitura abbinata qui: usa «🔗 Abbina partitura» sotto il video':'Questa lezione non ha partiture nel PDF');return}el.classList.toggle('sco');showTx=false;scList='';drawSc()};
  el.querySelector('[data-fbig]').onclick=()=>{big=!big;el.classList.toggle('big',big);document.documentElement.classList.toggle('filmbig',big);el.querySelector('[data-fbig]').classList.toggle('on',big);
-  V0.removeAttribute('controls');ovSync();setTimeout(drawSc,60)};
+  V0.removeAttribute('controls');ovSync();setTimeout(drawSc,60);if(!big&&el._back!=null){const y=el._back;el._back=null;V0.pause();window.scrollTo({top:y,behavior:'instant'})}};
  /* schermo intero: comandi essenziali sopra il video (in orizzontale di lato), mai sulla tastiera; il ⛶ nativo dell'iPhone apre questo */
  const ov=x=>el.querySelector('.fov '+x),click=x=>el.querySelector(x).click();
  function ovSync(){if(!big)return;ov('[data-op]').textContent=v.paused?'▶':'❚❚';ov('[data-oloop]').classList.toggle('on',!!loop);
@@ -1013,15 +1054,17 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
  ['play','pause','timeupdate','ratechange'].forEach(e=>V0.addEventListener(e,ovSync));
  V0.addEventListener('webkitbeginfullscreen',()=>{const was=!V0.paused;setTimeout(()=>{try{V0.webkitExitFullscreen()}catch(e){}if(!big)click('[data-fbig]');if(was)setTimeout(()=>V0.play().catch(()=>{}),300)},60)});
  document.addEventListener('keydown',e=>{if(big&&e.key==='Escape')click('[data-fbig]')});
- el.querySelectorAll('.fix [data-sx]').forEach(b=>b.onclick=()=>seek(S[+b.dataset.sx].da));el.querySelector('[data-ps]').onclick=()=>{if(curS>0)seek(S[curS-1].da)};el.querySelector('[data-ns]').onclick=()=>{if(curS<S.length-1)seek(S[curS+1].da)};
+ el.querySelectorAll('.fix [data-sx]').forEach(b=>b.onclick=()=>goS(+b.dataset.sx));el.querySelector('[data-ps]').onclick=()=>{if(curS>0)goS(curS-1)};el.querySelector('[data-ns]').onclick=()=>{if(curS<S.length-1)goS(curS+1)};
  el.querySelector('.fbar').onclick=async e=>{const m=e.target.closest('.fm');if(m)return playM(+m.dataset.m);const r=e.currentTarget.getBoundingClientRect();await load();v.currentTime=(e.clientX-r.left)/r.width*D();loop=null;v.play().catch(()=>{});tick(true)};
  v.addEventListener('timeupdate',()=>tick());v.addEventListener('seeked',()=>tick());addEventListener('resize',()=>drawSc());
  function jumpTo(id){const h=document.getElementById(id);if(!h)return;const dd=h.closest('details');if(dd)dd.open=true;if(big)el.querySelector('[data-fbig]').click();h.scrollIntoView({behavior:'smooth',block:'start'})}
  /* i minuti del testo portano al punto del video */
- document.querySelectorAll('.flow p > .ts').forEach(s=>{s.classList.add('go');s.title='Vai a questo punto del video';s.onclick=()=>seek(s.textContent.trim())});
+ document.querySelectorAll('.flow p > .ts').forEach(s=>{if(C&&!C.some(c=>tsec(s.textContent.trim())>=c[0]-1&&tsec(s.textContent.trim())<c[1]))return;s.classList.add('go');s.title='Vai a questo punto del video';s.onclick=()=>seek(s.textContent.trim())});
+ /* i passaggi suonati dentro la trascrizione: si aprono a schermo intero, e chiudendo si torna al punto del testo */
+ document.querySelectorAll('.mom').forEach(m=>m.onclick=()=>{const y=scrollY,i=M.findIndex(x=>x.da===m.dataset.da);if(i<0)return;if(!big)click('[data-fbig]');el._back=y;playM(i)});
  curS=0;tick(true);drawMarks();pdfLinks();abbLoad().catch(()=>{})}
 /* lezioni con il video integrale: la trascrizione resta chiusa dietro un bottone; il PDF resta intero, con titoli sobri numerati e un indice */
-function layoutFilm(){const flow=document.querySelector('.flow'),film=flow&&flow.querySelector('.film');if(!film)return;
+function layoutFilm(){const flow=document.querySelector('.flow'),film=flow&&flow.querySelector('.film');if(!film)return;if(film.classList.contains('cut')){flow.querySelectorAll('h2.passo').forEach(h=>{h.classList.add('cap');h.querySelectorAll('.nt').forEach(x=>x.classList.remove('nt'))});return}
  const pdfP=flow.querySelector('.parte#pdf');let n=film.nextSibling;
  if(n&&n!==pdfP){const tr=document.createElement('details');tr.className='trascr';
   tr.innerHTML='<summary><span>Accedi alla trascrizione</span><small>Il parlato del video, sezione per sezione, con i minuti</small></summary><div class="tb"></div>';
@@ -1336,12 +1379,12 @@ function verPic(bid,v,el){if(!v||!v.img||!el)return;mediaURL('ascolti/'+bid+'/'+
 function guessVer(x,txt){const w=' '+words(txt).join(' ')+' ';const v=VERS(x).find(v=>{const a=words(v.a);return a.length&&a.some(p=>p.length>3&&w.includes(' '+p+' '))});return v?v.id:''}
 function cardHTML(c,id,x){const n=[['ascolto','registrazion','e','i'],['spartiti','spartit','o','i'],['video','video','','']].map(([k,w,s1,sn])=>{const m=count(x,k);return m?`${m} ${w}${m===1?s1:sn}`:''}).filter(Boolean);
  const err=x.r.some(r=>r.st==='errore'),has=count(x,'ascolto')>0;
- return`<div class="atr ${has?'has':''}" data-go="${c.id}-ascolti-${id}"><div class="h"><span class="pl">${has?'▶':'♪'}</span><div style="flex:1;min-width:0"><div class="tt">${esc(x.t)}</div><div class="ar">${VERS(x).length?VERS(x).length+' versioni':esc(artistsTxt(x))}${x.al?' · '+esc(x.al):''}${x.anno?' · '+esc(x.anno):''}${x.ton?' · in '+esc(x.ton):''}</div></div>
+ return`<div class="atr ${has?'has':''}" data-go="${c.id}-ascolti-${id}"><div class="h"><span class="pl"${x.a==='Jon Cleary'?' data-cl':''}>${has?'▶':'♪'}</span><div style="flex:1;min-width:0"><div class="tt">${esc(x.t)}</div><div class="ar">${VERS(x).length?VERS(x).length+' versioni':esc(artistsTxt(x))}${x.al?' · '+esc(x.al):''}${x.anno?' · '+esc(x.anno):''}${x.ton?' · in '+esc(x.ton):''}</div></div>
  ${busy(x)?'<span class="badge p">In preparazione</span>':err?'<span class="badge e">Errore</span>':''}</div>
  ${VERS(x).length?`<div class="vdots">${VERS(x).map((v,i)=>`<span style="--pc:${PCOL[i%PCOL.length]}"><i data-vpic="${id}|${v.id}">${esc(initials(v.a))}</i>${esc(v.a)}</span>`).join('')}</div>`:''}
  <div class="chips">${(n.length?n:['Ancora nessun file']).map(t=>`<span class="chip s">${t}</span>`).join('')}${x.storia?'<span class="chip s">Storia</span>':''}</div></div>`}
 async function renderAscolti(c,tid,mode){
- theme(c.theme?'t-'+c.theme.replace(/^.*\s/,''):'');updStreak();$('#crumb').textContent=c.title+' · Repertorio';
+ theme(tcls(c));updStreak();$('#crumb').textContent=c.title+' · Repertorio';
  const cat=await ascCat();
  if(tid==='nuovo')return ascUpload(c,null,cat);
  if(tid==='scheda')return ascForm(c,null,{},cat);
@@ -1354,7 +1397,8 @@ async function renderAscolti(c,tid,mode){
  <div class="asec">Discografia consigliata · dal PDF della lezione 1</div>
  <div class="adiscs">${ASC.disco.map(d=>`<p class="adisc"><b>${esc(d.a)}</b>${d.n||d.al?' — ':''}${d.n?esc(d.n)+' ':''}${(d.al||[]).map(a=>`<i>${esc(a)}</i>`).join(', ')}</p>`).join('')}</div>
  <div class="row"><button class="btn sm" data-go="${c.id}-ascolti-scheda">＋ Nuovo brano senza file</button><button class="btn sm" data-go="${c.id}">‹ ${esc(c.title)}</button></div><div class="foot"></div></div>`;window.scrollTo(0,0);
- document.querySelectorAll('[data-vpic]').forEach(el=>{const [b,v]=el.dataset.vpic.split('|');verPic(b,VERS(cat[b]).find(q=>q.id===v),el)})}
+ document.querySelectorAll('[data-vpic]').forEach(el=>{const [b,v]=el.dataset.vpic.split('|');verPic(b,VERS(cat[b]).find(q=>q.id===v),el)});
+ document.querySelectorAll('[data-cl]').forEach(el=>mediaURL('img/jc-cleary.jpg.enc','image/jpeg').then(u=>{el.style.background=`url("${u}") center/cover`;el.textContent=''}).catch(()=>{}))}
 
 /* ---- pagina del brano: sezioni Ascolto · Spartiti e MIDI · Video · Scheda ---- */
 function paras(s){return String(s||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}
@@ -1388,7 +1432,7 @@ function verKinds(x,vid){const l=x.r.filter(r=>verOf(x,r)===vid),k=[];
  if(l.some(SEZ[0][2]))k.push('♫');if(l.some(SEZ[2][2]))k.push('▶');if(l.some(r=>r.k==='pdf'||r.k==='img'))k.push('𝄞');if(l.some(r=>r.k==='midi'))k.push('⌨');return k}
 function looseRes(x){const V=VERS(x);return x.r.filter(r=>{const w=verOf(x,r);return!w||!V.some(v=>v.id===w)})}
 async function ascCosmo(c,id,x,want){
- theme(c.theme?'t-'+c.theme.replace(/^.*\s/,''):'');ascStop();
+ theme(tcls(c));ascStop();
  const V=VERS(x);let sel=want&&(want==='_'||V.some(v=>v.id===want))?want:ASCVER[id]&&(ASCVER[id]==='_'||V.some(v=>v.id===ASCVER[id]))?ASCVER[id]:(V.find(v=>x.r.some(r=>verOf(x,r)===v.id))||V[0]).id;
  const co=catOf(x),lz=lezOf(id,x);
  $('#app').innerHTML=`<section class="cosmo"><div class="wrap ch"><div class="eyebrow">Repertorio · ${esc(LCAT[co.k])}</div>
@@ -1886,7 +1930,7 @@ function ascUpload(c,bid,cat,o){o=o||{};const R0=o.root||$('#app'),Q=s=>R0.query
    La libreria di un brano (x.cat) la sceglie Paolo; se manca, la suggerisce GitHub Actions dall'ascolto (x.cat_sugg). */
 const LCAT={piano:'Piano New Orleans',stile:'Stile New Orleans'};
 let LIB={tab:null,view:'list',bid:null,playing:null};const LIBYT={destroy(){}};
-function curLesson(){const m=location.hash.slice(1).match(/^(.+)-l(\d+)$/),c=m&&DATA.courses.find(x=>x.id===m[1]);return c&&isNola(c)?{c,n:+m[2]}:null}
+function curLesson(){const m=location.hash.slice(1).match(/^(.+)-l(\d+)$/),c=m&&DATA.courses.find(x=>x.id===m[1]);return c&&c===nolaCourse()?{c,n:+m[2]}:null}
 function catOf(x){if(x.cat)return{k:x.cat,s:false};if(x.cat_sugg)return{k:x.cat_sugg,s:true};
  const a=x.r.find(r=>r.k==='audio');if(a&&a.tipo!=='band')return{k:'piano',s:true};
  if(ASC.disco.some(d=>artistsOf(x).some(a=>normA(d.a)===normA(a))))return{k:'piano',s:true};return{k:a?'stile':'piano',s:true}}
@@ -2225,7 +2269,7 @@ let pracWL=null;function pracWake(){try{if(D.start&&!pracWL&&navigator.wakeLock&
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pracWake()});
 function pracChanged(){pracWake();drawFab();drawPrac();drawMini();live();if(curTab==='diary')paneDiary();updStreak()}
 setInterval(()=>{if(!D.start)return;tempiTick();const t=hms(tNow());document.querySelectorAll('[data-tnow]').forEach(e=>e.textContent=t);const m=$('#miniT');if(m)m.textContent=t;const fp=$('#fPrac');if(fp&&D.start)fp.textContent='■ '+t;if(!curTab)live()},1000);
-function pracLesson(n){const c=nolaCourse()||DATA.courses[0];if(!c)return null;n=n||(LESSON&&LESSON.l.n)||LS.get('lastLez',null);
+function pracLesson(n){if(!n&&LESSON&&LESSON.c!==nolaCourse()&&location.hash===`#${LESSON.c.id}-l${LESSON.l.n}`)return LESSON.l;const c=nolaCourse()||DATA.courses[0];if(!c)return null;n=n||(LESSON&&LESSON.l.n)||LS.get('lastLez',null);
  return c.lessons.find(l=>l.n===n)||nextLesson(c)||null}
 function pracChips(n){const c=nolaCourse()||DATA.courses[0],l=pracLesson(n);if(!l)return'';const it=x=>`<button type="button" data-chip="${esc(x)}">${esc(x)}</button>`;
  const altre=c.lessons.filter(x=>x!==l&&x.sec&&x.sec===l.sec&&(x.pratica||[]).length);
