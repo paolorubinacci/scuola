@@ -390,50 +390,49 @@
   "sez": [
    [
     0,
-    8,
-    "Intro",
-    "voce e batteria"
+    12,
+    "Intro"
    ],
    [
-    8,
     12,
-    "Intro, 2"
+    8,
+    "Strofa 1"
    ],
    [
     20,
     24,
-    "Strofa 1"
+    "Chorus 1"
    ],
    [
     44,
     24,
-    "Strofa 2"
+    "Chorus 2"
    ],
    [
     68,
     16,
-    "Strofa 3, a"
+    "Strofa 2"
    ],
    [
     84,
     24,
-    "Strofa 3, b"
+    "Chorus 3"
    ],
    [
     108,
-    34,
+    32,
     "Assolo"
    ],
    [
-    142,
-    14,
-    "Stacco",
+    140,
+    16,
+    "Strofa 3",
     "voce e batteria"
    ],
    [
     156,
     24,
-    "Strofa 4"
+    "Chorus 4"
    ],
    [
     180,
@@ -441,59 +440,43 @@
     "Finale"
    ]
   ],
-  "nota": "Battute in 2; la figura della batteria dura due battute. Le sezioni le ho ricavate dall’armonia: se una non torna, tocca la battuta giusta e scegli quante battute.",
-  "verifica": true
+  "nota": "Battute in 2; la figura della batteria dura due battute. Chorus di 24: controllati sull’armonia e con il riconoscimento della struttura."
  },
  "streetparade/rmwobjf9i0": {
   "ton": "Mi",
   "sez": [
    [
     0,
-    4,
+    6,
     "Intro"
    ],
    [
-    4,
-    12,
-    "Parte 1"
-   ],
-   [
+    6,
     16,
-    8,
-    "Parte 2"
+    "Strofa 1"
    ],
    [
-    24,
-    8,
-    "Parte 3"
+    22,
+    16,
+    "Strofa 2"
    ],
    [
-    32,
-    8,
-    "Parte 2, ripresa"
+    38,
+    6,
+    "Intermezzo"
    ],
    [
-    40,
-    2,
-    "Passaggio"
+    44,
+    16,
+    "Strofa 3"
    ],
    [
-    42,
+    60,
     12,
-    "Parte 1, di nuovo"
-   ],
-   [
-    54,
-    8,
-    "Parte 2, di nuovo"
-   ],
-   [
-    62,
-    8,
-    "Parte 3, di nuovo"
+    "Strofa 4",
+    "sfuma"
    ]
   ],
-  "nota": "Le parti le ho ricavate da dove la musica si ripete: se una non torna, tocca la battuta giusta e scegli quante battute.",
-  "verifica": true
+  "nota": "Strofe di 16 battute, con il V alle battute 13 e 15: controllate sull’armonia e con il riconoscimento della struttura."
  }
 }

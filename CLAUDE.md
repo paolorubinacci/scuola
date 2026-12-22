@@ -33,9 +33,11 @@ Si usa solo se OGNI esempio del PDF corrisponde con certezza a un momento del vi
    OGNI partitura con note ha la sua tastiera (`kb`) subito dopo l'`img` (anche più di una). Dalla lezione 7 in poi
    (o con `"kbHide":true` sulla lezione) le tastiere sono nascoste: sulla partitura c'è un cerchietto in basso a destra,
    in una fascia sotto le note (non copre mai la partitura), che le mostra/nasconde. Il rendering lo fa da solo.
-   **Partiture lunghe** (più righi, es. il chorus intero della lezione 10): un `img` per rigo con `"wide":true,"w":…,"h":…` (PNG ingrandito 3×;
-   sul telefono si scorre in orizzontale) e subito dopo la sua `kb` a due mani con `"score":[{src,w,h,b0,len,map:[[battito,x 0–1],…]}]`:
+   **Partiture lunghe** (più righi, es. il chorus intero della lezione 10): un `img` per rigo con `"wide":true,"w":…,"h":…` (PNG ingrandito 3×)
+   e subito dopo la sua `kb` a due mani con `"score":[{src,w,h,b0,len,map:[[battito,x 0–1],…]}]`:
    un cursore segue la partitura mentre suona. In testa una `kb` con tutte le battute, `"strip":true` e `"btn":"…"` (la partitura sta dentro la tastiera).
+   **Ritagli:** niente scritte del rigo vicino, niente sigle o legature tagliate: `python3 tools/ritaglio.py controlla img/….png.enc` (nulla deve toccare il bordo), `rifila` dà il margine uguale.
+   **Grandezza (regola di Paolo, 22/12/2026):** ogni spartito si vede SEMPRE intero, anche su iPhone; ingrandire è solo una scelta (lente `.zbt`, o un tocco sullo spartito: `zoomSpartito`).
    Mai lasciare una partitura lunga senza tastiera: si ingrandisce, si trascrive e si verifica ogni testa di nota sull'immagine.
 4. Mai la stessa cosa in due posti; mai un argomento del PDF spezzato in sezioni diverse; mai un esempio del video
    presentato come se fosse quello del PDF (o viceversa) se non è certo.
@@ -65,6 +67,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   Bianco e blu (piastrelle) sono SOLO della home. Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi, niente riquadri arrotondati.
   L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`); i compiti con `entro` (e `breve`) compaiono come «Entro il …».
   In arrivo da Paolo: idee per la mano destra e per la sinistra, divise in categorie (una porta nuova). Niente contenuti inventati.
+- **Barra** (`#dock`, `dkDraw`): l'unico posto per gli strumenti, tre icone: tempo (metronomo e groove insieme, un solo numero), pratica (cronometro, registra, diario), brani.
+  Su iPhone in basso, si rimpicciolisce scorrendo; su iPad in orizzontale sta in verticale nel margine sinistro. Regola di Paolo (22/12/2026): pochi pulsanti, solo gli essenziali, raggruppati per contesto; mai altri bottoni sparsi sulla pagina.
+  Il groove della barra continua cambiando pagina; i loop pronti sono quelli salvati da Paolo e uno per brano (`dkPronti`).
 - **Groove** (`#groove`, `#groove-<brano>-<reg>`): batteria (e basso) in loop su battute intere.
   `lavori/battute-*.json.enc` (Beat This!, SongFormer) + `tools/griglie-forma.json` (sezioni controllate a mano) → `python3 tools/griglia.py` → `groove/griglie.json.enc`.
   Un brano nuovo con tracce separate si analizza da solo (`battute.yml`, dopo «Ascolti»). Poi controlla le sezioni: note del basso per battuta, voce, forma del corso; scrivile in `griglie-forma.json`. Mai dare un nome (strofa, chorus) se non è certo: «Parte 1» e una nota.

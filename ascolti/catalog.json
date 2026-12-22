@@ -228,6 +228,7 @@
     "stems": [
      "drums",
      "bass",
+     "guitar",
      "piano",
      "vocals",
      "other"
@@ -235,7 +236,8 @@
     "dur": 272.12,
     "f": "rmwqf2dnh0/mix.mp3.enc",
     "v": "drjohn",
-    "rep": 125.5
+    "rep": 125.5,
+    "sep": "BS-RoFormer SW"
    },
    {
     "id": "rmilnerv",
