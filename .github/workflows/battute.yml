@@ -1,76 +1,100 @@
 # Groove in loop: battiti e battute (Beat This!), struttura (SongFormer) e separazione migliore della batteria e del basso (BS-RoFormer SW).
-# I programmi esterni girano senza password: SCUOLA_PW serve solo ai passi «apri» e «chiudi» (tools/battute_io.py).
+# Parte da solo quando «Ascolti» ha finito di elaborare un brano nuovo. I programmi esterni girano senza password:
+# SCUOLA_PW serve solo ai passi «apri» e «chiudi» (tools/battute_io.py) e a tools/griglia.py.
 name: Groove - battute e struttura
 on:
+  workflow_run:
+    workflows: ["Ascolti - elabora i brani caricati"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       separa:
         description: 'Rifai la separazione di: brano/registrazione (JSON, es. ["juncopartner/rmw..."])'
         default: '[]'
       analisi:
-        description: 'Analizza le battute dei brani che non le hanno ancora (si/no)'
+        description: 'Analizza le registrazioni che mancano (si/no)'
         default: 'si'
 permissions:
   contents: write
+env:
+  GIT_AUTHOR_NAME: Scuola bot
+  GIT_COMMITTER_NAME: Scuola bot
+  GIT_AUTHOR_EMAIL: scuola-bot@users.noreply.github.com
+  GIT_COMMITTER_EMAIL: scuola-bot@users.noreply.github.com
 jobs:
+  elenco:
+    if: inputs.analisi != 'no'
+    runs-on: ubuntu-24.04
+    outputs:
+      beat: ${{ steps.e.outputs.beat }}
+      forma: ${{ steps.e.outputs.forma }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: e
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
+        run: |
+          pip install -q cryptography --break-system-packages
+          echo "beat=$(python3 tools/battute_io.py manca beat)" >> "$GITHUB_OUTPUT"
+          echo "forma=$(python3 tools/battute_io.py manca forma)" >> "$GITHUB_OUTPUT"
   battiti:
-    if: inputs.analisi == 'si'
+    needs: elenco
+    if: needs.elenco.outputs.beat != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
-        with: {python-version: '3.10'}
+        with: {python-version: '3.11'}
       - name: Apri le registrazioni
-        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}', REG: '${{ needs.elenco.outputs.beat }}'}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q cryptography
-          python tools/battute_io.py apri /tmp/reg --manca beat
+          pip install -q cryptography "numpy<2"
+          python tools/battute_io.py apri /tmp/reg $(python -c "import json,os;print(*json.loads(os.environ['REG']))")
       - name: Beat This!
         run: |
           python -m venv ~/bt && ~/bt/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
           ~/bt/bin/pip install -q "beat_this @ https://github.com/CPJKU/beat_this/archive/main.zip" soundfile soxr "numpy<2"
           for d in /tmp/reg/*__*; do ~/bt/bin/python tools/battute_modelli.py beat "$d"; done
-      - name: Chiudi e pubblica
-        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}', TOK: '${{ github.token }}'}
-        run: |
-          git config user.name "Scuola bot"; git config user.email "scuola-bot@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:$TOK@github.com/${{ github.repository }}"
-          for i in 1 2 3 4 5; do git fetch -q && git reset -q --hard origin/main && python tools/battute_io.py chiudi /tmp/reg && git add lavori && { git diff --cached --quiet && exit 0; git commit -q -m "Groove: battiti e battute"; } && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
+      - name: Chiudi, griglia e pubblica
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}', TOK: '${{ github.token }}', COSA: 'battiti e battute'}
+        run: bash tools/battute_pubblica.sh
   struttura:
-    if: inputs.analisi == 'si'
+    needs: [elenco, battiti]
+    if: always() && needs.elenco.result == 'success' && needs.elenco.outputs.forma != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        reg: ${{ fromJSON(needs.elenco.outputs.forma) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.10'}
-      - name: Apri le registrazioni
-        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
+      - name: Apri la registrazione
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}', REG: '${{ matrix.reg }}'}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q cryptography
-          python tools/battute_io.py apri /tmp/reg --manca forma
+          pip install -q cryptography "numpy<2"
+          python tools/battute_io.py apri /tmp/reg "$REG"
       - name: SongFormer
         run: |
           python -m venv ~/sf && ~/sf/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
           ~/sf/bin/pip install -q "transformers==4.51.1" "huggingface_hub<1" safetensors einops ema-pytorch x-transformers librosa "numpy<2" scipy msaf omegaconf hydra-core muq accelerate loguru tqdm nnAudio easydict || true
-          for d in /tmp/reg/*__*; do timeout 1500 ~/sf/bin/python tools/battute_modelli.py forma "$d" || true; done
-      - name: Chiudi e pubblica
-        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}', TOK: '${{ github.token }}'}
-        run: |
-          git config user.name "Scuola bot"; git config user.email "scuola-bot@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:$TOK@github.com/${{ github.repository }}"
-          for i in 1 2 3 4 5; do git fetch -q && git reset -q --hard origin/main && python tools/battute_io.py chiudi /tmp/reg && git add lavori && { git diff --cached --quiet && exit 0; git commit -q -m "Groove: struttura"; } && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
+          for d in /tmp/reg/*__*; do ~/sf/bin/python tools/battute_modelli.py forma "$d"; done
+      - name: Chiudi, griglia e pubblica
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}', TOK: '${{ github.token }}', COSA: 'struttura'}
+        run: bash tools/battute_pubblica.sh
   separa:
-    if: inputs.separa != '[]'
+    if: inputs.separa && inputs.separa != '[]'
     strategy:
       fail-fast: false
       matrix:
-        reg: ${{ fromJSON(inputs.separa) }}
+        reg: ${{ fromJSON(inputs.separa || '[]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
@@ -95,7 +119,6 @@ jobs:
         env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}', TOK: '${{ github.token }}'}
         run: |
           python tools/battute_io.py tracce /tmp/reg
-          git config user.name "Scuola bot"; git config user.email "scuola-bot@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:$TOK@github.com/${{ github.repository }}"
           git add ascolti && { git diff --cached --quiet && exit 0; git commit -q -m "Groove: tracce separate con BS-RoFormer SW"; }
           for i in $(seq 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 15 + 3)); done; exit 1

@@ -1,22 +1,26 @@
 """Decifra le registrazioni per l'analisi delle battute e cifra i risultati (l'unico passo che usa SCUOLA_PW).
+  python tools/battute_io.py manca beat|forma                        -> elenco JSON delle registrazioni da analizzare
   python tools/battute_io.py apri TMP [brano/registrazione ...]   -> TMP/<brano>__<reg>/{mix,drums}.wav
   python tools/battute_io.py chiudi TMP                            -> lavori/battute-<brano>-<reg>.json.enc
   python tools/battute_io.py tracce TMP                            -> ascolti/<brano>/<reg>/<traccia>.mp3.enc (nuova separazione)"""
 import sys, os, json, glob, subprocess
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scuola.py')).read().split("cmd=sys.argv[1]")[0])
 cosa, T, solo = sys.argv[1], sys.argv[2], sys.argv[3:]
-manca = solo[1] if solo[:1] == ['--manca'] else None
-if manca: solo = []
 def gia(b, r):
     f = f'{R}/lavori/battute-{b}-{r}.json.enc'
     return json.loads(dec(open(f, 'rb').read())) if os.path.exists(f) else {}
 cat = json.load(open(R + '/ascolti/catalog.json'))
-if cosa == 'apri':
+def con_batteria(r): return r['k'] == 'audio' and r.get('st') == 'pronto' and 'drums' in (r.get('stems') or [])
+if cosa == 'manca':  # quali registrazioni non hanno ancora i battiti (beat) o la struttura (forma)
+    F = json.load(open(R + '/tools/griglie-forma.json'))
+    # la struttura serve solo dove le sezioni non sono gia' controllate a mano; oltre 400 s SongFormer finisce la memoria
+    print(json.dumps([b + '/' + r['id'] for b, x in cat.items() for r in x['r'] if con_batteria(r) and T not in gia(b, r['id'])
+                      and not F.get(b + '/' + r['id'], {}).get('no') and not (T == 'forma' and (F.get(b + '/' + r['id'], {}).get('sez') and not F[b + '/' + r['id']].get('verifica') or (r.get('dur') or 0) > 400))]))
+elif cosa == 'apri':
     for b, x in cat.items():
         for r in x['r']:
-            if r['k'] != 'audio' or r.get('st') != 'pronto' or 'drums' not in (r.get('stems') or []): continue
+            if not con_batteria(r): continue
             if solo and b + '/' + r['id'] not in solo: continue
-            if not solo and (manca or 'beat') in gia(b, r['id']): continue
             d = os.path.join(T, b + '__' + r['id']); os.makedirs(d, exist_ok=True)
             for k in ('mix', 'drums'):
                 m = os.path.join(d, k + '.mp3'); open(m, 'wb').write(dec(open(f"{R}/ascolti/{b}/{r['id']}/{k}.mp3.enc", 'rb').read()))

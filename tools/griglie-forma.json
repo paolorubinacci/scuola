@@ -1,0 +1,499 @@
+{
+ "juncopartner/rmwqf2dnh0": {
+  "ton": "Sol",
+  "sez": [
+   [
+    0,
+    8,
+    "Intro"
+   ],
+   [
+    8,
+    16,
+    "Chorus 1"
+   ],
+   [
+    24,
+    16,
+    "Chorus 2"
+   ],
+   [
+    40,
+    16,
+    "Chorus 3"
+   ],
+   [
+    56,
+    16,
+    "Chorus 4",
+    "strumentale"
+   ],
+   [
+    72,
+    16,
+    "Chorus 5",
+    "strumentale"
+   ],
+   [
+    88,
+    16,
+    "Chorus 6",
+    "voce e batteria"
+   ],
+   [
+    104,
+    16,
+    "Chorus 7"
+   ],
+   [
+    120,
+    16,
+    "Chorus 8"
+   ],
+   [
+    136,
+    16,
+    "Chorus 9",
+    "strumentale"
+   ],
+   [
+    152,
+    12,
+    "Finale"
+   ]
+  ],
+  "nota": "Chorus di 16 battute, la forma del corso: controllata sulle note del basso."
+ },
+ "juncopartner/rmww3l7170": {
+  "ton": "Si♭",
+  "doppio": true,
+  "sez": [
+   [
+    0,
+    16,
+    "Intro"
+   ],
+   [
+    16,
+    16,
+    "Chorus 1"
+   ],
+   [
+    32,
+    16,
+    "Chorus 2"
+   ],
+   [
+    48,
+    16,
+    "Chorus 3"
+   ],
+   [
+    64,
+    16,
+    "Chorus 4"
+   ],
+   [
+    80,
+    16,
+    "Chorus 5"
+   ],
+   [
+    96,
+    16,
+    "Chorus 6"
+   ],
+   [
+    112,
+    16,
+    "Chorus 7"
+   ],
+   [
+    128,
+    16,
+    "Chorus 8"
+   ],
+   [
+    144,
+    16,
+    "Chorus 9"
+   ],
+   [
+    160,
+    4,
+    "Finale"
+   ]
+  ],
+  "nota": "Battute in 2, chorus di 16. Il basso fa un giro diverso da quello del corso: due battute per accordo, Si♭ Mi♭ Si♭ Fa Si♭ Fa Si♭ Si♭."
+ },
+ "juncopartner/rmwqf2v6x0": {
+  "no": true
+ },
+ "somebodychangedthelock/rdrjohn": {
+  "ton": "Si♭",
+  "sez": [
+   [
+    0,
+    2,
+    "Intro"
+   ],
+   [
+    2,
+    8,
+    "Sezione A, 1"
+   ],
+   [
+    10,
+    8,
+    "Sezione A, 2"
+   ],
+   [
+    18,
+    8,
+    "Sezione A, 3"
+   ],
+   [
+    26,
+    8,
+    "Sezione B",
+    "assolo"
+   ],
+   [
+    34,
+    8,
+    "Sezione A, 4"
+   ],
+   [
+    42,
+    6,
+    "Sezione A, 5"
+   ],
+   [
+    48,
+    8,
+    "Finale",
+    "due giri di 4"
+   ]
+  ],
+  "nota": "Sezioni A e B di 8 battute, come nel corso: controllate sulle note del basso. L’ultima A si ferma alla sesta battuta e passa al finale."
+ },
+ "suchanight/rdrjohna": {
+  "ton": "Fa",
+  "fine": 77,
+  "sez": [
+   [
+    1,
+    8,
+    "Strofa 1, a"
+   ],
+   [
+    9,
+    8,
+    "Strofa 1, b"
+   ],
+   [
+    17,
+    12,
+    "Strofa 1, c",
+    "verso il chorus"
+   ],
+   [
+    29,
+    8,
+    "Chorus 1"
+   ],
+   [
+    37,
+    8,
+    "Strofa 2, a"
+   ],
+   [
+    45,
+    8,
+    "Strofa 2, b"
+   ],
+   [
+    53,
+    12,
+    "Strofa 2, c",
+    "verso il chorus"
+   ],
+   [
+    65,
+    8,
+    "Chorus 2"
+   ],
+   [
+    73,
+    4,
+    "Finale"
+   ]
+  ],
+  "nota": "Strofa e chorus come li spiega il tutorial: la parte di strofa torna tre volte, poi il chorus tra I e IV."
+ },
+ "junkieblues/rclearya": {
+  "ton": "Fa",
+  "sez": [
+   [
+    0,
+    8,
+    "Chorus 1",
+    "intro di piano"
+   ],
+   [
+    8,
+    8,
+    "Chorus 2"
+   ],
+   [
+    16,
+    8,
+    "Chorus 3"
+   ],
+   [
+    24,
+    8,
+    "Chorus 4"
+   ],
+   [
+    32,
+    8,
+    "Chorus 5"
+   ],
+   [
+    40,
+    8,
+    "Chorus 6"
+   ],
+   [
+    48,
+    8,
+    "Chorus 7"
+   ],
+   [
+    56,
+    8,
+    "Chorus 8"
+   ],
+   [
+    64,
+    8,
+    "Chorus 9"
+   ],
+   [
+    72,
+    8,
+    "Chorus 10"
+   ],
+   [
+    80,
+    8,
+    "Chorus 11"
+   ],
+   [
+    88,
+    8,
+    "Chorus 12"
+   ],
+   [
+    96,
+    8,
+    "Chorus 13"
+   ],
+   [
+    104,
+    8,
+    "Chorus 14"
+   ],
+   [
+    112,
+    8,
+    "Chorus 15"
+   ],
+   [
+    120,
+    8,
+    "Chorus 16"
+   ],
+   [
+    128,
+    8,
+    "Chorus 17"
+   ],
+   [
+    136,
+    8,
+    "Chorus 18"
+   ],
+   [
+    144,
+    8,
+    "Chorus 19"
+   ],
+   [
+    152,
+    8,
+    "Chorus 20"
+   ],
+   [
+    160,
+    8,
+    "Chorus 21"
+   ],
+   [
+    168,
+    8,
+    "Chorus 22"
+   ],
+   [
+    176,
+    8,
+    "Chorus 23"
+   ],
+   [
+    184,
+    8,
+    "Chorus 24"
+   ],
+   [
+    192,
+    8,
+    "Chorus 25"
+   ],
+   [
+    200,
+    8,
+    "Chorus 26"
+   ],
+   [
+    208,
+    8,
+    "Chorus 27"
+   ],
+   [
+    216,
+    8,
+    "Chorus 28"
+   ],
+   [
+    224,
+    4,
+    "Finale"
+   ]
+  ],
+  "nota": "Blues di 8 battute, sempre uguale dall’inizio alla fine: controllato sull’armonia."
+ },
+ "zulucoconuts/rclearya": {
+  "ton": "Sol",
+  "quale": "drums",
+  "due": true,
+  "sez": [
+   [
+    0,
+    8,
+    "Intro",
+    "voce e batteria"
+   ],
+   [
+    8,
+    12,
+    "Intro, 2"
+   ],
+   [
+    20,
+    24,
+    "Strofa 1"
+   ],
+   [
+    44,
+    24,
+    "Strofa 2"
+   ],
+   [
+    68,
+    16,
+    "Strofa 3, a"
+   ],
+   [
+    84,
+    24,
+    "Strofa 3, b"
+   ],
+   [
+    108,
+    34,
+    "Assolo"
+   ],
+   [
+    142,
+    14,
+    "Stacco",
+    "voce e batteria"
+   ],
+   [
+    156,
+    24,
+    "Strofa 4"
+   ],
+   [
+    180,
+    16,
+    "Finale"
+   ]
+  ],
+  "nota": "Battute in 2; la figura della batteria dura due battute. Le sezioni le ho ricavate dall’armonia: se una non torna, tocca la battuta giusta e scegli quante battute.",
+  "verifica": true
+ },
+ "streetparade/rmwobjf9i0": {
+  "ton": "Mi",
+  "sez": [
+   [
+    0,
+    4,
+    "Intro"
+   ],
+   [
+    4,
+    12,
+    "Parte 1"
+   ],
+   [
+    16,
+    8,
+    "Parte 2"
+   ],
+   [
+    24,
+    8,
+    "Parte 3"
+   ],
+   [
+    32,
+    8,
+    "Parte 2, ripresa"
+   ],
+   [
+    40,
+    2,
+    "Passaggio"
+   ],
+   [
+    42,
+    12,
+    "Parte 1, di nuovo"
+   ],
+   [
+    54,
+    8,
+    "Parte 2, di nuovo"
+   ],
+   [
+    62,
+    8,
+    "Parte 3, di nuovo"
+   ]
+  ],
+  "nota": "Le parti le ho ricavate da dove la musica si ripete: se una non torna, tocca la battuta giusta e scegli quante battute.",
+  "verifica": true
+ }
+}
