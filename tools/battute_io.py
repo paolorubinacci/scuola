@@ -1,0 +1,34 @@
+"""Decifra le registrazioni per l'analisi delle battute e cifra i risultati (l'unico passo che usa SCUOLA_PW).
+  python tools/battute_io.py apri TMP [brano/registrazione ...]   -> TMP/<brano>__<reg>/{mix,drums}.wav
+  python tools/battute_io.py chiudi TMP                            -> lavori/battute-<brano>-<reg>.json.enc
+  python tools/battute_io.py tracce TMP                            -> ascolti/<brano>/<reg>/<traccia>.mp3.enc (nuova separazione)"""
+import sys, os, json, glob, subprocess
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scuola.py')).read().split("cmd=sys.argv[1]")[0])
+cosa, T, solo = sys.argv[1], sys.argv[2], sys.argv[3:]
+cat = json.load(open(R + '/ascolti/catalog.json'))
+if cosa == 'apri':
+    for b, x in cat.items():
+        for r in x['r']:
+            if r['k'] != 'audio' or r.get('st') != 'pronto' or 'drums' not in (r.get('stems') or []): continue
+            if solo and b + '/' + r['id'] not in solo: continue
+            if not solo and os.path.exists(f"{R}/lavori/battute-{b}-{r['id']}.json.enc"): continue
+            d = os.path.join(T, b + '__' + r['id']); os.makedirs(d, exist_ok=True)
+            for k in ('mix', 'drums'):
+                m = os.path.join(d, k + '.mp3'); open(m, 'wb').write(dec(open(f"{R}/ascolti/{b}/{r['id']}/{k}.mp3.enc", 'rb').read()))
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', m, '-ar', '44100', '-ac', '2', m[:-3] + 'wav'], check=True); os.remove(m)
+            print(d, flush=True)
+elif cosa == 'chiudi':
+    for d in sorted(glob.glob(T + '/*__*')):
+        o = {}
+        for k in ('beat', 'forma'):
+            f = os.path.join(d, k + '.json')
+            if os.path.exists(f): o[k] = json.load(open(f))
+        b, r = os.path.basename(d).split('__')
+        if o: open(f'{R}/lavori/battute-{b}-{r}.json.enc', 'wb').write(enc(json.dumps(o).encode())); print(b, r, list(o), flush=True)
+else:
+    for d in sorted(glob.glob(T + '/*__*')):
+        b, r = os.path.basename(d).split('__')
+        for w in glob.glob(d + '/tracce/*.wav'):
+            k = os.path.basename(w)[:-4]; m = w[:-3] + 'mp3'
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', '192k' if k in ('drums', 'bass') else '128k', m], check=True)
+            open(f'{R}/ascolti/{b}/{r}/{k}.mp3.enc', 'wb').write(enc(open(m, 'rb').read())); print(b, r, k, flush=True)
