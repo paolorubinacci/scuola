@@ -194,7 +194,7 @@ def testo(t,x,z,larg,y,m='oro',prof=.022,par=None):
     c=bpy.data.curves.new('t','FONT');c.body=t;c.font=f;c.size=1;c.extrude=prof;c.bevel_depth=.004;o=bpy.data.objects.new('t',c);C.objects.link(o);c.materials.append(M[m]);bpy.context.view_layer.update()
     b=o.bound_box;x0=min(v[0] for v in b);x1=max(v[0] for v in b);z0=min(v[1] for v in b);z1=max(v[1] for v in b);k=larg/(x1-x0)
     o.rotation_euler=(math.pi/2,0,0);o.scale=(k,k,1);o.location=(x-k*(x0+x1)/2,y,z-k*(z0+z1)/2);return k*(z1-z0)
-B=ALTO=='B';giglio(0,6.78 if B else 6.72,.86 if B else .8,-.045 if B else -.075);print('nome',testo('Nola School',0,6.02 if B else 5.99,3.9 if B else 3.2,-.06 if B else -.09))
+B=ALTO=='B';giglio(0,6.78 if B else 6.72,.86 if B else .8,-.045 if B else -.075);print('nome',testo('Nola School',0,6.02 if B else 5.95,3.9 if B else 2.6,-.06 if B else -.09))
 print('rep',testo('Repertorio',0,5.09,2.5,-.03,'avorio',.03));punto('rep',-1.3,1.3,4.93,5.25,-.03)
 # ---- lampioni a gas
 def lampada(x,z,y=-.2,e=26):

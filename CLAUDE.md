@@ -66,7 +66,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Home** (`renderHome`, `.t-home`): una casa di New Orleans al tramonto. Tre livelli diversi, mai sullo stesso piano (regola di Paolo, 22/12/2026):
   le PORTE sono i videocorsi (toccandole si aprono), i MAESTRI alle finestre (con la scritta sopra) il Repertorio, la BAND in strada il Groove (scritto sulla cassa). Niente bianco e blu, niente strisce o cartelli in più.
   Le immagini in `casa/` si rifanno con `tools/casa.py` (Blender: `pip install bpy potracer`; `base`, `apre` = 6 fotogrammi delle porte, `ferro` = ringhiera trasparente sopra i maestri) e `tools/casa_pubblica.py`;
-  `ALTO=A` = frontone ad arco, `ALTO=B` = fascia scura piena (con `alto` si rifà solo la parte alta). `punti.json` dà le posizioni in % di insegne, porte e finestre. Un corso nuovo = una porta nuova in `PORTE` e una riga in `PO`.
+  `ALTO=A` = frontone ad arco (scelto da Paolo il 23/12/2026; il nome resta con aria attorno, mai a filo della cornice), `ALTO=B` = fascia scura piena (con `alto` si rifà solo la parte alta). `punti.json` dà le posizioni in % di insegne, porte e finestre. Un corso nuovo = una porta nuova in `PORTE` e una riga in `PO`.
   I tasti sulla figura hanno `position:absolute` DOPO `all:unset` (che lo toglie): se si cambiano, controllare con `elementFromPoint` che ogni figura apra la sua sezione.
   Sotto la casa solo l'essenziale (regola di Paolo, 23/12/2026): cosa vuole fare oggi, la prossima lezione, il Diario. Cronometro nella barra; obiettivi e sincronizzazione nel Diario.
   Le caricature arrivano dal catalogo (`v[].img`, cifrate): prima chi non ha una porta; dal sesto in poi alle finestre laterali.
