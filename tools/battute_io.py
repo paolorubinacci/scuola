@@ -40,3 +40,7 @@ else:
             k = os.path.basename(w)[:-4]; m = w[:-3] + 'mp3'
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', '192k' if k in ('drums', 'bass') else '128k', m], check=True)
             open(f'{R}/ascolti/{b}/{r}/{k}.mp3.enc', 'wb').write(enc(open(m, 'rb').read())); print(b, r, k, flush=True)
+        q = next((q for q in cat[b]['r'] if q['id'] == r), None)  # le tracce nuove vanno dichiarate nel catalogo (prima la chitarra era dentro «Altro»)
+        if q:
+            q['stems'] = [k for k in ('drums', 'bass', 'guitar', 'piano', 'vocals', 'other') if os.path.exists(f'{R}/ascolti/{b}/{r}/{k}.mp3.enc')]; q['sep'] = 'BS-RoFormer SW'
+    json.dump(cat, open(R + '/ascolti/catalog.json', 'w'), ensure_ascii=False, indent=1)

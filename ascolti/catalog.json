@@ -120,13 +120,15 @@
     "stems": [
      "drums",
      "bass",
+     "guitar",
      "piano",
      "vocals",
      "other"
     ],
     "dur": 194.53,
     "f": "rmwobjf9i0/mix.mp3.enc",
-    "rep": 74.5
+    "rep": 74.5,
+    "sep": "BS-RoFormer SW"
    }
   ],
   "t": "Street Parade",
@@ -181,6 +183,7 @@
     "stems": [
      "drums",
      "bass",
+     "guitar",
      "piano",
      "vocals",
      "other"
@@ -188,7 +191,8 @@
     "dur": 310.07,
     "f": "rmwqf2v6x0/mix.mp3.enc",
     "v": "booker",
-    "rep": 163.5
+    "rep": 163.5,
+    "sep": "BS-RoFormer SW"
    },
    {
     "id": "rmwqf2v6x0-mid",
@@ -309,12 +313,14 @@
     "stems": [
      "drums",
      "bass",
+     "guitar",
      "piano",
      "vocals",
      "other"
     ],
     "dur": 208.54,
-    "f": "rmww3l7170/mix.mp3.enc"
+    "f": "rmww3l7170/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    },
    {
     "id": "rmww3sj6a0",
@@ -501,12 +507,14 @@
     "stems": [
      "drums",
      "bass",
+     "guitar",
      "piano",
      "vocals",
      "other"
     ],
     "dur": 165.96,
-    "f": "rdrjohn/mix.mp3.enc"
+    "f": "rdrjohn/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    },
    {
     "id": "rmilnerv",

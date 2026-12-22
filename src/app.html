@@ -2186,7 +2186,7 @@ function fmt(s){s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor
      se cambi le tracce mentre è rallentato, il mix si rifà in un attimo e riparte dallo stesso punto. */
 async function stemPlayer(el,id,info){
  const st={mode:'mix',on:{},solo:null,vol:{},rate:1,A:null,B:null,loop:false,dead:false,timer:null};
- const prev=LS.get('asc-'+id,{});info.stems.forEach(k=>{st.on[k]=prev.on?prev.on[k]!==false:true;st.vol[k]=prev.vol?.[k]??1});
+ const prev=LS.get('asc-'+id,{}),pk=(o,k)=>o?.[k]??(k==='guitar'?o?.other:undefined);/* chitarra separata dopo: prende il volume che avevi dato ad «Altro» */info.stems.forEach(k=>{st.on[k]=prev.on?pk(prev.on,k)!==false:true;st.vol[k]=pk(prev.vol,k)??1});
  const save=()=>LS.set('asc-'+id,{on:st.on,vol:st.vol});
  el.innerHTML=`<div class="stp"><div class="tr"><button class="pp" data-pp>▶</button><input type="range" data-seek min="0" max="${info.dur}" step="0.1" value="0"><span class="time" data-time>0:00 / ${fmt(info.dur)}</span></div>
  <div class="ab" data-ab></div>
