@@ -195,7 +195,7 @@ def testo(t,x,z,larg,y,m='oro',prof=.022,par=None):
     b=o.bound_box;x0=min(v[0] for v in b);x1=max(v[0] for v in b);z0=min(v[1] for v in b);z1=max(v[1] for v in b);k=larg/(x1-x0)
     o.rotation_euler=(math.pi/2,0,0);o.scale=(k,k,1);o.location=(x-k*(x0+x1)/2,y,z-k*(z0+z1)/2);return k*(z1-z0)
 B=ALTO=='B';giglio(0,6.78 if B else 6.72,.86 if B else .8,-.045 if B else -.075);print('nome',testo('Nola School',0,6.02 if B else 5.95,3.9 if B else 2.6,-.06 if B else -.09))
-print('rep',testo('Repertorio',0,5.09,2.5,-.03,'avorio',.03));punto('rep',-1.3,1.3,4.93,5.25,-.03)
+print('rep',testo('Repertorio',0,5.09,2.08,-.03,'avorio',.03));punto('rep',-1.3,1.3,4.93,5.25,-.03)
 # ---- lampioni a gas
 def lampada(x,z,y=-.2,e=26):
     curva([(x,0,z+.34),(x,y,z+.36),(x,y,z+.26)],M['ferro'],.011);cil(x,y,z+.24,.085,.08,M['ferro'],seg=4,bev=0,r2=.02);cil(x,y,z-.11,.05,.03,M['ferro'],seg=4,bev=0)
@@ -265,18 +265,36 @@ for x in(-3.1,3.1):felce(x,2.6,.27)
 wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;bg=wd.node_tree.nodes['Background'];bg.inputs[0].default_value=srgb('#8f83d6');bg.inputs[1].default_value=.62
 def area(loc,to,size,e,col):
     l=bpy.data.lights.new('a','AREA');l.energy=e;l.size=size;l.color=col;o=bpy.data.objects.new('a',l);C.objects.link(o);o.location=loc;o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler();return o
-area((-7,-9,9.5),(0,0,2.4),2.2,1500,(1,.7,.56));area((6,-12,4),(0,0,2),5,240,(.62,.6,1))
+# LUCE: tramonto (predefinita), mattino, pomeriggio, notte. Il cielo è trasparente: lo disegna la pagina
+LUCE=os.environ.get('LUCE','tramonto')
+#         cielo            forza  sole: da dove, misura, forza, colore            riempimento          lampioni vetri  esposizione
+LUCI=dict(tramonto=('#8f83d6',.62,(-7,-9,9.5),2.2,1500,(1,.7,.56),240,(.62,.6,1),1,1,.35),
+ mattino=('#b9cdf2',.85,(-11,-9,6.5),1.6,2500,(1,.72,.45),200,(.75,.85,1),0,.12,.25),
+ pomeriggio=('#a9c8f5',1.0,(6,-9,13),1.0,3300,(1,.95,.86),220,(.8,.9,1),0,.04,.3),
+ notte=('#33479c',.5,(6,-10,12),2.5,900,(.5,.64,1),120,(.45,.55,1),1.5,1.35,.4))
+q=LUCI[LUCE];bg.inputs[0].default_value=srgb(q[0]);bg.inputs[1].default_value=q[1]
+area(q[2],(0,0,2.4),q[3],q[4],q[5]);area((6,-12,4),(0,0,2),5,q[6],q[7])
+if LUCE=='notte':area((0,-2.6,5.0),(0,0,6.3),1.6,42,(1,.74,.45));area((-1.5,-8,5),(0,-3.4,.3),1.2,170,(1,.72,.45))  # faretto sull'insegna, lampione sulla band
+for l in bpy.data.lights:
+    if l.name.startswith('gas'):l.energy*=q[8]
+    if l.name.startswith('int'):l.energy*=max(q[9],.35)
+for n in('vetro','vetro2','stanza'):
+    b=M[n].node_tree.nodes['Principled BSDF'];b.inputs['Emission Strength'].default_value*=q[9]
+    if q[9]<.5 and n!='stanza':b.inputs['Base Color'].default_value=srgb('#5d7f9c' if LUCE=='pomeriggio' else '#8c8f98');b.inputs['Roughness'].default_value=.12
+if not q[8]:M['fiamma'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.6
 # ---- camera
 c=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',c);C.objects.link(cam);S.camera=cam;cam.location=(0,-D,CZ);cam.rotation_euler=(math.pi/2,0,0);c.sensor_fit='HORIZONTAL';c.sensor_width=36;c.lens=36*D/W;c.shift_y=((ZT-H/2)-CZ)/W
 S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=SPP;S.cycles.use_denoising=True;S.cycles.max_bounces=6;S.cycles.sample_clamp_indirect=4;S.render.threads_mode='AUTO'
-S.render.resolution_x=RW;S.render.resolution_y=round(RW*H/W);S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=.35;S.render.image_settings.file_format='PNG'
+S.render.resolution_x=RW;S.render.resolution_y=round(RW*H/W);S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=q[10];S.render.film_transparent=True;S.render.image_settings.color_mode='RGBA';S.render.image_settings.file_format='PNG'
 bpy.context.view_layer.update()
-def q(p):v=w2c(S,cam,Vector(p));return v.x*100,(1-v.y)*100
-json.dump({k:[round(z,3) for z in(*q((x0,y,z1)),*(lambda a,b:(b[0]-a[0],b[1]-a[1]))(q((x0,y,z1)),q((x1,y,z0))))] for k,(x0,x1,z0,z1,y) in PUNTI.items()},open(OUT+'/punti.json','w'))
+def qq(p):v=w2c(S,cam,Vector(p));return v.x*100,(1-v.y)*100
+json.dump({k:[round(z,3) for z in(*qq((x0,y,z1)),*(lambda a,b:(b[0]-a[0],b[1]-a[1]))(qq((x0,y,z1)),qq((x1,y,z0))))] for k,(x0,x1,z0,z1,y) in PUNTI.items()},open(OUT+'/punti.json','w'))
 def fai(n):S.render.filepath=f'{OUT}/{n}.png';bpy.ops.render.render(write_still=True)
 if 'base' in COSA:fai('base')
 if 'alto' in COSA:
     S.render.use_border=True;S.render.border_min_x=0;S.render.border_max_x=1;S.render.border_max_y=1;S.render.border_min_y=.76;fai('alto');S.render.use_border=False
+if 'scritta' in COSA:
+    S.render.use_border=True;S.render.border_min_x=.25;S.render.border_max_x=.75;S.render.border_max_y=.775;S.render.border_min_y=.715;fai('scritta');S.render.use_border=False
 if 'apre' in COSA:
     # solo la fascia delle porte
     P=json.load(open(OUT+'/punti.json'));a,b=P['p1'],P['p2'];S.render.use_border=True;S.render.use_crop_to_border=False
