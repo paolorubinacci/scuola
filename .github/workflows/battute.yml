@@ -30,13 +30,13 @@ jobs:
           python tools/battute_io.py apri /tmp/reg
       - name: Beat This!
         run: |
-          python -m venv ~/bt && ~/bt/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m venv ~/bt && ~/bt/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
           ~/bt/bin/pip install -q "beat_this @ https://github.com/CPJKU/beat_this/archive/main.zip" soundfile soxr "numpy<2"
           for d in /tmp/reg/*__*; do ~/bt/bin/python tools/battute_modelli.py beat "$d"; done
       - name: SongFormer
         continue-on-error: true
         run: |
-          python -m venv ~/sf && ~/sf/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m venv ~/sf && ~/sf/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
           ~/sf/bin/pip install -q "transformers==4.51.1" "huggingface_hub<1" safetensors einops ema-pytorch x-transformers librosa "numpy<2" scipy msaf omegaconf hydra-core muq accelerate loguru tqdm nnAudio easydict || true
           for d in /tmp/reg/*__*; do ~/sf/bin/python tools/battute_modelli.py forma "$d" || true; done
       - name: Chiudi e pubblica
