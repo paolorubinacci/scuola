@@ -63,8 +63,13 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/film.json.enc"` = `{film:{…come sopra…,"intest":"Il tutorial"},testo:[blocchi h e p]}` (cifrato: il catalogo è pubblico). Le caricature stanno solo tra i pianisti del Repertorio (`v[].img`), mai nell'intestazione dei corsi.
 
 ## Home, colori e Groove (22/12/2026)
-- **Home** (`renderHome`, `.t-home`): una facciata di New Orleans, una porta per stanza (`porta()`): corsi, Repertorio, Groove. La lunetta ha un vetro per lezione (acceso = fatta).
-  Bianco e blu (piastrelle) sono SOLO della home. Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi, niente riquadri arrotondati.
+- **Home** (`renderHome`, `.t-home`): una casa di New Orleans al tramonto. Tre livelli diversi, mai sullo stesso piano (regola di Paolo, 22/12/2026):
+  le PORTE sono i videocorsi (toccandole si aprono), il BALCONE con i maestri è il Repertorio, la BAND in strada è il Groove. Niente bianco e blu.
+  Le immagini in `casa/` si rifanno con `tools/casa.py` (Blender: `pip install bpy potracer`; `base`, `apre` = 6 fotogrammi delle porte, `ferro` = ringhiera trasparente sopra i maestri);
+  `punti.json` dà le posizioni in % di insegne, porte e finestre. Un corso nuovo = una porta nuova in `PORTE` e una riga in `PO`.
+  Le caricature arrivano dal catalogo (`v[].img`, cifrate): prima chi non ha una porta; dal sesto in poi alle finestre laterali.
+  In alto a sinistra, in ogni pagina: «Indietro» (`indietro()`) e il logo dell'app, che porta alla home. Mai la scritta al posto del logo.
+  Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi.
   L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`); i compiti con `entro` (e `breve`) compaiono come «Entro il …».
   In arrivo da Paolo: idee per la mano destra e per la sinistra, divise in categorie (una porta nuova). Niente contenuti inventati.
 - **Barra** (`#dock`, `dkDraw`): l'unico posto per gli strumenti, tre icone: tempo (metronomo e groove insieme, un solo numero), pratica (cronometro, registra, diario), brani.

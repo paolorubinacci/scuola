@@ -112,7 +112,7 @@
     "id": "rmwobjf9i0",
     "k": "audio",
     "c": "Registrazione",
-    "t": "Early King - Street Parade",
+    "t": "Earl King · Street Parade",
     "st": "pronto",
     "tipo": "band",
     "midi_auto": false,
@@ -128,7 +128,8 @@
     "dur": 194.53,
     "f": "rmwobjf9i0/mix.mp3.enc",
     "rep": 74.5,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "v": "earlking"
    }
   ],
   "t": "Street Parade",
@@ -166,6 +167,13 @@
    {
     "t": "Tulane, Music Rising · Earl King",
     "u": "https://musicrising.tulane.edu/?p=760"
+   }
+  ],
+  "v": [
+   {
+    "id": "earlking",
+    "a": "Earl King",
+    "img": "ver/earlking.jpg.enc"
    }
   ]
  },

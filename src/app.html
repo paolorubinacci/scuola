@@ -18,6 +18,8 @@
 --r:18px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden;width:100%;max-width:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+/* body con overflow hidden diventerebbe il contenitore che scorre e la barra in alto non resterebbe ferma */
+body{overflow-x:clip}
 a{color:var(--blue)}button{font:inherit;color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 14px var(--font);cursor:pointer;text-decoration:none;color:var(--ink)}
@@ -29,8 +31,8 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 /* header */
 header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:var(--safe-t)}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
-.brand{white-space:nowrap;font:800 20px var(--font);letter-spacing:-.02em;cursor:pointer;display:flex;align-items:center;gap:8px}
-.brand i{width:30px;height:30px;box-shadow:0 0 0 1px #9ba6ac;background:linear-gradient(#1f479f 0 0) 0 0/100% 3px no-repeat,linear-gradient(#1f479f 0 0) 0 100%/100% 3px no-repeat,#fdfdfa;display:inline-flex;align-items:center;justify-content:center;color:#1f479f;font:700 20px/1 "BarlowSC","Arial Narrow",sans-serif;font-style:normal}
+.indi{all:unset;box-sizing:border-box;flex:none;cursor:pointer;display:flex;align-items:center;gap:3px;height:44px;padding:0 8px 0 0;margin-left:-5px;font:700 16px var(--font);touch-action:manipulation}.indi:active{opacity:.55}.indi:focus-visible,.brand:focus-visible{outline:3px solid #1b2440;outline-offset:2px}
+.brand{flex:none;cursor:pointer;display:block;width:44px;height:44px;margin-left:-3px;touch-action:manipulation}.brand img{display:block;width:40px;height:40px;margin:2px}
 .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted)}
 .streak{font:700 13px var(--font);background:var(--coral2);color:var(--coral);border-radius:999px;padding:6px 10px;white-space:nowrap}
 /* home */
@@ -70,50 +72,47 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .t-nola .chero h1{font-family:"NolaMardiGras",Georgia,serif;font-weight:400;font-size:clamp(32px,9vw,52px);line-height:1.08;margin:6px 0 6px}
 .t-nola .chero .eyebrow{color:var(--gold2)}
 .t-nola .chero p{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:rgba(250,246,236,.82)}
-/* ================= home «Nola School»: una facciata di New Orleans. Ogni porta è una stanza della scuola, con i suoi colori;
-   la lunetta sopra la porta ha un vetro per lezione (acceso = fatta) o per brano; il nome è scritto con le piastrelle bianche e blu dei marciapiedi della città.
-   Bianco e blu sono solo della home: così non somiglia a nessuno dei corsi. ================= */
-.t-home{--blu:#1f479f;--blu2:#e9eefb;--ard:#26313a;--muro:#e6ecee;--marc:#c3ccd0;--fuga:#9ba6ac;--tile:"BarlowSC","Barlow Semi Condensed","Arial Narrow",sans-serif;color:var(--ard)}
-.street{background:var(--muro);overflow:hidden;padding-top:var(--safe-t)}
+/* ================= home «Nola School»: una casa di New Orleans al tramonto (immagini in casa/, fatte con tools/casa.py).
+   Le PORTE sono i videocorsi (ci si entra per studiare); il BALCONE con i maestri è il Repertorio; la BAND in strada è il Groove.
+   Le posizioni in % vengono da punti.json (lo scrive casa.py). Sotto, il testo sta sul colore della strada. ================= */
+.t-home{--cielo:#8582bb;--notte:#2a2440;--luce:#ffb866;--carta:#fbf3e3;--tenue:#c3bbd4;--riga:rgba(251,243,227,.22);--tile:"BarlowSC","Barlow Semi Condensed","Arial Narrow",sans-serif;background:var(--notte);color:var(--carta);min-height:100vh}
+body.home{background:var(--notte)}
 body.home header.top{display:none}
-.fac{max-width:1120px;margin:0 auto;padding:34px 28px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 34px}
-.door{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;min-width:0;position:relative;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.door:focus-visible{outline:3px solid var(--blu);outline-offset:6px}
-.door .fan{display:block;padding:0 0 5px}.door .fan svg{display:block;width:100%;height:auto;overflow:visible}
-.door .fan .arc{fill:#fff}.door .fan .v{fill:var(--p2);stroke:var(--p);stroke-width:2.2}.door .fan .v.on{fill:var(--luce)}.door .fan .hub{fill:var(--p)}
-.door .fr{display:flex;flex-direction:column;flex:1;border:8px solid #fff;border-bottom:0;background:var(--p);color:#fff}
-.door .lv{position:relative;height:118px;background:var(--luce);perspective:620px;display:flex;flex:none}
-.door .lv i{flex:1;background:repeating-linear-gradient(180deg,rgba(0,0,0,.34) 0 2px,rgba(0,0,0,0) 2px 7px,rgba(255,255,255,.16) 7px 8px) var(--p);border:9px solid var(--p);box-shadow:inset 0 0 0 1px rgba(0,0,0,.28);transition:transform .3s cubic-bezier(.4,0,.6,1)}
-.door .lv i:first-child{transform-origin:0 50%;border-right-width:7px}.door .lv i:last-child{transform-origin:100% 50%;border-left-width:7px;margin-left:1px}
-.door.apre .lv i:first-child{transform:rotateY(-78deg)}.door.apre .lv i:last-child{transform:rotateY(78deg)}
-.door .pl{display:flex;flex-direction:column;gap:5px;flex:1;padding:14px 14px 18px;border-top:1px solid rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-.door .pl b{font:400 27px/1.06 "NolaMardiGras",Georgia,serif;text-wrap:balance}
-.door .pl em{font:600 15px/1.3 var(--font);font-style:normal;color:rgba(255,255,255,.88)}
-.door .pl small{font:600 14px/1.3 var(--font);color:var(--luce);margin-top:auto;padding-top:8px}
-.door .gr{height:9px;margin:0 -9px;background:#aeb9be;box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
-.d-nola{--p:#1b2440;--p2:#34406a;--luce:#e2b963}.d-jc{--p:#0d4350;--p2:#28616e;--luce:#f0a392}.d-rep{--p:#432a5e;--p2:#604680;--luce:#d9c0f2}.d-gro{--p:#7d2d22;--p2:#9c4a3c;--luce:#ffcf9e}
-.walk{background:var(--marc);border-top:1px solid #a9b4b9;padding:16px 16px 18px;display:flex;justify-content:center}
-.tiles{display:flex;gap:2px;margin:0;padding:2px;background:var(--fuga);--t:clamp(26px,6.9vw,56px);font:700 calc(var(--t)*.7)/1 var(--tile)}
-.tiles i{width:var(--t);height:var(--t);display:grid;place-items:center;font-style:normal;color:var(--blu);padding-bottom:.04em;
- background:linear-gradient(var(--blu) 0 0) 0 0/100% 7% no-repeat,linear-gradient(var(--blu) 0 0) 0 100%/100% 7% no-repeat,linear-gradient(var(--blu) 0 0) 0 11%/100% 2.2% no-repeat,linear-gradient(var(--blu) 0 0) 0 89%/100% 2.2% no-repeat,linear-gradient(135deg,#fefefb,#f0f2ef)}
-.tiles i.sp{width:calc(var(--t)*.5)}
-.hbelow{max-width:1120px;margin:0 auto;padding:30px 28px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:start}
-.hbelow h2{font:700 26px/1.1 var(--tile);color:var(--blu);margin:0 0 10px}
-.t-home .hoggi p{margin:0;font:600 17px/1.55 var(--font);white-space:pre-line;color:var(--ard)}
-.t-home .hoggi details{margin-top:12px}.t-home .hoggi summary{font:600 14px/1.4 var(--font);color:var(--blu);cursor:pointer;padding:6px 0}.t-home .hoggi details p{font:500 14px/1.55 var(--font);color:var(--muted)}
-.t-home .hfine{margin-top:20px;padding-top:14px;border-top:2px solid var(--blu)}.t-home .hfine b{display:block;font:700 16px/1.25 var(--font);color:var(--blu);margin-bottom:4px}.t-home .hfine span{font:500 15px/1.5 var(--font)}
-.t-home .hcon{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;margin-top:16px;background:var(--blu);color:#fff;font:700 15px var(--font)}
+.vh{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scena{overflow:hidden;background:var(--cielo);padding-top:var(--safe-t)}
+.casa{position:relative;width:150%;margin-left:-25%;aspect-ratio:1520/1630;container-type:inline-size;background:url(casa/casa.webp) 0 0/100% 100%}
+.casa>*{position:absolute}
+.casa .ferro{left:0;width:100%;height:auto;pointer-events:none}
+.casa .mae{pointer-events:none;clip-path:url(#arcof);background:no-repeat 50% 66%/auto 135%;opacity:0;transition:opacity .5s}.casa .mae.pic{opacity:1}
+.casa .mae::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,18,46,.45),transparent 16%),linear-gradient(rgba(38,18,46,.4),transparent 14%),linear-gradient(transparent 58%,rgba(30,14,40,.55))}
+.casa .ins{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--carta);pointer-events:none;padding:0 1%}
+.casa .ins b{font:400 3.35cqw/1 "NolaMardiGras",Georgia,serif;white-space:nowrap}
+.casa .ins span{font:600 max(12px,1.75cqw)/1.2 var(--font);color:var(--luce);margin-top:.7cqw;white-space:nowrap}
+.casa .ins.largo{flex-direction:row;gap:2.4cqw;align-items:center}.casa .ins.largo b{font-size:3.7cqw}.casa .ins.largo span{margin:0}
+.casa .anta{background-repeat:no-repeat;background-size:600% 100%;visibility:hidden;pointer-events:none}
+.casa .anta.apre{visibility:visible;animation:anta .36s steps(1) forwards}
+@keyframes anta{0.0%{background-position:0.00% 0}16.7%{background-position:20.00% 0}33.3%{background-position:40.00% 0}50.0%{background-position:60.00% 0}66.7%{background-position:80.00% 0}83.3%{background-position:100.00% 0}100%{background-position:100% 0}}
+.casa button{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.casa button:focus-visible{outline:3px solid var(--luce);outline-offset:-3px}
+.casa button:active{background:rgba(255,214,150,.12)}
+.hbelow{max-width:820px;margin:0 auto;padding:26px 20px 0}.hbelow>*+*{margin-top:34px}
+.hbelow h2{font:400 27px/1.1 "NolaMardiGras",Georgia,serif;color:var(--luce);margin:0 0 10px}
+.t-home .hoggi p{margin:0;font:600 17px/1.55 var(--font);white-space:pre-line;color:var(--carta)}
+.t-home .hoggi details{margin-top:12px}.t-home .hoggi summary{font:600 14px/1.4 var(--font);color:var(--luce);cursor:pointer;padding:6px 0}.t-home .hoggi details p{font:500 14px/1.55 var(--font);color:var(--tenue)}
+.t-home .hfine{margin-top:20px;padding-top:14px;border-top:1px solid var(--riga)}.t-home .hfine b{display:block;font:700 16px/1.25 var(--font);color:var(--luce);margin-bottom:4px}.t-home .hfine span{font:500 15px/1.5 var(--font)}
+.t-home .hcon{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;margin-top:16px;background:var(--luce);color:var(--notte);font:700 16px var(--font)}
 .t-home .prac{display:block;border:0;border-radius:0;padding:0;margin:0;background:none}
-.t-home .prac .pt{font:700 54px/1 var(--tile);letter-spacing:0;color:var(--ard);margin:0 0 14px;display:block}.t-home .prac .pt small{display:block;font:600 14px/1.3 var(--font);color:var(--muted);margin-top:4px}
+.t-home .prac .pt{font:700 54px/1 var(--tile);letter-spacing:0;color:var(--carta);margin:0 0 14px;display:block}.t-home .prac .pt small{display:block;font:600 14px/1.3 var(--font);color:var(--tenue);margin-top:4px}
 .t-home .prac .pb{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.t-home .prac .pb button{width:100%;border-radius:0;min-height:46px;padding:10px 8px;font-size:15px;white-space:nowrap}
-.t-home .prac .pbig{background:var(--blu);grid-column:1/-1}.t-home .prac .psec{border-color:#b9c4c9}
-.t-home .hwk{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:18px;font:600 14px/1.4 var(--font);color:var(--ard)}.t-home .hwk .mt{display:block;height:8px;background:var(--blu2);margin-top:7px}.t-home .hwk .mt u{display:block;height:100%;background:var(--blu)}
-.t-home .hgi{font:600 15px/1.4 var(--font);margin:12px 0 0}.t-home .gcard{border-radius:0;margin-top:20px}.t-home #progStat{margin:14px 0 0!important}
-.t-home .foot{padding:30px 0 70px}
-@media (max-width:820px){.fac{grid-template-columns:1fr 1fr;gap:20px 16px;padding:20px 16px 0;max-width:560px}.door .fan{max-width:62%;margin:0 auto;width:100%}.door .fr{border-width:6px;border-bottom:0}.door .lv{height:44px}.door .lv i{border-width:6px}.door .pl{padding:10px 11px 12px;gap:3px}.door .pl b{font-size:21px}.door .pl em{font-size:13px}.door .pl small{font-size:13px;padding-top:5px}.door .gr{height:7px;margin:0 -7px}
- .walk{padding:12px 8px 13px}.hbelow{display:block;padding:22px 18px 0;max-width:560px}.hbelow>*+*{margin-top:30px}}
-@media (max-height:480px) and (min-width:560px){.fac{grid-template-columns:repeat(4,1fr);gap:0 14px;max-width:none;padding:16px 16px 0}.door .fan{max-width:58%;margin:0 auto;width:100%}.door .fr{border-width:5px;border-bottom:0}.door .lv{height:34px}.door .lv i{border-width:5px}.door .pl{padding:9px 9px 10px;gap:2px}.door .pl b{font-size:18px}.door .pl em,.door .pl small{font-size:12.5px}.walk{padding:9px 8px 10px}.tiles{--t:34px}}
-@media (prefers-reduced-motion:reduce){.door .lv i{transition:none}}
+.t-home .prac .pbig{background:var(--luce)!important;color:var(--notte)!important;grid-column:1/-1}.t-home .prac .psec{background:none;border:1px solid var(--riga);color:var(--carta)}
+.t-home .hwk{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:18px;font:600 14px/1.4 var(--font);color:var(--carta)}.t-home .hwk .mt{display:block;height:5px;background:var(--riga);margin-top:7px}.t-home .hwk .mt u{display:block;height:100%;background:var(--luce)}
+.t-home .hgi{font:600 15px/1.4 var(--font);margin:12px 0 0}.t-home .gcard{border-radius:0;color:var(--ink);margin-top:20px}.t-home #progStat{margin:14px 0 0!important}
+.t-home .foot{padding:30px 0 90px}.t-home #progStat,.t-home #progStat a{color:var(--tenue)}
+@media (min-width:600px){.casa{width:100%;margin-left:0}.hbelow{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;padding:34px 36px 0}.hbelow>*+*{margin-top:0}}
+/* iPad in orizzontale e computer: la casa a sinistra, a tutta altezza; oggi e pratica a destra */
+@media (min-width:1000px) and (min-height:560px) and (orientation:landscape){.hpag{display:flex;align-items:flex-start;min-height:100vh}.scena{--w:min(93.25vh,64vw);flex:none;width:var(--w);position:sticky;top:0}.casa{width:93.25vh;margin-left:calc((var(--w) - 93.25vh)/2)}
+ .hbelow{flex:1;display:block;max-width:480px;margin:0;padding:46px 40px 40px}.hbelow>*+*{margin-top:40px}.t-home .foot{display:none}}
+@media (max-height:480px) and (min-width:560px){.hpag{display:flex;align-items:flex-start}.scena{flex:0 0 54%}.casa{width:140%;margin-left:-20%}.hbelow{flex:1;display:block;padding:20px 20px 0}.hbelow>*+*{margin-top:28px}}
 /* Repertorio: non appartiene a un corso solo, quindi ha i suoi colori (viola notte) */
 .t-nola.t-rep{--navy:#432a5e;--gold:#8a63ad;--gold2:#d9c0f2;--wine:#6a2a6e;--paper:#fdfcfe;--cream:#f7f3fb;--cream2:#ece4f4;--nline:#ddd0ea;--nmuted:#756a80}
 .t-nola.t-rep .cosmo{background:radial-gradient(ellipse 70% 60% at 50% 52%,#5a3c80 0%,#38224f 58%,#211331 100%)}
@@ -428,7 +427,7 @@ body.p-lib #dock,body.p-tools #dock{opacity:0;pointer-events:none}
  .dk-p{left:calc(100% + 12px);bottom:auto;top:var(--oy,50%);transform-origin:0 50%;transform:translate(-14px,-50%) scale(.86)}.dk-p.v{transform:translate(0,-50%) scale(1)}
  body.p-lib #dock,body.p-tools #dock{opacity:1;pointer-events:auto}
  #lib{left:84px}
- body.home .fac,body.home .hbelow{padding-left:88px;padding-right:88px}body.home .fac{gap:0 26px}}
+}
 @media (prefers-reduced-transparency:reduce){.dk-g,.dk-p{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){#dock *{animation:none!important;transition-duration:.01s!important}}
 .t-home [data-pr=met],.t-home [data-pr=rec],.t-home [data-pr=add]{display:none!important}.t-home .prac .pb [data-go=diario]{grid-column:1/-1}
@@ -737,7 +736,7 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 .af .ghk{border:1px solid var(--nline);background:var(--paper);padding:10px 12px}.af .ghk summary{cursor:pointer;font:700 14px var(--font);color:var(--navy)}
 .af .ghk input{margin-top:8px}
 .af .note{font-size:13px}
-.btabs{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3px solid var(--gold)}
+.btabs{position:sticky;top:calc(56px + var(--safe-t));z-index:15;background:var(--navy);border-bottom:3px solid var(--gold)}
 .btabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:0;scrollbar-width:none}
 .btabs button{all:unset;flex:none;cursor:pointer;padding:11px 14px 12px;font:700 14px var(--font);color:rgba(250,246,236,.72);border-bottom:3px solid transparent;margin-bottom:-3px}
 .btabs button.on{color:#fff;border-bottom-color:var(--wine);background:rgba(255,255,255,.07)}
@@ -784,9 +783,9 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 .t-nola .af .go{background:var(--wine);box-shadow:none;border-radius:0}
 @media(max-width:520px){.af .opts{grid-template-columns:1fr}}
 /* gate */
-#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(90% 60% at 100% 0%,#dbe9ff,transparent 60%),radial-gradient(70% 50% at 0% 100%,#ffe3dc,transparent 60%),#fff}
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff}
 #gate .box{width:100%;max-width:360px;text-align:center}
-#gate h1{font:800 54px var(--font);letter-spacing:-.04em;margin:4px 0 0}
+#gate h1{font:400 40px/1.1 "NolaMardiGras",Georgia,serif;margin:16px 0 0;color:#1b2440}
 #gate form{display:flex;gap:8px;margin-top:22px}
 #gate .err{color:var(--red);font-size:13px;min-height:20px;margin-top:10px}
 .foot{padding:30px 0 120px;font:500 12px var(--font);color:var(--muted);text-align:center}
@@ -802,14 +801,13 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 </head>
 <body>
 <div id="gate"><div class="box">
-  <div class="eyebrow">Paolo Rubinacci</div>
-  <h1>Scuola</h1>
-  <p class="muted small">Area personale di studio</p>
+  <img src="icons/icon-192.png" alt="" width="104" height="104">
+  <h1>Nola School</h1>
   <form id="gf"><input id="gp" type="password" placeholder="Password" autocomplete="current-password"><button class="btn gold" type="submit">Entra</button></form>
   <div class="err" id="ge"></div>
 </div></div>
 
-<header class="top"><div class="wrap"><div class="brand" data-go="home" role="button" aria-label="Nola School, torna alla home"><i>N</i>Nola School</div><div class="crumb" id="crumb"></div><span class="streak" id="streak" hidden></span></div></header>
+<header class="top"><div class="wrap"><button class="indi" id="indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg>Indietro</button><div class="brand" data-go="home" role="button" tabindex="0" aria-label="Nola School, torna alla home"><img src="icons/icon-192.png" alt="" width="40" height="40"></div><div class="crumb" id="crumb"></div><span class="streak" id="streak" hidden></span></div></header>
 <main id="app"></main>
 
 <div class="sheet" id="sheet"><div class="shead" id="sHead"><div class="grab"></div>
@@ -867,6 +865,10 @@ $('#gf').addEventListener('submit',e=>{e.preventDefault();unlock($('#gp').value)
 /* ================= router ================= */
 function go(h){location.hash=h}
 window.addEventListener('hashchange',render);
+/* Indietro: la pagina di prima; se l'app è stata aperta direttamente qui, la pagina che la contiene. Il logo porta sempre alla home. */
+const VIA=[location.hash];window.addEventListener('hashchange',()=>{if(VIA.length>1&&VIA[VIA.length-2]===location.hash)VIA.pop();else VIA.push(location.hash)});
+function indietro(){if(VIA.length>1)return history.back();const h=location.hash.slice(1);go(/^groove-/.test(h)?'groove':/-ascolti-/.test(h)?h.replace(/(-ascolti-[a-z0-9]+)-.+$|-ascolti-[a-z0-9]+$/,(m,a)=>a||'-ascolti'):/-l\d+$/.test(h)?h.replace(/-l\d+$/,''):'')}
+$('#indietro').onclick=indietro;
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go==='home'?'':g.dataset.go)}});
 const MG=new Set('EFHJLNOQSTWZ');
 function nolaText(s){let out='',st=true;for(const ch of s.toUpperCase()){out+=(st&&MG.has(ch))?ch.toLowerCase():ch;st=!/\p{L}/u.test(ch)}return out}
@@ -944,10 +946,6 @@ function oggiHTML(){const c=nolaCourse()||DATA.courses[0];if(!c)return'';const n
  return`<section class="oggi"><div class="og-h"><span>Oggi</span>${nx?`<button data-go="${c.id}-l${nx.n}">Lezione ${nx.n} ›</button>`:''}</div>
   ${ob?`<div class="og-ob"><small>Obiettivo della settimana</small><b>${esc(ob.testo)}</b></div>`:''}
   <div class="og-b"><small>Oggi voglio esercitarmi su</small>${oggi}</div></section>`}
-/* lunetta: n vetri a raggiera, accesi quelli per cui on(i) è vero */
-function lunetta(n,on){n=Math.max(1,n);const cx=100,cy=100,R=91,r=n>12?30:26,pt=(q,a)=>[(cx-q*Math.cos(a)).toFixed(2),(cy-q*Math.sin(a)).toFixed(2)].join(' ');
- return`<svg viewBox="0 0 200 100" aria-hidden="true"><path class="arc" d="M0 100A100 100 0 0 1 200 100Z"/>${Array.from({length:n},(_,i)=>{const a=i/n*Math.PI,b=(i+1)/n*Math.PI;return`<path class="v${on(i)?' on':''}" d="M${pt(r,a)}L${pt(R,a)}A${R} ${R} 0 0 1 ${pt(R,b)}L${pt(r,b)}A${r} ${r} 0 0 0 ${pt(r,a)}Z"/>`}).join('')}<path class="hub" d="M${cx-r} ${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}Z"/></svg>`}
-function porta(cls,to,n,on,t,who,nota){return`<button class="door ${cls}" data-porta="${esc(to)}"><span class="fan">${lunetta(n,on)}</span><span class="fr"><span class="lv"><i></i><i></i></span><span class="pl"><b class="nt">${esc(t)}</b><em>${esc(who)}</em><small>${esc(nota)}</small></span></span><span class="gr"></span></button>`}
 function homeOggi(){const c=nolaCourse()||DATA.courses[0],nx=c&&nextLesson(c),dm=domaniOggi();
  const fine=(((DIARIO&&DIARIO.compiti)||LS.get('diario-cache',{}).compiti)||[]).filter(x=>!x.fatto&&x.entro&&x.entro>=ymd(Date.now()));
  const ob=OBIETTIVO&&OBIETTIVO.testo&&(!OBIETTIVO.fino||OBIETTIVO.fino>=ymd(Date.now()))?OBIETTIVO:null;
@@ -959,20 +957,27 @@ function homeOggi(){const c=nolaCourse()||DATA.courses[0],nx=c&&nextLesson(c),dm
 function renderHome(){
  pfToken++;theme('t-home');$('#crumb').textContent='';updStreak();
  const done=progress(),goal=LS.get('goal',150),wm=weekMin(),nb=LS.get('nbrani',0);
- $('#app').innerHTML=`<section class="street"><div class="fac">${DATA.courses.map(c=>{const n=c.lessons.length,d=c.lessons.filter(l=>done[c.id+'-'+l.n]).length;
-   return porta((c.theme||'').includes('jc')?'d-jc':'d-nola',c.id,n,i=>done[c.id+'-'+c.lessons[i].n],c.title,String(c.sub||'').split('·')[0].trim(),d===n?'Finito':d?`${d} lezioni fatte su ${n}`:`${n} lezioni`)}).join('')}
-  ${porta('d-rep','nola-ascolti',nb||7,()=>true,'Repertorio','I brani e i maestri',nb?nb+' brani':'I tuoi brani')}
-  ${porta('d-gro','groove',4,()=>true,'Groove','Batteria e basso in loop','Suona sopra la band')}</div>
-  <div class="walk"><h1 class="tiles" aria-label="Nola School">${[...'NOLA SCHOOL'].map(q=>q===' '?'<i class="sp"></i>':`<i aria-hidden="true">${q}</i>`).join('')}</h1></div></section>
+ const PO=[['left:20.61%;top:44.00%;width:28.07%;height:36.98%','left:20.61%;top:44.00%;width:28.07%;height:8.52%','left:26.18%;top:52.88%;width:17.11%;height:28.10%'],['left:51.32%;top:44.00%;width:28.07%;height:36.98%','left:51.32%;top:44.00%;width:28.07%;height:8.52%','left:56.71%;top:52.88%;width:17.11%;height:28.10%']];/* [zona da toccare, insegna, porta]: una riga per ogni porta disegnata in tools/casa.py */
+ const nl=c=>{const n=c.lessons.length,d=c.lessons.filter(l=>done[c.id+'-'+l.n]).length;return d===n?'Finito':d?`${d} ${d===1?'lezione fatta':'lezioni fatte'} su ${n}`:`${n} lezioni`},tut=c=>String(c.sub||'').split('·')[0].trim();
+ $('#app').innerHTML=`<div class="hpag"><section class="scena"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arcof" clipPathUnits="objectBoundingBox"><path d="M0 1V.1493A.5804 .3032 0 0 1 1 .1493V1Z"/></clipPath></svg>
+  <div class="casa"><h1 class="vh">Nola School</h1>${['left:22.15%;top:18.98%;width:9.15%;height:16.34%','left:33.79%;top:18.98%;width:9.15%;height:16.34%','left:45.42%;top:18.98%;width:9.15%;height:16.34%','left:57.06%;top:18.98%;width:9.15%;height:16.34%','left:68.70%;top:18.98%;width:9.15%;height:16.34%','left:86.09%;top:18.98%;width:9.41%;height:16.34%','left:4.49%;top:18.98%;width:9.41%;height:16.34%'].map(p=>`<i class="mae" style="${p}"></i>`).join('')}<img class="ferro" style="top:29.571%" src="casa/ferro.webp" alt="">
+  <div class="ins largo" style="left:18.59%;top:38.41%;width:62.82%;height:5.99%"><b>Repertorio</b><span id="nbr">${nb?nb+' brani':''}</span></div><button style="left:17.59%;top:18.98%;width:64.82%;height:25.42%" data-go="nola-ascolti" aria-label="Repertorio: i brani e i maestri"></button>
+  ${DATA.courses.slice(0,PO.length).map((c,i)=>`<i class="anta" style="${PO[i][2]};background-image:url(casa/porta${i+1}.webp)"></i><div class="ins" style="${PO[i][1]}"><b>${esc(tut(c))}</b><span>${nl(c)}</span></div><button style="${PO[i][0]}" data-porta="${c.id}" aria-label="Videocorso ${esc(c.title)}, ${esc(tut(c))}, ${nl(c)}"></button>`).join('')}
+  <div class="ins" style="left:50.34%;top:86.46%;width:29.42%;height:8.83%"><b>Groove</b><span>Batteria e basso in loop</span></div><button style="left:18.34%;top:80.28%;width:61.42%;height:16.81%" data-go="groove" aria-label="Groove: batteria e basso in loop"></button></div></section>
  <div class="hbelow"><section class="hoggi" id="hOggi">${homeOggi()}</section>
   <section><h2>Pratica</h2><div class="prac" id="homePrac"></div>
    <button class="hwk" id="goalStat">${wm} minuti su ${goal} questa settimana<span class="mt"><u style="width:${Math.min(100,wm/goal*100)}%"></u></span></button>
-   ${streakDays()?`<p class="hgi">🔥 ${streakDays()} ${streakDays()===1?'giorno':'giorni'} di fila</p>`:''}${seraHTML()}<p class="small muted" id="progStat"></p></section></div><div class="foot"></div>`;window.scrollTo(0,0);
+   ${streakDays()?`<p class="hgi">🔥 ${streakDays()} ${streakDays()===1?'giorno':'giorni'} di fila</p>`:''}${seraHTML()}<p class="small muted" id="progStat"></p></section></div></div><div class="foot"></div>`;window.scrollTo(0,0);
  drawPrac();$('#goalStat').onclick=()=>go('diario');
- document.querySelectorAll('[data-porta]').forEach(b=>b.onclick=()=>{if(b.classList.contains('apre'))return;b.classList.add('apre');const to=b.dataset.porta;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go(to);setTimeout(()=>{if(b.isConnected)go(to)},290)});
+ document.querySelectorAll('[data-porta]').forEach(b=>b.onclick=()=>{const a=b.previousElementSibling.previousElementSibling;if(a.classList.contains('apre'))return;const to=b.dataset.porta;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go(to);a.classList.add('apre');setTimeout(()=>{if(b.isConnected)go(to)},430)});
  const se=$('#sera');if(se)seraBind(se,gday(),()=>{if(!location.hash)renderHome()});progShow();
- ascCat().then(k=>{const n=Object.keys(k).length,b=document.querySelector('.d-rep');LS.set('nbrani',n);if(b){b.querySelector('.fan').innerHTML=lunetta(n,()=>true);b.querySelector('small').textContent=n+' brani'}}).catch(()=>{});
+ ascCat().then(k=>{const n=Object.keys(k).length,e=$('#nbr');LS.set('nbrani',n);if(e)e.textContent=n+' brani';
+  /* i maestri del Repertorio affacciati al balcone: uno per pianista */
+  const M=new Map();Object.entries(k).forEach(([b,x])=>VERS(x).forEach(v=>{if(v.img&&!M.has(v.a))M.set(v.a,[b,v])}));
+  /* prima chi non ha già una porta; dal sesto in poi vanno alle finestre laterali, che si vedono solo sugli schermi larghi */
+  const pt=DATA.courses.map(tut),F=[...M.values()].sort((a,b)=>pt.includes(a[1].a)-pt.includes(b[1].a)||pt.indexOf(b[1].a)-pt.indexOf(a[1].a));
+  document.querySelectorAll('.mae').forEach((el,i)=>{if(F[i])verPic(F[i][0],F[i][1],el)})}).catch(()=>{});
  if(!DIARIO)loadDiario().then(()=>{const o=$('#hOggi');if(o)o.innerHTML=homeOggi()}).catch(()=>{});
 }
 function renderCourse(c){
@@ -3112,7 +3117,7 @@ function dkDraw(){const el=DK.el;if(!el)return;const g=DK.g||(GR.st&&GR.st.set?G
  el.style.setProperty('--mb',(60/(R.playing?R.bpm:M.bpm)).toFixed(3)+'s');if(g&&g.g.bpm){let q=60/(g.g.bpm*g.rate);if(q<.45)q*=2;el.style.setProperty('--gb',q.toFixed(3)+'s')}
  el.querySelector('[data-k=prac] .q').textContent=hms(tNow());dkPan()}
 /* il colore della barra segue la pagina */
-function dkTema(n){if(!DK.el)return;const c=/t-gr/.test(n)?'125,45,34':/t-rep/.test(n)?'67,42,94':/t-jc/.test(n)?'13,67,80':/t-nola/.test(n)?'27,36,64':'31,71,159';DK.el.style.setProperty('--dk',`rgb(${c})`);DK.el.style.setProperty('--dkl',`rgba(${c},.15)`)}
+function dkTema(n){if(!DK.el)return;const c=/t-gr/.test(n)?'125,45,34':/t-rep/.test(n)?'67,42,94':/t-jc/.test(n)?'13,67,80':/t-nola/.test(n)?'27,36,64':'42,36,64';DK.el.style.setProperty('--dk',`rgb(${c})`);DK.el.style.setProperty('--dkl',`rgba(${c},.15)`)}
 (()=>{const el=DK.el=document.createElement('nav');el.id='dock';el.setAttribute('aria-label','Strumenti');
  el.innerHTML=`<div class="dk-p dk-g"><div class="dk-pi"></div></div><div class="dk-b dk-g"><span class="dk-l"></span>${[['tempo','Tempo: metronomo e groove'],['prac','Pratica: timer, registrazione, diario'],['lib','Brani']].map(([k,n])=>`<button class="dk-i${k==='prac'?' t':''}" data-k="${k}" aria-label="${n}" title="${n}"><span class="o"></span>${DKI[k]}${k==='prac'?'<span class="q"></span>':''}</button>`).join('')}</div>`;
  document.body.appendChild(el);
