@@ -50,10 +50,13 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 **C · Corso di Jon Cleary (`cleary`, PianoGroove)** — il file contiene SOLO i passaggi suonati, il parlato è tutto in trascrizione:
 - blocco `film` con `"tagli":[[da,a],…]` (secondi del player del corso): il file è la somma dei tagli, il lettore converte i tempi. Tutti i minuti restano quelli del corso.
 - `sezioni` = i «Lesson Chapters» originali (titoli e minuti dagli screenshot di Paolo). Un capitolo senza tagli porta al testo.
-- `suonati` = un momento per ogni passaggio; nel testo, al punto giusto, un blocco `{"t":"mom","da","a","label","img"}` (stesso `da`) che lo apre a schermo intero.
+- `suonati` = un momento per ogni passaggio; nel testo, al punto giusto, un blocco `{"t":"mom","da","a","label","img"}` (stesso `da`): toccandolo il lettore si sposta lì, nel testo. MAI a schermo intero da solo (regola di Paolo, 22/12/2026): c'è il bottone ⛶.
 - trascrizione integrale aperta (non dietro un bottone); i punti dubbi in `<span class="dub">[… ?]</span>`. Niente testi di canzoni.
 - video accelerati: `p = velocità·t − scarto` (lo scarto si legge dal timer del player); audio riportato a 1x con pedalboard.time_stretch(high_quality=True), video con setpts, 30 fps, ritaglio 2360×1394 → 1280×756.
 - colori in `.t-nola.t-jc` e `.course.nola.jc`.
+
+**Repertorio · video:** già grandi, un tocco e partono, con la scritta del caricamento; comandi nostri (`videoCtl`), così a schermo intero restano i pallini degli strumenti.
+Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/film.json.enc"` = `{film:{…come sopra…,"intest":"Il tutorial"},testo:[blocchi h e p]}` (cifrato: il catalogo è pubblico). Le caricature stanno solo tra i pianisti del Repertorio (`v[].img`), mai nell'intestazione dei corsi.
 
 ## Strumenti
 - `SCUOLA_PW=… python3 tools/scuola.py decrypt|build|enc` (password: la dà Paolo; mai scriverla nel repository).
