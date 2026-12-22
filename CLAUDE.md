@@ -42,6 +42,8 @@ Si usa solo se OGNI esempio del PDF corrisponde con certezza a un momento del vi
 5. «pratica»: ogni lezione ha `"pratica":[…]`, le cose su cui ci si può esercitare (dal video e dal PDF, brevi): diventano le scelte di «Su cosa ti sei esercitato?» e «Cosa stai registrando?».
 6. «In breve» e «Concetti chiave»: riassumono il video e il PDF tenendoli distinti («nel video…», «nel PDF…»).
 
+Peso (GitHub Pages: 1 GB per sito, 100 MB per file): nei video di Paddy Milner si comprime solo il riquadro della faccia (`addroi=0:0:1280:544:0.32`, crf 21), mani e tastiera restano nitide.
+Cleary e i tutorial PianoGroove: risoluzione piena della registrazione (2360×1394), `-g 240` e un fotogramma chiave all'inizio di ogni passaggio. In futuro i video passeranno su Cloudflare R2.
 Il video integrale: H.264 720p circa 1 Mbps, `-movflags +faststart`, tastiera di Soundslice compresa; sotto i 95 MB; cifrato con `tools/scuola.py enc`.
 **Niente sigla** (regola di Paolo, 25/11/2026): il video comincia dopo i titoli iniziali del corso e finisce prima di quelli finali.
 Nel blocco `film` si mette `"t0":"0:05"` = il minuto del player del corso in cui comincia il file: tutti i tempi (sezioni, suonati, trascrizione)
@@ -52,7 +54,7 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 - `sezioni` = i «Lesson Chapters» originali (titoli e minuti dagli screenshot di Paolo). Un capitolo senza tagli porta al testo.
 - `suonati` = un momento per ogni passaggio; nel testo, al punto giusto, un blocco `{"t":"mom","da","a","label","img"}` (stesso `da`): toccandolo il lettore si sposta lì, nel testo. MAI a schermo intero da solo (regola di Paolo, 22/12/2026): c'è il bottone ⛶.
 - trascrizione integrale aperta (non dietro un bottone); i punti dubbi in `<span class="dub">[… ?]</span>`. Niente testi di canzoni.
-- video accelerati: `p = velocità·t − scarto` (lo scarto si legge dal timer del player); audio riportato a 1x con pedalboard.time_stretch(high_quality=True), video con setpts, 30 fps, ritaglio 2360×1394 → 1280×756.
+- video accelerati: `p = velocità·t − scarto` (lo scarto si legge dal timer del player); audio riportato a 1x con pedalboard.time_stretch(high_quality=True), video con setpts, 30 fps, ritaglio 2360×1394, senza rimpicciolire.
 - colori in `.t-nola.t-jc` e `.course.nola.jc`.
 
 **Repertorio · video:** già grandi, un tocco e partono, con la scritta del caricamento; comandi nostri (`videoCtl`), così a schermo intero restano i pallini degli strumenti.
