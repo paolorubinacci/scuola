@@ -48,6 +48,7 @@ Peso (GitHub Pages: 1 GB per sito, 100 MB per file): nei video di Paddy Milner s
 Cleary e i tutorial PianoGroove: risoluzione piena della registrazione (2360×1394), `-g 240` e un fotogramma chiave all'inizio di ogni passaggio. In futuro i video passeranno su Cloudflare R2.
 Il video integrale: H.264 720p circa 1 Mbps, `-movflags +faststart`, tastiera di Soundslice compresa; sotto i 95 MB; cifrato con `tools/scuola.py enc`.
 **Niente sigla** (regola di Paolo, 25/11/2026): il video comincia dopo i titoli iniziali del corso e finisce prima di quelli finali.
+**Registrazioni di Paolo** (23/12/2026): se torna indietro o riprende in un secondo video, le giunzioni si trovano confrontando l'audio (è identico al campione); se ha accelerato il lettore, la percentuale si legge nella barra di Soundslice e si riporta a 1x (`rubberband` con timemap, video con setpts). Quando compare la barra di stato dell'iPad l'immagine scende di 32 px su 1640: il ritaglio la segue. Prova dei video in locale: server con Range, altrimenti `flusso` non va.
 Nel blocco `film` si mette `"t0":"0:05"` = il minuto del player del corso in cui comincia il file: tutti i tempi (sezioni, suonati, trascrizione)
 restano quelli del player del corso, il lettore li converte da solo. `dur` = minuto del player in cui finisce il file.
 
@@ -112,6 +113,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   **Per provare l'audio usare WebKit, non Chrome:** `apt-get install webkit2gtk-driver xvfb pulseaudio gstreamer1.0-libav`, MiniBrowser con user agent iPad via selenium, uscita registrata con `parec` e confrontata con il loop.
   I loop salvati da Paolo e le correzioni dell'uno: `groove/miei.json.enc` (non toccarlo a mano).
 
+- **Una musica alla volta** (23/12/2026): il groove della barra ferma video e tracce del Repertorio (`dkZitti`), e un video o le tracce fermano lui. Tonalità sempre in italiano (Fa, Si♭, «min»), anche sulle tastiere.
 - **Sincronizzazione** (`sincTutto`): manda tutto, poi rilegge da GitHub e dice «Tutto al sicuro» solo se c'è davvero ogni cosa di quel dispositivo (serve prima di reinstallare l'app). Senza chiave, `syncModal` si apre da sola sulla home: un tasto incolla la chiave dagli appunti.
   La chiave non va mai scritta nel repository, neanche cifrata.
 

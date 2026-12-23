@@ -1454,11 +1454,11 @@ function initClip(el){
 function fmt(t){t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
 
 /* ================= keyboard player (MIDI-like note lists) ================= */
-const KB={},NN=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'],KEYI={C:0,'C#':1,Db:1,D:2,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};
+const KB={},NN=['Do','Re♭','Re','Mi♭','Mi','Fa','Sol♭','Sol','La♭','La','Si♭','Si'],KEYI={C:0,'C#':1,Db:1,D:2,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};
 let kbN=0,kbActive=null;
 function kbHTML(b){const id='kb'+(kbN++);KB[id]=b;
  return`<div class="kb" data-k="${id}"><div class="kh"><span class="tag">Tastiera</span><b>${esc(b.title||'')}</b></div>
- <div class="legend">${esc((b.legend||[])[0]||'Mano destra')}<i style="background:var(--blue)"></i> · ${esc((b.legend||[])[1]||'Mano sinistra')}<i style="background:var(--coral)"></i></div>
+ <div class="legend">${esc((b.legend||[])[0]||'Mano destra')}<i style="background:#2f7bf6"></i> · ${esc((b.legend||[])[1]||'Mano sinistra')}<i style="background:#ff6a4d"></i></div>
  ${b.strip&&b.score?`<div class="strip">${b.score.map((c,i)=>`<div class="scw" data-st="${i}"${i?' hidden':''}><div class="scin" style="aspect-ratio:${c.w}/${c.h}"><img data-enc="${esc(c.src)}" alt="Partitura"><i class="scur"></i></div></div>`).join('')}<div class="stn"><button data-stp="-1" aria-label="Rigo precedente">‹</button><span></span><button data-stp="1" aria-label="Rigo seguente">›</button></div></div>`:''}
  <canvas></canvas><div class="prog"><i></i></div>
  <div class="kc"><button class="play" aria-label="Play">▶</button>
@@ -1474,7 +1474,7 @@ function initKb(el){
  const bkey='kbbpm-'+(b.title||''),saved=LS.get(bkey,null);let base=saved||b.bpm||90;const len0=0,len=b.length||Math.max(...b.notes.map(n=>n[0]+n[1]));
  let lo=Math.min(...b.notes.map(n=>n[2]))-2,hi=Math.max(...b.notes.map(n=>n[2]))+2;
  function range(){let a=lo+Math.min(0,st.tr),z=hi+Math.max(0,st.tr);while(isBlack(a))a--;while(isBlack(z))z++;return [a,z]}
- function keyName(){return (NN[((KEYI[b.key]??0)+st.tr+120)%12])+(b.minor?'m':'')}
+ function keyName(){return (NN[((KEYI[b.key]??0)+st.tr+120)%12])+(b.minor?' min':'')}
  function draw(){const dpr=window.devicePixelRatio||1,W=cv.clientWidth;
   const [a,z]=range();const whites=[];for(let m=a;m<=z;m++)if(!isBlack(m))whites.push(m);const ww=W/whites.length,pos={};
   /* real keyboard proportions: white key about 1 : 5.5, black key about 0.6 of the length */
@@ -1482,7 +1482,7 @@ function initKb(el){
   whites.forEach((m,i)=>pos[m]=i*ww);
   ctx.clearRect(0,0,W,H);
   for(const m of whites){const on=st.on.get(m);ctx.fillStyle=on?(on==='R'?'#2f7bf6':'#ff6a4d'):'#fff';ctx.fillRect(pos[m]+.5,0,ww-1,H);ctx.strokeStyle='#cfd8e6';ctx.strokeRect(pos[m]+.5,0,ww-1,H);
-   if(m%12===0){ctx.fillStyle=on?'#fff':'#8a94a6';ctx.font=Math.max(8,Math.min(11,ww*.55))+'px sans-serif';ctx.textAlign='center';ctx.fillText('C'+(Math.floor(m/12)-1),pos[m]+ww/2,H-8)}}
+   if(m%12===0){ctx.fillStyle=on?'#fff':'#8a94a6';ctx.font=Math.max(8,Math.min(11,ww*.55))+'px sans-serif';ctx.textAlign='center';ctx.fillText('Do'+(Math.floor(m/12)-1),pos[m]+ww/2,H-8)}}
   for(let m=a;m<=z;m++)if(isBlack(m)){const x=pos[m-1]+ww*.71,on=st.on.get(m);ctx.fillStyle=on?(on==='R'?'#2f7bf6':'#ff6a4d'):'#1d2433';ctx.fillRect(x,0,ww*.58,H*.6)}}
  function upd(){el.querySelector('.kbpm').textContent=Math.round(base*st.sp)+' bpm';el.querySelector('.kn').textContent=b.key===null?(st.tr?(st.tr>0?'+':'')+st.tr+' st':'Originale'):keyName()+(st.tr?` (${st.tr>0?'+':''}${st.tr})`:'');draw()}
  function bpm(){return base*st.sp}
@@ -1857,7 +1857,7 @@ function lpBind(g,x,v,id){
 function lpPrep(x,id){setTimeout(()=>{VERS(x).forEach(v=>{const r=lpRes(x,v);if(r)mediaURL('ascolti/'+id+'/'+r.f,'audio/mpeg').then(()=>lpRep(id,r)).catch(()=>{})})},800)}
 function cosmoSky(el,x,V,sel,onPick,id){
  lpPrep(x,id);
- const wide=el.clientWidth>=640,alto=!wide&&matchMedia('(min-width:1000px) and (orientation:landscape)').matches,W=wide?1000:600,H=wide?570:alto?700:540,cx=W/2,cy=wide?287:H/2,n=V.length,SR=wide?76:60;
+ const wide=el.clientWidth>=640,alto=!wide&&matchMedia('(min-width:1000px) and (orientation:landscape)').matches,W=wide?1000:600,H=wide?570:alto?700:552,cx=W/2,cy=wide?281:alto?350:270,n=V.length,SR=wide?76:60;
  const orb=V.map((v,i)=>{const t=n>1?i/(n-1):0;return wide?{rx:255+165*t,ry:112+84*t}:alto?{rx:142+82*t,ry:140+108*t}:{rx:168+62*t,ry:128+52*t}});
  let seed=[...x.t].reduce((a,ch)=>a*31+ch.charCodeAt(0)>>>0,7);const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
  const stars=Array.from({length:wide?90:70},()=>`<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${(rnd()*1.4+.4).toFixed(2)}" style="animation-delay:-${(rnd()*6).toFixed(1)}s"/>`).join('');
@@ -1883,7 +1883,7 @@ function cosmoSky(el,x,V,sel,onPick,id){
    <text class="ini" font-size="${r*.82}">${esc(initials(v.a))}</text>`;
   front.appendChild(g);const lab=document.createElementNS('http://www.w3.org/2000/svg','text');lab.setAttribute('class','lab'+(v.id===sel?' on':''));const lfs=wide?19:25,two=!wide&&v.a.length>12&&v.a.includes(' ');lab.setAttribute('font-size',lfs);if(two){const k=v.a.lastIndexOf(' ');[v.a.slice(0,k),v.a.slice(k+1)].forEach((s,j)=>{const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.textContent=s;ts.setAttribute('dy',j?lfs*1.1:0);lab.appendChild(ts)})}else lab.textContent=v.a;lab._two=two?lfs*1.1:0;labs.appendChild(lab);lab.onclick=()=>onPick(v.id);g.onclick=()=>{if(LPX.skip)return;onPick(v.id)};lpBind(g,x,v,id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick(v.id)}};
   if(v.img)mediaURL('ascolti/'+id+'/'+v.img,'image/jpeg').then(u=>{g.querySelector('[data-img]').innerHTML=`<image href="${u}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice"/>`;g.querySelector('.ini').style.display='none'}).catch(()=>{});
-  return{g,v,i,lab,dy:r+(k.length?(wide?34:40):(wide?24:30)),up:-(r+(k.length?(wide?30:34):(wide?14:18))),moons:g.querySelector('.moons'),behind:false}});
+  return{g,v,i,lab,dy:r+(k.length?(wide?42:54):(wide?24:30)),up:-(r+(k.length?(wide?32:37):(wide?14:18))),moons:g.querySelector('.moons'),behind:false}});
  const sun=svg.querySelector('[data-sun]');sun.onclick=()=>onPick('_');sun.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick('_')}};
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,W0=2*Math.PI/150,W1=2*Math.PI/24;let t=0,last=null,hold=false,dead=false,raf=0;
  const a0=-Math.PI/2+(n>1?.35:0);
@@ -2504,7 +2504,7 @@ async function stemPlayer(el,id,info){
  let cur=null,pos=0;   // cur: motore che sta suonando (null = fermo)
  const el2=k=>k==='mix'?mixEl:slowEl;
  function time(){return cur==='web'?wPos():cur?el2(cur).currentTime:pos}
- function ui(on){q('[data-pp]').textContent=on?'❚❚':'▶';clearInterval(st.timer);if(on){st.timer=setInterval(tick,60);PLAY.add('stems')}else{cur=null;PLAY.delete('stems')}}
+ function ui(on){q('[data-pp]').textContent=on?'❚❚':'▶';clearInterval(st.timer);if(on){st.timer=setInterval(tick,60);PLAY.add('stems');if(DK.g)dkGrStop()}else{cur=null;PLAY.delete('stems')}}
  function stopAll(){pos=time();if(cur==='web')wStop();mixEl.pause();slowEl.pause();ui(false)}
  async function startAt(t){if(kbActive)kbActive();ac();if(AC.state!=='running'){try{await AC.resume()}catch(e){}}
   const k=eng();pos=t;
@@ -3366,7 +3366,10 @@ const dkSt=(o,g)=>({k:o.k,g,da:o.da||0,n:o.n||4,man:o.man||null,nome:o.nome,rate
 async function dkPrepara(){const o=DK.o;if(!o||DK.g||PLAY.size||GR.st)return;try{const g=(await grGriglie())[o.k];if(!g)return;const q=Object.assign({},o);if(q.id===q.k&&g.rap)Object.assign(q,{da:g.rap.i,n:g.rap.n});
   const st=dkSt(q,g),d=await grDec(q.k,'drums');if(DK.g||GR.st||DK.o.id!==o.id||(DK.o.rate||1)!==st.rate)return;st.A=DK.att&&DK.att.k===q.k?DK.att.A:grAttacchi(d);DK.att={k:q.k,A:st.A};grAggancia(st);const P=grPunti(st),qq=grQuali(st);
   if(Object.keys(GR.job).length&&!qq.every(k=>GR.buf[grKey(st,k,P)]||GR.att[grKey(st,k,P)]))grAnnulla();const bb=await Promise.all(qq.map(k=>grBuf(st,k,P)));if(GREL&&!DK.g&&!GR.st)await grUrl(st,P,qq,bb)}catch(e){}}
-async function dkGrPlay(o){if(DK.g){DK.g.dead=true;grStop(DK.g)}if(M.playing)stopMetro();if(R.playing)stopRhythm();if(GR.st&&GR.st.set){GR.st.vuole=false;grStop(GR.st)}if(GREL)grSblocca();else ac();PLAY.add('groove');
+/* una musica alla volta: il groove della barra ferma i video e le tracce del Repertorio, e loro fermano lui */
+function dkZitti(){document.querySelectorAll('#app video,#app audio').forEach(v=>{if(!v.paused)v.pause()});if(PLAY.has('stems')&&!/^#groove/.test(location.hash)){const b=[...document.querySelectorAll('#app [data-pp]')].find(x=>/❚/.test(x.textContent));if(b)b.click()}}
+document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&DK.g)dkGrStop()},true);
+async function dkGrPlay(o){dkZitti();if(DK.g){DK.g.dead=true;grStop(DK.g)}if(M.playing)stopMetro();if(R.playing)stopRhythm();if(GR.st&&GR.st.set){GR.st.vuole=false;grStop(GR.st)}if(GREL)grSblocca();else ac();PLAY.add('groove');
  DK.o=o;DK.src='groove';LS.set('dk-groove',o);LS.set('dk-src','groove');const g=(await grGriglie())[o.k];if(!g){PLAY.delete('groove');return}
  if(o.id===o.k&&g.rap)Object.assign(o,{da:g.rap.i,n:g.rap.n,nome:g.rap.nome});   // i groove pronti: sempre il giro più rappresentativo, anche se il dispositivo ne ricordava un altro
  const st=DK.g=dkSt(o,g);
