@@ -455,8 +455,7 @@
   "bar": "16 battute",
   "breve": "Inciso per la prima volta nel 1951 da James Waynes, ma più vecchio del disco: viene da «Junker’s Blues», ed era un inno di strada di New Orleans. Lo hanno suonato tutti i grandi: Longhair, Dr. John, Booker.",
   "strut": "16 battute, non un blues di 12: ci sono 4 battute di Sol in più prima di andare al V.",
-  "pri": 1,
-  "ob": "piano solo e con la band"
+  "pri": 1
  },
  "somebodychangedthelock": {
   "t": "Somebody Changed the Lock",
@@ -613,8 +612,7 @@
   "bar": "A e B di 8 battute",
   "breve": "Nasce da un blues di Casey Bill Weldon del 1935. Dr. John lo incide nel 1972 in «Dr. John’s Gumbo», il disco omaggio ai classici di New Orleans.",
   "strut": "Sezione A di 8 battute (I, VI, II, V) per le strofe; sezione B di 8 battute (III, VI, II, V), nella versione di Dr. John per l’assolo.",
-  "pri": 2,
-  "ob": "piano solo"
+  "pri": 2
  },
  "junkieblues": {
   "t": "Junkie Blues",
@@ -879,8 +877,7 @@
     "u": "https://ultimateclassicrock.com/dr-john-in-the-right-place/"
    }
   ],
-  "pri": 4,
-  "ob": "con la band"
+  "pri": 4
  },
  "tipitina": {
   "t": "Tipitina",
@@ -1084,7 +1081,6 @@
   "bar": "Blues di 8 battute",
   "breve": "Il pezzo più celebre di Professor Longhair, inciso a New Orleans nel novembre del 1953. Viene dalla famiglia di «Junker’s Blues»; Dr. John lo riprende nel 1972 in «Dr. John’s Gumbo».",
   "strut": "8 battute che si ripetono: Fa, Fa7, Si♭, Si♭, poi Fa, Do e due battute di turnaround Fa–Do.",
-  "pri": 3,
-  "ob": "piano solo"
+  "pri": 3
  }
 }

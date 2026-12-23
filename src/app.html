@@ -202,6 +202,7 @@ figure{margin:18px 0}figure img{width:100%;background:#fff;border:1px solid var(
 .film .fhd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 14px;font-family:var(--font)}
 .film .fhd span:first-child{font:700 11px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .film .fhd b{font:600 13px var(--font);color:var(--nmuted)}.film .fhd .ts{margin-left:auto}
+.vfilm .film .fhd{display:block}.vfilm .film .fhd b{display:block;margin-top:5px;font-size:14px}.vfilm .film .fhd .ts{display:none}
 .film .fv{position:relative;background:#000}
 .film video{display:block;width:100%;background:#000;max-height:62vh;aspect-ratio:16/10}
 .film .fbar{position:relative;height:34px;background:var(--cream2);cursor:pointer;border-bottom:1px solid var(--nline);touch-action:manipulation}
@@ -772,9 +773,10 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 .vbig{margin:0 0 22px;background:var(--cream);border:1px solid var(--nline)}.vbig .rh{padding:10px 12px}.vbig .ri{display:none}
 .vbox{background:#0d1222}.vstage{position:relative;aspect-ratio:16/9;background:#0d1222;overflow:hidden}
 .vstage>img,.vstage>video,.vstage>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.vstage>img{object-fit:cover}.vstage>video{object-fit:contain;cursor:pointer}
-.vgo{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;gap:10px;padding:0 18px 16px;color:#fff;font:700 19px/1 var(--font);background:linear-gradient(to top,rgba(8,11,24,.82),rgba(8,11,24,.12) 42%,transparent 60%)}
-.vgo svg{width:22px;height:22px;margin-bottom:-2px}.vgo em{margin-left:auto;font:600 14px/1.3 var(--font);opacity:.9}.vgo:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
-.film .vgo{background:none;color:#fff;font-size:17px;padding:24px 0 0 24px;align-items:flex-start}.film .vgo::before{content:"";position:absolute;left:12px;top:12px;width:122px;height:42px;background:var(--navy)}.film .vgo>*{position:relative}.film .vgo svg{width:19px;height:19px}.film.ok .vgo,.film.wait .vgo{display:none}
+.vgo{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(24,14,38,.3);-webkit-tap-highlight-color:transparent}
+.vgo span{display:flex;align-items:center;gap:10px;height:58px;padding:0 28px 0 22px;border-radius:29px;background:rgba(255,253,248,.95);color:var(--navy);font:700 18px/1 var(--font);box-shadow:0 8px 26px rgba(18,10,30,.34);transition:transform .16s}.vgo:active span{transform:scale(.95)}.vgo svg{width:24px;height:24px}
+.vgo em{position:absolute;right:12px;bottom:12px;padding:6px 9px;border-radius:6px;background:rgba(24,14,38,.78);color:#fff;font:600 13px/1 var(--font);font-style:normal;font-variant-numeric:tabular-nums}.vgo:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.film.ok .vgo,.film.wait .vgo{display:none}
 .vload{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:18px;color:#fff;font:700 16px/1.2 var(--font);background:rgba(8,11,24,.62)}
 .vload i{display:block;height:4px;background:rgba(255,255,255,.25)}.vload b{display:block;height:100%;width:0;background:var(--gold2);transition:width .2s}
 .vctl{display:flex;align-items:center;gap:8px;padding:8px;background:#14192b;color:#f3ead6}
@@ -786,7 +788,7 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 .vbox.full .vstage{flex:1;min-height:0;aspect-ratio:auto;background:#000}.vbox.full .vsh{display:none}.vbox.full .vctl{flex:none}
 .vsh{background:#14192b}
 .tut .vfilm .film{margin:0;border:0}.tut .trascr{margin:0;padding:0 12px 12px}.tut .vfilm .note{padding:16px}
-@media (max-width:600px){.vctl{flex-wrap:wrap}.vctl input{order:-1;flex:1 0 100%;height:30px}.vctl .vt2{margin-left:auto}.vgo{font-size:17px;padding:0 13px 12px}}
+@media (max-width:600px){.vctl{flex-wrap:wrap}.vctl input{order:-1;flex:1 0 100%;height:30px}.vctl .vt2{margin-left:auto}}
 .yt{position:relative;aspect-ratio:16/9;background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .drop{display:grid!important;place-items:center;text-align:center;gap:4px!important;border:2px dashed var(--gold2);background:var(--paper);padding:26px 14px;cursor:pointer}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}.drop b{font:800 17px var(--font);color:var(--wine)}.drop small{font:500 13px var(--font);color:var(--nmuted)}
@@ -813,15 +815,16 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 .cl-v{flex:1;min-width:0;display:flex!important;align-items:center;gap:10px;min-height:52px;padding:7px 0}.cl-v i{flex:none;width:28px;font:700 18px/1 "BarlowSC","Arial Narrow",var(--font);font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums}.cl-v b{flex:1;min-width:0;font:600 16px/1.3 var(--font);color:var(--navy);text-wrap:pretty}.cl-v small{flex:none;font:500 14px var(--font);color:var(--nmuted);font-variant-numeric:tabular-nums}
 /* Repertorio: elenco dei brani, con la tonalità sempre nella stessa colonna */
 .vhd.br{display:none}.vnn{font:500 14px/1.35 var(--font);color:var(--nmuted)}.vnn:empty{display:none}
-.elenco h2{font:700 13px var(--font);color:var(--nmuted);margin:18px 0 2px}.elenco ul{list-style:none;margin:0;padding:0}.elenco li{border-bottom:1px solid var(--nline)}
-.bro{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t t k" "f s k";gap:6px 11px;align-items:center;padding:11px 2px 12px}.bro:active{opacity:.6}.bro:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.bt{grid-area:t;min-width:0;font:700 22px/1.15 "BarlowSC","Arial Narrow",var(--font);color:var(--navy)}.bs{grid-area:s;min-width:0;font:500 14px/1.3 var(--font);color:var(--nmuted)}
-.bk{grid-area:k;color:var(--navy);min-width:54px;text-align:right;font:700 31px/1 "BarlowSC","Arial Narrow",var(--font)}
-.bf{grid-area:f;display:flex;gap:5px}.bf>span{display:inline-flex;align-items:center;gap:7px}.bf .fa{width:34px;height:34px;font-size:12px}.bf em{display:none;font:500 14px var(--font);font-style:normal;color:var(--nink)}
+.elenco h2{font:700 13px var(--font);color:var(--nmuted);margin:22px 0 4px}.elenco ul{list-style:none;margin:0;padding:0}.elenco li{border-bottom:1px solid var(--nline)}.elenco li:first-child{border-top:1px solid var(--nline)}
+/* due righe sempre uguali: a sinistra titolo e struttura, a destra tonalità e facce; un margine solo per lato */
+.bro{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t k" "s f";gap:7px 14px;align-items:center;padding:13px 0;min-height:88px}.bro:active{opacity:.6}.bro:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.bt{grid-area:t;min-width:0;font:700 23px/1.1 "BarlowSC","Arial Narrow",var(--font);color:var(--navy)}.bs{grid-area:s;min-width:0;font:500 14px/1.35 var(--font);color:var(--nmuted)}
+.bk{grid-area:k;color:var(--navy);text-align:right;font:700 25px/1.1 "BarlowSC","Arial Narrow",var(--font)}
+.bf{grid-area:f;display:flex;justify-content:flex-end}.bf>span{display:flex}.bf>span+span{margin-left:-7px}.bf .fa{width:32px;height:32px;font-size:11px;box-shadow:0 0 0 2px var(--paper)}
 .fa{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pc,var(--gold2)) center 30%/cover;display:grid;place-items:center;font:700 15px var(--font);font-style:normal;color:var(--navy)}.fa.pic{color:transparent}
 .elenco details{border-bottom:1px solid var(--nline);margin-top:18px}.elenco summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 15px var(--font);color:var(--wine)}.nb{all:unset;cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 15px var(--font);color:var(--wine)}
-@media (min-width:760px){.bro{grid-template-columns:minmax(0,5fr) minmax(0,6fr) 64px;grid-template-areas:"t f k" "s f k";gap:0 12px;padding:9px 2px;min-height:58px}.bt{align-self:end}.bs{align-self:start}.bf{gap:6px 14px;flex-wrap:wrap}.bf em{display:block}.bf>span:nth-last-child(n+4) em,.bf>span:nth-last-child(n+4)~span em{display:none}}
-@media (min-width:760px) and (max-height:760px){.elenco h2{margin-top:12px}.bro{min-height:52px;padding:5px 2px}.bf .fa{width:36px;height:36px}}
+@media (min-width:760px){.bro{grid-template-columns:minmax(0,1fr) auto 72px;grid-template-areas:"t f k" "s f k";gap:3px 20px;padding:9px 0;min-height:64px}.bt{align-self:end}.bs{align-self:start}.bk{font-size:29px}.bf .fa{width:42px;height:42px;font-size:13px}}
+@media (min-width:760px) and (max-height:760px){.elenco h2{margin-top:12px}.bro{min-height:54px;padding:5px 0}.bf .fa{width:36px;height:36px}}
 .cosmo .ch{padding-top:8px;display:flex;align-items:baseline;gap:12px;min-height:40px}.ch b{font:700 32px/1 "BarlowSC","Arial Narrow",var(--font);color:var(--gold2)}.ch span{font:600 16px/1.3 var(--font);color:var(--cream)}.lzz{display:flex;flex-wrap:wrap;gap:6px}.lzz button{all:unset;cursor:pointer;min-height:42px;line-height:42px;padding:0 13px;border:1px solid var(--gold);font:600 14px/42px var(--font);color:var(--navy)}
 .breve{font:500 16.5px/1.55 var(--font);color:var(--nink);padding-top:18px}.breve p{margin:0 0 12px;max-width:62ch}.breve b{color:var(--navy)}.tst{border-bottom:1px solid var(--nline);border-top:1px solid var(--nline);margin:18px 0}.tst summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 15px var(--font);color:var(--wine)}
 .vsel{list-style:none;margin:14px 0 16px;padding:0;border-top:1px solid var(--nline)}.vsel li{border-bottom:1px solid var(--nline)}.vsel button{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;width:100%;min-height:52px;padding:7px 12px;display:flex;align-items:center;gap:12px;border-left:4px solid transparent}.vsel span{flex:1;min-width:0}.vsel b{display:block;font:600 15px/1.3 var(--font);color:var(--navy)}.vsel small,.vsel em{font:500 13px var(--font);font-style:normal;color:var(--nmuted)}
@@ -1653,7 +1656,8 @@ const STN={drums:'Batteria',bass:'Basso',guitar:'Chitarra',piano:'Piano',vocals:
 const normA=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const words=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(Boolean);
 /* le quattro sezioni di un brano */
-const SEZ=[['ascolto','Ascolto',r=>r.k==='audio'||r.k==='sp'||(r.k==='yt'&&r.solo_audio)],['spartiti','Spartiti e MIDI',r=>r.k==='pdf'||r.k==='midi'||r.k==='img'],['video','Video',r=>r.k==='video'||(r.k==='yt'&&!r.solo_audio)],['scheda','Scheda',()=>false]];
+const TUTC=/^(Tutorial|Lezione)$/;   // tutorial e lezioni: scheda a parte, mai tra i video dal vivo
+const SEZ=[['ascolto','Ascolto',r=>r.k==='audio'||r.k==='sp'||(r.k==='yt'&&r.solo_audio)],['spartiti','Spartiti e MIDI',r=>r.k==='pdf'||r.k==='midi'||r.k==='img'],['video','Video',r=>(r.k==='video'||(r.k==='yt'&&!r.solo_audio))&&!TUTC.test(r.c||'')],['scheda','Scheda',()=>false],['tutorial','Tutorial',r=>(r.k==='video'||(r.k==='yt'&&!r.solo_audio))&&TUTC.test(r.c||'')]];
 const VCAT=['Performance','Live','Tutorial','Lezione','Intervista','Video'];
 const CATS={audio:['Registrazione','Registrazione live'],sp:['Registrazione','Registrazione live'],video:VCAT,yt:VCAT,pdf:['Partitura','Trascrizione automatica'],img:['Partitura'],midi:['MIDI','Trascrizione automatica']};
 const VHINT={Performance:'Il brano suonato per intero: guarda le mani e segui le note sulla tastiera.',Live:'Esecuzioni dal vivo: guarda le mani e come cambia il brano rispetto al disco.',Tutorial:'Spiegazioni passo per passo: rallenta il video e suona insieme, un pezzo alla volta.',
@@ -1673,7 +1677,7 @@ const pcol=(x,vid)=>PCOL[Math.max(0,VERS(x).findIndex(v=>v.id===vid))%PCOL.lengt
 /* la caricatura di una versione (v.img, cifrata) come sfondo di un dischetto */
 function verPic(bid,v,el){if(!v||!v.img||!el)return;mediaURL('ascolti/'+bid+'/'+v.img,'image/jpeg').then(u=>{if(el.isConnected){el.style.backgroundImage=`url("${u}")`;el.classList.add('pic')}}).catch(()=>{})}
 function guessVer(x,txt){const w=' '+words(txt).join(' ')+' ';const v=VERS(x).find(v=>{const a=words(v.a);return a.length&&a.some(p=>p.length>3&&w.includes(' '+p+' '))});return v?v.id:''}
-/* ordine di priorità deciso da Paolo: `pri` nel catalogo (1 = primo), `ob` = cosa registrare; gli altri dopo, i più recenti prima */
+/* ordine di priorità deciso da Paolo: `pri` nel catalogo (1 = primo); gli altri dopo, i più recenti prima */
 const perPri=cat=>(a,b)=>(cat[a].pri||99)-(cat[b].pri||99)||String(cat[b].agg||'').localeCompare(String(cat[a].agg||''))||cat[a].t.localeCompare(cat[b].t);
 async function renderAscolti(c,tid,mode){
  theme('t-nola t-rep');updStreak();
@@ -1682,13 +1686,13 @@ async function renderAscolti(c,tid,mode){
  if(tid==='scheda')return ascForm(c,null,{},cat);
  if(tid&&cat[tid])return mode==='modifica'?ascForm(c,tid,cat[tid],cat):mode==='carica'?ascUpload(c,tid,cat):VERS(cat[tid]).length?ascCosmo(c,tid,cat[tid],mode&&mode.slice(0,2)==='v_'?mode.slice(2):null):ascTrack(c,tid,cat[tid]);
  const ids=Object.keys(cat).sort(perPri(cat));
- const groups=[['Da registrare entro fine anno',ids.filter(i=>cat[i].pri)],...Object.entries(LCAT).map(([k,n])=>[n,ids.filter(i=>!cat[i].pri&&catOf(cat[i]).k===k)])].filter(g=>g[1].length);
+ const groups=[['Priorità',ids.filter(i=>cat[i].pri)],...Object.entries(LCAT).map(([k,n])=>[n,ids.filter(i=>!cat[i].pri&&catOf(cat[i]).k===k)])].filter(g=>g[1].length);
  renderElenco(c,cat,groups)}
 /* l'elenco (regole di Paolo, 23/12/2026): un tocco porta dritti ai pianeti del brano; accanto al titolo le facce di chi l'ha suonato;
    a destra la tonalità, grande, tutta dello stesso colore, sempre nella stessa colonna, per confrontarle scorrendo */
 function renderElenco(c,cat,groups){
- const riga=(id,x)=>{const V=VERS(x).length?VERS(x):[{id:'',a:x.a||x.t}];return`<li><button class="bro" data-go="${c.id}-ascolti-${id}"><b class="bt">${esc(x.t)}</b><small class="bs">${x.ob?`<b>${esc(x.ob[0].toUpperCase()+x.ob.slice(1))}</b>${x.bar?' · ':''}`:''}${esc(x.bar||'')}${busy(x)?`${x.bar?' · ':''}in preparazione`:''}</small>
-  <span class="bf">${V.map(v=>`<span><i class="fa" style="--pc:${v.id?pcol(x,v.id):'#d9c0f2'}" ${v.id?`data-vpic="${id}|${v.id}"`:''}>${esc(initials(v.a))}</i><em>${esc(v.a)}</em></span>`).join('')}</span>
+ const riga=(id,x)=>{const V=VERS(x).length?VERS(x):[{id:'',a:x.a||x.t}];return`<li><button class="bro" data-go="${c.id}-ascolti-${id}"><b class="bt">${esc(x.t)}</b><small class="bs">${esc(x.bar||'')}${busy(x)?`${x.bar?' · ':''}in preparazione`:''}</small>
+  <span class="bf">${V.map(v=>`<span><i class="fa" style="--pc:${v.id?pcol(x,v.id):'#d9c0f2'}" ${v.id?`data-vpic="${id}|${v.id}"`:''} role="img" aria-label="${esc(v.a)}">${esc(initials(v.a))}</i></span>`).join('')}</span>
   <span class="bk">${esc(x.ton||'')}</span></button></li>`};
  const n=groups.flatMap(g=>g[1]).length;
  $('#app').innerHTML=`<section class="chero corso"><div class="wrap"><div><h1 class="nt">Repertorio</h1><p>${n} brani</p></div><button class="cont" data-go="${c.id}-ascolti-nuovo"><span><b>Carica file</b></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></section>
@@ -1707,8 +1711,8 @@ function stato(r){return r.omr==='attesa'?'<div class="rst p">⏳ Converto la pa
  r.omr==='errore'?`<div class="rst e">⚠️ Conversione in MIDI non riuscita. Con ✎ puoi riprovare, o manda a Claude: <code>${esc(r.omr_err||'')}</code></div>`:r.st==='elaborazione'?`<div class="rst p">⏳ In preparazione${r.k==='audio'?(r.tipo==='band'&&(!r.rifai||r.separa)?' · separo le tracce':'')+(r.midi_auto||r.pdf_auto?' · trascrivo':''):''}: 5–15 minuti</div>`:
  r.st==='errore'?`<div class="rst e">⚠️ Non riuscito. Ricarica il file, o manda a Claude: <code>${esc(r.err||'')}</code></div>`:''}
 async function ascTrack(c,id,x){
- const base='ascolti/'+id+'/',tabs=SEZ.map(([k,n,f])=>[k,n,x.r.filter(f)]);
- let tab=ASCTAB[id]||(x.apri&&tabs.some(t=>t[0]===x.apri&&t[2].length)?x.apri:null)||(tabs.find(t=>t[2].length)||tabs[3])[0];
+ const base='ascolti/'+id+'/',tabs=['ascolto','spartiti','video','tutorial','scheda'].map(k=>SEZ.find(q=>q[0]===k)).map(([k,n,f])=>[k,n,x.r.filter(f)]).filter(t=>t[0]!=='tutorial'||t[2].length);
+ let tab=ASCTAB[id]||(x.apri&&tabs.some(t=>t[0]===x.apri&&t[2].length)?x.apri:null)||(tabs.find(t=>t[2].length)||tabs[tabs.length-1])[0];
  const head=`<section class="chero"><div class="wrap"><div class="eyebrow">Repertorio</div><h1 class="nt">${esc(x.t)}</h1><p>${esc(x.a||'')}${x.al?' · '+esc(x.al):''}${x.anno?' · '+esc(x.anno):''}</p>
  <div class="lchip">${x.ton?`<span class="ton">Tonalità: ${esc(x.ton)}</span>`:''}${(()=>{const co=catOf(x),lz=lezOf(id,x);return`<button class="${co.s?'s':''}" data-bcat>${LCAT[co.k]}${co.s?' · suggerita':''} ⇄</button>${lz.map(n=>`<button data-go="${c.id}-l${n}">Lezione ${n} ›</button>`).join('')}`})()}</div></div></section>`;
  $('#app').innerHTML=`${head}<nav class="btabs"><div class="wrap">${tabs.map(([k,n,l])=>`<button data-tab="${k}">${n}${l.length?` <i>${l.length}</i>`:''}</button>`).join('')}</div></nav>
@@ -1719,14 +1723,14 @@ async function ascTrack(c,id,x){
  const bc=$('[data-bcat]');if(bc)bc.onclick=()=>{const nw=catOf(x).k==='piano'?'stile':'piano';if(confirm(`Spostare «${x.t}» in ${LCAT[nw]}?`))catEdit(y=>{if(y[id])y[id].cat=nw},`Libreria: «${x.t}» in ${LCAT[nw]}`)};
  const rel=$('[data-rel]');if(rel)rel.onclick=async()=>{rel.textContent='…';await ascCat(true);if(location.hash.endsWith('-ascolti-'+id))renderAscolti(c,id)};
  const show=k=>{tab=ASCTAB[id]=k;ascStop();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));const el=$('#tabc'),list=tabs.find(t=>t[0]===k)[2];
-  ({ascolto:tabAscolto,spartiti:tabSpartiti,video:tabVideo,scheda:tabScheda})[k](el,c,id,x,list,base)};
+  ({ascolto:tabAscolto,spartiti:tabSpartiti,video:tabVideo,tutorial:tabVideo,scheda:tabScheda})[k](el,c,id,x,list,base)};
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));show(tab)}
 /* ---- il «mondo» di un brano con piu' versioni: il brano e' il sole, ogni versione un pianeta che gli gira intorno.
    Toccando un pianeta si apre sotto tutto il materiale di quella versione (solo quello che c'e'); il sole apre la scheda del brano.
    Tutti i pianeti girano alla stessa velocita' angolare, su orbite diverse: le etichette non si sovrappongono mai. */
 const ASCVER={};let DALL=false;   // DALL: si arriva dall'elenco con una versione già scelta, quindi su iPhone si va dritti al materiale
 function verKinds(x,vid){const l=x.r.filter(r=>verOf(x,r)===vid),k=[];
- if(l.some(SEZ[0][2]))k.push('♫');if(l.some(SEZ[2][2]))k.push('▶');if(l.some(r=>r.k==='pdf'||r.k==='img'))k.push('𝄞');if(l.some(r=>r.k==='midi'))k.push('⌨');return k}
+ if(l.some(SEZ[0][2]))k.push('♫');if(l.some(r=>SEZ[2][2](r)||SEZ[4][2](r)))k.push('▶');if(l.some(r=>r.k==='pdf'||r.k==='img'))k.push('𝄞');if(l.some(r=>r.k==='midi'))k.push('⌨');return k}
 /* «Il brano»: quello che non ha una versione, più tutti gli spartiti del brano, di qualunque versione siano */
 function mieBrano(x){const l=looseRes(x);return x.r.filter(r=>l.includes(r)||SEZ[1][2](r))}
 function looseRes(x){const V=VERS(x);return x.r.filter(r=>{const w=verOf(x,r);return!w||!V.some(v=>v.id===w)})}
@@ -1824,7 +1828,7 @@ function cosmoSky(el,x,V,sel,onPick,id){
 /* il pannello sotto il cielo: il materiale della versione scelta, diviso in Ascolto · Video · Spartiti e MIDI (solo le sezioni che hanno qualcosa) */
 function vPanel(c,id,x,sel){ascStop();const V=VERS(x),v=V.find(q=>q.id===sel),el=$('#vpan');
  const mine=sel==='_'?mieBrano(x):x.r.filter(r=>verOf(x,r)===sel);
- const tabs=['video','spartiti','ascolto'].map(k=>SEZ.find(s=>s[0]===k)).map(([k,n,f])=>[k,n,mine.filter(f)]).filter(t=>t[2].length);
+ const tabs=['video','tutorial','spartiti','ascolto'].map(k=>SEZ.find(s=>s[0]===k)).map(([k,n,f])=>[k,n,mine.filter(f)]).filter(t=>t[2].length);
  if(sel==='_')tabs.unshift(['scheda','Storia e struttura',[]]);
  const k=verKinds(x,sel);
  el.innerHTML=`<div class="vhd ${sel==='_'?'br':''}"><div class="wrap"><span class="vav ${sel==='_'?'sun':''}" style="--pc:${v?pcol(x,v.id):'#e2bd6e'}">${sel==='_'?'✦':esc(initials(v.a))}</span>
@@ -1835,7 +1839,7 @@ function vPanel(c,id,x,sel){ascStop();const V=VERS(x),v=V.find(q=>q.id===sel),el
  <div class="wrap"><div id="tabc">${tabs.length?'':`<div class="empty">Per la versione di ${esc(v.a)} non c'è ancora materiale. Aggiungi una registrazione, un video, uno spartito o un MIDI con il pulsante qui sotto e scegli «${esc(v.a)}» come versione.</div>`}</div></div>`;
  const key=id+'|'+sel,tab=ASCTAB[key]&&tabs.some(t=>t[0]===ASCTAB[key])?ASCTAB[key]:tabs[0]&&tabs[0][0];
  const show=k2=>{ASCTAB[key]=k2;ascStop();el.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===k2));
-  ({ascolto:tabAscolto,spartiti:tabSpartiti,video:tabVideo,scheda:tabScheda})[k2]($('#tabc'),c,id,x,tabs.find(t=>t[0]===k2)[2],'ascolti/'+id+'/')};
+  ({ascolto:tabAscolto,spartiti:tabSpartiti,video:tabVideo,tutorial:tabVideo,scheda:tabScheda})[k2]($('#tabc'),c,id,x,tabs.find(t=>t[0]===k2)[2],'ascolti/'+id+'/')};
  el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));if(tab)show(tab);
  const ve=el.querySelector('[data-vedit]');if(ve)ve.onclick=()=>verModal(c,id,x,v);verPic(id,v,el.querySelector('.vav'))}
 /* aggiungi, rinomina o togli una versione (il materiale di una versione tolta resta nel brano) */
@@ -1971,12 +1975,12 @@ function videoStems(wrap,v,id,stems,info){
    r.dati = tutorial navigabile: un json cifrato con il blocco «film» (capitoli, passaggi suonati) e la trascrizione. */
 const GOI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.2v15.6L20 12z" fill="currentColor"/></svg>',PAI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z" fill="currentColor"/></svg>',
  BGI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
-const vgoHTML=d=>`<button type="button" class="vgo">${GOI}<span>Guarda</span>${d?`<em>${fmt(d)}</em>`:''}</button>`;
+const vgoHTML=d=>`<button type="button" class="vgo" aria-label="Guarda"><span>${GOI}Guarda</span>${d?`<em>${fmt(d)}</em>`:''}</button>`;
 function tabVideo(el,c,id,x,list,base){
  if(!list.length){el.innerHTML=`<div class="empty">Ancora nessun video. Aggiungi esecuzioni live, tutorial o interviste: un file video o un link YouTube.</div>`;return}
  const cats=[...VCAT,...new Set(list.map(r=>r.c).filter(k=>!VCAT.includes(k)))].filter(k=>list.some(r=>(r.c||'Video')===k));
- const ord=cats.flatMap(k=>list.filter(r=>(r.c||'Video')===k)),vk='v|'+base,scelto=(ord.find(r=>r.id===ASCTAB[vk])||ord[0]).id;
- el.innerHTML=(ord.length>1?`<ul class="vsel">${ord.map(r=>`<li><button data-vsel="${r.id}" aria-pressed="${r.id===scelto}"><span><b>${esc(r.t)}</b><small>${esc(r.c||'Video')}</small></span><em>${r.dur?fmt(r.dur):''}</em></button></li>`).join('')}</ul>`:'')+cats.map(k=>{const l=list.filter(r=>(r.c||'Video')===k);return`${l.map(r=>`<article class="vbig${r.dati?' tut':''}" data-v="${r.id}" ${r.id===scelto?'':'hidden'}>${r.dati?'<div class="vfilm"><p class="note">Preparo il tutorial…</p></div>':`<div class="vbox"><div class="vstage">${r.k==='yt'?`<img src="https://i.ytimg.com/vi/${ytId(r.u)}/hqdefault.jpg" alt="">`:''}${r.st==='pronto'?vgoHTML(r.dur):''}</div></div>`}${resHead(c,id,r,r.k==='yt'?' · YouTube':'')}${stato(r)}</article>`).join('')}`}).join('');
+ const ord=cats.flatMap(k=>list.filter(r=>(r.c||'Video')===k)),vk='v|'+list.map(r=>r.id).join(),unaCat=new Set(ord.map(r=>r.c||'Video')).size===1,scelto=(ord.find(r=>r.id===ASCTAB[vk])||ord[0]).id;
+ el.innerHTML=(ord.length>1?`<ul class="vsel">${ord.map(r=>`<li><button data-vsel="${r.id}" aria-pressed="${r.id===scelto}"><span><b>${esc(r.t)}</b>${unaCat?'':`<small>${esc(r.c||'Video')}</small>`}</span><em>${r.dur?fmt(r.dur):''}</em></button></li>`).join('')}</ul>`:'')+cats.map(k=>{const l=list.filter(r=>(r.c||'Video')===k);return`${l.map(r=>`<article class="vbig${r.dati?' tut':''}" data-v="${r.id}" ${r.id===scelto?'':'hidden'}>${r.dati?'<div class="vfilm"><p class="note">Preparo il tutorial…</p></div>':`<div class="vbox"><div class="vstage">${r.k==='yt'?`<img src="https://i.ytimg.com/vi/${ytId(r.u)}/hqdefault.jpg" alt="">`:''}${r.st==='pronto'?vgoHTML(r.dur):''}</div></div>`}${resHead(c,id,r,r.k==='yt'?' · YouTube':'')}${stato(r)}</article>`).join('')}`}).join('');
  bindEd(el,c,id,x);
  const card=r=>el.querySelector(`[data-v="${r.id}"]`);
  const poster=r=>{if(r.poster)mediaURL(base+r.poster,'image/jpeg').then(b=>{const t=card(r)&&card(r).querySelector('.vstage');if(t&&!t.querySelector('video,img'))t.insertAdjacentHTML('afterbegin',`<img src="${b}" alt="">`)}).catch(()=>{})};
@@ -2012,7 +2016,7 @@ async function mountTut(el,id,r,base){try{const f=await fetch(base+r.dati);if(!f
   FILMCTX={key:'tut-'+id+'-'+r.id,scores:[]};
   el.innerHTML=`<div class="flow">${filmHTML(d.film)}<details class="trascr"><summary><span>Accedi alla trascrizione</span><small>Il parlato del video, capitolo per capitolo, con i minuti</small></summary><div class="tb">${d.testo.map(b=>b.t==='h'?`<h2 class="th" id="${esc(b.id)}"><span>${esc(b.text)}</span></h2>`:blockHTML(b)).join('')}</div></details></div>`;
   const fl=el.querySelector('.film'),fv=fl.querySelector('.fv');initFilm(fl);fl.querySelector('video').addEventListener('play',()=>{document.querySelectorAll('.vbox video').forEach(v=>v.pause())});
-  fv.insertAdjacentHTML('beforeend',vgoHTML(0));const g=fv.querySelector('.vgo');g.onclick=e=>{e.stopPropagation();fl.querySelector('[data-fplay]').click()};
+  fv.insertAdjacentHTML('beforeend',vgoHTML(r.dur));const g=fv.querySelector('.vgo');g.onclick=e=>{e.stopPropagation();fl.querySelector('[data-fplay]').click()};
   if(r.poster)mediaURL(base+r.poster,'image/jpeg').then(u=>fl.querySelector('video').poster=u).catch(()=>{})}
  catch(e){if(el.isConnected)el.innerHTML='<p class="note">Il tutorial non si è caricato: serve la connessione la prima volta.</p>'}}
 /* la struttura del brano: griglia degli accordi, una casella per battuta (dal corso), più la partitura del PDF se c'è */
@@ -2245,7 +2249,7 @@ function ascUpload(c,bid,cat,o){o=o||{};const R0=o.root||$('#app'),Q=s=>R0.query
     'Ascolti: '+adds.map(([b,r])=>r.t).join(', ').slice(0,120)+' (dal sito)',say);
    CAT=Promise.resolve(out);const bs=[...new Set(adds.map(a=>a[0]))];
    toast(adds.some(a=>a[1].st==='elaborazione')?'✓ Pubblicato. Audio e video si preparano in 5–15 minuti.':adds.some(a=>a[1].omr)?'✓ Pubblicato. Il MIDI dalla partitura arriva in 5–20 minuti.':'✓ Pubblicato');
-   bs.forEach(b=>{const r=adds.find(a=>a[0]===b)[1],tb=r.k==='audio'||r.k==='sp'||r.solo_audio?'ascolto':r.k==='video'||r.k==='yt'?'video':'spartiti';ASCTAB[b]=tb;ASCTAB[b+'|'+(r.v||'_')]=tb;if(r.v)ASCVER[b]=r.v});
+   bs.forEach(b=>{const r=adds.find(a=>a[0]===b)[1],tb=r.k==='audio'||r.k==='sp'||r.solo_audio?'ascolto':r.k==='video'||r.k==='yt'?(TUTC.test(r.c||'')?'tutorial':'video'):'spartiti';ASCTAB[b]=tb;ASCTAB[b+'|'+(r.v||'_')]=tb;if(r.v)ASCVER[b]=r.v});
    if(o.onDone)o.onDone(bs);else go(c.id+'-ascolti'+(bs.length===1?'-'+bs[0]+(ASCVER[bs[0]]&&VERS(out[bs[0]]).length?'-v_'+ASCVER[bs[0]]:''):''))}
   catch(err){btn.disabled=false;say(ghErr(err))}};
  draw()}
