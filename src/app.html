@@ -1673,19 +1673,21 @@ const pcol=(x,vid)=>PCOL[Math.max(0,VERS(x).findIndex(v=>v.id===vid))%PCOL.lengt
 /* la caricatura di una versione (v.img, cifrata) come sfondo di un dischetto */
 function verPic(bid,v,el){if(!v||!v.img||!el)return;mediaURL('ascolti/'+bid+'/'+v.img,'image/jpeg').then(u=>{if(el.isConnected){el.style.backgroundImage=`url("${u}")`;el.classList.add('pic')}}).catch(()=>{})}
 function guessVer(x,txt){const w=' '+words(txt).join(' ')+' ';const v=VERS(x).find(v=>{const a=words(v.a);return a.length&&a.some(p=>p.length>3&&w.includes(' '+p+' '))});return v?v.id:''}
+/* ordine di priorità deciso da Paolo: `pri` nel catalogo (1 = primo), `ob` = cosa registrare; gli altri dopo, i più recenti prima */
+const perPri=cat=>(a,b)=>(cat[a].pri||99)-(cat[b].pri||99)||String(cat[b].agg||'').localeCompare(String(cat[a].agg||''))||cat[a].t.localeCompare(cat[b].t);
 async function renderAscolti(c,tid,mode){
  theme('t-nola t-rep');updStreak();
  const cat=await ascCat();
  if(tid==='nuovo')return ascUpload(c,null,cat);
  if(tid==='scheda')return ascForm(c,null,{},cat);
  if(tid&&cat[tid])return mode==='modifica'?ascForm(c,tid,cat[tid],cat):mode==='carica'?ascUpload(c,tid,cat):VERS(cat[tid]).length?ascCosmo(c,tid,cat[tid],mode&&mode.slice(0,2)==='v_'?mode.slice(2):null):ascTrack(c,tid,cat[tid]);
- const ids=Object.keys(cat).sort((a,b)=>String(cat[b].agg||'').localeCompare(String(cat[a].agg||''))||cat[a].t.localeCompare(cat[b].t));
- const groups=Object.entries(LCAT).map(([k,n])=>[n,ids.filter(i=>catOf(cat[i]).k===k)]).filter(g=>g[1].length);
+ const ids=Object.keys(cat).sort(perPri(cat));
+ const groups=[['Da registrare entro fine anno',ids.filter(i=>cat[i].pri)],...Object.entries(LCAT).map(([k,n])=>[n,ids.filter(i=>!cat[i].pri&&catOf(cat[i]).k===k)])].filter(g=>g[1].length);
  renderElenco(c,cat,groups)}
 /* l'elenco (regole di Paolo, 23/12/2026): un tocco porta dritti ai pianeti del brano; accanto al titolo le facce di chi l'ha suonato;
    a destra la tonalità, grande, tutta dello stesso colore, sempre nella stessa colonna, per confrontarle scorrendo */
 function renderElenco(c,cat,groups){
- const riga=(id,x)=>{const V=VERS(x).length?VERS(x):[{id:'',a:x.a||x.t}];return`<li><button class="bro" data-go="${c.id}-ascolti-${id}"><b class="bt">${esc(x.t)}</b><small class="bs">${esc(x.bar||'')}${busy(x)?`${x.bar?' · ':''}in preparazione`:''}</small>
+ const riga=(id,x)=>{const V=VERS(x).length?VERS(x):[{id:'',a:x.a||x.t}];return`<li><button class="bro" data-go="${c.id}-ascolti-${id}"><b class="bt">${esc(x.t)}</b><small class="bs">${x.ob?`<b>${esc(x.ob[0].toUpperCase()+x.ob.slice(1))}</b>${x.bar?' · ':''}`:''}${esc(x.bar||'')}${busy(x)?`${x.bar?' · ':''}in preparazione`:''}</small>
   <span class="bf">${V.map(v=>`<span><i class="fa" style="--pc:${v.id?pcol(x,v.id):'#d9c0f2'}" ${v.id?`data-vpic="${id}|${v.id}"`:''}>${esc(initials(v.a))}</i><em>${esc(v.a)}</em></span>`).join('')}</span>
   <span class="bk">${esc(x.ton||'')}</span></button></li>`};
  const n=groups.flatMap(g=>g[1]).length;
@@ -2276,7 +2278,7 @@ async function drawLib(){const c=nolaCourse(),L=curLesson(),body=$('#libBody');i
  const cat=await ascCat();if(LIB.view!=='list')return;
  let ids=Object.keys(cat);
  if(LIB.tab==='lez')ids=ids.filter(k=>lezOf(k,cat[k]).includes(L.n));else ids=ids.filter(k=>catOf(cat[k]).k===LIB.tab);
- ids.sort((a,b)=>String(cat[b].agg||'').localeCompare(String(cat[a].agg||''))||cat[a].t.localeCompare(cat[b].t));
+ ids.sort(perPri(cat));
  const intro={lez:L?(L.n===1?'Gli ascolti consigliati dal PDF della lezione 1 e i brani che hai collegato a questa lezione.':`I brani che hai collegato alla lezione ${L.n}. Con 📌 colleghi alla lezione anche un brano che hai già.`):'',
   piano:'Brani dove il piano è protagonista: da ascoltare, trascrivere e suonare.',stile:'Brani di New Orleans per entrare nello stile: groove, band, voce, seconde linee.'}[LIB.tab];
  body.innerHTML=`<button class="lnew" id="libAdd"><b>＋</b><span><strong>Aggiungi un brano o un file</strong><small>MP3, video, spartiti, MIDI, link YouTube o Spotify${L?' · resta collegato alla lezione '+L.n:''}</small></span></button>
