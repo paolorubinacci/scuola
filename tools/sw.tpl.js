@@ -1,14 +1,60 @@
-/* Scuola offline — generato da tools/pwa.py, non modificare a mano */
-const V='scuola-__VERSION__',FILES=__FILES__,FONTS='scuola-fonts';
+/* Scuola offline — generato da tools/pwa.py, non modificare a mano (il modello è tools/sw.tpl.js).
+   1) Un solo magazzino di file (C), che resta tra un aggiornamento e l'altro: ogni file ha la sua impronta (IDS) e si riscarica SOLO se è cambiato.
+      Lo scaricamento per l'uso offline lo guida la pagina, un file alla volta («avanti»), e si ferma mentre si guarda un video.
+   2) I video cifrati si leggono a pezzi: «flusso/<file>.mp4.enc» risponde alle richieste Range decifrando solo la parte che serve
+      (AES-GCM è un AES-CTR col contatore che parte da 2: la chiave la mette la pagina in IndexedDB dopo la password). */
+const IDS=__IDS__,V='__VERSION__',C='scuola-file',FONTS='scuola-fonts';
 const NET_FIRST=u=>u.endsWith('/')||u.endsWith('index.html')||u.endsWith('ascolti/catalog.json');
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(async c=>{
-  let ok=0;for(const f of FILES){try{await c.add(new Request(f,{cache:'reload'}));ok++}catch(err){}}
-  await c.put('__complete',new Response(JSON.stringify({ok,total:FILES.length})))}))});
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==V&&k!==FONTS)await caches.delete(k);await self.clients.claim()})()));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+let HO=null;const ho=()=>HO=HO||caches.open(C).then(c=>c.match('__ids')).then(r=>r?r.json():{}).catch(()=>({}));
+let sTm=null;async function segna(k,id){const h=await ho();if(id)h[k]=id;else delete h[k];const c=await caches.open(C);await c.put('__ids',new Response(JSON.stringify(h)))}
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.add(new Request('./',{cache:'reload'}))).catch(()=>{}))});
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+const vecchi=async()=>(await caches.keys()).filter(k=>/^scuola-/.test(k)&&k!==C&&k!==FONTS);
+/* il file giusto già sul dispositivo: nel magazzino, o in quelli delle versioni di prima (l'impronta di un .enc è il suo IV: byte 16–28) */
+async function qui(k){const h=await ho();if(IDS[k]&&h[k]===IDS[k]){const r=await (await caches.open(C)).match(k);if(r)return r}
+ if(IDS[k]&&/\.enc$/.test(k))for(const n of await vecchi()){const r=await (await caches.open(n)).match(k);if(r){const b=await r.clone().blob();if(hex(await b.slice(16,28).arrayBuffer())===IDS[k])return r}}return null}
+async function metti(k,r){await (await caches.open(C)).put(k,r);await segna(k,IDS[k])}
+let coda=Promise.resolve();
+async function avanti(){const h=await ho(),T=Object.keys(IDS),m=T.filter(k=>h[k]!==IDS[k]).sort((a,b)=>/\.mp4\.enc$/.test(a)-/\.mp4\.enc$/.test(b));   // i video per ultimi
+ if(!m.length){for(const n of await vecchi())await caches.delete(n);const c=await caches.open(C);for(const k of Object.keys(h))if(!IDS[k]){await c.delete(k);await segna(k,null)}return{ok:T.length,total:T.length}}
+ const k=m[0];const v=await qui(k);if(v){await metti(k,v);for(const n of await vecchi())await (await caches.open(n)).delete(k)}
+ else{for(const n of await vecchi())await (await caches.open(n)).delete(k);const r=await fetch(new Request(k,{cache:'no-store'}));if(r.status===404)await segna(k,IDS[k]);else if(!r.ok)throw new Error(r.status);else await metti(k,r)}
+ return{ok:T.length-m.length+1,total:T.length}}
+/* ---- video a pezzi ---- */
+let CH=null;const chiave=()=>CH=CH||new Promise((ok,ko)=>{const q=indexedDB.open('scuola-sw',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>ko(q.error);q.onsuccess=()=>{const d=q.result,g=d.transaction('k').objectStore('k').get('ctr');g.onsuccess=()=>{d.close();g.result?ok(g.result):ko(new Error('chiave'))};g.onerror=()=>ko(g.error)}}).catch(e=>{CH=null;throw e});
+const TESTE={};
+async function testa(k){if(TESTE[k])return TESTE[k];const c=await qui(k);
+ if(c){const b=await c.blob(),h=await b.slice(0,28).arrayBuffer();return{salt:hex(h.slice(0,16)),iv:new Uint8Array(h.slice(16)),tot:b.size-44,blob:b}}
+ const r=await fetch(k,{headers:{Range:'bytes=0-27'},cache:'no-store'});if(r.status!==206){try{r.body.cancel()}catch(e){}throw new Error('niente Range')}
+ const h=await r.arrayBuffer(),t=+(/\/(\d+)$/.exec(r.headers.get('content-range')||'')||[])[1];if(h.byteLength!==28||!t)throw new Error('testa');return TESTE[k]={salt:hex(h.slice(0,16)),iv:new Uint8Array(h.slice(16)),tot:t-44}}
+async function flusso(req,k){const [K,T]=await Promise.all([chiave(),testa(k)]);if(K.salt!==T.salt)throw new Error('sale');
+ const m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');let s=0,e=T.tot-1;if(m){if(m[1]===''){s=Math.max(0,T.tot-+m[2])}else{s=+m[1];if(m[2]!=='')e=Math.min(e,+m[2])}}
+ if(s>=T.tot)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+T.tot}});
+ const dec=(buf,off)=>{const c=new Uint8Array(16);c.set(T.iv);new DataView(c.buffer).setUint32(12,2+off/16);return crypto.subtle.decrypt({name:'AES-CTR',counter:c,length:32},K.key,buf)};
+ let pos=s-s%16,salta=s%16;const fine=e+1,P=1<<18;let rd=null,resto=new Uint8Array(0),ab=null;
+ const body=new ReadableStream({
+  async pull(ctl){try{
+   if(pos>=fine){ctl.close();return}
+   let pz;
+   if(T.blob){const z=Math.min(fine,pos+P);pz=new Uint8Array(await T.blob.slice(28+pos,28+z).arrayBuffer())}
+   else{if(!rd){ab=new AbortController();const r=await fetch(k,{headers:{Range:`bytes=${28+pos}-${28+e}`},cache:'no-store',signal:ab.signal});if(r.status!==206)throw new Error('HTTP '+r.status);rd=r.body.getReader()}
+    let parti=[resto],n=resto.length,fin=false;while(n<65536&&!fin){const x=await rd.read();if(x.done)fin=true;else{parti.push(x.value);n+=x.value.length}}
+    const u=new Uint8Array(n);let o=0;for(const p of parti){u.set(p,o);o+=p.length}const q=fin||pos+n>=fine?n:n-n%16;pz=u.subarray(0,q);resto=u.slice(q);if(fin&&pos+n<fine)throw new Error('interrotto')}
+   const d=new Uint8Array(await dec(pz,pos));pos+=pz.length;ctl.enqueue(salta?d.subarray(salta):d);salta=0;if(pos>=fine)ctl.close()}
+   catch(x){ctl.error(x)}},
+  cancel(){try{ab&&ab.abort()}catch(x){}}});
+ const H={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':String(e-s+1),'Cache-Control':'no-store'};if(m)H['Content-Range']=`bytes ${s}-${e}/${T.tot}`;
+ return new Response(body,{status:m?206:200,headers:H})}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
  if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open(FONTS).then(async c=>{const hit=await c.match(r);const net=fetch(r).then(x=>{if(x.ok||x.type==='opaque')c.put(r,x.clone());return x}).catch(()=>hit);return hit||net}));return}
  if(u.origin!==location.origin)return;
- const key=u.pathname.replace(/^\//,'')||'./';
- if(NET_FIRST(u.pathname)){e.respondWith(fetch(r.mode==='navigate'?new Request(r.url,{cache:'no-store',credentials:'same-origin'}):new Request(r,{cache:'no-store'})).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(c=>c.put(key===''?'./':key,y))}return x}).catch(async()=>(await caches.match(key,{ignoreSearch:true}))||(await caches.match('./'))||Response.error()));return}
- e.respondWith(caches.match(key,{ignoreSearch:true}).then(hit=>hit||fetch(r)))});
-self.addEventListener('message',e=>{if(e.data==='status')caches.open(V).then(c=>c.match('__complete')).then(x=>x?x.json():null).then(s=>e.source.postMessage({offline:s}))});
+ const key=decodeURIComponent(u.pathname.replace(/^\//,''))||'./';
+ if(key.startsWith('flusso/')){e.respondWith(flusso(r,key.slice(7)).catch(x=>new Response(String(x),{status:503})));return}
+ if(NET_FIRST(u.pathname)||r.cache==='no-store'||u.searchParams.has('t')){const nav=NET_FIRST(u.pathname);
+  e.respondWith(fetch(r.mode==='navigate'?new Request(r.url,{cache:'no-store',credentials:'same-origin'}):new Request(r,{cache:'no-store'})).then(x=>{if(x.ok&&nav){const y=x.clone();caches.open(C).then(c=>c.put(key,y))}return x}).catch(async()=>(await (await caches.open(C)).match(key))||(await caches.match(key,{ignoreSearch:true}))||(r.mode==='navigate'&&await caches.match('./'))||Response.error()));return}
+ if(r.headers.has('range'))return;
+ e.respondWith(qui(key).then(h=>h||fetch(r).then(x=>{if(x.status===200&&IDS[key]){const y=x.clone();e.waitUntil(metti(key,y).catch(()=>{}))}return x})).catch(async()=>(await caches.match(key,{ignoreSearch:true}))||Response.error()))});
+self.addEventListener('message',e=>{const d=e.data||{},p=e.ports&&e.ports[0];if(!p)return;
+ if(d.t==='avanti')e.waitUntil(coda=coda.catch(()=>{}).then(avanti).then(x=>p.postMessage(x),x=>p.postMessage(/quota/i.test(x&&x.name||x)?{pieno:1}:{err:String(x)})));
+ if(d.t==='flusso'){CH=null;e.waitUntil(chiave().then(k=>p.postMessage({ok:k.salt}),x=>p.postMessage({err:String(x)})))}});

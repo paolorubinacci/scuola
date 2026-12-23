@@ -112,6 +112,11 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 
 - **Pagina di un corso** (`renderCourse`, regola di Paolo, 23/12/2026): i capitoli (`sec`) in una schermata, si apre un capitolo alla volta; su iPad le lezioni accanto, su iPhone sotto. Il font Nola è decorato: solo nel titolo del corso, mai su elenchi o tanti titoli vicini. Un capitolo con il nome di un brano del catalogo porta al suo mondo nel Repertorio.
 
+## Video e uso offline (23/12/2026)
+- I video partono subito e si scaricano mentre si guardano: `videoIn` (pagina) + `flusso/<file>.mp4.enc` (service worker, `tools/sw.tpl.js`), che decifra solo i pezzi richiesti (AES-GCM = AES-CTR dal contatore 2; chiave in IndexedDB, `flussoPronto`). Se non va, si torna da soli al file intero. Per questo ogni mp4 va fatto con `-movflags +faststart` e cifrato con `tools/scuola.py enc` (stesso sale).
+- `play()` va chiamato dentro il tocco, prima di ogni attesa: altrimenti iPhone e iPad lasciano il video fermo all'inizio.
+- Un aggiornamento del sito riscarica SOLO i file cambiati (`IDS` in `sw.js`: impronta di ogni file, scritta da `tools/pwa.py`), uno alla volta e mai mentre si guarda un video (`offlineTutto`). Mai tornare a un magazzino nuovo per ogni versione: riscaricava centinaia di MB a ogni pubblicazione.
+
 ## Strumenti
 - `SCUOLA_PW=… python3 tools/scuola.py decrypt|build|enc` (password: la dà Paolo; mai scriverla nel repository).
   `src/app.html` è il sorgente; `index.html` si rigenera con `build` dopo `decrypt` (prende i dati delle lezioni da `data.json`, che non si committa).

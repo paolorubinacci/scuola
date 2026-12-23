@@ -932,8 +932,8 @@ const LS={q:0,get(k,d){try{const v=localStorage.getItem('scuola-'+k);return v?JS
 
 /* ================= crypto gate ================= */
 function b2u(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
-async function kdf(pw,salt){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function kdf(pw,salt,name='AES-GCM'){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k0,{name,length:256},false,['decrypt'])}
 const keyCache={};
 async function decBytes(raw,pw){const salt=raw.slice(0,16),iv=raw.slice(16,28),ct=raw.subarray(28),/* subarray: niente copia (video grandi su iPhone/iPad) */h=salt.join(',');const key=await (keyCache[h]=keyCache[h]||kdf(pw,salt));
  try{return {pt:new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct)),key}}catch(e){if(!PW)delete keyCache[h];/* password sbagliata: la prossima si ricalcola */throw e}}
@@ -955,8 +955,31 @@ function mediaURL(src,type,onp){
    if(got!==raw.length)raw=raw.slice(0,got);try{onp(100)}catch(e){}}
   else raw=new Uint8Array(await r.arrayBuffer());
   let {pt}=await decBytes(raw,PW);raw=null;const b=new Blob([pt],{type});pt=null;return URL.createObjectURL(b)})().catch(e=>{delete blobCache[src];throw e})}
+/* ---- video a pezzi: partono subito e si scaricano mentre si guardano. Li decifra il service worker («flusso/…», tools/sw.tpl.js), a cui serve la chiave in IndexedDB.
+   Se qualcosa non va (niente service worker, Safari che rifiuta) si torna da soli al video scaricato per intero ---- */
+let FLUSSO=false;
+function swChiedi(m,ms=20000){return new Promise((ok,ko)=>{const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c)return ko(new Error('niente sw'));const h=new MessageChannel(),t=setTimeout(()=>ko(new Error('tempo')),ms);h.port1.onmessage=e=>{clearTimeout(t);e.data&&e.data.err?ko(new Error(e.data.err)):ok(e.data)};c.postMessage(m,[h.port2])})}
+async function flussoPronto(){try{const t=($('#enc').textContent||'').trim();if(!PW||!t||t==='__ENC__'||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;
+ const salt=b2u(t.slice(0,64)).slice(0,16),hx=[...salt].map(x=>x.toString(16).padStart(2,'0')).join('');let r=null;try{r=await swChiedi({t:'flusso'})}catch(e){if(/niente sw|tempo/.test(e.message))return}
+ if(!r||r.ok!==hx){const key=await kdf(PW,salt,'AES-CTR');await new Promise((ok,ko)=>{const q=indexedDB.open('scuola-sw',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>ko(q.error);q.onsuccess=()=>{const d=q.result,x=d.transaction('k','readwrite');x.objectStore('k').put({salt:hx,key},'ctr');x.oncomplete=()=>{d.close();ok()};x.onerror=()=>ko(x.error)}});r=await swChiedi({t:'flusso'})}
+ FLUSSO=r.ok===hx}catch(e){FLUSSO=false}}
+const vPronto=(V,ms)=>new Promise(ok=>{if(V.readyState>=1)return ok(true);const f=r=>{clearTimeout(t);V.removeEventListener('loadedmetadata',si);V.removeEventListener('error',no);ok(r)},si=()=>f(true),no=()=>f(false),t=setTimeout(no,ms);V.addEventListener('loadedmetadata',si);V.addEventListener('error',no)});
+/* mette un video nel lettore. suona: siamo dentro un tocco, quindi play() va chiamato SUBITO: iPhone e iPad non lo accettano dopo un'attesa (era questo a lasciarlo fermo all'inizio) */
+async function videoIn(V,src,onp,suona){if(V._src===src&&V.readyState>=1)return;V._src=src;const via=()=>{if(suona)V.play().catch(()=>{})};
+ if(FLUSSO&&/\.mp4\.enc$/.test(src)){V.preload='auto';V.src='flusso/'+src;via();if(await vPronto(V,12000)){vGuardia(V,src);return}FLUSSO=false}
+ else via();
+ const u=await mediaURL(src,'video/mp4',onp);if(V._src!==src)return;V.src=u;via();if(!await vPronto(V,20000))throw new Error('video')}
+/* se la rete cade a metà, riprende dal punto in cui era */
+function vGuardia(V,src){if(V._g)return;V._g=1;let t=null,n=0;const via=()=>{clearTimeout(t);t=null},ferma=()=>{if(t||V.paused)return;const p=V.currentTime;t=setTimeout(async()=>{t=null;if(V.paused||V.currentTime!==p||V._src!==src||!V.isConnected||navigator.onLine===false)return;
+  const r=V.playbackRate;if(++n<3)V.src='flusso/'+src+'?r='+n+'-'+Date.now();else{try{V.src=await mediaURL(src,'video/mp4')}catch(e){return}}if(await vPronto(V,15000)){V.currentTime=p;V.playbackRate=r;V.play().catch(()=>{})}},10000)};
+ V.addEventListener('waiting',ferma);V.addEventListener('stalled',ferma);V.addEventListener('playing',via);V.addEventListener('timeupdate',via);V.addEventListener('pause',via)}
+/* offline: i file cambiati si scaricano uno alla volta, a sito fermo; mai mentre si guarda o si carica un video */
+async function offlineTutto(){if(offlineTutto.on)return;offlineTutto.on=1;let err=0;const att=ms=>new Promise(r=>setTimeout(r,ms));await att(12000);
+ for(;;){if(document.hidden||navigator.onLine===false||[...document.querySelectorAll('video')].some(v=>!v.paused||v.currentSrc&&v.readyState<3&&v._src)||document.querySelector('.vload,.film.wait')){await att(4000);continue}
+  try{const s=await swChiedi({t:'avanti'},600000);err=0;if(s.pieno)break;   /* spazio finito sul dispositivo: i video si guardano comunque dalla rete */
+   if(s.ok===s.total){if(!LS.get('offok-'+s.total,false)){LS.set('offok-'+s.total,true);toast('✓ La Scuola ora funziona anche offline')}break}await att(150)}catch(e){if(++err>4)break;await att(30000)}}offlineTutto.on=0}
 /* i video interi sono grandi (80–90 MB): uscendo da una lezione si liberano, altrimenti su iPhone/iPad la memoria finisce e il video dopo non si carica */
-function freeVideos(keep){for(const k of Object.keys(blobCache)){if(!/\.mp4\.enc$/.test(k)||(keep&&keep.includes(k)))continue;const p=blobCache[k];delete blobCache[k];
+function freeVideos(keep){document.querySelectorAll('video').forEach(v=>{if(/\/flusso\//.test(v.currentSrc||v.src)){v._src=null;v.pause();v.removeAttribute('src');v.load()}});for(const k of Object.keys(blobCache)){if(!/\.mp4\.enc$/.test(k)||(keep&&keep.includes(k)))continue;const p=blobCache[k];delete blobCache[k];
  Promise.resolve(p).then(u=>{document.querySelectorAll('video').forEach(v=>{if(v.src===u){v.pause();v.removeAttribute('src');v.load()}});URL.revokeObjectURL(u)}).catch(()=>{})}}
 /* background prefetch: clips of the open lesson load one after another, so a tap plays at once */
 let pfToken=0;
@@ -981,7 +1004,7 @@ function boot(){$('#gate').remove();document.documentElement.classList.remove('c
  /* l'app si apre sulla home. Chi l'ha installata prima ha ancora l'indirizzo «#nola» come pagina iniziale: alla prima apertura lo tolgo */
  try{const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   if(app&&location.hash==='#nola'&&!sessionStorage.getItem('aperta'))history.replaceState(null,'',location.pathname);sessionStorage.setItem('aperta','1')}catch(e){}
- render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}progBoot().finally(()=>{giorniMigra().catch(()=>{})}).finally(()=>keySync().catch(()=>{}).finally(()=>{syncPending().catch(()=>{});syncProg().catch(()=>{});try{loadDiario().then(()=>{try{updStreak()}catch(e){}autoChiudi();oggiLoad()}).catch(()=>{})}catch(e){}}))}
+ render();setTimeout(flussoPronto,600);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}progBoot().finally(()=>{giorniMigra().catch(()=>{})}).finally(()=>keySync().catch(()=>{}).finally(()=>{syncPending().catch(()=>{});syncProg().catch(()=>{});try{loadDiario().then(()=>{try{updStreak()}catch(e){}autoChiudi();oggiLoad()}).catch(()=>{})}catch(e){}}))}
 function progress(){return LS.get('done',{})}
 /* lezioni fatte: ora si salva il momento (conta nei giorni di fila); le vecchie spunte senza data valgono da oggi */
 (()=>{const p=LS.get('done',{});let ch=false;for(const k in p)if(p[k]===true){p[k]=Date.now();ch=true}if(ch)LS.set('done',p)})();
@@ -1287,7 +1310,7 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
  /* t0: il file comincia dopo la sigla, a quel minuto del player del corso; i tempi della lezione restano quelli del player */
  v=C?new Proxy(V0,{get(t,k){if(k==='currentTime')return toP(t.currentTime);if(k==='duration')return tsec(F.dur);const x=t[k];return typeof x==='function'?x.bind(t):x},set(t,k,val){if(k==='currentTime')t.currentTime=toF(val);else t[k]=val;return true}}):O?new Proxy(V0,{get(t,k){if(k==='currentTime')return t.currentTime+O;if(k==='duration')return t.duration?t.duration+O:t.duration;const x=t[k];return typeof x==='function'?x.bind(t):x},set(t,k,val){if(k==='currentTime')t.currentTime=Math.max(0,val-O);else t[k]=val;return true}}):V0,S=F.sezioni||F.S,M=F.M,K=FILMCTX?FILMCTX.key:'',SC=FILMCTX?FILMCTX.scores:[];
  let ready=null,loop=null,curS=-1,curM=-1,big=false,abbM=-1,scIdx=0,scList='',showTx=false;v.preservesPitch=true;v.webkitPreservesPitch=true;
- const fvp=el.querySelector('.fv');const load=()=>ready=ready||(el.classList.add('wait'),fvp.dataset.p='Carico il video…',mediaURL(el.dataset.src,'video/mp4',pc=>{fvp.dataset.p=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%'})).then(u=>{v.src=u;el.classList.remove('wait','ko');el.classList.add('ok');return u},
+ const fvp=el.querySelector('.fv');const load=(suona=true)=>ready=ready||(el.classList.add('wait'),fvp.dataset.p='Carico il video…',videoIn(V0,el.dataset.src,pc=>{fvp.dataset.p=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%'},suona)).then(()=>{el.classList.remove('wait','ko');el.classList.add('ok')},
   e=>{ready=null;el.classList.remove('wait');el.classList.add('ko');toast('Il video non si è caricato: tocca di nuovo ▶ per riprovare');throw e});
  const D=()=>v.duration||tsec(F.dur||'1');
  const mS=i=>[tsec(M[i].da),tsec(M[i].a)];
@@ -1353,10 +1376,10 @@ function initFilm(el){const F=JSON.parse(el.dataset.f),O=F.t0?tsec(F.t0):0,V0=el
   d=document.createElement('div');d.className='fvl';d.innerHTML=ms.map(([m,i])=>`<button data-pm="${i}">▶ Nel video ${esc(m.da)}–${esc(m.a)}</button>`).join('');f.appendChild(d);
   d.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>playM(+b.dataset.pm))})}
  el._abb=()=>{drawSec();drawMarks();drawSc();pdfLinks()};
- el.querySelector('[data-fplay]').onclick=async()=>{await load();v.paused?v.play():v.pause()};
+ el.querySelector('[data-fplay]').onclick=async()=>{const prima=!el.classList.contains('ok');await load();prima||v.paused?v.play().catch(()=>{}):v.pause()};
  v.addEventListener('play',()=>el.querySelector('[data-fplay]').textContent='❚❚ Pausa');v.addEventListener('pause',()=>el.querySelector('[data-fplay]').textContent='▶ Play');
- el.querySelector('[data-fb]').onclick=async()=>{await load();v.currentTime=Math.max(0,v.currentTime-5)};
- el.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await load();v.playbackRate=+b.dataset.r;el.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b))});
+ el.querySelector('[data-fb]').onclick=async()=>{await load(false);v.currentTime=Math.max(0,v.currentTime-5)};
+ el.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await load(false);v.playbackRate=+b.dataset.r;el.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b))});
  el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const t=loop?loop[0]:(v.currentTime||0),d=+b.dataset.mv;let i;
   if(d>0)i=M.findIndex(m=>tsec(m.da)>t+.05);else{i=-1;M.forEach((m,j)=>{if(tsec(m.da)<t-.05)i=j});if(!loop&&curM>=0&&i===curM)i=curM-1}if(i>=0)playM(i)});
  el.querySelector('[data-floop]').onclick=()=>{if(loop){loop=null;tick(true);return}const t=v.currentTime||0;let i=momAt(t);if(i<0)i=M.findIndex(m=>tsec(m.da)>=t);if(i>=0)playM(i)};
@@ -1419,8 +1442,8 @@ function initClip(el){
  const v=el.querySelector('video');let A=null,B=null,loop=false,ready=null;
  v.preservesPitch=true;v.webkitPreservesPitch=true;v.removeAttribute('controls');v.setAttribute('preload','auto');
  const vh=el.querySelector('.vh b'),label=vh.textContent;
- function load(){return ready=ready||mediaURL(el.dataset.src,'video/mp4').then(u=>{v.src=u;v.setAttribute('controls','');el.classList.add('ok');return u})}
- el._load=load;
+ function load(suona=true){return ready=ready||videoIn(v,el.dataset.src,null,suona).then(()=>{v.setAttribute('controls','');el.classList.add('ok')},e=>{ready=null;throw e})}
+ el._load=()=>load(false);
  v.addEventListener('click',async()=>{if(!el.classList.contains('ok')){await load();v.play()}});
  el.querySelector('.vh').addEventListener('click',async()=>{if(!el.classList.contains('ok'))vh.textContent='⏳ '+label.replace(/^▶ /,'');await load();vh.textContent=label;v.play()});
  v.addEventListener('timeupdate',()=>{if(loop&&A!=null&&B!=null&&v.currentTime>=B){v.currentTime=A}});
@@ -2030,10 +2053,10 @@ function tabVideo(el,c,id,x,list,base){
  const open=async r=>{vsDestroyAll();list.filter(q=>q!==r&&!q.dati).forEach(reset);el.querySelectorAll('.film video').forEach(v=>v.pause());
   const box=card(r).querySelector('.vbox'),st=box.querySelector('.vstage'),go=box.querySelector('.vgo');box._on=true;
   if(r.k==='yt'){st.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(r.u)}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
-  const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preservesPitch=true;v.webkitPreservesPitch=true;v.play().catch(()=>{});   // dentro il tocco: così iPhone e iPad lo lasciano partire dopo il caricamento
+  const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preservesPitch=true;v.webkitPreservesPitch=true;
   go.remove();st.insertAdjacentHTML('beforeend','<div class="vload"><span>Carico il video…</span><i><b></b></i></div>');const ld=st.querySelector('.vload');
-  try{const u=await mediaURL(base+r.f,'video/mp4',pc=>{ld.querySelector('span').textContent=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%';ld.querySelector('b').style.width=pc+'%'});if(!st.isConnected||!box._on)return;
-   v.src=u;const im=st.querySelector('img');if(im&&im.src)v.poster=im.src;ld.remove();if(im)im.replaceWith(v);else st.prepend(v);
+  try{const im0=st.querySelector('img');if(im0&&im0.src)v.poster=im0.src;v.style.opacity=0;st.prepend(v);await videoIn(v,base+r.f,pc=>{ld.querySelector('span').textContent=pc>=100?'Preparo il video…':'Carico il video… '+pc+'%';ld.querySelector('b').style.width=pc+'%'},true);if(!st.isConnected||!box._on)return;
+   v.style.opacity='';const im=st.querySelector('img');ld.remove();if(im)im.remove();
    const TR=r.tracce&&x.r.find(q=>q.id===r.tracce&&q.st==='pronto'&&(q.stems||[]).length);
    videoCtl(box,st,v,r);if(TR){box.insertAdjacentHTML('beforeend','<p class="vsh">Tocca i pallini sul video per togliere o rimettere gli strumenti: anche a schermo intero. <button class="btn sm" data-go="groove-'+id+'-'+TR.id+'">Groove in loop ›</button></p>');videoStems(st,v,base+TR.id,TR.stems,TR)}
    v.play().catch(()=>{})}
@@ -3348,10 +3371,9 @@ function dkTema(n){if(!DK.el)return;const c=/t-gr/.test(n)?'125,45,34':/t-rep/.t
 /* start */
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font:600 14px/1.3 system-ui,sans-serif;z-index:9999;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center';if(DK.p){d.style.bottom='auto';d.style.top='calc(16px + env(safe-area-inset-top))'}document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}
 /* app offline (PWA) */
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});
- const ask=()=>navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('status');
- navigator.serviceWorker.addEventListener('message',e=>{const s=e.data&&e.data.offline;if(s&&s.ok===s.total&&!LS.get('offok-'+s.total,false)){LS.set('offok-'+s.total,true);toast('✓ La Scuola ora funziona anche offline')}});
- navigator.serviceWorker.addEventListener('controllerchange',ask);setTimeout(ask,4000);setTimeout(ask,30000)}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const via=()=>{flussoPronto();offlineTutto()};navigator.serviceWorker.addEventListener('controllerchange',via);if(navigator.serviceWorker.controller)setTimeout(via,1200);
+}
 const saved=LS.get('pw',null);
 if($('#gate')){casaLuce();if($('#gate').offsetParent!==null||getComputedStyle($('#gate')).display!=='none')casaIntro()}
 if($('#enc').textContent.trim()==='__ENC__')unlock('');else if(saved)unlock(saved,true);else $('#gate').classList.remove('auto');

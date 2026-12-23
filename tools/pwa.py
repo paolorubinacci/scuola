@@ -10,9 +10,12 @@ for d,ds,fs in os.walk(R):
         if p in ('sw.js','CNAME','robots.txt','data.json') or f.startswith('.') or f.endswith(('.txt','.py','.yml')) or f.startswith(('video.','originale.')):continue  # i video si scaricano quando si aprono
         files.append(p.replace(os.sep,'/'))
 files.sort()
-h=hashlib.sha256()
-for f in files[1:]:h.update(f.encode());h.update(open(os.path.join(R,f),'rb').read())
-v=h.hexdigest()[:10]
+# impronta di ogni file: per i .enc il loro IV (cambia a ogni cifratura), per gli altri l'inizio dello sha256. Il dispositivo riscarica solo quelli che cambiano
+def impronta(f):
+    b=open(os.path.join(R,f),'rb')
+    return b.read(28)[16:].hex() if f.endswith('.enc') else hashlib.sha256(b.read()).hexdigest()[:12]
+ids={f:impronta(f) for f in files[1:] if f!='index.html'}
+v=hashlib.sha256((json.dumps(ids)+impronta('index.html')).encode()).hexdigest()[:10]
 tpl=open(os.path.join(R,'tools','sw.tpl.js')).read()
-open(os.path.join(R,'sw.js'),'w').write(tpl.replace('__VERSION__',v).replace('__FILES__',json.dumps(files)))
-print('sw.js',v,len(files),'file')
+open(os.path.join(R,'sw.js'),'w').write(tpl.replace('__VERSION__',v).replace('__IDS__',json.dumps(ids,separators=(',',':'))))
+print('sw.js',v,len(ids),'file')

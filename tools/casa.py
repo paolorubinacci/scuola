@@ -211,8 +211,8 @@ random.seed(4);v=[]
 for j in range(16):
     for i in range(-15,16):
         x=i*.42+(j%2)*.21;y=-1.95-j*.26;o=box(x-.195,x+.195,y-.115,y+.115,-.22,-.165+random.uniform(-.008,.008),M['strada'],.03)
-# ---- groove: batteria e contrabbasso. BAND = oggi | niente (strada vuota, per l'animazione d'ingresso) | A | B | C | D (proposte del 23/12/2026)
-BAND=os.environ.get('BAND','oggi')
+# ---- groove: batteria e contrabbasso. BAND = scelta (predefinita) | niente (strada vuota) | oggi (quella di prima) | A-H, F2 (proposte del 23/12/2026)
+BAND=os.environ.get('BAND','scelta')
 def basso(cx,y,z0,s,rot):
     e=bpy.data.objects.new('cb',None);C.objects.link(e)
     P=[(0,0),(.16,.01),(.29,.07),(.335,.2),(.32,.36),(.25,.45),(.215,.5),(.21,.56),(.225,.62),(.26,.68),(.265,.78),(.23,.9),(.15,.985),(.06,1.03),(.035,1.08)]
@@ -311,6 +311,78 @@ elif BAND=='C':   # contrabbasso inclinato verso la batteria, appoggiato allo sg
 elif BAND=='D':   # si guardano: batteria di tre quarti, contrabbasso girato verso di lei
     tappeto(-1.62,1.75,-4.1,-2.65);batteria(-.42,-3.38,.42)
     e=basso(1.02,-3.55,-.06,.98,0);e.rotation_euler=(-.08,-.04,-.5);reggi(1.04,-3.47)
+# ---- seconda serie di proposte (23/12/2026): misure vere in metri per SC; cassa da 22", contrabbasso 4/4 alto circa 1,85 m
+SC=1.3;FL=-.135;FONTG=os.environ.get('FONTG',REPO+'/fonts/LeckerliOne.ttf')
+def lucido(n,a,b,sc=(9,9,1.2)):
+    """legno con la venatura verticale"""
+    m=mat(n,a,.32,coat=.6);nt=m.node_tree;p=nt.nodes['Principled BSDF'];t=nt.nodes.new('ShaderNodeTexCoord');k=nt.nodes.new('ShaderNodeMapping');k.inputs['Scale'].default_value=sc;z=nt.nodes.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=3;z.inputs['Detail'].default_value=6
+    r=nt.nodes.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.32;r.color_ramp.elements[1].position=.7;r.color_ramp.elements[0].color=srgb(b);r.color_ramp.elements[1].color=srgb(a)
+    nt.links.new(t.outputs['Object'],k.inputs['Vector']);nt.links.new(k.outputs['Vector'],z.inputs['Vector']);nt.links.new(z.outputs['Fac'],r.inputs['Fac']);nt.links.new(r.outputs['Color'],p.inputs['Base Color']);return m
+def rastremata(e,z0,z1,w0,w1,ya,yb,m,bev=.006):  # sezione che si stringe: ya/yb = (davanti, dietro) in basso e in alto
+    v=[(-w0,ya[0],z0),(w0,ya[0],z0),(w0,ya[1],z0),(-w0,ya[1],z0),(-w1,yb[0],z1),(w1,yb[0],z1),(w1,yb[1],z1),(-w1,yb[1],z1)];me=bpy.data.meshes.new('r');me.from_pydata(v,[],[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]);me.update();me.validate();o=ob('r',me,m,e)
+    b=o.modifiers.new('b','BEVEL');b.width=bev;b.segments=3;return o
+def basso2(x,y,giro,lato=0,dietro=-.1):
+    e=bpy.data.objects.new('cb',None);C.objects.link(e);top=lucido('tavola','#c0692a','#8a3f16');fas=lucido('fasce','#7c3716','#4f1f0d')
+    P=[(0,0),(.15,.004),(.27,.05),(.328,.17),(.325,.32),(.265,.43),(.205,.485),(.19,.55),(.2,.61),(.24,.675),(.258,.76),(.235,.87),(.165,.955),(.085,1.005),(.045,1.05)];pts=[]
+    for i in range(len(P)-1):
+        p0,p1,p2,p3=P[max(0,i-1)],P[i],P[i+1],P[min(len(P)-1,i+2)]
+        for k in range(8):t=k/8;pts.append(tuple(.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t*t+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t**3) for j in(0,1)))
+    pts.append(P[-1]);an=pts+[(-a,b) for a,b in reversed(pts[1:])];cz=.5;rid=lambda q,s:[(a*s,cz+(b-cz)*(1-(1-s)*.62)) for a,b in q]
+    lastra([rid(an,.965)],-.085,.095,fas,.004,e);lastra([an],-.102,-.082,top,.009,e);lastra([an],.09,.108,fas,.009,e)
+    # tavola bombata
+    v=[];f=[];N=len(an);R=[1-.012,.96,.9,.8,.65,.45,.22]
+    for s_ in R:v+=[(a,-.1-.052*(1-((s_-.0)/.988)**2.2),b) for a,b in [(a*s_,cz+(b-cz)*s_) for a,b in an]]
+    v.append((0,-.152,cz))
+    for r in range(len(R)-1):f+=[(r*N+k,r*N+(k+1)%N,(r+1)*N+(k+1)%N,(r+1)*N+k) for k in range(N)]
+    f+=[((len(R)-1)*N+k,(len(R)-1)*N+(k+1)%N,len(R)*N) for k in range(N)];me=bpy.data.meshes.new('t');me.from_pydata(v,[],f);me.update();[setattr(q,'use_smooth',True) for q in me.polygons];ob('t',me,top,e)
+    curva([(a*.95,-.104-.052*(1-(.95/.988)**2.2),cz+(b-cz)*.95) for a,b in an],M['nero'],.0028,cyc=True,par=e)
+    for v_ in(-1,1):
+        q=[(v_*(.135+.028*math.sin((t/20-.5)*2*math.pi*.95)),-.139,.41+.2*t/20) for t in range(21)];curva(q,M['nero'],.0075,par=e)
+        for d,z in((q[0],.0),(q[-1],.0)):cil(d[0]-v_*.012*(1 if d is q[0] else -1),-.134,d[2],.014,.014,M['nero'],'y',24,.002,par=e)
+    lastra([[(-.085,0),(-.055,0),(-.03,.03),(.03,.03),(.055,0),(.085,0),(.075,.05),(.05,.105),(-.05,.105),(-.075,.05)]],-.009,.009,M['avorio'],.003,e);pz=C.objects[-1];pz.rotation_euler=(math.pi,0,0);pz.location=(0,-.148,.55)
+    rastremata(e,.1,.4,.024,.045,(-.165,-.15),(-.2,-.18),M['nero'])
+    rastremata(e,.66,1.47,.045,.024,(-.205,-.18),(-.118,-.098),M['nero'])                          # tastiera
+    rastremata(e,1.0,1.47,.036,.025,(-.16,-.03),(-.1,-.045),fas,.012);rastremata(e,1.46,1.64,.034,.024,(-.112,-.03),(-.1,-.03),fas,.01)
+    cil(0,-.075,1.675,.05,.062,fas,'x',48,.012,par=e);cil(0,-.075,1.675,.026,.092,fas,'x',32,.008,par=e)
+    for v_ in(-1,1):
+        for z in(1.52,1.58):cil(v_*.062,-.065,z,.007,.07,M['oro'],'x',16,.002,par=e);cil(v_*.1,-.065,z,.02,.008,M['oro'],'x',24,.002,par=e)
+    curva([[(k*.017-.0255,-.203,.395),(k*.026-.039,-.262,.55),(k*.0105-.0158,-.124,1.47)] for k in range(4)],M['cromo'],.0026,par=e,res=1)
+    curva([(0,0,.02),(0,0,-.12)],M['cromo'],.009,par=e);cil(0,0,-.115,.014,.02,M['nero'],par=e)
+    k=1.06*SC;e.scale=(k,)*3;e.rotation_euler=(dietro,lato,giro);e.location=(x,y,FL+.12*k)
+    # reggi: tre piedi dietro, dalla vita a terra
+    c,n=math.cos(giro),math.sin(giro);w=lambda a,b,z:(x+a*c-b*n,y+a*n+b*c,z);h=FL+.62*k
+    for a,b in((-.3,.1),(.3,.1),(0,.55)):curva([w(0,.3,h),w(a*k,b*k,FL)],M['ferro'],.015)
+    for a in(-1,1):curva([w(0,.3,h-.06),w(a*.24*k,.17*k,h-.1),w(a*.26*k,-.02,h-.1)],M['ferro'],.013)
+    return e
+def batteria2(x,y,giro):
+    K=bpy.data.objects.new('kit',None);C.objects.link(K);cr=M['cromo']
+    tamburo(K,(0,0,.285),.28,.37,(math.pi/2,0,0),tir=10)
+    if FONTG:
+        global f;f=bpy.data.fonts.load(FONTG)
+    testo('Groove',0,float(os.environ.get('GZ','.285')),float(os.environ.get('GW','.48')),-.2,'blusc',.003);C.objects[-1].parent=K
+    for v in(-1,1):curva([(v*.2,-.1,.12),(v*.33,-.2,.0)],cr,.008,par=K)
+    tamburo(K,(-.168,.03,.7),.155,.19,(-.13,.1,0));tamburo(K,(.178,.03,.71),.168,.21,(-.13,-.1,0));curva([(0,.04,.55),(0,.04,.72)],cr,.013,par=K);curva([(-.09,.04,.69),(.09,.04,.69)],cr,.01,par=K)
+    tamburo(K,(.48,.17,.38),.205,.4)
+    for a in(-2.3,-.75,1.2):p,q=.48+.217*math.cos(a),.17+.217*math.sin(a);curva([(p,q,.5),(p,q,0)],cr,.007,par=K)
+    tamburo(K,(-.45,.22,.6),.178,.14,(-.07,0,0),'cromo');curva([(-.45,.22,.53),(-.45,.22,.2)],cr,.011,par=K)
+    for k in range(3):a=k*2.09+.9;curva([(-.45,.22,.26),(-.45+.21*math.cos(a),.22+.21*math.sin(a),0)],cr,.007,par=K);curva([(-.45,.22,.42),(-.45+.16*math.cos(a),.22+.16*math.sin(a),.53)],cr,.007,par=K)
+    def asta(px,py,z,r,rot,base=None,due=False):
+        e=bpy.data.objects.new('p',None);C.objects.link(e);e.parent=K;e.location=(px,py,z);e.rotation_euler=rot
+        cil(0,0,0,r,.022,M['ottone'],seg=128,bev=0,r2=.03,par=e);cil(0,0,.017,.03,.02,M['ottone'],seg=48,r2=.016,par=e);cil(0,0,.04,.007,.04,cr,seg=16,par=e)
+        if due:q=cil(0,0,-.03,r,.022,M['ottone'],seg=128,bev=0,r2=.03,par=e);q.rotation_euler=(math.pi,0,0)
+        bx,by=base or(px,py);zg=z-.16 if base else z;curva([(bx,by,.1),(bx,by,zg)],cr,.009,par=K);cil(bx,by,.55,.014,.05,cr,seg=20,par=K)
+        if base:curva([(bx,by,zg),(px,py,z)],cr,.007,par=K);cil(bx,by,zg,.016,.035,cr,seg=20,par=K)
+        for k in range(3):a=k*2.09+.5;curva([(bx,by,.24),(bx+.2*math.cos(a),by+.2*math.sin(a),0)],cr,.007,par=K)
+    asta(-.74,.12,.86,.18,(.03,0,0),due=True);asta(-.42,.24,1.17,.21,(.2,.14,0),(-.56,.44));asta(.46,.22,1.1,.255,(.22,-.16,0),(.64,.44))
+    K.scale=(SC,)*3;K.rotation_euler=(0,0,giro);K.location=(x,y,FL);return K
+if BAND=='E':tappeto(-1.75,1.8,-4.25,-2.55);batteria2(-.48,-3.35,.5);basso2(.95,-3.4,-.88)
+elif BAND=='F':tappeto(-1.75,1.75,-4.35,-2.5);batteria2(-.42,-3.2,.42);basso2(.66,-3.75,-.95,-.05)
+elif BAND=='scelta':   # scelta da Paolo il 23/12/2026
+    tappeto(-1.75,1.75,-4.35,-2.5);batteria2(-.42,-3.2,.42);basso2(.7,-3.75,-.72,.1,-.17)
+elif BAND=='F2':tappeto(-1.75,1.75,-4.35,-2.5);batteria2(-.42,-3.2,.42);basso2(.86,-3.75,-.7,-.11,-.17)
+elif BAND=='G':tappeto(-1.75,1.75,-4.25,-2.55);batteria2(.52,-3.3,-.45);basso2(-.86,-3.5,.88)
+elif BAND=='H':
+    FL=-.165;batteria2(-.45,-3.35,.55);basso2(.88,-3.5,-.85,.05);sgabello(1.5,-3.1,.78)
 if BAND!='oggi':punto('kit',-1.3,1.1,-.2,1.2,-3.35);punto('cb',1.26,2.04,-.17,1.72,-3.2)
 # felci appese
 def felce(x,z,r=.2,y=GY+.12):
@@ -354,7 +426,9 @@ json.dump({k:[round(z,3) for z in(*qq((x0,y,z1)),*(lambda a,b:(b[0]-a[0],b[1]-a[
 def fai(n):S.render.filepath=f'{OUT}/{n}.png';bpy.ops.render.render(write_still=True)
 if 'base' in COSA:fai('base')
 if 'strada' in COSA:   # solo la zona della band (BAND=niente: la strada vuota che copre la band finché non entra)
-    S.render.use_border=True;S.render.border_min_x=.16;S.render.border_max_x=.86;S.render.border_min_y=0;S.render.border_max_y=.335;fai('strada');S.render.use_border=False
+    S.render.use_border=True;S.render.border_min_x=.16;S.render.border_max_x=.86;S.render.border_min_y=0;S.render.border_max_y=.5;fai('strada');S.render.use_border=False
+if 'cassa' in COSA:   # solo il cerchio della grancassa, per provare le scritte
+    a=[qq(C.objects['kit'].matrix_world@Vector((u*.3,-.2,.285+v*.3))) for u in(-1,1) for v in(-1,1)] if 'kit' in C.objects else [];S.render.use_border=True;S.render.border_min_x=min(p[0] for p in a)/100;S.render.border_max_x=max(p[0] for p in a)/100;S.render.border_min_y=1-max(p[1] for p in a)/100;S.render.border_max_y=1-min(p[1] for p in a)/100;fai('cassa');S.render.use_border=False
 if 'alto' in COSA:
     S.render.use_border=True;S.render.border_min_x=0;S.render.border_max_x=1;S.render.border_max_y=1;S.render.border_min_y=.76;fai('alto');S.render.use_border=False
 if 'scritta' in COSA:
