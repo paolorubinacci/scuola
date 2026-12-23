@@ -448,7 +448,10 @@ figure.zf{position:relative;padding-bottom:2px}figure.zf figcaption{min-height:4
 body.p-tools #dock{opacity:0;pointer-events:none}
 /* la libreria sta sopra la barra, come gli altri due pannelli: quattro brani in vista, poi si scorre */
 #lib{bottom:calc(82px + var(--safe-b));max-height:min(452px,calc(100dvh - 160px - var(--safe-t)));padding-bottom:0;overflow:hidden}
-@media (max-width:759px){#lib{left:10px;right:10px;width:auto;border-radius:24px}#lib:not(.show){transform:translateY(calc(100% + 100px))}}
+@media (max-width:759px){#lib{left:10px;right:10px;width:auto}#lib:not(.show){transform:translateY(calc(100% + 100px))}}
+/* stesso vetro degli altri due pannelli (regola di Paolo, 23/12/2026) */
+#lib{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.74));border-radius:26px;--ink:#26313a;--muted:#4c5964;--line:rgba(38,49,58,.14);--surf:rgba(38,49,58,.07)}#lib>*{position:relative}#lib .grab{background:rgba(38,49,58,.2)}
+@media (prefers-reduced-transparency:reduce){#lib{background:#fff}}
 #lib .shrow{padding:4px 8px 0 0}#lib .tabs{margin-bottom:0}#lib .lbody{padding-bottom:8px}#lib .lnew{margin:0;width:100%;padding:0 18px;height:50px;background:var(--surf)}#lib .lnew strong{font:700 15px var(--font)}#lib .lnew b{font-size:21px}
 #lib .litem{min-height:64px;padding:7px 8px 7px 14px;box-sizing:border-box}#lib .litem .lt2 b{font-size:16px}#lib .litem .lt2 small{font-size:13px;margin-top:2px}
 @media (min-width:1060px) and (min-height:560px){
@@ -908,7 +911,7 @@ body.home .modal.sinc .ghk input{border-radius:0;border:0;background:#fbf3e3;col
   <div class="tabs" id="tabs"><button data-t="metro">Metronomo</button><button data-t="rhythm">Ritmi New Orleans</button><button data-t="diary">Diario</button></div></div>
   <div id="pane"></div>
 </div>
-<div class="lib" id="lib"><div class="shead" id="libHead"><div class="grab"></div><div class="shrow"><b class="lt">Libreria</b><button class="sx" id="libClose" aria-label="Chiudi">✕</button></div>
+<div class="lib dk-g" id="lib"><div class="shead" id="libHead"><div class="grab"></div><div class="shrow"><b class="lt">Libreria</b><button class="sx" id="libClose" aria-label="Chiudi">✕</button></div>
   <div class="tabs" id="libTabs"></div></div><div class="lbody" id="libBody"></div><div class="lplay" id="libPlay" hidden></div></div>
 
 <script type="text/plain" id="enc">__ENC__</script>
