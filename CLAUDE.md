@@ -88,6 +88,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   Nel browser: `grAggancia` (ogni battuta sul colpo vero), `grAllinea` (fine allineata all'inizio), `grBuf` (giunzione continua), `vendor/rubberband/stira.js` (Rubber Band R3, attacchi della batteria copiati dalla registrazione).
   I loop salvati da Paolo e le correzioni dell'uno: `groove/miei.json.enc` (non toccarlo a mano).
 
+- **Sincronizzazione** (`sincTutto`): manda tutto, poi rilegge da GitHub e dice «Tutto al sicuro» solo se c'è davvero ogni cosa di quel dispositivo (serve prima di reinstallare l'app). Senza chiave, `syncModal` si apre da sola sulla home: un tasto incolla la chiave dagli appunti.
+  La chiave non va mai scritta nel repository, neanche cifrata.
+
 ## Strumenti
 - `SCUOLA_PW=… python3 tools/scuola.py decrypt|build|enc` (password: la dà Paolo; mai scriverla nel repository).
   `src/app.html` è il sorgente; `index.html` si rigenera con `build` dopo `decrypt` (prende i dati delle lezioni da `data.json`, che non si committa).

@@ -112,7 +112,8 @@ body.home header.top{display:none}
 .hvai button{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:12px 2px;border-bottom:1px solid var(--riga)}
 .hvai button:active{opacity:.6}.hvai button:focus-visible{outline:3px solid var(--luce);outline-offset:2px}
 .hvai span{flex:1;min-width:0}.hvai b{display:block;font:700 17px/1.3 var(--font)}.hvai small{display:block;font:500 15px/1.35 var(--font);color:var(--tenue)}.hvai svg{flex:none;color:var(--luce)}
-.havv{font:500 14px/1.45 var(--font);color:var(--tenue);margin:18px 0 0}.havv a{color:var(--luce)}
+.havv{margin-top:20px}.havv p{font:500 15px/1.45 var(--font);color:var(--tenue);margin:0 0 10px}.havv button{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:var(--luce);color:var(--notte);font:700 16px var(--font);touch-action:manipulation}
+.sq-t{font:700 22px/1.2 var(--font);margin:0 0 8px;color:#1b2440}.modal .sq-t~.go{width:100%;min-height:52px;background:#1b2440;border-radius:0;box-shadow:none}.sinc .box{gap:0}.sinc .note{margin:0 0 14px}.sinc [data-x]{align-self:center;justify-content:center;min-height:44px;width:100%;border:0;background:none}.sinc .ghk{margin:14px 0}.sinc .ghk input{width:100%;margin:10px 0}.sq-l{margin:0 0 14px;padding-left:20px;font:500 16px/1.5 var(--font)}
 @media (min-width:600px){.hpag{--max:max(100vw,60px)}}
 /* schermo largo (iPad in orizzontale, computer, iPhone girato): la casa a sinistra a tutta altezza, il resto a destra */
 @media (orientation:landscape) and (min-width:560px){.hpag{--barra:0px;--max:200vw;--col:min(var(--alt)*.9091,64vw);display:flex;min-height:var(--alt)}.scena{flex:none;width:var(--col);height:var(--alt);position:sticky;top:0}
@@ -958,7 +959,7 @@ function homeOggi(){const c=nolaCourse()||DATA.courses[0],nx=c&&nextLesson(c),dm
  return`${dm?`<h2>${esc(dm.quando&&gday(dm.t)===k?dm.quando:'Oggi')}</h2>${txt.map(x=>`<p class="hpl">${esc(x)}</p>`).join('')}${num.length?`<ol class="hli">${num.map(x=>`<li><span>${esc(x.replace(/^\d+[.)]\s*/,''))}</span></li>`).join('')}</ol>`:''}`:''}
  <div class="hvai"${dm?'':' style="margin-top:0"'}>${nx?r(c.id+'-l'+nx.n,'Continua dalla lezione '+nx.n,nx.title):''}
  ${r('diario',seraOra()&&ms&&!(GG()[k]||{}).n?'Com’è andata oggi?':'Diario',(ms?'Oggi '+minTxt(ms):'Oggi non hai ancora iniziato')+(st>1?`, ${st} giorni di fila`:''))}</div>
- ${LS.get('key-bad',0)?'<p class="havv">La chiave GitHub è scaduta: quello che fai resta solo qui. <a href="#diario">Inseriscine una nuova</a></p>':!ghTok()?'<p class="havv">Questo dispositivo non è collegato: quello che fai resta solo qui. <a href="#diario">Collegalo dal Diario</a></p>':''}`}
+ ${LS.get('key-bad',0)||!ghTok()?`<div class="havv"><p>${LS.get('key-bad',0)?'La chiave GitHub non vale più':'Questo dispositivo non è collegato'}: quello che fai resta solo qui.</p><button data-collega>Collega e sincronizza</button></div>`:''}`}
 /* cielo della home: segue il sole vero (Parigi). alt = altezza del sole in gradi, mat = true prima di mezzogiorno */
 const CIELO=(()=>{
  const H=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
@@ -989,6 +990,7 @@ function casaLuce(d){const k=document.querySelector('.casa');if(!k)return;d=d||n
  k.style.setProperty('--mb',(.95+.05*L.tramonto+.07*v).toFixed(3));k.style.setProperty('--fb',(.6+.4*L.tramonto+.15*v).toFixed(3));
  k.parentNode.style.background=CIELO.col(a,o.mat)[0]}
 setInterval(()=>{if(!document.hidden)casaLuce()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)casaLuce()});
+let SINC1=0;
 function renderHome(){
  pfToken++;theme('t-home');$('#crumb').textContent='';updStreak();
  const done=progress();
@@ -1000,6 +1002,7 @@ function renderHome(){
   ${DATA.courses.slice(0,PO.length).map((c,i)=>`<i class="anta" data-n="${i+1}" style="${PO[i][2]}"></i><div class="ins" style="${PO[i][1]}"><b>${esc(tut(c))}</b><span>${nl(c)}</span></div><button style="${PO[i][0]}" data-porta="${c.id}" aria-label="Videocorso ${esc(c.title)}, ${esc(tut(c))}, ${nl(c)}"></button>`).join('')}
   <button style="left:24%;top:82.6%;width:58%;height:17.4%" data-go="groove" aria-label="Groove: batteria e basso in loop"></button><button style="left:71.51%;top:70.51%;width:9.99%;height:13.49%" data-go="groove" tabindex="-1" aria-hidden="true"></button><button style="left:42%;top:77.5%;width:16%;height:6%" data-go="groove" tabindex="-1" aria-hidden="true"></button></div></section>
  <div class="hbelow" id="hOggi">${homeOggi()}</div></div>`;window.scrollTo(0,0);casaLuce();
+ if(!SINC1&&(!ghTok()||LS.get('key-bad',0))){SINC1=1;setTimeout(()=>{if(!location.hash&&!document.querySelector('.modal'))syncModal()},900)}
  document.querySelectorAll('[data-porta]').forEach(b=>b.onclick=()=>{const a=b.previousElementSibling.previousElementSibling;if(a.classList.contains('apre'))return;const to=b.dataset.porta;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go(to);a.innerHTML=[...document.querySelectorAll('.luce:not([hidden])')].map(x=>`<i style="background-image:url(casa/porta${a.dataset.n}-${x.dataset.l}.webp);opacity:${x.style.opacity||1}"></i>`).join('');a.classList.add('apre');setTimeout(()=>{if(b.isConnected)go(to)},430)});
  ascCat().then(k=>{
@@ -2873,25 +2876,44 @@ function sessionModal(o){const sh=document.createElement('div');sh.className='mo
   catch(err){LS.set('dqueue',LS.get('dqueue',[]).concat([{v}]));btn.disabled=false;say(ghErr(err)+' La sessione resta salvata sul dispositivo.')}};
  setTimeout(()=>{const i=f.elements[o.ms?'what':'min'];if(i&&innerWidth>700)i.focus()},100)}
 /* collega GitHub su questo dispositivo e invia le sessioni rimaste solo qui */
-function syncModal(){const sh=document.createElement('div');sh.className='modal';const n=LS.get('dqueue',[]).length;
- sh.innerHTML=`<form class="af box sess"><div class="lbl">Sincronizza il diario</div>
- <p class="note">${n?`Su questo dispositivo ci sono <b>${n} ${n===1?'sessione':'sessioni'}</b> non ancora inviate.`:'Nessuna sessione in attesa su questo dispositivo.'} Con la chiave GitHub le invio nel diario: da lì si vedono anche dagli altri dispositivi e i messaggi vocali vengono trascritti.</p>
- ${tokHTML().replace('<details class="ghk" ','<details class="ghk" open ')}
- <button class="go" type="submit">Salva la chiave e sincronizza</button><div class="row2"><button type="button" class="btn sm" data-x>Chiudi</button></div><div class="note" data-m></div></form>`;
- document.body.appendChild(sh);const f=sh.querySelector('form'),say=m=>sh.querySelector('[data-m]').textContent=m,close=()=>sh.remove();
+function syncModal(){if(document.querySelector('.modal.sinc'))return;const sh=document.createElement('div');sh.className='modal sinc';const bad=LS.get('key-bad',0);
+ sh.innerHTML=`<form class="af box sess"><h2 class="sq-t">${bad?'La chiave non vale più':'Collega questo dispositivo'}</h2>
+ <p class="note">Copia la chiave GitHub, poi tocca il tasto qui sotto: ritrovi lezioni fatte, pratica, diario e groove, e da qui in poi si salva tutto da solo.</p>
+ <button class="go" type="button" data-inc>Incolla la chiave e sincronizza</button>
+ <details class="ghk"><summary>Scrivila a mano, o creane una nuova</summary><input type="password" name="tok" placeholder="github_pat_…" autocomplete="off"><button class="btn sm" type="submit">Usa questa chiave</button>
+ <p class="note"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crea una chiave su GitHub</a>: nome «Scuola», Only select repositories → scuola, permesso Contents: Read and write.</p></details>
+ <div class="note" data-m role="status"></div><button type="button" class="btn sm" data-x>Più tardi</button></form>`;
+ document.body.appendChild(sh);const f=sh.querySelector('form'),b=sh.querySelector('[data-inc]'),say=m=>sh.querySelector('[data-m]').textContent=m,close=()=>sh.remove();
  sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector('[data-x]').onclick=close;
- f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('.go');btn.disabled=true;
-  try{const t=await needTok(f,say);if(!t){btn.disabled=false;return}const k=await syncPending(say);await loadDiario(true).catch(()=>{});say('Sincronizzo le lezioni fatte…');progGet=0;LS.set('key-bad',0);await syncProg(true).catch(()=>{});try{updStreak();progRender()}catch(e){}
-   toast(k?`✓ ${k} ${k===1?'sessione inviata':'sessioni inviate'} nel diario`:'✓ Chiave salvata: il diario è collegato');close();afterSave()}
-  catch(err){btn.disabled=false;say(ghErr(err))}}}
+ const apri=m=>{sh.querySelector('.ghk').open=true;f.elements.tok.focus();say(m)};
+ const usa=async x=>{const k=(String(x||'').match(/(github_pat_|ghp_)[A-Za-z0-9_]+/)||[])[0];if(!k)return apri('Negli appunti non c’è una chiave GitHub: copiala di nuovo, o incollala nel campo.');
+  b.disabled=true;say('Controllo la chiave…');
+  try{await gh('',{},k);LS.set('gh',k);LS.set('key-bad',0);say('Sincronizzo…');const r=await sincTutto();close();afterSave();try{progRender()}catch(e){}sincEsito(r)}catch(err){b.disabled=false;say(ghErr(err))}};
+ b.onclick=async()=>{let x='';try{x=await navigator.clipboard.readText()}catch(e){return apri('Il telefono non mi lascia leggere gli appunti: incolla la chiave nel campo.')}usa(x)};
+ f.onsubmit=e=>{e.preventDefault();usa(f.elements.tok.value)}}
+/* manda tutto, poi RILEGGE da GitHub e controlla che ci sia davvero ogni cosa di questo dispositivo */
+async function sincTutto(){const M=[];if(!ghTok())return{ok:false,manca:['Manca la chiave GitHub.']};if(navigator.onLine===false)return{ok:false,manca:['Sei offline.']};
+ try{if(progBusy)await progBusy.catch(()=>{});progGet=0;LS.set('key-bad',0);
+  await syncPending().catch(()=>{});const a=await syncProg(true).catch(()=>'err');if(a==='nokey'){LS.set('key-bad',Date.now());return{ok:false,manca:['La chiave GitHub non funziona.']}}
+  if((await abbPush())==='err')M.push('Gli abbinamenti tra partiture e video.');if((await grSync())==='err')M.push('I groove salvati.');await loadDiario(true).catch(()=>{});
+  const r=await fetch(GHR+'/contents/'+PROG+'?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw 0;
+  const X=await decJSON(Uint8Array.from(atob((await r.json()).content.replace(/\s/g,'')),c=>c.charCodeAt(0))),L=LS.get('done',{}),K=mergeGiorni(X.giorni,{});
+  if(Object.keys(L).some(k=>!(X.done||{})[k]&&!(X.del||{})[k]))M.push('Alcune lezioni fatte.');
+  if(JSON.stringify(mergeGiorni(X.giorni,GG()))!==JSON.stringify(K))M.push('Alcuni giorni di pratica.');
+  const PT=LS.get('pref-t',{});if(Object.keys(PT).some(k=>PREFK(k)&&!((X.pref||{})[k]&&X.pref[k].t>=PT[k])))M.push('Alcune impostazioni (metronomo, piano di oggi).')}
+ catch(e){M.push('Non sono riuscito a controllare: riprova.')}
+ const q=LS.get('dqueue',[]).length;if(q)M.push(`${q} ${q===1?'nota del diario non ancora inviata':'note del diario non ancora inviate'}.`);
+ if(LS.get('abb-dirty',[]).length&&!M.some(x=>/abbin/.test(x)))M.push('Gli abbinamenti tra partiture e video.');if(LS.get('groove-dirty',0)&&!M.some(x=>/groove/.test(x)))M.push('I groove salvati.');
+ if(tNow()>0)M.push('Il cronometro ha una pratica non chiusa: premi «Fine e salva», poi risincronizza.');return{ok:!M.length,manca:M}}
+function sincEsito(r){const n=Object.keys(LS.get('done',{})).length,g=Object.keys(GG()).filter(k=>gMs(k)>=60000).length,sh=document.createElement('div');sh.className='modal';
+ sh.innerHTML=`<div class="af box sess"><h2 class="sq-t">${r.ok?'Tutto al sicuro':'Non cancellare ancora l’app'}</h2>${r.ok?`<p class="note">Ho riletto i dati da GitHub: ci sono ${n} ${n===1?'lezione fatta':'lezioni fatte'} e ${g} ${g===1?'giorno':'giorni'} di pratica, con diario, impostazioni e groove. Se vuoi, puoi cancellare e reinstallare l’app su questo dispositivo.</p>`:`<p class="note">Su questo dispositivo resta da salvare:</p><ul class="sq-l">${r.manca.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}<button class="go" type="button" data-x>Ho capito</button></div>`;
+ document.body.appendChild(sh);const c=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)c()};sh.querySelector('[data-x]').onclick=c}
 function afterSave(){updStreak();drawPrac();if(curTab==='diary')paneDiary();if(location.hash==='#diario')renderDiario();else if(!location.hash)renderHome()}
 
 /* ---- sincronizza adesso: unisce questo dispositivo con GitHub e con gli altri (per ogni cosa tiene la versione più completa) ---- */
-async function syncNow(btn){if(!ghTok())return syncModal();if(btn){btn.disabled=true;btn.textContent='⟳ Sincronizzo…'}
- try{LS.set('key-bad',0);await keySync().catch(()=>{});progGet=0;if(progBusy)await progBusy.catch(()=>{});const r=await syncProg(true).catch(()=>'err');
-  const n=Object.keys(LS.get('done',{})).length,g=Object.keys(GG()).filter(k=>gMs(k)>=60000).length;
-  toast(r==='ok'||r==='same'?`✓ Sincronizzato · ${n} ${n===1?'lezione fatta':'lezioni fatte'} · ${g} giorni di pratica · oggi ${minTxt(gMs(gday()))}`:r==='nokey'?'⚠ La chiave GitHub non funziona: inseriscine una nuova nel Diario':r==='offline'?'Sei offline: sincronizzo appena torna la connessione':'⚠ Sincronizzazione non riuscita: riprova tra un momento');
-  afterSave();try{progRender()}catch(e){}progShow()}finally{if(btn&&btn.isConnected){btn.disabled=false;btn.textContent='⟳ Sincronizza adesso'}}}
+async function syncNow(btn){if(!ghTok()||LS.get('key-bad',0))return syncModal();if(btn){btn.disabled=true;btn.textContent='⟳ Sincronizzo e controllo…'}
+ try{const r=await sincTutto();afterSave();try{progRender()}catch(e){}progShow();if(LS.get('key-bad',0))syncModal();else sincEsito(r)}finally{if(btn&&btn.isConnected){btn.disabled=false;btn.textContent='⟳ Sincronizza adesso'}}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-collega]');if(b){e.preventDefault();syncModal()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-syncnow]');if(b){e.preventDefault();syncNow(b)}});
 /* ---- aggiungi a mano: solo giorno e minuti ---- */
 function addModal(){const sh=document.createElement('div');sh.className='modal';const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),oggi=new Date(Date.now()-GCUT);
@@ -3073,7 +3095,7 @@ async function renderDiario(){theme('');$('#crumb').textContent='Diario di prati
     ${g.n?`<div class="dx">${esc(g.n)}</div>`:''}<button class="btn sm" data-dedit="${k}" style="margin-top:6px">${g.n?'✎ Modifica':'＋ Scrivi cosa hai fatto'}</button></div>`}).join('')}`}).join('')||'<div class="empty">Ancora nessun giorno di pratica. Avvia la pratica qui sopra, oppure aggiungi a mano quella che hai già fatto.</div>'}
   <div class="sec-t" style="margin-top:22px">Le tue registrazioni</div><div id="dReg"><button class="btn sm" id="dRegB">● Mostra le registrazioni</button></div>
   <div class="row" style="margin-top:18px"><button class="btn sm" data-go="home">‹ Home</button></div><div class="foot"></div></div>`;
-  drawPrac();progShow();seraBind($('#dOggi'),k0,draw);if($('#dKey'))$('#dKey').onclick=syncModal;
+  drawPrac();progShow();seraBind($('#dOggi'),k0,draw);if($('#dKey'))$('#dKey').onclick=()=>syncModal();
   document.querySelectorAll('[data-dedit]').forEach(b=>b.onclick=()=>{const k=b.dataset.dedit,box=b.closest('.dent');
    box.innerHTML=`<div class="dh"><b>${esc(dtxt(k))}</b><span>${minTxt(gMs(k))}</span></div><textarea data-en rows="3" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:500 15px var(--font)">${esc((GG()[k]||{}).n||'')}</textarea><div class="row"><button class="btn sm gold" data-es>Salva</button><button class="btn sm" data-ec>Annulla</button></div>`;
    box.querySelector('[data-es]').onclick=()=>{setNota(k,box.querySelector('[data-en]').value.trim());toast('✓ Salvato');draw()};box.querySelector('[data-ec]').onclick=draw});
