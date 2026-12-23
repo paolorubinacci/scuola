@@ -46,15 +46,31 @@ async function flusso(req,k){const [K,T]=await Promise.all([chiave(),testa(k)]);
   cancel(){try{ab&&ab.abort()}catch(x){}}});
  const H={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':String(e-s+1),'Cache-Control':'no-store'};if(m)H['Content-Range']=`bytes ${s}-${e}/${T.tot}`;
  return new Response(body,{status:m?206:200,headers:H})}
+/* ---- groove su iPhone e iPad: «anello/<id>_<byte del loop>_<hz>_<canali>_<giri>.wav» è un WAV lunghissimo che non esiste: i pezzi richiesti si prendono dal loop, girando in tondo.
+   Così il lettore non deve tenere in memoria decine di MB (due file grandi insieme davano errore). Il loop lo manda la pagina («anello»). ---- */
+const LC='loop-groove',LOOP={};
+async function anelloMetti(id,b){LOOP[id]=b;const c=await caches.open(LC);await c.put('/anello-'+id,new Response(b));const l=await c.keys();for(const q of l.slice(0,Math.max(0,l.length-4)))await c.delete(q);const m=Object.keys(LOOP);if(m.length>4)delete LOOP[m[0]]}
+async function anello(req,nome){const [id,n0,sr0,ch0,g0]=nome.replace(/\.wav$/,'').split('_'),n=+n0,sr=+sr0,ch=+ch0,D=n*+g0,tot=44+D;
+ if(!LOOP[id]){const r=await (await caches.open(LC)).match('/anello-'+id);if(!r)return new Response('manca',{status:404});LOOP[id]=await r.blob()}
+ const B=LOOP[id],h=new DataView(new ArrayBuffer(44)),t=(o,z)=>{for(let i=0;i<4;i++)h.setUint8(o+i,z.charCodeAt(i))};
+ t(0,'RIFF');h.setUint32(4,36+D,true);t(8,'WAVE');t(12,'fmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,ch,true);h.setUint32(24,sr,true);h.setUint32(28,sr*ch*2,true);h.setUint16(32,ch*2,true);h.setUint16(34,16,true);t(36,'data');h.setUint32(40,D,true);
+ const m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');let s=0,e=tot-1;if(m){if(m[1]==='')s=Math.max(0,tot-+m[2]);else{s=+m[1];if(m[2]!=='')e=Math.min(e,+m[2])}}
+ if(s>=tot)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+tot}});
+ let pos=s;const body=new ReadableStream({async pull(c){try{if(pos>e){c.close();return}let u;
+   if(pos<44)u=new Uint8Array(h.buffer.slice(pos,Math.min(44,e+1)));else{const p=(pos-44)%n;u=new Uint8Array(await B.slice(p,Math.min(n,p+262144,p+e+1-pos)).arrayBuffer())}
+   pos+=u.length;c.enqueue(u);if(pos>e)c.close()}catch(x){c.error(x)}}},{highWaterMark:1});
+ const H={'Content-Type':'audio/wav','Accept-Ranges':'bytes','Content-Length':String(e-s+1),'Cache-Control':'no-store'};if(m)H['Content-Range']=`bytes ${s}-${e}/${tot}`;return new Response(body,{status:m?206:200,headers:H})}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
  if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open(FONTS).then(async c=>{const hit=await c.match(r);const net=fetch(r).then(x=>{if(x.ok||x.type==='opaque')c.put(r,x.clone());return x}).catch(()=>hit);return hit||net}));return}
  if(u.origin!==location.origin)return;
  const key=decodeURIComponent(u.pathname.replace(/^\//,''))||'./';
  if(key.startsWith('flusso/')){e.respondWith(flusso(r,key.slice(7)).catch(x=>new Response(String(x),{status:503})));return}
+ if(key.startsWith('anello/')){e.respondWith(anello(r,key.slice(7)).catch(x=>new Response(String(x),{status:503})));return}
  if(NET_FIRST(u.pathname)||r.cache==='no-store'||u.searchParams.has('t')){const nav=NET_FIRST(u.pathname);
   e.respondWith(fetch(r.mode==='navigate'?new Request(r.url,{cache:'no-store',credentials:'same-origin'}):new Request(r,{cache:'no-store'})).then(x=>{if(x.ok&&nav){const y=x.clone();caches.open(C).then(c=>c.put(key,y))}return x}).catch(async()=>(await (await caches.open(C)).match(key))||(await caches.match(key,{ignoreSearch:true}))||(r.mode==='navigate'&&await caches.match('./'))||Response.error()));return}
  if(r.headers.has('range'))return;
  e.respondWith(qui(key).then(h=>h||fetch(r).then(x=>{if(x.status===200&&IDS[key]){const y=x.clone();e.waitUntil(metti(key,y).catch(()=>{}))}return x})).catch(async()=>(await caches.match(key,{ignoreSearch:true}))||Response.error()))});
 self.addEventListener('message',e=>{const d=e.data||{},p=e.ports&&e.ports[0];if(!p)return;
  if(d.t==='avanti')e.waitUntil(coda=coda.catch(()=>{}).then(avanti).then(x=>p.postMessage(x),x=>p.postMessage(/quota/i.test(x&&x.name||x)?{pieno:1}:{err:String(x)})));
+ if(d.t==='anello')e.waitUntil(anelloMetti(d.id,d.b).then(()=>p.postMessage({ok:1}),x=>p.postMessage({err:String(x)})));
  if(d.t==='flusso'){CH=null;e.waitUntil(chiave().then(k=>p.postMessage({ok:k.salt}),x=>p.postMessage({err:String(x)})))}});

@@ -2627,18 +2627,61 @@ async function grFai(st,stem,P,bozza){const key=grKey(st,stem,P);
  x.forEach((c,q)=>{const y=o.getChannelData(q);y.set(c.subarray(p,p+N));for(let j=0;j<xf;j++){const g=j/xf*Math.PI/2;y[N-xf+j]=(c[p+N-xf+j]||0)*Math.cos(g)+(c[p-xf+j]||0)*Math.sin(g)}for(let i=0;i<N;i+=3)if(Math.abs(y[i])>pk)pk=Math.abs(y[i])});
  o._pk=pk;if(bozza&&(ratio!==1||semi))return o;const ks=Object.keys(GR.buf);if(ks.length>6)delete GR.buf[ks[0]];return GR.buf[key]=o}
 const grVuoto=(c,n,sr)=>AC?AC.createBuffer(c,n,sr):new AudioBuffer({numberOfChannels:c,length:n,sampleRate:sr});
-function grClic(st,P,N,sr){const o=AC.createBuffer(1,N,sr),y=o.getChannelData(0),R=1/st.rate,uni=new Set(st.bars);
+function grClic(st,P,N,sr){const o=grVuoto(1,N,sr),y=o.getChannelData(0),R=1/st.rate,uni=new Set(st.bars);
  st.tb.forEach((t,i)=>{const j=st.bars.indexOf(i),q=j>=0?st.r[j]:t;if(q<P[0]-.001||q>P[1]-.03)return;const p=Math.round((q-P[0])*R*sr),f=uni.has(i)?1760:1100,v=uni.has(i)?.6:.32;for(let k=0;k<sr*.035&&p+k<N;k++)y[p+k]+=Math.sin(2*Math.PI*f*k/sr)*Math.exp(-k/sr*150)*v});return o}
-function grFerma(st,rapido){const S=st.set;st.set=null;if(!S)return;try{S.g.gain.cancelScheduledValues(AC.currentTime);S.g.gain.setValueAtTime(1,AC.currentTime);S.g.gain.linearRampToValueAtTime(0,AC.currentTime+(rapido?.03:.06))}catch(e){}S.src.forEach(s=>{try{s.stop(AC.currentTime+.09)}catch(e){}});setTimeout(()=>{try{S.g.disconnect()}catch(e){}},200)}
+function grFerma(st,rapido){const S=st.set;st.set=null;if(!S)return;if(S.a){clearInterval(st.giro);S.a._set=null;S.a.pause();return}try{S.g.gain.cancelScheduledValues(AC.currentTime);S.g.gain.setValueAtTime(1,AC.currentTime);S.g.gain.linearRampToValueAtTime(0,AC.currentTime+(rapido?.03:.06))}catch(e){}S.src.forEach(s=>{try{s.stop(AC.currentTime+.09)}catch(e){}});setTimeout(()=>{try{S.g.disconnect()}catch(e){}},200)}
 /* (ri)costruisce il loop; se sta già suonando, il nuovo entra nello stesso punto della battuta */
 async function grVai(st,daCapo){const tk=++st.tk;
  /* se servono calcoli lunghi (altra velocità o tonalità), prima una versione veloce per suonare quasi subito, poi quella migliore, che entra nello stesso punto */
  if(st.rate!==1||st.semi){const P=grPunti(st),qq=grQuali(st);
   if(qq.some(k=>!GR.buf[grKey(st,k,P)])){if(GR.w&&Object.keys(GR.job).length&&!qq.every(k=>GR.buf[grKey(st,k,P)]||GR.att[grKey(st,k,P)]))grAnnulla();
-   if(st.pulito){st.wait=true;grStato(st);return grMonta(st,tk,daCapo,false)}   // dalla barra niente versione provvisoria: quella di prima continua finché la nuova non è pronta
+   if(st.pulito||GREL){st.wait=true;grStato(st);return grMonta(st,tk,daCapo,false)}   // dalla barra niente versione provvisoria: quella di prima continua finché la nuova non è pronta
    const ok=await grMonta(st,tk,daCapo,true);if(!ok||tk!==st.tk||st.dead)return;return grMonta(st,tk,false,false)}}
  return grMonta(st,tk,daCapo,false)}
-async function grMonta(st,tk,daCapo,bozza){if(!st.set||bozza)st.wait=true;grStato(st);ac();PLAY.add('groove');if(AC.state!=='running')AC.resume().catch(()=>{});
+/* iPhone e iPad: il groove suona da un lettore <audio>, come un disco, non dal Web Audio (che lì partiva a scatti e con rumori).
+   Il loop, già cucito al campione, gira in tondo dentro un WAV di 20 minuti che il service worker inventa a pezzetti («anello/…», tools/sw.tpl.js): nessuna giunzione affidata al lettore e poca memoria.
+   Senza service worker, un WAV vero di circa un minuto. Due lettori: per cambiare velocità o strumenti
+   il secondo parte muto, si allinea al primo e poi si scambiano. Vanno sbloccati tutti e due dentro il tocco (grSblocca). */
+const GREL=IOS,GRE={els:null,url:{}};
+function grPcm(ch){const C=ch.length,N=ch[0].length,d=new Int16Array(N*C);for(let c=0;c<C;c++){const x=ch[c];for(let i=0,j=c;i<N;i++,j+=C){const v=x[i];d[j]=(v>1?1:v<-1?-1:v)*32767}}return new Blob([d])}
+function grWav(p,sr,C,rip){const h=new DataView(new ArrayBuffer(44)),t=(o,z)=>{for(let i=0;i<4;i++)h.setUint8(o+i,z.charCodeAt(i))},n=p.size*rip;
+ t(0,'RIFF');h.setUint32(4,36+n,true);t(8,'WAVE');t(12,'fmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,C,true);h.setUint32(24,sr,true);h.setUint32(28,sr*C*2,true);h.setUint16(32,C*2,true);h.setUint16(34,16,true);t(36,'data');h.setUint32(40,n,true);
+ return URL.createObjectURL(new Blob([h.buffer].concat(Array(rip).fill(p)),{type:'audio/wav'}))}
+function grSblocca(){if(!RECORDING)try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ if(!(M.playing||R.playing||kbActive)){try{if(IOSA)IOSA.pause();if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}catch(e){}}
+ if(!GRE.els){GRE.muto=grWav(grPcm([new Float32Array(24000)]),48000,1,1);GRE.els=[0,1].map(()=>{const a=document.createElement('audio');a.setAttribute('playsinline','');a.preload='auto';a.loop=true;
+  a.addEventListener('pause',()=>{const S=a._set;if(S&&S.st.set===S&&!a.ended&&!a._noi)setTimeout(()=>{if(S.st.set===S&&a.paused)(DK.g===S.st?dkGrStop():(S.st.vuole=false,grStop(S.st)))},400)});return a})}
+ GRE.els.forEach(a=>{if(a._ok||!a.paused)return;a.muted=false;a.src=GRE.muto;a.play().then(()=>{a._ok=true;if(a.src===GRE.muto&&!a._set)a.pause()},()=>{})})}
+const grEv=(a,n,ms)=>new Promise(r=>{const f=()=>{clearTimeout(t);a.removeEventListener(n,f);r()},t=setTimeout(f,ms);a.addEventListener(n,f)}),grAtt=ms=>new Promise(r=>setTimeout(r,ms));
+async function grUrl(st,P,quali,bufs){const key=quali.map(k=>grKey(st,k,P)).join('+')+(st.on.clic?'+clic'+(st.sposta||0)+'/'+P[0].toFixed(4)+'/'+P[1].toFixed(4)+'/'+st.rate:'');if(GRE.url[key]){const u=GRE.url[key];delete GRE.url[key];return GRE.url[key]=u}
+ const sr=bufs.length?bufs[0].sampleRate:48000,N=bufs.length?bufs[0].length:Math.round((P[1]-P[0])/st.rate*sr),B=bufs.slice(),pk=Math.max(.05,...bufs.filter((b,i)=>quali[i]!=='piano').map(b=>b._pk)),lv=bufs.map(()=>st.on.mix?.9:.9*Math.max(1,Math.min(3.2,.8/pk)));
+ if(st.on.clic){B.push(grClic(st,P,N,sr));lv.push(.9)}const C=Math.max(1,...B.map(b=>b.numberOfChannels)),ch=[];
+ for(let c=0;c<C;c++){const y=new Float32Array(N);B.forEach((b,q)=>{const x=b.getChannelData(Math.min(c,b.numberOfChannels-1)),g=lv[q],n=Math.min(N,x.length);for(let i=0;i<n;i++)y[i]+=x[i]*g});ch.push(y)}
+ const dur=N/sr,pcm=grPcm(ch);let rip=Math.ceil(1200/dur),url=null;grSvuota(1)
+ try{const id=Date.now().toString(36)+(++GR.n);await swChiedi({t:'anello',id,b:pcm},2500);url=new URL(`anello/${id}_${pcm.size}_${sr}_${C}_${rip}.wav`,location.href.split('#')[0]).href}catch(e){rip=Math.max(1,Math.round(60/dur));url=grWav(pcm,sr,C,rip)}
+ return GRE.url[key]={url,dur,tot:dur*rip}}
+/* tiene solo i WAV che suonano e gli ultimi n pronti */
+function grSvuota(n){const uso=new Set((GRE.els||[]).filter(a=>a._set||!a.paused).map(a=>a.src)),l=Object.keys(GRE.url).filter(k=>!uso.has(GRE.url[k].url));
+ l.slice(0,Math.max(0,l.length-n)).forEach(k=>{const u=GRE.url[k].url;(GRE.els||[]).forEach(a=>{if(a.src===u){a.removeAttribute('src');a.load()}});if(/^blob/.test(u))URL.revokeObjectURL(u);delete GRE.url[k]})}
+async function grMontaEl(st,tk,daCapo){st.wait=true;PLAY.add('groove');grStato(st);const via=()=>tk!==st.tk||st.dead;
+ try{const P=grPunti(st),quali=grQuali(st),bufs=await Promise.all(quali.map(k=>grBuf(st,k,P,false)));if(via())return;
+  if(!bufs.length&&!st.on.clic){st.wait=false;PLAY.delete('groove');grFerma(st);grStato(st);return}
+  await grSuona(st,await grUrl(st,P,quali,bufs),P,daCapo,via);if(!via()){grStato(st);if(st.el&&!st.raf)grGiro(st)}return true}
+ catch(e){if(!via()){st.wait=false;if(!st.set)PLAY.delete('groove');st.err='Non riesco a preparare il loop: '+e.message;grStato(st);if(st.onstato)toast(st.err)}}}
+async function grSuona(st,u,P,daCapo,via){if(!GRE.els)grSblocca();const V=st.set,sel=P.join(),segue=!!(V&&!daCapo&&V.sel===sel),a=GRE.els.find(x=>!V||x!==V.a);
+ const S={a,st,u,dur:u.dur,sel,P,pos:()=>a.currentTime%u.dur},want=()=>V.pos()/V.dur*u.dur;
+ a._set=null;a.muted=!!V;if(a.src!==u.url){a.src=u.url}else a.currentTime=0;
+ try{await Promise.race([a.play(),grAtt(6000)])}catch(e){if(!V||via())throw e;
+  a.removeAttribute('src');a.load();const f=segue?want():0,v=V.a;v._set=null;v.pause();v.src=u.url;await v.play();if(f)v.currentTime=f;const S2={a:v,st,u,dur:u.dur,sel,P,pos:()=>v.currentTime%u.dur};v._set=S2;v.muted=false;st.set=S2;st.wait=false;clearInterval(st.giro);return}
+ if(via()&&st.set!==V){a.pause();return}
+ if(V&&V===st.set){if(segue){let corr=0;for(let i=0;i<4;i++){a.currentTime=Math.max(0,want()+corr);await grEv(a,'seeked',900);await grAtt(200);let d=S.pos()-want();if(d>u.dur/2)d-=u.dur;if(d<-u.dur/2)d+=u.dur;if(Math.abs(d)<.012)break;corr-=d;if(Math.abs(corr)>.6)corr=0}}
+   else a.currentTime=0}
+ if(via()){if(a!==(st.set&&st.set.a))a.pause();return}
+ a._set=S;a.muted=false;if(V){V.a._set=null;V.a.muted=true;const v=V.a;setTimeout(()=>{if(!v._set)v.pause()},60)}
+ st.set=S;st.wait=false;if(a.paused)a.play().catch(()=>{});clearInterval(st.giro);
+ /* verso la fine del WAV si passa all'altro lettore nello stesso punto */
+ st.giro=setInterval(()=>{if(st.set!==S)return clearInterval(st.giro);if(u.tot-a.currentTime<12&&!st.wait){clearInterval(st.giro);const tk=st.tk;grSuona(st,u,P,false,()=>tk!==st.tk||st.dead).catch(()=>{})}},1000)}
+async function grMonta(st,tk,daCapo,bozza){if(GREL)return grMontaEl(st,tk,daCapo);if(!st.set||bozza)st.wait=true;grStato(st);ac();PLAY.add('groove');if(AC.state!=='running')AC.resume().catch(()=>{});
  try{const P=grPunti(st),quali=grQuali(st),bufs=await Promise.all(quali.map(k=>grBuf(st,k,P,bozza)));
   if(tk!==st.tk||st.dead)return;await acPronto();if(tk!==st.tk||st.dead)return;const sr=AC.sampleRate,N=bufs.length?bufs[0].length:Math.round((P[1]-P[0])/st.rate*sr),dur=N/(bufs.length?bufs[0].sampleRate:sr);
   const g=AC.createGain();g.connect(MASTER);const when=AC.currentTime+(st.set?.1:.2),sel=P.join();let off=0;const V=st.set;
@@ -2648,7 +2691,7 @@ async function grMonta(st,tk,daCapo,bozza){if(!st.set||bozza)st.wait=true;grStat
   if(st.on.clic){const s=AC.createBufferSource();s.buffer=grClic(st,P,N,bufs.length?bufs[0].sampleRate:sr);s.loop=true;s.connect(g);s.start(when,off);src.push(s)}
   if(!src.length){st.wait=false;PLAY.delete('groove');grFerma(st);grStato(st);return}
   if(V){g.gain.setValueAtTime(0,when-.02);g.gain.linearRampToValueAtTime(1,when+.03)}else{g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(1,when+.004)}grFerma(st);
-  st.set={src,g,t0:when-off,dur,sel,P,ctx:AC};st.wait=false;PLAY.add('groove');grStato(st);if(st.el&&!st.raf)grGiro(st);return true}
+  {const t0=when-off;st.set={src,g,t0,dur,sel,P,ctx:AC,pos:()=>((AC.currentTime-(AC.outputLatency||0)-t0)%dur+dur)%dur}}st.wait=false;PLAY.add('groove');grStato(st);if(st.el&&!st.raf)grGiro(st);return true}
  catch(e){if(tk===st.tk&&!(bozza===false&&st.set)){st.wait=false;if(!st.set)PLAY.delete('groove');st.err='Non riesco a preparare il loop: '+e.message;grStato(st)}}}
 function grStop(st){st.tk++;st.wait=false;grFerma(st);PLAY.delete('groove');setTimeout(dkDraw,0);cancelAnimationFrame(st.raf);st.raf=0;grStato(st)}
 /* ---- pagine ---- */
@@ -2697,7 +2740,7 @@ async function grPagina({k,b,x,r,g}){const ap=GR.apri&&GR.apri.k===k?GR.apri:nul
  const A=$('#app'),q=s=>A.querySelector(s);st.el=A;
  ASCP={destroy(){st.dead=true;grStop(st);if(!DK.g){GR.dec={};GR.buf={};grAnnulla()}const au=q('[data-au]');if(au)au.pause();if(GR.st===st)GR.st=null}};
  const cambia=dc=>{grDisegna(st);if(st.set||st.wait&&st.vuole)return grVai(st,dc)};st.cambia=cambia;
- q('[data-pp]').onclick=()=>{if(st.set||st.vuole&&st.wait){st.vuole=false;grStop(st);pracAutoFine()}else{const au=q('[data-au]');if(au)au.pause();if(kbActive)kbActive();if(M.playing)stopMetro();if(DK.g)dkGrStop();st.vuole=true;ac();if(st.A||!nb&&st.man)grVai(st,true);else grStato(st)}};
+ q('[data-pp]').onclick=()=>{if(st.set||st.vuole&&st.wait){st.vuole=false;grStop(st);pracAutoFine()}else{const au=q('[data-au]');if(au)au.pause();if(kbActive)kbActive();if(M.playing)stopMetro();if(DK.g)dkGrStop();st.vuole=true;if(GREL)grSblocca();else ac();if(st.A||!nb&&st.man)grVai(st,true);else grStato(st)}};
  q('[data-on]').onclick=e=>{const t=e.target.closest('[data-q]');if(!t)return;const tb=t.dataset.q==='tb';if(tb!==st.on.mix)st.on.piano=tb;Object.assign(st.on,{drums:!tb,bass:t.dataset.q==='bb',mix:tb});cambia()};
  /* il piano entra e esce, qualunque cosa suoni sotto; il loop non si ferma */
  const pn=q('[data-piano]');if(pn)pn.onclick=async()=>{st.on.piano=!st.on.piano;pn.classList.add('att');try{await cambia()}finally{pn.classList.remove('att')}};
@@ -2714,7 +2757,7 @@ async function grPagina({k,b,x,r,g}){const ap=GR.apri&&GR.apri.k===k?GR.apri:nul
  /* a mano */
  const au=q('[data-au]'),mm={s:null,e:null};mediaURL('ascolti/'+k+'/mix.mp3.enc','audio/mpeg').then(u=>{if(!st.dead)au.src=u}).catch(()=>{});au.onplay=()=>{if(st.set){st.vuole=false;grStop(st)}};
  A.querySelectorAll('[data-m]').forEach(z=>z.onclick=()=>{mm[z.dataset.m]=au.currentTime;q('[data-m'+z.dataset.m+']').textContent=fmt(au.currentTime)});
- q('[data-mk]').onclick=async()=>{if(mm.s==null||mm.e==null||mm.e<mm.s+.8)return toast('Segna prima l’inizio e poi la fine');au.pause();const nome=q('[data-mn]').value.trim();st.vuole=true;st.wait=true;st.nome=nome||null;grStato(st);if(!st.A)await st.pronto;
+ q('[data-mk]').onclick=async()=>{if(mm.s==null||mm.e==null||mm.e<mm.s+.8)return toast('Segna prima l’inizio e poi la fine');au.pause();if(GREL)grSblocca();const nome=q('[data-mn]').value.trim();st.vuole=true;st.wait=true;st.nome=nome||null;grStato(st);if(!st.A)await st.pronto;
   const ck=q('[data-mb]');if(ck&&ck.checked){const near=t=>{let b=0;st.r.forEach((v,i)=>{if(Math.abs(v-t)<Math.abs(st.r[b]-t))b=i});return b};const a=near(mm.s),z=near(mm.e);st.man=null;st.da=a;st.n=Math.max(1,z-a)}
   else{const p=grPicco(st.A,mm.s,.12),s=p?p.t:mm.s;const e=grAllinea(st.A,s,mm.e,.15,1.4);st.man={s,e}}
   st.fino=false;grDisegna(st);await grVai(st,true);$('#grP').scrollIntoView({behavior:'smooth',block:'center'})};
@@ -2732,7 +2775,7 @@ function grStato(st){if(st.onstato)st.onstato(st);const q=s=>st.el&&st.el.queryS
  q('[data-nome]').textContent=grNome(st);const S=st.man?0:st.n;
  q('[data-sub]').textContent=st.err?st.err:st.wait&&st.vuole?'Preparo il loop…':S?`${st.fino?'Ora tocca l’ultima battuta':S+(S===1?' battuta':' battute')+' in loop'}`:st.man?`${(st.man.e-st.man.s).toFixed(1)} secondi in loop`:'Scegli da dove a dove';st.err=null;
  if(!on){q('[data-bar]').textContent=S||'–';q('[data-pips]').innerHTML='<i></i>'.repeat(m);st.el.querySelectorAll('[data-b].ora').forEach(b=>b.classList.remove('ora'))}}
-function grGiro(st){if(!st.man&&!st.el.querySelector('[data-pips] i'))st.el.querySelector('[data-pips]').innerHTML='<i></i>'.repeat(st.g.m||4);const q=s=>st.el.querySelector(s);let lb=-1,lp=-1;const f=()=>{if(st.dead||!st.set){st.raf=0;return}const V=st.set,p=((AC.currentTime-(AC.outputLatency||0)-V.t0)%V.dur+V.dur)%V.dur*st.rate+V.P[0]+.006;
+function grGiro(st){if(!st.man&&!st.el.querySelector('[data-pips] i'))st.el.querySelector('[data-pips]').innerHTML='<i></i>'.repeat(st.g.m||4);const q=s=>st.el.querySelector(s);let lb=-1,lp=-1;const f=()=>{if(st.dead||!st.set){st.raf=0;return}const V=st.set,p=V.pos()*st.rate+V.P[0]+.006;
   if(!st.man){let j=st.da;while(j<st.da+st.n-1&&st.r[j+1]<=p)j++;const i0=st.bars[j],i1=st.bars[j+1]??i0+(st.g.m||4);let pip=0;for(let i=i0+1;i<i1;i++)if(st.tb[i]<=p)pip=i-i0;
    if(j!==lb||pip!==lp){q('[data-bar]').textContent=j-st.da+1;st.el.querySelectorAll('[data-pips] i').forEach((e,i)=>e.classList.toggle('on',i===pip));if(j!==lb){st.el.querySelectorAll('[data-b].ora').forEach(b=>b.classList.remove('ora'));const c=q(`[data-b="${j}"]`);if(c)c.classList.add('ora')}lb=j;lp=pip}}
   else q('[data-pips]').innerHTML='',q('[data-bar]').textContent=Math.floor((p-V.P[0])/(V.P[1]-V.P[0])*100)+'%';
@@ -3315,15 +3358,15 @@ const DKI=(()=>{const s=x=>`<svg viewBox="0 0 24 24" fill="none" stroke="current
  batt:s('<ellipse cx="12" cy="11" rx="8" ry="3"/><path d="M4 11v6.2c0 1.7 3.6 3 8 3s8-1.3 8-3V11M7.2 13.8l1.6 5.9M16.8 13.8l-1.6 5.9"/><path class="b1" d="M14.3 8.6L20 3"/><path class="b2" d="M9.7 8.6L4 3"/>'),
  lib:s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 5.8A6.2 6.2 0 0 1 18.2 12M12 18.2A6.2 6.2 0 0 1 5.8 12" opacity=".6"/>'),
  giu:s('<path d="M7 10l5 5 5-5"/>'),reg:s('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>')}})();
-const DK={p:null,el:null,g:null,o:LS.get('dk-groove',null),src:LS.get('dk-src','metro'),lista:false};
+const DK={p:null,el:null,g:null,o:LS.get('dk-groove',null),src:LS.get('dk-src','metro'),lista:false};if(DK.o)delete DK.o.rate;   // riaprendo l'app: la velocità del disco, mai un rallentamento dimenticato
 /* un groove che suona dalla barra: resta acceso anche cambiando pagina (la lezione, uno spartito…) */
 function dkGrStop(){if(DK.g){DK.g.dead=true;grStop(DK.g);DK.g=null;pracAutoFine()}dkDraw()}
 const dkSt=(o,g)=>({k:o.k,g,da:o.da||0,n:o.n||4,man:o.man||null,nome:o.nome,rate:o.rate||1,semi:o.semi||0,on:grOn(o.on),hasBass:true,hasPiano:true,sposta:(grMiei().corr[o.k]||{}).sp||0,tk:0,set:null,dead:false,A:null,bars:g.bars,wait:true,vuole:true,el:null,onstato:dkDraw,pulito:true});
 /* aprendo il pannello (o cambiando velocità da fermo) il groove scelto si prepara già: al tocco parte subito e l'iPad non lavora mentre suona */
 async function dkPrepara(){const o=DK.o;if(!o||DK.g||PLAY.size||GR.st)return;try{const g=(await grGriglie())[o.k];if(!g)return;const q=Object.assign({},o);if(q.id===q.k&&g.rap)Object.assign(q,{da:g.rap.i,n:g.rap.n});
   const st=dkSt(q,g),d=await grDec(q.k,'drums');if(DK.g||GR.st||DK.o.id!==o.id||(DK.o.rate||1)!==st.rate)return;st.A=DK.att&&DK.att.k===q.k?DK.att.A:grAttacchi(d);DK.att={k:q.k,A:st.A};grAggancia(st);const P=grPunti(st),qq=grQuali(st);
-  if(Object.keys(GR.job).length&&!qq.every(k=>GR.buf[grKey(st,k,P)]||GR.att[grKey(st,k,P)]))grAnnulla();await Promise.all(qq.map(k=>grBuf(st,k,P)))}catch(e){}}
-async function dkGrPlay(o){if(DK.g){DK.g.dead=true;grStop(DK.g)}if(M.playing)stopMetro();if(R.playing)stopRhythm();if(GR.st&&GR.st.set){GR.st.vuole=false;grStop(GR.st)}ac();PLAY.add('groove');
+  if(Object.keys(GR.job).length&&!qq.every(k=>GR.buf[grKey(st,k,P)]||GR.att[grKey(st,k,P)]))grAnnulla();const bb=await Promise.all(qq.map(k=>grBuf(st,k,P)));if(GREL&&!DK.g&&!GR.st)await grUrl(st,P,qq,bb)}catch(e){}}
+async function dkGrPlay(o){if(DK.g){DK.g.dead=true;grStop(DK.g)}if(M.playing)stopMetro();if(R.playing)stopRhythm();if(GR.st&&GR.st.set){GR.st.vuole=false;grStop(GR.st)}if(GREL)grSblocca();else ac();PLAY.add('groove');
  DK.o=o;DK.src='groove';LS.set('dk-groove',o);LS.set('dk-src','groove');const g=(await grGriglie())[o.k];if(!g){PLAY.delete('groove');return}
  if(o.id===o.k&&g.rap)Object.assign(o,{da:g.rap.i,n:g.rap.n,nome:g.rap.nome});   // i groove pronti: sempre il giro più rappresentativo, anche se il dispositivo ne ricordava un altro
  const st=DK.g=dkSt(o,g);
@@ -3360,11 +3403,13 @@ function dkEsce(p,k){if(!DK.el||!p)return;const c=p.cloneNode(true),L=p.querySel
  c.querySelectorAll('.lbody,.dk-li').forEach((x,i)=>{x.scrollTop=L[i].scrollTop});const a=dkRisucchio(c,k,false);if(!a)return c.remove();
  const via=()=>{if(!c.isConnected)return;c.remove();const g=DK.el.querySelector(`[data-k="${k}"] svg`);if(g&&g.animate)g.animate([{transform:'scale(1)'},{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:220,easing:'ease-out'})};a.onfinish=via;a.oncancel=via;setTimeout(via,700)}
 function dkApri(k){const el=DK.el;if(!el)return;const era=DK.p,p=el.querySelector('.dk-p');if(era&&era!==k)dkEsce(p,era);if(era!==k)DK.lista=false;DK.p=k;p.dataset.p=k;dkPan();p.classList.add('v');dkAp();dkPosto();if(era!==k)dkEntra(p,k);if(k==='tempo')dkCarica()}
-function dkCarica(){dkPronti().then(l=>{DK.pronti=l;if(!DK.o&&l.length)DK.o=l[0];const u=DK.o&&l.find(q=>q.id===DK.o.id);if(u&&!DK.g)DK.o=Object.assign({},u,{rate:DK.o.rate});if(DK.p==='tempo'){dkPan();dkPosto();setTimeout(dkPrepara,450)}}).catch(()=>{})}
+function dkCarica(){dkPronti().then(l=>{DK.pronti=l;if(!DK.o&&l.length)DK.o=l[0];const u=DK.o&&l.find(q=>q.id===DK.o.id);if(u&&!DK.g)DK.o=Object.assign({},u,{rate:DK.o.rate||u.rate});if(DK.p==='tempo'){dkPan();dkPosto();setTimeout(dkPrepara,450)}}).catch(()=>{})}
 function dkPosto(){dkLente();requestAnimationFrame(()=>{if(!DK.p)return;const el=DK.el,p=el.querySelector('.dk-p'),r=el.querySelector(`[data-k="${DK.p}"]`).getBoundingClientRect(),R=el.getBoundingClientRect();p.style.setProperty('--ox',Math.max(8,Math.min(92,(r.left+r.width/2-innerWidth/2)/p.offsetWidth*100+50))+'%');
  const h=p.offsetHeight/2+12;p.style.setProperty('--oy',Math.max(h-R.top,Math.min(innerHeight-h-R.top,r.top+r.height/2-R.top))+'px')})}
 function dkChiudi(){if(!DK.p)return;const p=DK.el.querySelector('.dk-p');dkEsce(p,DK.p);DK.p=null;p.classList.remove('v');dkAp();dkLente()}
-function dkPan(){if(!DK.p)return;const p=DK.el.querySelector('.dk-pi'),l=p.querySelector('.dk-li'),y=l?l.scrollTop:0;p.innerHTML=DKP[DK.p]();const n=p.querySelector('.dk-li');if(n)n.scrollTop=y}
+function dkPan(){if(!DK.p)return;const p=DK.el.querySelector('.dk-pi'),l=p.querySelector('.dk-li'),y=l?l.scrollTop:0,h=DKP[DK.p]();if(DK.p===p._k&&h===p._h)return;
+ if(DK.giu&&DK.p===p._k){const n=p.querySelector('.dk-n');if(n&&DK.p==='tempo')n.firstChild.textContent=dkVel();DK.poi=true;return}   // col dito sopra cambia solo il numero: se il bottone sparisse, iPhone e iPad perderebbero il tocco
+ p._k=DK.p;p._h=h;p.innerHTML=h;const n=p.querySelector('.dk-li');if(n)n.scrollTop=y}
 function dkLente(){const l=DK.el.querySelector('.dk-l'),b=DK.p&&DK.el.querySelector(`[data-k="${DK.p}"]`);l.classList.toggle('v',!!b);if(b){const f=()=>{l.style.width=b.offsetWidth+'px';l.style.height=b.offsetHeight+'px';l.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};f();setTimeout(f,420)}}
 function dkDraw(){const el=DK.el;if(!el)return;const g=DK.g||(GR.st&&GR.st.set?GR.st:null),S={prac:!!D.start||!!RECORDING,tempo:M.playing||R.playing||!!g};
  const t=el.querySelector('[data-k=tempo]');if(t.dataset.ic!==(g?'g':'m')){t.dataset.ic=g?'g':'m';t.querySelector('svg').outerHTML=g?DKI.batt:DKI.tempo}
@@ -3383,7 +3428,9 @@ function dkTema(n){if(!DK.el)return;const c=/t-gr/.test(n)?'125,45,34':/t-rep/.t
  let rep=null;const fer=()=>{clearTimeout(rep);rep=null};const pan=el.querySelector('.dk-p');
  pan.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-b]');if(!b)return;const d=+b.dataset.b;dkVai(d);let v=360;const gira=()=>{dkVai(d);v=Math.max(55,v*.82);rep=setTimeout(gira,v)};rep=setTimeout(gira,460)});
  ['pointerup','pointercancel','pointerleave'].forEach(x=>addEventListener(x,fer));pan.addEventListener('contextmenu',e=>e.preventDefault());
- const suona=o=>{if(o)dkGrPlay(o)};
+ const suona=o=>{if(o)dkGrPlay(o)},su=()=>{clearTimeout(DK.gt);DK.giu=false;if(DK.poi){DK.poi=false;dkPan()}};
+ pan.addEventListener('pointerdown',()=>{clearTimeout(DK.gt);DK.giu=true},true);['pointerup','pointercancel'].forEach(x=>addEventListener(x,()=>{if(DK.giu){clearTimeout(DK.gt);DK.gt=setTimeout(su,350)}},true));
+ pan.addEventListener('click',()=>{clearTimeout(DK.gt);DK.giu=false;DK.poi=false},true);
  pan.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.b){if(e.detail===0)dkVai(+d.b);return}   // da tastiera
   if(d.gp){const o=(DK.pronti||[]).find(q=>q.id===d.gp);DK.lista=false;suona(o);dkPosto();return}
