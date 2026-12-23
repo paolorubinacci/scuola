@@ -62,6 +62,7 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 
 **Repertorio · navigazione** (regola di Paolo, 23/12/2026: come i videocorsi, ben navigabile, font leggero quando i titoli sono tanti):
 - elenco (`renderElenco`): come i capitoli di un corso (`.caps.rep`), un brano aperto alla volta; dentro, le versioni con i pulsanti Video, Spartiti, Ascolto che portano dritti al materiale.
+- «Il brano» è la prima voce di ogni brano: storia, struttura e tutti gli spartiti, di qualunque versione (`mieBrano`).
 - brano (`ascCosmo`): su iPad in orizzontale il cielo resta fermo a sinistra e il materiale scorre a destra (`.mondo`); arrivando dall'elenco, su iPhone si va dritti al materiale (`DALL`).
 - più video nella stessa versione: si scelgono da un elenco (`.vsel`), uno solo alla volta in pagina. Il font Nola resta solo nel titolo «Repertorio» e sul sole.
 
@@ -81,7 +82,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   I tasti sulla figura hanno `position:absolute` DOPO `all:unset` (che lo toglie): se si cambiano, controllare con `elementFromPoint` che ogni figura apra la sua sezione.
   Sotto la casa solo l'essenziale (regola di Paolo, 23/12/2026): cosa vuole fare oggi, la prossima lezione, il Diario. Cronometro nella barra; obiettivi e sincronizzazione nel Diario.
   Le caricature arrivano dal catalogo (`v[].img`, cifrate): prima chi non ha una porta; dal sesto in poi alle finestre laterali.
-  In alto a sinistra, in ogni pagina: «Indietro» (`indietro()`) e il logo dell'app, che porta alla home. Mai la scritta al posto del logo.
+  **Testata** (regola di Paolo, 23/12/2026): continua la fascia del titolo, stesso colore (`--hc`, deciso da `theme()`); mai una striscia bianca, mai la scritta «Indietro», mai il logo nel quadrato, mai il nome della pagina ripetuto.
+  Solo il giglio trasparente (`icons/giglio.webp`, porta alla home) e il fuoco con i giorni; la freccia senza testo compare solo nelle lezioni, nei brani e nei singoli groove. Il titolo è sempre l'elemento più grande: «Continua» sta su una riga, con il solo contorno.
+  **Colori degli strumenti:** niente azzurro. Tempo e metronomo mattone (Groove), pratica oro, libreria viola (Repertorio); il Diario usa blu notte e oro.
   Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi.
   **Ingresso con la password** (`#gate`, regola di Paolo, 23/12/2026: coerente con l'app, mai più pagina bianca): la stessa casa e la stessa luce della home, senza maestri; entrando si affacciano. Immagini d'avvio di iPhone e iPad in `icons/avvio-*.jpg`.
   L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`).
