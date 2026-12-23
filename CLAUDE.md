@@ -99,6 +99,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Groove** (`#groove`, `#groove-<brano>-<reg>`): batteria (e basso) in loop su battute intere.
   `lavori/battute-*.json.enc` (Beat This!, SongFormer) + `tools/griglie-forma.json` (sezioni controllate a mano) → `python3 tools/griglia.py` → `groove/griglie.json.enc`.
   Un brano nuovo con tracce separate si analizza da solo (`battute.yml`, dopo «Ascolti»). Poi controlla le sezioni: note del basso per battuta, voce, forma del corso; scrivile in `griglie-forma.json`. Mai dare un nome (strofa, chorus) se non è certo: «Parte 1» e una nota.
+  **Chi suona** (regola di Paolo, 23/12/2026): batteria, con il basso, tutta la band; a parte il tasto Piano (`st.on.piano`), che entra ed esce senza fermare il loop. Band senza piano = mix meno la traccia del piano (`np`). `nopiano` nel catalogo se il piano non c'è.
+  Icone degli strumenti (`VSICO`, anche sui video): game-icons, CC BY 3.0; il contrabbasso è disegnato da noi. Velocità sempre in «bpm».
   Nel browser: `grAggancia` (ogni battuta sul colpo vero), `grAllinea` (fine allineata all'inizio), `grBuf` (giunzione continua), `vendor/rubberband/stira.js` (Rubber Band R3, attacchi della batteria copiati dalla registrazione).
   I loop salvati da Paolo e le correzioni dell'uno: `groove/miei.json.enc` (non toccarlo a mano).
 
