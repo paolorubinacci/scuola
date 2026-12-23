@@ -628,5 +628,128 @@
    ]
   ],
   "nota": "Chorus di 8 battute, la forma del corso: controllata sulle note del basso e del piano."
+ },
+ "suchanight/rrocka": {
+  "ton": "Fa",
+  "sez": [
+   [
+    1,
+    8,
+    "Strofa 1, a"
+   ],
+   [
+    9,
+    8,
+    "Strofa 1, b"
+   ],
+   [
+    17,
+    12,
+    "Strofa 1, c",
+    "verso il chorus"
+   ],
+   [
+    29,
+    8,
+    "Chorus 1"
+   ],
+   [
+    37,
+    8,
+    "Strofa 2, a"
+   ],
+   [
+    45,
+    8,
+    "Strofa 2, b"
+   ],
+   [
+    53,
+    12,
+    "Strofa 2, c",
+    "verso il chorus"
+   ],
+   [
+    65,
+    8,
+    "Chorus 2"
+   ],
+   [
+    73,
+    8,
+    "Battute 74–81"
+   ],
+   [
+    81,
+    8,
+    "Battute 82–89"
+   ],
+   [
+    89,
+    8,
+    "Battute 90–97"
+   ],
+   [
+    97,
+    8,
+    "Battute 98–105"
+   ],
+   [
+    105,
+    8,
+    "Battute 106–113"
+   ],
+   [
+    113,
+    8,
+    "Battute 114–121"
+   ],
+   [
+    121,
+    8,
+    "Battute 122–129"
+   ],
+   [
+    129,
+    8,
+    "Battute 130–137"
+   ],
+   [
+    137,
+    8,
+    "Battute 138–145"
+   ],
+   [
+    145,
+    8,
+    "Battute 146–153"
+   ],
+   [
+    153,
+    8,
+    "Battute 154–161"
+   ],
+   [
+    161,
+    8,
+    "Battute 162–169"
+   ],
+   [
+    169,
+    8,
+    "Battute 170–177"
+   ],
+   [
+    177,
+    8,
+    "Battute 178–185"
+   ],
+   [
+    185,
+    7,
+    "Battute 186–192"
+   ]
+  ],
+  "nota": "Strofe e chorus hanno la stessa forma di The Last Waltz: confrontati sull’armonia. Dal chorus 2 in poi le sezioni non sono controllate."
  }
 }

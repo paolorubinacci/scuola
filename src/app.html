@@ -439,13 +439,18 @@ figure.zf{position:relative;padding-bottom:2px}figure.zf figcaption{min-height:4
 .dk-x.ap svg{transform:rotate(180deg)}.dk-x svg{width:22px;height:22px;transition:transform .3s var(--sp)}.dk-x u{width:11px;height:11px;border-radius:50%;background:#d8322b}
 /* mentre si legge si rimpicciolisce */
 .dk-b{transition:transform .4s var(--sp)}#dock.min .dk-b{transform:scale(.74);transform-origin:50% 100%}
-body.p-lib #dock,body.p-tools #dock{opacity:0;pointer-events:none}
+body.p-tools #dock{opacity:0;pointer-events:none}
+/* la libreria sta sopra la barra, come gli altri due pannelli: quattro brani in vista, poi si scorre */
+#lib{bottom:calc(82px + var(--safe-b));max-height:min(452px,calc(100dvh - 160px - var(--safe-t)));padding-bottom:0;overflow:hidden}
+@media (max-width:759px){#lib{left:10px;right:10px;width:auto;border-radius:24px}#lib:not(.show){transform:translateY(calc(100% + 100px))}}
+#lib .shrow{padding:4px 8px 0 0}#lib .tabs{margin-bottom:0}#lib .lbody{padding-bottom:8px}#lib .lnew{margin:0;width:100%;padding:0 18px;height:50px;background:var(--surf)}#lib .lnew strong{font:700 15px var(--font)}#lib .lnew b{font-size:21px}
+#lib .litem{min-height:64px;padding:7px 8px 7px 14px;box-sizing:border-box}#lib .litem .lt2 b{font-size:16px}#lib .litem .lt2 small{font-size:13px;margin-top:2px}
 @media (min-width:1060px) and (min-height:560px){
  #dock{left:14px;bottom:auto;top:50%;transform:translateY(-50%)}.dk-b{flex-direction:column}#dock.min .dk-b{transform:none}
  .dk-i.t.on{width:52px;height:70px;flex-direction:column;gap:3px}.dk-i.t.on .q{font-size:12px}
  .dk-p{left:calc(100% + 12px);bottom:auto;top:var(--oy,50%);transform-origin:0 50%;transform:translate(-14px,-50%) scale(.86)}.dk-p.v{transform:translate(0,-50%) scale(1)}
- body.p-lib #dock,body.p-tools #dock{opacity:1;pointer-events:auto}
- #lib{left:84px}
+ body.p-tools #dock{opacity:1;pointer-events:auto}
+ #lib{left:84px;bottom:calc(16px + var(--safe-b))}
 }
 @media (prefers-reduced-transparency:reduce){.dk-g,.dk-p{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){#dock *{animation:none!important;transition-duration:.01s!important}}
@@ -491,7 +496,7 @@ html,button,[data-mm],[data-pr],.chk{touch-action:manipulation}
 .litem{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
 .litem .lp{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--surf);font-size:15px;cursor:pointer;color:var(--ink)}
 .litem .lp.ok{background:var(--blue);color:#fff}.litem .lp.on{background:var(--coral);color:#fff}
-.litem .lt2{flex:1;min-width:0;cursor:pointer}.litem .lt2 b{display:block;font:700 14px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lton{flex:none;font:700 19px/1 "BarlowSC","Arial Narrow",var(--font);font-style:normal;color:var(--blue)}.litem .lt2{flex:1;min-width:0;cursor:pointer}.litem .lt2 b{display:block;font:700 14px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .litem .lt2 small{display:block;font:500 12px var(--font);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lchip{display:inline-flex;gap:4px;margin-top:5px;flex-wrap:wrap}.lchip button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font:600 11px var(--font);color:var(--ink);cursor:pointer}
 .vwrap{position:relative}.vwrap video{display:block;width:100%}
@@ -2277,8 +2282,10 @@ function catOf(x){if(x.cat)return{k:x.cat,s:false};if(x.cat_sugg)return{k:x.cat_
 function lezOf(id,x){const L=(x.lez||[]).slice();if(!L.includes(1)&&ASC.disco.some(d=>artistsOf(x).some(a=>normA(d.a)===normA(a))))L.unshift(1);return L.sort((a,b)=>a-b)}
 function readyAudio(x){return x.r.find(r=>r.k==='audio'&&r.st==='pronto'&&r.f)||x.r.find(r=>r.k==='yt'&&r.solo_audio&&r.u)||x.r.find(r=>r.k==='sp'&&r.u)}
 function openLib(tab){const L=curLesson();LIB.tab=tab||(L?'lez':LIB.tab&&LIB.tab!=='lez'?LIB.tab:'piano');LIB.view='list';
- $('#lib').classList.add('show');document.body.classList.add('p-lib');drawLib()}
-function closeLib(){$('#lib').classList.remove('show');document.body.classList.remove('p-lib')}
+ $('#lib').classList.add('show');document.body.classList.add('p-lib');dkLib(true);drawLib()}
+function closeLib(){$('#lib').classList.remove('show');document.body.classList.remove('p-lib');dkLib(false)}
+/* mentre la libreria è aperta, il suo bottone nella barra diventa «riduci»: si chiude da lì, in basso */
+function dkLib(ap){const b=DK.el&&DK.el.querySelector('[data-k=lib]');if(!b)return;b.classList.toggle('on',ap);b.querySelector('svg').outerHTML=ap?DKI.giu:DKI.lib;b.setAttribute('aria-label',ap?'Riduci la libreria':'Brani');b.title=ap?'Riduci la libreria':'Brani'}
 $('#libClose').onclick=closeLib;swipeClose($('#libHead'),closeLib);
 window.addEventListener('hashchange',()=>{if($('#lib').classList.contains('show')&&LIB.view==='list')drawLib()});
 async function drawLib(){const c=nolaCourse(),L=curLesson(),body=$('#libBody');if(!c){body.innerHTML='<p class="lhint">Nessun corso con libreria.</p>';return}
@@ -2292,15 +2299,12 @@ async function drawLib(){const c=nolaCourse(),L=curLesson(),body=$('#libBody');i
  let ids=Object.keys(cat);
  if(LIB.tab==='lez')ids=ids.filter(k=>lezOf(k,cat[k]).includes(L.n));else ids=ids.filter(k=>catOf(cat[k]).k===LIB.tab);
  ids.sort(perPri(cat));
- const intro={lez:L?(L.n===1?'Gli ascolti consigliati dal PDF della lezione 1 e i brani che hai collegato a questa lezione.':`I brani che hai collegato alla lezione ${L.n}. Con 📌 colleghi alla lezione anche un brano che hai già.`):'',
-  piano:'Brani dove il piano è protagonista: da ascoltare, trascrivere e suonare.',stile:'Brani di New Orleans per entrare nello stile: groove, band, voce, seconde linee.'}[LIB.tab];
- body.innerHTML=`<button class="lnew" id="libAdd"><b>＋</b><span><strong>Aggiungi un brano o un file</strong><small>MP3, video, spartiti, MIDI, link YouTube o Spotify${L?' · resta collegato alla lezione '+L.n:''}</small></span></button>
-  <p class="lhint">${intro}</p>
+ body.innerHTML=`<button class="lnew" id="libAdd"><b>＋</b><strong>Aggiungi un brano o un file</strong></button>
   ${ids.map(k=>{const x=cat[k],a=readyAudio(x),co=catOf(x),lz=lezOf(k,x),pin=L&&lz.includes(L.n),wait=busy(x);
    return`<div class="litem"><button class="lp ${a?'ok':''} ${LIB.playing===k?'on':''}" data-lplay="${k}" ${a?'':'disabled'} aria-label="Ascolta">${LIB.playing===k?'■':a?'▶':wait?'⏳':'♪'}</button>
-   <div class="lt2" data-lopen="${k}"><b>${esc(x.t)}</b><small>${esc(artistsTxt(x))}${artistsTxt(x)&&x.anno?' · ':''}${esc(x.anno||'')}${x.ton?(artistsTxt(x)||x.anno?' · ':'')+'in '+esc(x.ton):''}${wait?' · in preparazione':''}${lz.length?' · lezion'+(lz.length>1?'i ':'e ')+lz.join(', '):''}</small>
-   <div class="lchip">${LIB.tab==='lez'||co.s?`<button class="${co.s?'s':''}" data-lcat="${k}" title="Cambia libreria">${LCAT[co.k]}${co.s?' · suggerita':''}</button>`:''}${L&&!(L.n===1&&ASC.disco.some(d=>normA(d.a)===normA(x.a)))?`<button class="${pin?'pin':''}" data-lpin="${k}">📌 ${pin?'Lezione '+L.n:'Collega alla lezione '+L.n}</button>`:''}</div></div>
-   <button class="go2" data-lopen="${k}" aria-label="Apri">›</button></div>`}).join('')||`<p class="lhint">${LIB.tab==='lez'?'Ancora nessun brano per questa lezione.':'Ancora nessun brano in questa libreria.'}</p>`}
+   <div class="lt2" data-lopen="${k}"><b>${esc(x.t)}</b><small>${esc(artistsTxt(x)||x.anno||'')}${wait?' · in preparazione':''}</small>
+   ${(h=>h?`<div class="lchip">${h}</div>`:'')(`${LIB.tab==='lez'||co.s?`<button class="${co.s?'s':''}" data-lcat="${k}" title="Cambia libreria">${LCAT[co.k]}${co.s?' · suggerita':''}</button>`:''}${L&&!(L.n===1&&ASC.disco.some(d=>normA(d.a)===normA(x.a)))?`<button class="${pin?'pin':''}" data-lpin="${k}">📌 ${pin?'Lezione '+L.n:'Collega alla lezione '+L.n}</button>`:''}`)}</div>
+   ${x.ton?`<em class="lton">${esc(x.ton)}</em>`:''}<button class="go2" data-lopen="${k}" aria-label="Apri">›</button></div>`}).join('')||`<p class="lhint">${LIB.tab==='lez'?'Ancora nessun brano per questa lezione.':'Ancora nessun brano in questa libreria.'}</p>`}
   <div class="row"><button class="btn sm" data-go="${c.id}-ascolti">Tutto il repertorio ›</button></div>`;
  $('#libAdd').onclick=()=>libUpload(c,cat);
  body.querySelectorAll('[data-lopen]').forEach(b=>b.onclick=()=>{if(innerWidth<700)closeLib();go(c.id+'-ascolti-'+b.dataset.lopen)});
@@ -3252,10 +3256,11 @@ const DK={p:null,el:null,g:null,o:LS.get('dk-groove',null),src:LS.get('dk-src','
 function dkGrStop(){if(DK.g){DK.g.dead=true;grStop(DK.g);DK.g=null;pracAutoFine()}dkDraw()}
 async function dkGrPlay(o){if(DK.g){DK.g.dead=true;grStop(DK.g)}if(M.playing)stopMetro();if(R.playing)stopRhythm();if(GR.st&&GR.st.set){GR.st.vuole=false;grStop(GR.st)}ac();
  DK.o=o;DK.src='groove';LS.set('dk-groove',o);LS.set('dk-src','groove');const g=(await grGriglie())[o.k];if(!g)return;
+ if(o.id===o.k&&g.rap)Object.assign(o,{da:g.rap.i,n:g.rap.n,nome:g.rap.nome});   // i groove pronti: sempre il giro più rappresentativo, anche se il dispositivo ne ricordava un altro
  const st=DK.g={k:o.k,g,da:o.da||0,n:o.n||4,man:o.man||null,nome:o.nome,rate:o.rate||1,semi:o.semi||0,on:grOn(o.on),hasBass:true,hasPiano:true,sposta:(grMiei().corr[o.k]||{}).sp||0,tk:0,set:null,dead:false,A:null,bars:g.bars,wait:true,vuole:true,el:null,onstato:dkDraw};
  dkDraw();try{const d=await grDec(o.k,'drums');if(st.dead)return;st.A=grAttacchi(d);grAggancia(st);await grVai(st,true)}catch(e){toast('Non riesco a caricare il groove: '+e.message);if(DK.g===st)dkGrStop()}}
 async function dkPronti(){const [cat,gri]=await Promise.all([ascCat(),grGriglie()]),out=[],nomi={};
- Object.entries(cat).forEach(([b,x])=>x.r.forEach(r=>{const k=b+'/'+r.id,g=gri[k];if(!g||g.no||!g.sez)return;nomi[k]=[x.t,grTitolo(x,r)];const s=grPrima(g);if(!s)return;out.push({id:k,k,da:s.i,n:s.n,nome:s.nome,t:x.t,s:`${grTitolo(x,r)}, ${s.n} battute`,bpm:g.bpm})}));
+ Object.entries(cat).forEach(([b,x])=>x.r.forEach(r=>{const k=b+'/'+r.id,g=gri[k];if(!g||g.no||!g.sez)return;nomi[k]=[x.t,grTitolo(x,r)];const s=g.rap||grPrima(g);if(!s)return;out.push({id:k,k,da:s.i,n:s.n,nome:s.nome,t:x.t,s:`${grTitolo(x,r)}, ${s.n} battute`,bpm:g.bpm})}));
  const miei=Object.entries(grMiei().loop).filter(([,l])=>!l.via&&nomi[l.k]).sort((a,b)=>b[1].t-a[1].t).map(([id,l])=>Object.assign({},l,{id,t:l.nome,s:nomi[l.k][0]+', '+nomi[l.k][1],bpm:gri[l.k].bpm}));out.sort((a,b)=>/^junco/.test(b.k)-/^junco/.test(a.k));return miei.concat(out)}
 /* la velocità: di quello che suona, o dell'ultimo usato */
 const dkGr=()=>DK.g||(M.playing||R.playing?null:DK.src==='groove'?DK.o:null);
@@ -3270,8 +3275,8 @@ const DKP={
  prac(){const run=!!D.start,ms=tNow();return`<div class="dk-r"><span class="dk-n" data-tnow>${hms(ms)}</span></div>
   <div class="dk-r"><button class="dk-x f g" data-d="pp">${run?'Pausa':ms>0?'Riprendi':'Comincia'}</button>${ms>0?'<button class="dk-x g" data-d="fine">Fine</button>':''}</div>
   <div class="dk-r"><button class="dk-x g" data-d="rec"><u></u>Registra</button><button class="dk-x g" data-d="diario">Diario</button></div>`}};
-function dkApri(k){const el=DK.el;if(!el)return;if(DK.p!==k)DK.lista=false;DK.p=k;const p=el.querySelector('.dk-p');p.dataset.p=k;dkPan();p.classList.add('v');dkPosto();if(k==='tempo'&&!DK.o||DK.lista)dkCarica()}
-function dkCarica(){dkPronti().then(l=>{DK.pronti=l;if(!DK.o&&l.length)DK.o=l[0];if(DK.p==='tempo'){dkPan();dkPosto()}}).catch(()=>{})}
+function dkApri(k){const el=DK.el;if(!el)return;if(DK.p!==k)DK.lista=false;DK.p=k;const p=el.querySelector('.dk-p');p.dataset.p=k;dkPan();p.classList.add('v');dkPosto();if(k==='tempo')dkCarica()}
+function dkCarica(){dkPronti().then(l=>{DK.pronti=l;if(!DK.o&&l.length)DK.o=l[0];const u=DK.o&&l.find(q=>q.id===DK.o.id);if(u&&!DK.g)DK.o=Object.assign({},u,{rate:DK.o.rate});if(DK.p==='tempo'){dkPan();dkPosto()}}).catch(()=>{})}
 function dkPosto(){dkLente();requestAnimationFrame(()=>{if(!DK.p)return;const el=DK.el,p=el.querySelector('.dk-p'),r=el.querySelector(`[data-k="${DK.p}"]`).getBoundingClientRect(),R=el.querySelector('.dk-b').getBoundingClientRect();p.style.setProperty('--ox',Math.max(8,Math.min(92,(r.left+r.width/2-innerWidth/2)/p.offsetWidth*100+50))+'%');
  const h=p.offsetHeight/2+12;p.style.setProperty('--oy',Math.max(h-R.top,Math.min(innerHeight-h-R.top,r.top+r.height/2-R.top))+'px')})}
 function dkChiudi(){if(!DK.p)return;DK.p=null;DK.el.querySelector('.dk-p').classList.remove('v');dkLente()}
@@ -3288,7 +3293,7 @@ function dkTema(n){if(!DK.el)return;const c=/t-gr/.test(n)?'125,45,34':/t-rep/.t
  el.innerHTML=`<div class="dk-p dk-g"><div class="dk-pi"></div></div><div class="dk-b dk-g"><span class="dk-l"></span>${[['tempo','Tempo: metronomo e groove'],['prac','Pratica: timer, registrazione, diario'],['lib','Brani']].map(([k,n])=>`<button class="dk-i${k==='prac'?' t':''}" data-k="${k}" aria-label="${n}" title="${n}"><span class="o"></span>${DKI[k]}${k==='prac'?'<span class="q"></span>':''}</button>`).join('')}</div>`;
  document.body.appendChild(el);
  el.querySelector('.dk-b').addEventListener('click',e=>{const b=e.target.closest('.dk-i');if(!b)return;const k=b.dataset.k;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');el.classList.remove('min');
-  if(k==='lib'){dkChiudi();$('#lib').classList.contains('show')?closeLib():openLib();return}DK.p===k?dkChiudi():dkApri(k)});
+  if(k==='lib'){dkChiudi();$('#lib').classList.contains('show')?closeLib():openLib();return}if($('#lib').classList.contains('show'))closeLib();DK.p===k?dkChiudi():dkApri(k)});
  /* − e +: tenendo premuto continua */
  let rep=null;const fer=()=>{clearTimeout(rep);rep=null};const pan=el.querySelector('.dk-p');
  pan.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-b]');if(!b)return;const d=+b.dataset.b;dkVai(d);let v=360;const gira=()=>{dkVai(d);v=Math.max(55,v*.82);rep=setTimeout(gira,v)};rep=setTimeout(gira,460)});

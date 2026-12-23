@@ -94,7 +94,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   In arrivo da Paolo: idee per la mano destra e per la sinistra, divise in categorie (una porta nuova). Niente contenuti inventati.
 - **Barra** (`#dock`, `dkDraw`): l'unico posto per gli strumenti, tre icone: tempo (metronomo e groove insieme, un solo numero), pratica (cronometro, registra, diario), brani.
   Su iPhone in basso, si rimpicciolisce scorrendo; su iPad in orizzontale sta in verticale nel margine sinistro. Regola di Paolo (22/12/2026): pochi pulsanti, solo gli essenziali, raggruppati per contesto; mai altri bottoni sparsi sulla pagina.
-  Il groove della barra continua cambiando pagina; i loop pronti sono quelli salvati da Paolo e uno per brano (`dkPronti`).
+  Il groove della barra continua cambiando pagina; i loop pronti sono quelli salvati da Paolo e uno per registrazione (`dkPronti`): il giro intero più rappresentativo (`rap`, calcolato da `rappresentativo` in `tools/griglia.py`), mai il primo che capita.
+  La libreria si apre sopra la barra, bassa (quattro brani in vista), e si riduce dal suo stesso bottone in basso.
 - **Pratica automatica** (regola di Paolo, 23/12/2026): groove e ritmi non avviano mai la pratica; la avvia lui, o il metronomo (`autoPrac`).
 - **Groove** (`#groove`, `#groove-<brano>-<reg>`): batteria (e basso) in loop su battute intere.
   `lavori/battute-*.json.enc` (Beat This!, SongFormer) + `tools/griglie-forma.json` (sezioni controllate a mano) → `python3 tools/griglia.py` → `groove/griglie.json.enc`.
