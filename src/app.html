@@ -973,9 +973,9 @@ async function videoIn(V,src,onp,suona){if(V._src===src&&V.readyState>=1)return;
 function vGuardia(V,src){if(V._g)return;V._g=1;let t=null,n=0;const via=()=>{clearTimeout(t);t=null},ferma=()=>{if(t||V.paused)return;const p=V.currentTime;t=setTimeout(async()=>{t=null;if(V.paused||V.currentTime!==p||V._src!==src||!V.isConnected||navigator.onLine===false)return;
   const r=V.playbackRate;if(++n<3)V.src='flusso/'+src+'?r='+n+'-'+Date.now();else{try{V.src=await mediaURL(src,'video/mp4')}catch(e){return}}if(await vPronto(V,15000)){V.currentTime=p;V.playbackRate=r;V.play().catch(()=>{})}},10000)};
  V.addEventListener('waiting',ferma);V.addEventListener('stalled',ferma);V.addEventListener('playing',via);V.addEventListener('timeupdate',via);V.addEventListener('pause',via)}
-/* offline: i file cambiati si scaricano uno alla volta, a sito fermo; mai mentre si guarda o si carica un video */
+/* offline: i file cambiati si scaricano uno alla volta, a sito fermo; mai mentre si guarda o si carica un video, né mentre suona o si registra qualcosa */
 async function offlineTutto(){if(offlineTutto.on)return;offlineTutto.on=1;let err=0;const att=ms=>new Promise(r=>setTimeout(r,ms));await att(12000);
- for(;;){if(document.hidden||navigator.onLine===false||[...document.querySelectorAll('video')].some(v=>!v.paused||v.currentSrc&&v.readyState<3&&v._src)||document.querySelector('.vload,.film.wait')){await att(4000);continue}
+ for(;;){if(document.hidden||navigator.onLine===false||PLAY.size||M.playing||R.playing||kbActive||RECORDING||[...document.querySelectorAll('video')].some(v=>!v.paused||v.currentSrc&&v.readyState<3&&v._src)||document.querySelector('.vload,.film.wait')){await att(4000);continue}
   try{const s=await swChiedi({t:'avanti'},600000);err=0;if(s.pieno)break;   /* spazio finito sul dispositivo: i video si guardano comunque dalla rete */
    if(s.ok===s.total){if(!LS.get('offok-'+s.total,false)){LS.set('offok-'+s.total,true);toast('✓ La Scuola ora funziona anche offline')}break}await att(150)}catch(e){if(++err>4)break;await att(30000)}}offlineTutto.on=0}
 /* i video interi sono grandi (80–90 MB): uscendo da una lezione si liberano, altrimenti su iPhone/iPad la memoria finisce e il video dopo non si carica */
@@ -1566,13 +1566,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&AC&&!(M.pl
 window.addEventListener('pageshow',e=>{if(e.persisted)acStale=true});
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function freshAC(force){if(!AC)return;const idle=!(M.playing||R.playing||kbActive||PLAY.size);
+ if(!acStale&&AC.state==='suspended'&&Date.now()-AC._nato<4000)return;   // appena nato: sta partendo, non va chiuso e riaperto
  if(idle&&(acStale||AC.state!=='running'||(force&&IOS))){try{AC.close()}catch(e){}AC=null;BUSN=null;
   try{if(IOSA){IOSA.pause();IOSA.currentTime=0}}catch(e){}}acStale=false}
-function ac(nuovo){iosAudio();freshAC(nuovo);if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.9;MASTER.connect(AC.destination);
+function ac(nuovo){iosAudio();freshAC(nuovo);if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();AC._nato=Date.now();MASTER=AC.createGain();MASTER.gain.value=.9;MASTER.connect(AC.destination);
  const n=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;NOISE=n}
  if(AC.state!=='running')AC.resume().catch(()=>{});
  if(!RECORDING){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}if(IOSA&&IOSA.paused)IOSA.play().catch(()=>{})}
  return AC}
+/* il motore audio sta davvero girando? (su iPad «running» arriva prima che l'orologio sia regolare): si aspetta che il tempo scorra, al massimo 2 secondi */
+async function acPronto(){const c=AC;if(c._ok&&c.state==='running')return;c._ok=false;const fine=Date.now()+2000;let t=-1,n=0;
+ while(Date.now()<fine&&n<4){await new Promise(r=>setTimeout(r,40));if(c!==AC)return;const x=c.currentTime;n=c.state==='running'&&t>=0&&x>t?n+1:0;t=x}c._ok=n>=4}
 function env(t,g,a,dur){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.002);g.gain.exponentialRampToValueAtTime(.0008,t+dur)}
 /* real drum samples (acoustic kit + OLPC Berklee clave/bass, see drums/CREDITS.txt); synth fallback */
 const DS={};let dsLoad=null;
@@ -2558,7 +2562,7 @@ async function stemPlayer(el,id,info){
    3) velocità e tonalità con Rubber Band R3 (vendor/rubberband), lasciando gli attacchi della batteria com'erano;
    4) suona in Web Audio, dove il loop è esatto al campione. */
 const GRF='groove/griglie.json.enc',GMF='groove/miei.json.enc',GRT=['Do','Re♭','Re','Mi♭','Mi','Fa','Sol♭','Sol','La♭','La','Si♭','Si'];
-const GR={dec:{},buf:{},w:null,job:{},n:0,st:null};let GRIG=null;
+const GR={dec:{},buf:{},att:{},w:null,job:{},n:0,st:null};let GRIG=null;
 function grGriglie(){return GRIG=GRIG||(async()=>{const r=await fetch(GRF);if(!r.ok)throw new Error('HTTP '+r.status);return decJSON(new Uint8Array(await r.arrayBuffer()))})().catch(e=>{GRIG=null;return {}})}
 /* i miei groove e le correzioni del primo tempo: subito sul dispositivo, poi su GitHub (cifrati) */
 function grMiei(){const m=LS.get('groove',{});return{loop:m.loop||{},corr:m.corr||{}}}
@@ -2576,8 +2580,10 @@ function grSet(q,id,v,zitto){const m=grMiei();m[q][id]=Object.assign({},v,{t:Dat
  clearTimeout(grSet.t);grSet.t=setTimeout(()=>grSync().then(r=>{if(!zitto)toast(r==='ok'?'✓ Salvato: lo ritrovi anche sugli altri dispositivi':r==='nokey'?'Salvato su questo dispositivo. Per ritrovarlo ovunque serve la chiave GitHub (nel Diario)':'Salvato qui; lo invio appena c’è connessione')}),700)}
 window.addEventListener('online',()=>{if(LS.get('groove-dirty',0))grSync()});
 /* ---- audio ---- */
-async function grDec(k,stem){const key=k+'/'+stem;return GR.dec[key]=GR.dec[key]||(async()=>{ac();const u=await mediaURL('ascolti/'+key+'.mp3.enc','audio/mpeg'),ab=await (await fetch(u)).arrayBuffer(),sr=AC.sampleRate;
- let dc;try{dc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,sr)}catch(e){dc=AC}
+async function grDec(k,stem){const key=k+'/'+stem;if(GR.dec[key]){const v=GR.dec[key];delete GR.dec[key];GR.dec[key]=v}
+ else Object.keys(GR.dec).slice(0,-5).forEach(q=>delete GR.dec[q]);   // al massimo sei tracce intere in memoria: provando tanti groove l'iPad si riempiva
+ return GR.dec[key]=GR.dec[key]||(async()=>{const u=await mediaURL('ascolti/'+key+'.mp3.enc','audio/mpeg'),ab=await (await fetch(u)).arrayBuffer(),sr=AC?AC.sampleRate:48000;
+ let dc;try{dc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,sr)}catch(e){dc=ac()}
  const b=await new Promise((ok,ko)=>{const r=dc.decodeAudioData(ab,ok,ko);if(r&&r.then)r.then(ok,ko)}),L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):null,n=b.length;
  let d=0,e=1e-9;if(R)for(let i=0;i<n;i+=37){d+=(L[i]-R[i])**2;e+=L[i]**2+R[i]**2}
  const i16=x=>{const o=new Int16Array(n);for(let i=0;i<n;i++)o[i]=Math.max(-1,Math.min(1,x[i]))*32767;return o};
@@ -2586,6 +2592,7 @@ function grTaglia(d,a,b){return d.ch.map(c=>{const o=new Float32Array(b-a);for(l
 function grWorker(){const w=new Worker('vendor/rubberband/stira.js');w.onmessage=e=>{const j=GR.job[e.data.id];if(!j)return;delete GR.job[e.data.id];e.data.err?j[1](new Error(e.data.err)):j[0](e.data.ch)};
  w.onerror=()=>{for(const i in GR.job)GR.job[i][1](new Error('Rubber Band non si è caricato'));GR.job={};grLibera()};return w}
 function grLibera(){(GR.w||[]).forEach(w=>w.terminate());GR.w=null}
+function grAnnulla(){for(const i in GR.job)GR.job[i][1](new Error('annullato'));GR.job={};GR.att={};grLibera()}
 /* due worker: batteria e basso si preparano insieme */
 function grStira(ch,sr,ratio,semi,batt,fine){GR.w=GR.w||[grWorker(),grWorker()];
  return new Promise((ok,ko)=>{const id=++GR.n;GR.job[id]=[ok,ko];GR.w[batt?0:1].postMessage({id,ch,sr,ratio,semi,batt,fine},ch.map(c=>c.buffer))})}
@@ -2611,12 +2618,15 @@ const grQuali=st=>st.on.mix?[st.on.piano||!st.hasPiano?'mix':'np']:['drums','bas
 /* loop salvati prima del tasto Piano: «tutta la band» comprendeva il piano */
 const grOn=o=>Object.assign({drums:true,bass:false,clic:false,mix:false,piano:!!(o&&o.mix)},o||{});
 const grKey=(st,stem,P)=>[st.k,stem,P[0].toFixed(4),P[1].toFixed(4),st.rate,stem==='drums'?0:st.semi].join('|');
-async function grBuf(st,stem,P,bozza){const key=grKey(st,stem,P);if(GR.buf[key])return GR.buf[key];
+async function grBuf(st,stem,P,bozza){const key=grKey(st,stem,P);if(GR.buf[key])return GR.buf[key];if(bozza)return grFai(st,stem,P,true);if(GR.att[key])return GR.att[key];
+ const p=GR.att[key]=grFai(st,stem,P,false),via=()=>{if(GR.att[key]===p)delete GR.att[key]};p.then(via,via);return p}
+async function grFai(st,stem,P,bozza){const key=grKey(st,stem,P);
  const np=stem==='np',[d,dp]=await Promise.all(np?[grDec(st.k,'mix'),grDec(st.k,'piano')]:[grDec(st.k,stem)]),sr=d.sr,pre=Math.round(.35*sr),a=Math.round(P[0]*sr),b=Math.round(P[1]*sr),ratio=1/st.rate,semi=stem==='drums'?0:st.semi;
  let x=grTaglia(d,a-pre,b+Math.round(.12*sr));if(np){const y=grTaglia(dp,a-pre,b+Math.round(.12*sr));if(x.length<y.length)x.push(x[0].slice());x.forEach((c,q)=>{const z=y[q]||y[0];for(let i=0;i<c.length;i++)c[i]-=z[i]})}if(ratio!==1||semi)x=await grStira(x,sr,ratio,semi,stem==='drums',!bozza);
- const p=Math.round(pre*ratio),N=Math.round((b-a)*ratio),xf=Math.round((stem==='drums'?.01:.03)*sr),o=AC.createBuffer(x.length,N,sr);let pk=0;
+ const p=Math.round(pre*ratio),N=Math.round((b-a)*ratio),xf=Math.round((stem==='drums'?.01:.03)*sr),o=grVuoto(x.length,N,sr);let pk=0;
  x.forEach((c,q)=>{const y=o.getChannelData(q);y.set(c.subarray(p,p+N));for(let j=0;j<xf;j++){const g=j/xf*Math.PI/2;y[N-xf+j]=(c[p+N-xf+j]||0)*Math.cos(g)+(c[p-xf+j]||0)*Math.sin(g)}for(let i=0;i<N;i+=3)if(Math.abs(y[i])>pk)pk=Math.abs(y[i])});
- o._pk=pk;if(bozza&&(ratio!==1||semi))return o;const ks=Object.keys(GR.buf);if(ks.length>9)delete GR.buf[ks[0]];return GR.buf[key]=o}
+ o._pk=pk;if(bozza&&(ratio!==1||semi))return o;const ks=Object.keys(GR.buf);if(ks.length>6)delete GR.buf[ks[0]];return GR.buf[key]=o}
+const grVuoto=(c,n,sr)=>AC?AC.createBuffer(c,n,sr):new AudioBuffer({numberOfChannels:c,length:n,sampleRate:sr});
 function grClic(st,P,N,sr){const o=AC.createBuffer(1,N,sr),y=o.getChannelData(0),R=1/st.rate,uni=new Set(st.bars);
  st.tb.forEach((t,i)=>{const j=st.bars.indexOf(i),q=j>=0?st.r[j]:t;if(q<P[0]-.001||q>P[1]-.03)return;const p=Math.round((q-P[0])*R*sr),f=uni.has(i)?1760:1100,v=uni.has(i)?.6:.32;for(let k=0;k<sr*.035&&p+k<N;k++)y[p+k]+=Math.sin(2*Math.PI*f*k/sr)*Math.exp(-k/sr*150)*v});return o}
 function grFerma(st,rapido){const S=st.set;st.set=null;if(!S)return;try{S.g.gain.cancelScheduledValues(AC.currentTime);S.g.gain.setValueAtTime(1,AC.currentTime);S.g.gain.linearRampToValueAtTime(0,AC.currentTime+(rapido?.03:.06))}catch(e){}S.src.forEach(s=>{try{s.stop(AC.currentTime+.09)}catch(e){}});setTimeout(()=>{try{S.g.disconnect()}catch(e){}},200)}
@@ -2624,21 +2634,22 @@ function grFerma(st,rapido){const S=st.set;st.set=null;if(!S)return;try{S.g.gain
 async function grVai(st,daCapo){const tk=++st.tk;
  /* se servono calcoli lunghi (altra velocità o tonalità), prima una versione veloce per suonare quasi subito, poi quella migliore, che entra nello stesso punto */
  if(st.rate!==1||st.semi){const P=grPunti(st),qq=grQuali(st);
-  if(qq.some(k=>!GR.buf[grKey(st,k,P)])){if(GR.w&&Object.keys(GR.job).length){for(const i in GR.job)GR.job[i][1](new Error('annullato'));GR.job={};grLibera()}
+  if(qq.some(k=>!GR.buf[grKey(st,k,P)])){if(GR.w&&Object.keys(GR.job).length&&!qq.every(k=>GR.buf[grKey(st,k,P)]||GR.att[grKey(st,k,P)]))grAnnulla();
+   if(st.pulito){st.wait=true;grStato(st);return grMonta(st,tk,daCapo,false)}   // dalla barra niente versione provvisoria: quella di prima continua finché la nuova non è pronta
    const ok=await grMonta(st,tk,daCapo,true);if(!ok||tk!==st.tk||st.dead)return;return grMonta(st,tk,false,false)}}
  return grMonta(st,tk,daCapo,false)}
-async function grMonta(st,tk,daCapo,bozza){if(!st.set||bozza)st.wait=true;grStato(st);ac();if(AC.state!=='running')AC.resume().catch(()=>{});
+async function grMonta(st,tk,daCapo,bozza){if(!st.set||bozza)st.wait=true;grStato(st);ac();PLAY.add('groove');if(AC.state!=='running')AC.resume().catch(()=>{});
  try{const P=grPunti(st),quali=grQuali(st),bufs=await Promise.all(quali.map(k=>grBuf(st,k,P,bozza)));
-  if(tk!==st.tk||st.dead)return;const sr=AC.sampleRate,N=bufs.length?bufs[0].length:Math.round((P[1]-P[0])/st.rate*sr),dur=N/(bufs.length?bufs[0].sampleRate:sr);
-  const g=AC.createGain();g.connect(MASTER);const when=AC.currentTime+.07,sel=P.join();let off=0;const V=st.set;
+  if(tk!==st.tk||st.dead)return;await acPronto();if(tk!==st.tk||st.dead)return;const sr=AC.sampleRate,N=bufs.length?bufs[0].length:Math.round((P[1]-P[0])/st.rate*sr),dur=N/(bufs.length?bufs[0].sampleRate:sr);
+  const g=AC.createGain();g.connect(MASTER);const when=AC.currentTime+(st.set?.1:.2),sel=P.join();let off=0;const V=st.set;
   if(V&&!daCapo&&V.sel===sel)off=(((when-V.t0)/V.dur)%1+1)%1*dur;
   const pk=Math.max(.05,...bufs.filter((b,i)=>quali[i]!=='piano').map(b=>b._pk)),lv=st.on.mix?1:Math.max(1,Math.min(3.2,.8/pk));
   const src=bufs.map(b=>{const s=AC.createBufferSource(),v=AC.createGain();v.gain.value=lv;s.buffer=b;s.loop=true;s.connect(v);v.connect(g);s.start(when,off);return s});
   if(st.on.clic){const s=AC.createBufferSource();s.buffer=grClic(st,P,N,bufs.length?bufs[0].sampleRate:sr);s.loop=true;s.connect(g);s.start(when,off);src.push(s)}
-  if(!src.length){st.wait=false;grFerma(st);grStato(st);return}
-  if(V){g.gain.setValueAtTime(0,when-.02);g.gain.linearRampToValueAtTime(1,when+.03)}grFerma(st);
+  if(!src.length){st.wait=false;PLAY.delete('groove');grFerma(st);grStato(st);return}
+  if(V){g.gain.setValueAtTime(0,when-.02);g.gain.linearRampToValueAtTime(1,when+.03)}else{g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(1,when+.004)}grFerma(st);
   st.set={src,g,t0:when-off,dur,sel,P,ctx:AC};st.wait=false;PLAY.add('groove');grStato(st);if(st.el&&!st.raf)grGiro(st);return true}
- catch(e){if(tk===st.tk&&!(bozza===false&&st.set)){st.wait=false;st.err='Non riesco a preparare il loop: '+e.message;grStato(st)}}}
+ catch(e){if(tk===st.tk&&!(bozza===false&&st.set)){st.wait=false;if(!st.set)PLAY.delete('groove');st.err='Non riesco a preparare il loop: '+e.message;grStato(st)}}}
 function grStop(st){st.tk++;st.wait=false;grFerma(st);PLAY.delete('groove');setTimeout(dkDraw,0);cancelAnimationFrame(st.raf);st.raf=0;grStato(st)}
 /* ---- pagine ---- */
 function grTitolo(x,r){const v=VERS(x).find(q=>q.id===verOf(x,r));return v?v.a:artistsTxt(x)||x.a||''}
@@ -2684,7 +2695,7 @@ async function grPagina({k,b,x,r,g}){const ap=GR.apri&&GR.apri.k===k?GR.apri:nul
   <div class="row"><button class="btn gold" data-mk>Metti in loop</button></div></details>
  <div class="row"><button class="btn sm" data-go="groove">‹ Groove</button><button class="btn sm" data-go="nola-ascolti-${b}">Apri il brano ›</button></div><div class="foot"></div></div>`;window.scrollTo(0,0);
  const A=$('#app'),q=s=>A.querySelector(s);st.el=A;
- ASCP={destroy(){st.dead=true;grStop(st);if(!DK.g){GR.dec={};GR.buf={};grLibera();GR.job={}}const au=q('[data-au]');if(au)au.pause();if(GR.st===st)GR.st=null}};
+ ASCP={destroy(){st.dead=true;grStop(st);if(!DK.g){GR.dec={};GR.buf={};grAnnulla()}const au=q('[data-au]');if(au)au.pause();if(GR.st===st)GR.st=null}};
  const cambia=dc=>{grDisegna(st);if(st.set||st.wait&&st.vuole)return grVai(st,dc)};st.cambia=cambia;
  q('[data-pp]').onclick=()=>{if(st.set||st.vuole&&st.wait){st.vuole=false;grStop(st);pracAutoFine()}else{const au=q('[data-au]');if(au)au.pause();if(kbActive)kbActive();if(M.playing)stopMetro();if(DK.g)dkGrStop();st.vuole=true;ac();if(st.A||!nb&&st.man)grVai(st,true);else grStato(st)}};
  q('[data-on]').onclick=e=>{const t=e.target.closest('[data-q]');if(!t)return;const tb=t.dataset.q==='tb';if(tb!==st.on.mix)st.on.piano=tb;Object.assign(st.on,{drums:!tb,bass:t.dataset.q==='bb',mix:tb});cambia()};
@@ -3307,23 +3318,28 @@ const DKI=(()=>{const s=x=>`<svg viewBox="0 0 24 24" fill="none" stroke="current
 const DK={p:null,el:null,g:null,o:LS.get('dk-groove',null),src:LS.get('dk-src','metro'),lista:false};
 /* un groove che suona dalla barra: resta acceso anche cambiando pagina (la lezione, uno spartito…) */
 function dkGrStop(){if(DK.g){DK.g.dead=true;grStop(DK.g);DK.g=null;pracAutoFine()}dkDraw()}
-async function dkGrPlay(o){if(DK.g){DK.g.dead=true;grStop(DK.g)}if(M.playing)stopMetro();if(R.playing)stopRhythm();if(GR.st&&GR.st.set){GR.st.vuole=false;grStop(GR.st)}ac();
- DK.o=o;DK.src='groove';LS.set('dk-groove',o);LS.set('dk-src','groove');const g=(await grGriglie())[o.k];if(!g)return;
+const dkSt=(o,g)=>({k:o.k,g,da:o.da||0,n:o.n||4,man:o.man||null,nome:o.nome,rate:o.rate||1,semi:o.semi||0,on:grOn(o.on),hasBass:true,hasPiano:true,sposta:(grMiei().corr[o.k]||{}).sp||0,tk:0,set:null,dead:false,A:null,bars:g.bars,wait:true,vuole:true,el:null,onstato:dkDraw,pulito:true});
+/* aprendo il pannello (o cambiando velocità da fermo) il groove scelto si prepara già: al tocco parte subito e l'iPad non lavora mentre suona */
+async function dkPrepara(){const o=DK.o;if(!o||DK.g||PLAY.size||GR.st)return;try{const g=(await grGriglie())[o.k];if(!g)return;const q=Object.assign({},o);if(q.id===q.k&&g.rap)Object.assign(q,{da:g.rap.i,n:g.rap.n});
+  const st=dkSt(q,g),d=await grDec(q.k,'drums');if(DK.g||GR.st||DK.o.id!==o.id||(DK.o.rate||1)!==st.rate)return;st.A=DK.att&&DK.att.k===q.k?DK.att.A:grAttacchi(d);DK.att={k:q.k,A:st.A};grAggancia(st);const P=grPunti(st),qq=grQuali(st);
+  if(Object.keys(GR.job).length&&!qq.every(k=>GR.buf[grKey(st,k,P)]||GR.att[grKey(st,k,P)]))grAnnulla();await Promise.all(qq.map(k=>grBuf(st,k,P)))}catch(e){}}
+async function dkGrPlay(o){if(DK.g){DK.g.dead=true;grStop(DK.g)}if(M.playing)stopMetro();if(R.playing)stopRhythm();if(GR.st&&GR.st.set){GR.st.vuole=false;grStop(GR.st)}ac();PLAY.add('groove');
+ DK.o=o;DK.src='groove';LS.set('dk-groove',o);LS.set('dk-src','groove');const g=(await grGriglie())[o.k];if(!g){PLAY.delete('groove');return}
  if(o.id===o.k&&g.rap)Object.assign(o,{da:g.rap.i,n:g.rap.n,nome:g.rap.nome});   // i groove pronti: sempre il giro più rappresentativo, anche se il dispositivo ne ricordava un altro
- const st=DK.g={k:o.k,g,da:o.da||0,n:o.n||4,man:o.man||null,nome:o.nome,rate:o.rate||1,semi:o.semi||0,on:grOn(o.on),hasBass:true,hasPiano:true,sposta:(grMiei().corr[o.k]||{}).sp||0,tk:0,set:null,dead:false,A:null,bars:g.bars,wait:true,vuole:true,el:null,onstato:dkDraw};
- dkDraw();try{const d=await grDec(o.k,'drums');if(st.dead)return;st.A=grAttacchi(d);grAggancia(st);await grVai(st,true)}catch(e){toast('Non riesco a caricare il groove: '+e.message);if(DK.g===st)dkGrStop()}}
+ const st=DK.g=dkSt(o,g);
+ dkDraw();try{const d=await grDec(o.k,'drums');if(st.dead)return;st.A=DK.att&&DK.att.k===o.k?DK.att.A:grAttacchi(d);DK.att={k:o.k,A:st.A};grAggancia(st);await grVai(st,true)}catch(e){toast('Non riesco a caricare il groove: '+e.message);if(DK.g===st)dkGrStop()}}
 async function dkPronti(){const [cat,gri]=await Promise.all([ascCat(),grGriglie()]),out=[],nomi={};
  Object.entries(cat).forEach(([b,x])=>x.r.forEach(r=>{const k=b+'/'+r.id,g=gri[k];if(!g||g.no||!g.sez)return;nomi[k]=[x.t,grTitolo(x,r)];const s=g.rap||grPrima(g);if(!s)return;out.push({id:k,k,da:s.i,n:s.n,nome:s.nome,t:x.t,s:`${grTitolo(x,r)}, ${s.n} battute`,bpm:g.bpm})}));
  const miei=Object.entries(grMiei().loop).filter(([,l])=>!l.via&&nomi[l.k]).sort((a,b)=>b[1].t-a[1].t).map(([id,l])=>Object.assign({},l,{id,t:l.nome,s:nomi[l.k][0]+', '+nomi[l.k][1],bpm:gri[l.k].bpm}));out.sort((a,b)=>/^junco/.test(b.k)-/^junco/.test(a.k));return miei.concat(out)}
 /* la velocità: di quello che suona, o dell'ultimo usato */
 const dkGr=()=>DK.g||(M.playing||R.playing?null:DK.src==='groove'?DK.o:null);
 function dkVel(){const g=dkGr();return g?Math.round((g.g?g.g.bpm:g.bpm||90)*(g.rate||1)):R.playing?R.bpm:M.bpm}
-function dkVai(d){const g=dkGr();if(g){const b=g.g?g.g.bpm:g.bpm||90;g.rate=Math.max(.5,Math.min(1.25,(Math.round(b*(g.rate||1))+d*2)/b));if(DK.o&&DK.o.k===g.k){DK.o.rate=g.rate;LS.set('dk-groove',DK.o)}if(DK.g){clearTimeout(DK.vt);DK.vt=setTimeout(()=>{if(DK.g)grVai(DK.g)},380)}}
+function dkVai(d){const g=dkGr();if(g){const b=g.g?g.g.bpm:g.bpm||90;g.rate=Math.max(.5,Math.min(1.25,(Math.round(b*(g.rate||1))+d*2)/b));if(DK.o&&DK.o.k===g.k){DK.o.rate=g.rate;LS.set('dk-groove',DK.o)}if(DK.g){clearTimeout(DK.vt);DK.vt=setTimeout(()=>{if(DK.g)grVai(DK.g)},380)}else{clearTimeout(DK.vt);DK.vt=setTimeout(dkPrepara,500)}}
  else if(R.playing){R.bpm=Math.max(40,Math.min(240,R.bpm+d));rSave()}else{M.bpm=Math.max(30,Math.min(260,M.bpm+d));mSave()}dkDraw();if(curTab)showTab()}
 const DKP={
  tempo(){const m=M.playing||R.playing,g=DK.g,o=DK.o,L=DK.pronti;return`<div class="dk-r"><button class="dk-x" data-b="-1" aria-label="Più lento">−</button><span class="dk-n">${dkVel()}<small>bpm</small></span><button class="dk-x" data-b="1" aria-label="Più veloce">+</button></div>
   <div class="dk-s"><button class="dk-f ${m?'on':''}" data-d="metro"><i>${m?PAI:GOI}</i><span>${esc(R.playing?RHY[R.id].name:'Metronomo')}</span></button><button class="dk-x" data-d="regola" aria-label="Regola il metronomo e scegli un ritmo">${DKI.reg}</button></div>
-  <div class="dk-s"><button class="dk-f ${g?'on':''}" data-d="groove"><i>${g?PAI:GOI}</i><span>Groove<small>${g&&g.wait&&!g.set?'Preparo il loop…':o?esc(o.t+', '+o.s.split(',')[0]):'Batteria in loop, da un disco'}</small></span></button><button class="dk-x ${DK.lista?'ap':''}" data-d="lista" aria-label="Scegli il groove" aria-expanded="${DK.lista}">${DKI.giu}</button></div>
+  <div class="dk-s"><button class="dk-f ${g?'on':''}" data-d="groove"><i>${g?PAI:GOI}</i><span>Groove<small>${g&&g.wait?(g.set?'Cambio velocità…':'Preparo il loop…'):o?esc(o.t+', '+o.s.split(',')[0]):'Batteria in loop, da un disco'}</small></span></button><button class="dk-x ${DK.lista?'ap':''}" data-d="lista" aria-label="Scegli il groove" aria-expanded="${DK.lista}">${DKI.giu}</button></div>
   ${DK.lista?`<div class="dk-li">${L?L.map(q=>`<button data-gp="${esc(q.id)}" class="${o&&o.id===q.id?'on':''}"><span>${esc(q.t)}<small>${esc(q.s)}</small></span></button>`).join('')+'<button data-d="tutti"><span>Altre battute, basso, tonalità…</span></button>':'<p>Carico i groove…</p>'}</div>`:''}`},
  prac(){const run=!!D.start,ms=tNow();return`<div class="dk-r"><span class="dk-n" data-tnow>${hms(ms)}</span></div>
   <div class="dk-r"><button class="dk-x f g" data-d="pp">${run?'Pausa':ms>0?'Riprendi':'Comincia'}</button>${ms>0?'<button class="dk-x g" data-d="fine">Fine</button>':''}</div>
@@ -3344,7 +3360,7 @@ function dkEsce(p,k){if(!DK.el||!p)return;const c=p.cloneNode(true),L=p.querySel
  c.querySelectorAll('.lbody,.dk-li').forEach((x,i)=>{x.scrollTop=L[i].scrollTop});const a=dkRisucchio(c,k,false);if(!a)return c.remove();
  const via=()=>{if(!c.isConnected)return;c.remove();const g=DK.el.querySelector(`[data-k="${k}"] svg`);if(g&&g.animate)g.animate([{transform:'scale(1)'},{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:220,easing:'ease-out'})};a.onfinish=via;a.oncancel=via;setTimeout(via,700)}
 function dkApri(k){const el=DK.el;if(!el)return;const era=DK.p,p=el.querySelector('.dk-p');if(era&&era!==k)dkEsce(p,era);if(era!==k)DK.lista=false;DK.p=k;p.dataset.p=k;dkPan();p.classList.add('v');dkAp();dkPosto();if(era!==k)dkEntra(p,k);if(k==='tempo')dkCarica()}
-function dkCarica(){dkPronti().then(l=>{DK.pronti=l;if(!DK.o&&l.length)DK.o=l[0];const u=DK.o&&l.find(q=>q.id===DK.o.id);if(u&&!DK.g)DK.o=Object.assign({},u,{rate:DK.o.rate});if(DK.p==='tempo'){dkPan();dkPosto()}}).catch(()=>{})}
+function dkCarica(){dkPronti().then(l=>{DK.pronti=l;if(!DK.o&&l.length)DK.o=l[0];const u=DK.o&&l.find(q=>q.id===DK.o.id);if(u&&!DK.g)DK.o=Object.assign({},u,{rate:DK.o.rate});if(DK.p==='tempo'){dkPan();dkPosto();setTimeout(dkPrepara,450)}}).catch(()=>{})}
 function dkPosto(){dkLente();requestAnimationFrame(()=>{if(!DK.p)return;const el=DK.el,p=el.querySelector('.dk-p'),r=el.querySelector(`[data-k="${DK.p}"]`).getBoundingClientRect(),R=el.getBoundingClientRect();p.style.setProperty('--ox',Math.max(8,Math.min(92,(r.left+r.width/2-innerWidth/2)/p.offsetWidth*100+50))+'%');
  const h=p.offsetHeight/2+12;p.style.setProperty('--oy',Math.max(h-R.top,Math.min(innerHeight-h-R.top,r.top+r.height/2-R.top))+'px')})}
 function dkChiudi(){if(!DK.p)return;const p=DK.el.querySelector('.dk-p');dkEsce(p,DK.p);DK.p=null;p.classList.remove('v');dkAp();dkLente()}

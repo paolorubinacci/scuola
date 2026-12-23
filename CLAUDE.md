@@ -106,6 +106,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   **Chi suona** (regola di Paolo, 23/12/2026): batteria, con il basso, tutta la band; a parte il tasto Piano (`st.on.piano`), che entra ed esce senza fermare il loop. Band senza piano = mix meno la traccia del piano (`np`). `nopiano` nel catalogo se il piano non c'è.
   Icone degli strumenti (`VSICO`, anche sui video): game-icons, CC BY 3.0; il contrabbasso è disegnato da noi. Velocità sempre in «bpm».
   Nel browser: `grAggancia` (ogni battuta sul colpo vero), `grAllinea` (fine allineata all'inizio), `grBuf` (giunzione continua), `vendor/rubberband/stira.js` (Rubber Band R3, attacchi della batteria copiati dalla registrazione).
+  **Avvio pulito su iPad** (23/12/2026: partendo «laggava» e faceva rumori): un solo motore audio per tocco (`freshAC` non chiude mai un contesto appena nato), si suona solo quando l'orologio audio scorre davvero (`acPronto`), con una dissolvenza di 4 ms;
+  dalla barra mai la versione provvisoria quando è rallentato (`st.pulito`): il groove si prepara aprendo il pannello (`dkPrepara`), e cambiando velocità continua quello di prima finché il nuovo è pronto. Al massimo sei tracce in memoria (`grDec`). Mentre suona qualcosa non si scarica niente per l'offline.
   I loop salvati da Paolo e le correzioni dell'uno: `groove/miei.json.enc` (non toccarlo a mano).
 
 - **Sincronizzazione** (`sincTutto`): manda tutto, poi rilegge da GitHub e dice «Tutto al sicuro» solo se c'è davvero ogni cosa di quel dispositivo (serve prima di reinstallare l'app). Senza chiave, `syncModal` si apre da sola sulla home: un tasto incolla la chiave dagli appunti.
