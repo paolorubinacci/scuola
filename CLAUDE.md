@@ -60,6 +60,11 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 - tutorial «Tipitina» (lezione 5 del corso, 12:44): per ora solo nel Repertorio (`ascolti/tipitina/rtutor`, versione `cleary`); quando si sistema il corso, recuperarlo da lì.
 - colori in `.t-nola.t-jc` e `.course.nola.jc`.
 
+**Repertorio · navigazione** (regola di Paolo, 23/12/2026: come i videocorsi, ben navigabile, font leggero quando i titoli sono tanti):
+- elenco (`renderElenco`): come i capitoli di un corso (`.caps.rep`), un brano aperto alla volta; dentro, le versioni con i pulsanti Video, Spartiti, Ascolto che portano dritti al materiale.
+- brano (`ascCosmo`): su iPad in orizzontale il cielo resta fermo a sinistra e il materiale scorre a destra (`.mondo`); arrivando dall'elenco, su iPhone si va dritti al materiale (`DALL`).
+- più video nella stessa versione: si scelgono da un elenco (`.vsel`), uno solo alla volta in pagina. Il font Nola resta solo nel titolo «Repertorio» e sul sole.
+
 **Repertorio · video:** già grandi, un tocco e partono, con la scritta del caricamento; comandi nostri (`videoCtl`), così a schermo intero restano i pallini degli strumenti.
 Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/film.json.enc"` = `{film:{…come sopra…,"intest":"Il tutorial"},testo:[blocchi h e p]}` (cifrato: il catalogo è pubblico). Le caricature stanno solo tra i pianisti del Repertorio (`v[].img`), mai nell'intestazione dei corsi.
 
