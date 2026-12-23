@@ -843,9 +843,12 @@
      "vocals",
      "other"
     ],
-    "st": "elaborazione",
+    "st": "pronto",
     "midi_auto": false,
-    "pdf_auto": false
+    "pdf_auto": false,
+    "dur": 208.0,
+    "f": "rlonghaira/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    },
    {
     "id": "rdrjohn",
@@ -862,9 +865,12 @@
      "vocals",
      "other"
     ],
-    "st": "elaborazione",
+    "st": "pronto",
     "midi_auto": false,
-    "pdf_auto": false
+    "pdf_auto": false,
+    "dur": 302.11,
+    "f": "rdrjohn/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    }
   ]
  }
