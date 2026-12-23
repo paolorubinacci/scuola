@@ -77,6 +77,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   Le caricature arrivano dal catalogo (`v[].img`, cifrate): prima chi non ha una porta; dal sesto in poi alle finestre laterali.
   In alto a sinistra, in ogni pagina: «Indietro» (`indietro()`) e il logo dell'app, che porta alla home. Mai la scritta al posto del logo.
   Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi.
+  **Ingresso con la password** (`#gate`, regola di Paolo, 23/12/2026: coerente con l'app, mai più pagina bianca): la stessa casa e la stessa luce della home, senza maestri; entrando si affacciano. Immagini d'avvio di iPhone e iPad in `icons/avvio-*.jpg`.
   L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`).
   In arrivo da Paolo: idee per la mano destra e per la sinistra, divise in categorie (una porta nuova). Niente contenuti inventati.
 - **Barra** (`#dock`, `dkDraw`): l'unico posto per gli strumenti, tre icone: tempo (metronomo e groove insieme, un solo numero), pratica (cronometro, registra, diario), brani.
