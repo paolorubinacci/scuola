@@ -118,6 +118,9 @@ body.home header.top{display:none}
 /* schermo largo (iPad in orizzontale, computer, iPhone girato): la casa a sinistra a tutta altezza, il resto a destra */
 @media (orientation:landscape) and (min-width:560px){.hpag{--barra:0px;--max:200vw;--col:min(var(--alt)*.9091,64vw);display:flex;min-height:var(--alt)}.scena{flex:none;width:var(--col);height:var(--alt);padding-top:0;position:sticky;top:0}.casa{--w:max(var(--col),var(--alt)*.9091 + 1px)}
  .hbelow{flex:1;max-width:560px;margin:auto;padding:32px 44px}}
+/* la casa riempie già lo schermo: la pagina è ferma, niente rimbalzo di iPadOS che scopre lo sfondo. Se la colonna di destra è più alta dello schermo, scorre solo lei */
+@media (orientation:landscape) and (min-width:560px){html:has(body.home),body.home{overflow:hidden;overscroll-behavior:none;height:100%}.hpag{position:fixed;inset:0;overflow:hidden}.scena{position:relative;touch-action:none}
+ .hbelow{align-self:stretch;margin:0 auto;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.hbelow::before,.hbelow::after{content:"";margin:auto}}
 @media (orientation:landscape) and (min-width:560px) and (max-width:1059px){.hbelow{padding:24px 24px 96px}}
 @media (orientation:landscape) and (min-width:560px) and (max-height:480px){.hbelow{padding:18px 20px 84px}}
 /* Repertorio: non appartiene a un corso solo, quindi ha i suoi colori (viola notte) */
