@@ -92,6 +92,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Sincronizzazione** (`sincTutto`): manda tutto, poi rilegge da GitHub e dice «Tutto al sicuro» solo se c'è davvero ogni cosa di quel dispositivo (serve prima di reinstallare l'app). Senza chiave, `syncModal` si apre da sola sulla home: un tasto incolla la chiave dagli appunti.
   La chiave non va mai scritta nel repository, neanche cifrata.
 
+- **Pagina di un corso** (`renderCourse`, regola di Paolo, 23/12/2026): i capitoli (`sec`) in una schermata, si apre un capitolo alla volta; su iPad le lezioni accanto, su iPhone sotto. Il font Nola è decorato: solo nel titolo del corso, mai su elenchi o tanti titoli vicini. Un capitolo con il nome di un brano del catalogo porta al suo mondo nel Repertorio.
+
 ## Strumenti
 - `SCUOLA_PW=… python3 tools/scuola.py decrypt|build|enc` (password: la dà Paolo; mai scriverla nel repository).
   `src/app.html` è il sorgente; `index.html` si rigenera con `build` dopo `decrypt` (prende i dati delle lezioni da `data.json`, che non si committa).

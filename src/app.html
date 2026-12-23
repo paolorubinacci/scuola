@@ -792,6 +792,28 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 .btn.del{color:#a3352a;border-color:#e2a49c}
 .t-nola .af .go{background:var(--wine);box-shadow:none;border-radius:0}
 @media(max-width:520px){.af .opts{grid-template-columns:1fr}}
+/* pagina del corso a capitoli */
+.t-nola .chero.corso{padding:18px 0 16px}.chero.corso .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.chero.corso .wrap>div{flex:1 1 300px;min-width:0}
+.t-nola .chero.corso h1{font-size:clamp(25px,6.6vw,34px);margin:0 0 3px}.t-nola .chero.corso p{font:500 14.5px/1.4 var(--font);font-style:normal;color:var(--cream);opacity:.8}
+.cont{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 12px 8px 16px;background:var(--gold2);color:var(--navy);max-width:100%;flex:0 1 auto}
+.cont span{flex:1;min-width:0}.cont small{display:block;font:600 13px/1.3 var(--font)}.cont b{display:block;font:700 16px/1.25 var(--font);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cont svg{flex:none}.cont:active{opacity:.8}
+.cont:focus-visible,.caps button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.caps{list-style:none;margin:0;padding:0;font-family:var(--font)}:where(.caps button){all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation}
+.cc{position:relative;display:grid!important;grid-template-columns:1fr auto;column-gap:12px;align-items:center;width:100%;min-height:70px;padding:11px 2px 14px}
+.cc b{font:700 24px/1.1 "BarlowSC","Arial Narrow",var(--font);color:var(--navy);text-wrap:balance}.cc small{grid-column:1;font:500 14px/1.35 var(--font);color:var(--nmuted);margin-top:2px}.cc>svg{grid-column:2;grid-row:1/3;color:var(--gold);transition:transform .2s}
+.cc .pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--nline)}.cc .pg i{display:block;height:100%;background:var(--gold)}
+.cz{display:none}.cz h2{display:none}.caps>li.ap .cz{display:block}
+.cl{list-style:none;margin:0;padding:0}.cl li{display:flex;align-items:stretch;border-bottom:1px solid var(--nline)}.cl li:last-child{border-bottom:0}
+.cl-v{flex:1;min-width:0;display:flex!important;align-items:center;gap:10px;min-height:52px;padding:7px 0}.cl-v i{flex:none;width:28px;font:700 18px/1 "BarlowSC","Arial Narrow",var(--font);font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums}.cl-v b{flex:1;min-width:0;font:600 16px/1.3 var(--font);color:var(--navy);text-wrap:pretty}.cl-v small{flex:none;font:500 14px var(--font);color:var(--nmuted);font-variant-numeric:tabular-nums}
+.cl-v:active,.cc:active{opacity:.6}.cl-k{flex:none;width:50px;display:grid!important;place-items:center;color:var(--nmuted)}.cl-k.done{color:#2f7a5b}
+.crep button{display:inline-flex!important;align-items:center;gap:8px;min-height:48px;font:700 15px var(--font);color:var(--wine)}
+.wrap.corso{padding-bottom:104px}.wrap.corso #progStat{font-family:var(--font)}.wrap.corso #progStat{margin:12px 0 0}.wrap.corso #progStat:empty{display:none}
+@media (max-width:799px){.cont{flex:1 1 100%}.caps>li.ap .cc svg{transform:rotate(90deg)}.caps>li.ap .cz{padding:2px 0 10px}}
+@media (min-width:800px){.chero.corso .wrap,.wrap.corso{max-width:980px}.cont{max-width:400px}
+ .caps{position:relative;width:292px}.cz{position:absolute;left:340px;top:0;width:calc(min(980px,100vw) - 36px - 340px);padding-top:14px}.cz h2{display:block;font:700 26px/1.1 "BarlowSC","Arial Narrow",var(--font);color:var(--navy);margin:0 0 6px}
+ .caps>li.ap .cc{background:var(--cream2);box-shadow:-14px 0 0 var(--cream2)}.cc{padding-right:10px}.cl-v{min-height:49px}}
+@media (min-width:800px) and (orientation:landscape){.wrap.corso{padding-bottom:20px}}
+@media (min-width:800px) and (min-height:900px){.cl-v{min-height:58px}.cc{min-height:86px}}
 /* gate */
 /* la password si mette davanti alla casa, la stessa della home: quando si entra, i maestri si affacciano */
 html.chiusa,html.chiusa body{background:#2a2440}
@@ -1036,16 +1058,25 @@ function renderHome(){
   F.slice(0,6).forEach((f,i)=>metti(E[i],f));metti(E[6],sx)}).catch(()=>{});
  if(!DIARIO)loadDiario().then(()=>{const o=$('#hOggi');if(o)o.innerHTML=homeOggi()}).catch(()=>{});
 }
+/* pagina di un corso: prima i capitoli, poi le lezioni del capitolo aperto (accanto su iPad, sotto il capitolo su iPhone). Il font decorato sta solo nel titolo */
+const capKey=c=>'cap-'+c.id,capSet=(c,s)=>{try{sessionStorage.setItem(capKey(c),s)}catch(e){}},capGet=c=>{try{return sessionStorage.getItem(capKey(c))}catch(e){return null}};
+function capitoli(c){const K=[];c.lessons.forEach(l=>{const s=l.sec||'Lezioni';let k=K[K.length-1];if(!k||k.s!==s)K.push(k={s,l:[]});k.l.push(l)});return K}
 function renderCourse(c){
- theme(tcls(c));$('#crumb').textContent=c.title;updStreak();const done=progress();
- $('#app').innerHTML=`<section class="chero"><div class="wrap"><div class="eyebrow">${esc(c.kind||'Videocorso')}</div><h1 class="nt">${esc(c.title)}</h1><p>${esc(c.sub)}</p></div></section><div class="wrap">
- ${c===nolaCourse()?oggiHTML():''}<ul class="lessons">${c.lessons.map((l,i)=>`${l.sec&&(i===0||c.lessons[i-1].sec!==l.sec)?`<li class="lsec">${esc(l.sec)}</li>`:''}<li data-go="${c.id}-l${l.n}"><span class="num">${l.n}</span><div><div class="t">${esc(l.title)}</div><div class="d">${esc(l.dur||'')}${l.clips?` · ${l.clips} passaggi suonati`:''}${l.ready?'':' · in preparazione'}</div></div><span class="chk ${done[c.id+'-'+l.n]?'done':''}" data-chk="${c.id}-${l.n}" role="button" title="${done[c.id+'-'+l.n]?'Togli il segno di lezione fatta':'Segna come fatta'}">${done[c.id+'-'+l.n]?'✓ fatta':'○ segna'}</span></li>`).join('')}</ul>
- ${DATA.courses.filter(x=>x!==c&&isNola(x)&&isNola(c)).map(x=>`<div class="acard altro ${x.theme.split(' ').slice(1).map(k=>'c-'+k).join(' ')}" data-go="${x.id}"><span class="ic">♪</span><div><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></div></div>`).join('')}
- ${c===nolaCourse()?`<div class="acard" data-go="${c.id}-ascolti"><span class="ic">♫</span><div><b>Repertorio</b><span>Ogni brano è un mondo da esplorare: versioni, ascolti, spartiti, video</span></div></div>`:''}
- <p class="small muted" id="progStat" style="margin:14px 2px 0"></p><div class="foot"></div></div>`;window.scrollTo(0,0);progShow();
+ theme(tcls(c));$('#crumb').textContent=c.title;updStreak();const done=progress(),K=capitoli(c),fatta=l=>!!done[c.id+'-'+l.n],nx=nextLesson(c);
+ const largo=matchMedia('(min-width:800px)').matches,mem=capGet(c);let ap=K.findIndex(k=>k.s===mem);if(ap<0&&largo)ap=Math.max(0,K.findIndex(k=>k.l.includes(nx)));
+ const fr='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+ riga=l=>`<li><button class="cl-v" data-go="${c.id}-l${l.n}"><i>${l.n}</i><b>${esc(l.title)}</b><small>${l.ready?esc(l.dur||''):'in preparazione'}</small></button><button class="cl-k ${fatta(l)?'done':''}" data-chk="${c.id}-${l.n}" aria-pressed="${fatta(l)}" aria-label="Lezione ${l.n}: ${fatta(l)?'fatta, togli il segno':'segna come fatta'}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17"/>${fatta(l)?'<path d="M7.8 12.3l3 3 5.6-6.4"/>':''}</svg></button></li>`,
+ cap=(k,n)=>{const d=k.l.filter(fatta).length,t=k.l.length;return`<li class="${n===ap?'ap':''}"><button class="cc" data-cap="${n}" aria-expanded="${n===ap}"><b>${esc(k.s)}</b><small>${d===t?'Finito':d?`${d} di ${t} fatte`:`${t} ${t===1?'lezione':'lezioni'}`}</small>${fr}<span class="pg"><i style="width:${Math.round(d/t*100)}%"></i></span></button><div class="cz"><h2>${esc(k.s)}</h2><ol class="cl">${k.l.map(riga).join('')}</ol><div class="crep" data-song="${esc(k.s)}"></div></div></li>`};
+ $('#app').innerHTML=`<section class="chero corso"><div class="wrap"><div><h1 class="nt">${esc(c.title)}</h1><p>${esc(c.sub)}</p></div>${nx?`<button class="cont" data-go="${c.id}-l${nx.n}"><span><small>Continua</small><b>${nx.n}. ${esc(nx.title)}</b></span>${fr}</button>`:''}</div></section>
+ <div class="wrap corso"><ul class="caps">${K.map(cap).join('')}</ul><p class="small muted" id="progStat"></p></div>`;window.scrollTo(0,0);progShow();
+ document.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cap,li=b.parentNode,era=li.classList.contains('ap');if(era&&matchMedia('(min-width:800px)').matches)return;
+  document.querySelectorAll('.caps>li').forEach(x=>{const on=x===li&&!era;x.classList.toggle('ap',on);x.firstElementChild.setAttribute('aria-expanded',on)});capSet(c,era?'':K[n].s);
+  if(!era){const r=li.getBoundingClientRect(),t=document.querySelector('header.top').offsetHeight;if(r.bottom>innerHeight-80||r.top<t)window.scrollBy({top:Math.min(r.top-t,r.bottom-innerHeight+90),behavior:'smooth'})}});
  document.querySelectorAll('[data-chk]').forEach(b=>b.onclick=e=>{e.stopPropagation();const key=b.dataset.chk,p=progress(),dl=LS.get('done-del',{});
-  if(p[key]){if(!confirm('Togliere il segno di lezione fatta?'))return;delete p[key];dl[key]=Date.now()}else{p[key]=Date.now();delete dl[key]}saveProg(p,dl);progSoon();updStreak();renderCourse(c)});
- document.querySelectorAll('.oggi [data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.go)});if(c===nolaCourse()&&!DIARIO&&!diarioLoading)loadDiario().then(()=>{const o=document.querySelector('.oggi');if(o){o.outerHTML=oggiHTML();document.querySelectorAll('.oggi [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}}).catch(()=>{})}
+  if(p[key]){if(!confirm('Togliere il segno di lezione fatta?'))return;delete p[key];dl[key]=Date.now()}else{p[key]=Date.now();delete dl[key]}saveProg(p,dl);progSoon();updStreak();const y=scrollY;renderCourse(c);window.scrollTo(0,y)});
+ const alt=()=>{const u=document.querySelector('.caps'),z=u&&u.querySelector('.ap .cz');if(u)u.style.minHeight=z&&matchMedia('(min-width:800px)').matches?z.offsetHeight+'px':''};alt();$('.caps').addEventListener('click',()=>setTimeout(alt));
+ /* il capitolo di un brano porta al suo mondo nel Repertorio */
+ if(c===nolaCourse())ascCat().then(k=>document.querySelectorAll('.crep').forEach(e=>{const h=Object.entries(k).find(x=>x[1].t===e.dataset.song);if(h)e.innerHTML=`<button data-go="${c.id}-ascolti-${h[0]}">«${esc(h[1].t)}» nel Repertorio${fr}</button>`})).then(alt).catch(()=>{})}
 /* concetti chiave raggruppati, ognuno con la sua icona */
 const KCI=(()=>{const s=x=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x}</svg>`;return{
  ritmo:['Ritmo',s('<ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V10"/><path d="M7 12.5l1.5 6.5M17 12.5l-1.5 6.5M12 13v6.5"/><path d="M14.5 7.5L20 3M9.5 7.5L4 3"/>')],
@@ -1062,7 +1093,7 @@ function kcHTML(kc){if(!kc||!kc.length)return'';const G=[],by={};kc.forEach(g=>{
 function renderLesson(c,l){
  if(!l)return go(c.id);
  theme(tcls(c));updStreak();
- $('#crumb').textContent=c.title+' · Lezione '+l.n;const key=c.id+'-'+l.n,done=progress()[key];
+ $('#crumb').textContent=c.title+' · Lezione '+l.n;capSet(c,l.sec||'Lezioni');const key=c.id+'-'+l.n,done=progress()[key];
  let h=`<section class="chero"><div class="wrap"><div class="eyebrow">Lezione ${l.n}${l.sec?' · '+esc(l.sec):''} · ${esc(l.dur||'')}</div><h1 class="nt">${esc(l.title)}</h1><p>${esc(c.title)} · ${esc(c.sub.split('·')[0])}</p></div></section><div class="wrap">`;
  if(l.brief||l.kc)h+=`<div class="brief"><h3 class="nt">In breve</h3>${l.brief||''}${kcHTML(l.kc)}</div>`;
  FILMCTX={key:c.id+'-'+l.n,scores:filmScores(l.blocks)};
