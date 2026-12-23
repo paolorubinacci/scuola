@@ -478,5 +478,155 @@
    ]
   ],
   "nota": "Strofe di 16 battute, con il V alle battute 13 e 15: controllate sull’armonia e con il riconoscimento della struttura."
+ },
+ "tipitina/rlonghaira": {
+  "ton": "Fa",
+  "sez": [
+   [
+    0,
+    4,
+    "Intro"
+   ],
+   [
+    4,
+    8,
+    "Chorus 1",
+    "strumentale"
+   ],
+   [
+    12,
+    8,
+    "Chorus 2",
+    "strumentale"
+   ],
+   [
+    20,
+    8,
+    "Chorus 3"
+   ],
+   [
+    28,
+    8,
+    "Chorus 4"
+   ],
+   [
+    36,
+    8,
+    "Chorus 5"
+   ],
+   [
+    44,
+    8,
+    "Chorus 6",
+    "strumentale"
+   ],
+   [
+    52,
+    8,
+    "Chorus 7",
+    "strumentale"
+   ],
+   [
+    60,
+    8,
+    "Chorus 8"
+   ],
+   [
+    68,
+    8,
+    "Chorus 9"
+   ],
+   [
+    76,
+    8,
+    "Chorus 10"
+   ],
+   [
+    84,
+    4,
+    "Finale"
+   ]
+  ],
+  "nota": "Chorus di 8 battute, la forma del corso: controllata sulle note del basso e del piano."
+ },
+ "tipitina/rdrjohn": {
+  "ton": "Fa",
+  "sez": [
+   [
+    0,
+    15,
+    "Intro",
+    "piano solo"
+   ],
+   [
+    15,
+    8,
+    "Chorus 1",
+    "strumentale"
+   ],
+   [
+    23,
+    8,
+    "Chorus 2"
+   ],
+   [
+    31,
+    8,
+    "Chorus 3"
+   ],
+   [
+    39,
+    8,
+    "Chorus 4"
+   ],
+   [
+    47,
+    8,
+    "Chorus 5"
+   ],
+   [
+    55,
+    8,
+    "Chorus 6"
+   ],
+   [
+    63,
+    8,
+    "Chorus 7",
+    "strumentale"
+   ],
+   [
+    71,
+    8,
+    "Chorus 8",
+    "strumentale"
+   ],
+   [
+    79,
+    8,
+    "Chorus 9"
+   ],
+   [
+    87,
+    8,
+    "Chorus 10"
+   ],
+   [
+    95,
+    8,
+    "Chorus 11"
+   ],
+   [
+    103,
+    8,
+    "Chorus 12"
+   ],
+   [
+    111,
+    4,
+    "Finale"
+   ]
+  ],
+  "nota": "Chorus di 8 battute, la forma del corso: controllata sulle note del basso e del piano."
  }
 }

@@ -57,6 +57,7 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 - `suonati` = un momento per ogni passaggio; nel testo, al punto giusto, un blocco `{"t":"mom","da","a","label","img"}` (stesso `da`): toccandolo il lettore si sposta lì, nel testo. MAI a schermo intero da solo (regola di Paolo, 22/12/2026): c'è il bottone ⛶.
 - trascrizione integrale aperta (non dietro un bottone); i punti dubbi in `<span class="dub">[… ?]</span>`. Niente testi di canzoni.
 - video accelerati: `p = velocità·t − scarto` (lo scarto si legge dal timer del player); audio riportato a 1x con pedalboard.time_stretch(high_quality=True), video con setpts, 30 fps, ritaglio 2360×1394, senza rimpicciolire.
+- tutorial «Tipitina» (lezione 5 del corso, 12:44): per ora solo nel Repertorio (`ascolti/tipitina/rtutor`, versione `cleary`); quando si sistema il corso, recuperarlo da lì.
 - colori in `.t-nola.t-jc` e `.course.nola.jc`.
 
 **Repertorio · video:** già grandi, un tocco e partono, con la scritta del caricamento; comandi nostri (`videoCtl`), così a schermo intero restano i pallini degli strumenti.
