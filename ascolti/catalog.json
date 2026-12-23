@@ -715,7 +715,7 @@
   "cat": "piano",
   "cat_sugg": "piano",
   "apri": "video",
-  "agg": "2026-12-22",
+  "agg": "2026-12-23",
   "tag": [
    "Da vedere",
    "Piano e basso"
@@ -756,6 +756,37 @@
     "dur": 186.2,
     "f": "rdrjohna/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
+    "v": "drjohn"
+   },
+   {
+    "id": "rrockv",
+    "k": "video",
+    "c": "Live",
+    "t": "Dr. John · Such a Night · Live at Rockpalast (1999)",
+    "f": "rrockv/video.mp4.enc",
+    "poster": "rrockv/poster.jpg.enc",
+    "dur": 396.9,
+    "st": "pronto",
+    "tracce": "rrocka",
+    "v": "drjohn"
+   },
+   {
+    "id": "rrocka",
+    "k": "audio",
+    "c": "Registrazione live",
+    "t": "Audio del video · Rockpalast (1999)",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "elaborazione",
+    "midi_auto": false,
+    "pdf_auto": false,
     "v": "drjohn"
    },
    {
