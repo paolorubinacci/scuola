@@ -838,10 +838,13 @@
      "vocals",
      "other"
     ],
-    "st": "elaborazione",
+    "st": "pronto",
     "midi_auto": false,
     "pdf_auto": false,
-    "v": "drjohn"
+    "v": "drjohn",
+    "dur": 396.83,
+    "f": "rrocka/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    },
    {
     "id": "rtutor",
