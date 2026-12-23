@@ -778,5 +778,94 @@
     "img": "ver/drjohn.jpg.enc"
    }
   ]
+ },
+ "tipitina": {
+  "t": "Tipitina",
+  "a": "",
+  "al": "",
+  "anno": "",
+  "ton": "Fa",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "lez": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "agg": "2026-12-23",
+  "v": [
+   {
+    "id": "longhair",
+    "a": "Professor Longhair",
+    "img": "ver/longhair.jpg.enc"
+   },
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   },
+   {
+    "id": "milner",
+    "a": "Paddy Milner",
+    "nota": "Il tutor del corso · lezione 22",
+    "img": "ver/milner.jpg.enc"
+   }
+  ],
+  "r": [
+   {
+    "id": "rlonghairv",
+    "k": "video",
+    "c": "Live",
+    "t": "Professor Longhair & The Meters (1974)",
+    "v": "longhair",
+    "f": "rlonghairv/video.mp4.enc",
+    "poster": "rlonghairv/poster.jpg.enc",
+    "dur": 208.0,
+    "st": "pronto",
+    "tracce": "rlonghaira"
+   },
+   {
+    "id": "rlonghaira",
+    "k": "audio",
+    "c": "Registrazione live",
+    "t": "Audio del video · Professor Longhair & The Meters (1974)",
+    "v": "longhair",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "elaborazione",
+    "midi_auto": false,
+    "pdf_auto": false
+   },
+   {
+    "id": "rdrjohn",
+    "k": "audio",
+    "c": "Registrazione live",
+    "t": "Live at the Albany Empire Theatre, London (1983)",
+    "v": "drjohn",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "elaborazione",
+    "midi_auto": false,
+    "pdf_auto": false
+   }
+  ]
  }
 }
