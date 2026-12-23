@@ -248,8 +248,13 @@ def basso(cx,y,z0,s,rot):
     box(-.09,.09,-.14,-.08,.5,.53,M['avorio'],.006,e);box(-.035,.035,-.125,-.085,.16,.4,M['nero'],.01,e)
     curva([[(k*.012-.018,-.145,.38),(k*.016-.024,-.15,.53),(k*.009-.0135,-.118,1.76)] for k in range(4)],M['cromo'],.0022,par=e,res=1)
     e.scale=(s,)*3;e.location=(cx,y,z0);e.rotation_euler=(-.1,rot,0)
-basso(0,-.42,.0,.86,.09)
-punto('kit',KX-1.3,KX+1.1,-.2,1.2,KY);punto('cb',-.35,.4,.55,1.7,-.42)
+BX,BY=1.62,-3.2
+basso(BX,BY,-.08,.92,-.1)
+curva([(BX+.02,BY-.02,-.17),(BX+.02,BY-.02,-.05)],M['cromo'],.012)  # puntale
+# reggicontrabbasso
+for v in(-1,1):curva([(BX+.03,BY+.2,.42),(BX+v*.27,BY+.02,.3),(BX+v*.29,BY-.12,.3)],M['ferro'],.014);curva([(BX+.03,BY+.2,.45),(BX+v*.3,BY+.12,-.17)],M['ferro'],.014)
+curva([(BX+.03,BY+.2,.45),(BX+.03,BY+.5,-.17)],M['ferro'],.014)
+punto('kit',KX-1.3,KX+1.1,-.2,1.2,KY);punto('cb',BX-.36,BX+.42,-.17,1.72,BY)
 # felci appese
 def felce(x,z,r=.2,y=GY+.12):
     random.seed(int(x*100));cil(x,y,z,.09,.12,M['ferro'],r2=.11,seg=32);curva([(x,y,z),(x,y,3.15)],M['ferro'],.004)
@@ -270,7 +275,7 @@ LUCE=os.environ.get('LUCE','tramonto')
 #         cielo            forza  sole: da dove, misura, forza, colore            riempimento          lampioni vetri  esposizione
 LUCI=dict(tramonto=('#8f83d6',.62,(-7,-9,9.5),2.2,1500,(1,.7,.56),240,(.62,.6,1),1,1,.35),
  mattino=('#b9cdf2',.85,(-11,-9,6.5),1.6,2500,(1,.72,.45),200,(.75,.85,1),0,.12,.25),
- pomeriggio=('#a9c8f5',1.0,(6,-9,13),1.0,3300,(1,.95,.86),220,(.8,.9,1),0,.04,.3),
+ pomeriggio=('#a9c8f5',1.0,(6,-9,8.4),1.0,2700,(1,.95,.86),220,(.8,.9,1),0,.04,.3),
  notte=('#33479c',.5,(6,-10,12),2.5,900,(.5,.64,1),120,(.45,.55,1),1.5,1.35,.4))
 q=LUCI[LUCE];bg.inputs[0].default_value=srgb(q[0]);bg.inputs[1].default_value=q[1]
 area(q[2],(0,0,2.4),q[3],q[4],q[5]);area((6,-12,4),(0,0,2),5,q[6],q[7])

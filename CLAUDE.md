@@ -63,10 +63,13 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/film.json.enc"` = `{film:{…come sopra…,"intest":"Il tutorial"},testo:[blocchi h e p]}` (cifrato: il catalogo è pubblico). Le caricature stanno solo tra i pianisti del Repertorio (`v[].img`), mai nell'intestazione dei corsi.
 
 ## Home, colori e Groove (22/12/2026)
-- **Home** (`renderHome`, `.t-home`): una casa di New Orleans al tramonto. Tre livelli diversi, mai sullo stesso piano (regola di Paolo, 22/12/2026):
+- **Home** (`renderHome`, `.t-home`): una casa di New Orleans con il cielo e la luce che seguono l'ora vera. Tre livelli diversi, mai sullo stesso piano (regola di Paolo, 22/12/2026):
   le PORTE sono i videocorsi (toccandole si aprono), i MAESTRI alle finestre (con la scritta sopra) il Repertorio, la BAND in strada il Groove (scritto sulla cassa). Niente bianco e blu, niente strisce o cartelli in più.
   Le immagini in `casa/` si rifanno con `tools/casa.py` (Blender: `pip install bpy potracer`; `base`, `apre` = 6 fotogrammi delle porte, `ferro` = ringhiera trasparente sopra i maestri) e `tools/casa_pubblica.py`;
   `ALTO=A` = frontone ad arco (scelto da Paolo il 23/12/2026; il nome resta con aria attorno, mai a filo della cornice), `ALTO=B` = fascia scura piena (con `alto` si rifà solo la parte alta). `punti.json` dà le posizioni in % di insegne, porte e finestre. Un corso nuovo = una porta nuova in `PORTE` e una riga in `PO`.
+  **Cielo dinamico** (23/12/2026; per ora sempre l'ora di Parigi, regola di Paolo: niente posizione dalla rete, che con una VPN sbaglia; il viola chiaro non gli piaceva): `CIELO` calcola l'altezza del sole a Parigi, `cieloDipingi` disegna sfumatura, stelle, luna e nuvole, `casaLuce(data)` sfuma le quattro immagini trasparenti
+  `casa/{notte,tramonto,mattino,pomeriggio}.webp` (variabile `LUCE` di `tools/casa.py`; porte che si aprono: `porta<n>-<luce>.webp`). Per provare un'ora: `casaLuce(new Date('2026-12-23T14:00:00+01:00'))` nella console.
+  Ogni cambio alla casa va rifatto con tutte e quattro le luci (circa 30 minuti). La batteria sta al centro, il contrabbasso a destra, in primo piano: mai nascosto dietro.
   **Tutta la casa in una schermata, sempre** (regola di Paolo, 23/12/2026): misure con `100dvh` (mai `100vh`: su iPad e iPhone conta lo spazio sotto le barre di Safari); provare anche altezze ridotte (iPad 1180×712, iPhone 390×664).
   I maestri alle finestre si avvicinano col cursore o al tocco e aprono il Repertorio. Paddy (tutor) a sinistra, non si vede su iPhone; Cleary al centro finché non ci sono abbastanza pianisti, poi a destra. Le caricature hanno tutte la stessa inquadratura.
   I tasti sulla figura hanno `position:absolute` DOPO `all:unset` (che lo toglie): se si cambiano, controllare con `elementFromPoint` che ogni figura apra la sua sezione.

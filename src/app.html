@@ -82,20 +82,24 @@ body.home header.top{display:none}
 .scena{overflow:hidden;background:var(--cielo);padding-top:var(--safe-t)}
 /* la casa sta SEMPRE intera nello schermo visibile: larghezza = la più piccola tra quella che riempie e quella che fa stare tutta l'altezza (la barra in basso resta sotto la batteria) */
 .hpag{--alt:100vh;--barra:78px;--max:161vw}@supports(height:100dvh){.hpag{--alt:100dvh}}
-.casa{--w:min(var(--max),(var(--alt) - var(--safe-t) - var(--safe-b) - var(--barra))*.9091);position:relative;width:var(--w);margin-left:calc((var(--col,100vw) - var(--w))/2);aspect-ratio:1640/1804;container-type:inline-size;background:url(casa/casa.webp) 0 0/100% 100%}
+.casa{--w:min(var(--max),(var(--alt) - var(--safe-t) - var(--safe-b) - var(--barra))*.9091);position:relative;width:var(--w);margin-left:calc((var(--col,100vw) - var(--w))/2);aspect-ratio:1640/1804;container-type:inline-size;--mb:1;--fb:1}
+/* il cielo e la luce seguono il sole (casaLuce): il cielo è disegnato qui, la casa ha quattro immagini trasparenti sfumate una sull'altra */
+.casa .luce{inset:0;width:100%;height:100%;pointer-events:none}.casa .cielo{inset:0 0 auto;height:27%;overflow:hidden;pointer-events:none}.cielo>*{position:absolute}
+.cielo .st{inset:0;width:100%;height:100%;fill:#fff}.cielo .so{top:5%;width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,228,160,.95),rgba(255,170,90,.45) 38%,transparent)}
+.cielo .lu{left:67.5%;top:11%;width:5.2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 64% 60%,rgba(214,196,150,.5) 0 9%,transparent 10%),radial-gradient(circle at 34% 38%,rgba(214,196,150,.45) 0 14%,transparent 15%),radial-gradient(circle at 60% 26%,rgba(214,196,150,.35) 0 6%,transparent 7%),#fff3d2;box-shadow:0 0 5cqw 1cqw rgba(255,240,200,.26)}
+.cielo .nu{inset:0 -20% 0 0;-webkit-mask:url(casa/nuvole.webp) 0 0/100% 100%;mask:url(casa/nuvole.webp) 0 0/100% 100%}
 .casa>*{position:absolute}
-.casa .ferro{left:0;width:100%;height:auto;pointer-events:none}
+.casa .ferro{filter:brightness(var(--fb));left:0;width:100%;height:auto;pointer-events:none}
 .casa .mae{clip-path:url(#arcof);overflow:hidden;pointer-events:none}.casa .mae.c{pointer-events:auto}
-.casa .mae i{position:absolute;inset:0;background:no-repeat 50% 66%/auto 135%;opacity:0;transform-origin:50% 42%;transition:opacity .5s,transform .45s cubic-bezier(.2,.8,.25,1),filter .3s}.casa .mae i.pic{opacity:1}
+.casa .mae i{position:absolute;inset:0;background:no-repeat 50% 66%/auto 135%;filter:brightness(var(--mb));opacity:0;transform-origin:50% 42%;transition:opacity .5s,transform .45s cubic-bezier(.2,.8,.25,1),filter .3s}.casa .mae i.pic{opacity:1}
 .casa .mae::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(38,18,46,.45),transparent 16%),linear-gradient(rgba(38,18,46,.4),transparent 14%),linear-gradient(transparent 58%,rgba(30,14,40,.55));transition:opacity .3s}
 /* si affaccia: col cursore (iPad con mouse, computer) o al tocco */
-@media (hover:hover){.casa .mae.c:hover i{transform:scale(1.24);filter:brightness(1.12)}.casa .mae.c:hover::after{opacity:.45}}
-.casa .mae.c:focus-visible i,.casa .mae.vic i{transform:scale(1.24);filter:brightness(1.12)}.casa .mae.vic::after{opacity:.45}
+@media (hover:hover){.casa .mae.c:hover i{transform:scale(1.24);filter:brightness(calc(var(--mb)*1.12))}.casa .mae.c:hover::after{opacity:.45}}
+.casa .mae.c:focus-visible i,.casa .mae.vic i{transform:scale(1.24);filter:brightness(calc(var(--mb)*1.12))}.casa .mae.vic::after{opacity:.45}
 .casa .ins{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--carta);pointer-events:none;padding:0 1%}
 .casa .ins b{font:400 3.05cqw/1 "NolaMardiGras",Georgia,serif;white-space:nowrap}
 .casa .ins span{font:600 max(10.5px,1.65cqw)/1.2 var(--font);color:var(--luce);margin-top:.7cqw;white-space:nowrap}
-.casa .anta{background-repeat:no-repeat;background-size:600% 100%;visibility:hidden;pointer-events:none}
-.casa .anta.apre{visibility:visible;animation:anta .36s steps(1) forwards}
+.casa .anta{visibility:hidden;pointer-events:none}.casa .anta.apre{visibility:visible}.casa .anta i{position:absolute;inset:0;background-repeat:no-repeat;background-size:600% 100%}.casa .anta.apre i{animation:anta .36s steps(1) forwards}
 @keyframes anta{0.0%{background-position:0.00% 0}16.7%{background-position:20.00% 0}33.3%{background-position:40.00% 0}50.0%{background-position:60.00% 0}66.7%{background-position:80.00% 0}83.3%{background-position:100.00% 0}100%{background-position:100% 0}}
 .casa button{all:unset;position:absolute;display:block;box-sizing:border-box;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .casa button:focus-visible{outline:3px solid var(--luce);outline-offset:-3px}
@@ -955,19 +959,49 @@ function homeOggi(){const c=nolaCourse()||DATA.courses[0],nx=c&&nextLesson(c),dm
  <div class="hvai"${dm?'':' style="margin-top:0"'}>${nx?r(c.id+'-l'+nx.n,'Continua dalla lezione '+nx.n,nx.title):''}
  ${r('diario',seraOra()&&ms&&!(GG()[k]||{}).n?'Com’è andata oggi?':'Diario',(ms?'Oggi '+minTxt(ms):'Oggi non hai ancora iniziato')+(st>1?`, ${st} giorni di fila`:''))}</div>
  ${LS.get('key-bad',0)?'<p class="havv">La chiave GitHub è scaduta: quello che fai resta solo qui. <a href="#diario">Inseriscine una nuova</a></p>':!ghTok()?'<p class="havv">Questo dispositivo non è collegato: quello che fai resta solo qui. <a href="#diario">Collegalo dal Diario</a></p>':''}`}
+/* cielo della home: segue il sole vero (Parigi). alt = altezza del sole in gradi, mat = true prima di mezzogiorno */
+const CIELO=(()=>{
+ const H=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+ /* [altezza, alto, metà, basso] */
+ const MAT=[[-18,'#0a1030','#101a44','#1a2658'],[-9,'#101a48','#22306c','#49497f'],[-3,'#2c4080','#7a6f9e','#e39a7e'],[2,'#5b86bd','#b9bfd0','#ffd0a0'],[9,'#6fa9de','#a9d0ee','#f3e3c8'],[18,'#4f97dc','#86bdec','#cfe6f5']],
+ SER=[[-18,'#0a1030','#101a44','#1a2658'],[-9,'#0f1a4a','#26316f','#5a4277'],[-3,'#24306e','#8a4b7c','#f07f4f'],[2,'#4a5f9e','#d98468','#ffb45e'],[9,'#4d90d2','#93bfe2','#f6dcae'],[18,'#3f8cd9','#78b4ea','#c4e1f6']];
+ const col=(alt,mat)=>{const T=mat?MAT:SER;let i=0;while(i<T.length-1&&alt>T[i+1][0])i++;const a=T[i],b=T[Math.min(i+1,T.length-1)],t=a===b?0:Math.min(1,Math.max(0,(alt-a[0])/(b[0]-a[0])));return[1,2,3].map(k=>`rgb(${mix(H(a[k]),H(b[k]),t).map(Math.round)})`)};
+ const sole=d=>{const r=Math.PI/180,g=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5,B=2*Math.PI*(g-81)/364,eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=23.45*Math.sin(2*Math.PI*(284+g)/365)*r,ora=d.getUTCHours()+d.getUTCMinutes()/60+(2.35*4+eq)/60,h=(ora-12)*15,la=48.85*r;
+  const hh=((h+540)%360)-180;return{alt:Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(hh*r))/r,mat:hh<0,h:hh}};
+ const s=(x,a,b)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+ /* quanto pesa ogni luce della casa, dal fondo verso l'alto (dissolvenza una sull'altra) */
+ const luci=({alt,mat})=>({notte:1,tramonto:s(alt,-9,-2.5),giorno:s(alt,0,7),mat});
+ const stelle=alt=>1-s(alt,-13,-5);
+ return{col,sole,luci,stelle}})();
+/* disegna il cielo dentro un elemento .cielo */
+function cieloDipingi(el,o){const {col,luci,stelle}=CIELO,a=o.alt,m=o.mat,[c1,c2,c3]=o.colori||col(a,m);
+ if(!el.firstChild){let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+  el.innerHTML=`<svg class="st" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMin slice">${Array.from({length:120},()=>{const k=R();return`<circle cx="${(R()*1000).toFixed(1)}" cy="${(R()*235).toFixed(1)}" r="${(k>.93?1.9:k>.7?1.25:.8)}" opacity="${(.35+R()*.65).toFixed(2)}"/>`}).join('')}</svg><i class="lu"></i><i class="so"></i><i class="nu"></i>`}
+ el.style.background=`linear-gradient(${c1},${c2} 48%,${c3} 88%)`;const q=k=>el.querySelector(k),S=(x,p,z)=>Math.min(1,Math.max(0,(x-p)/(z-p)));
+ const st=o.stelle??stelle(a);q('.st').style.opacity=st;q('.lu').style.opacity=S(st,.86,1);
+ const g=Math.max(0,1-Math.abs(a-1)/11);q('.so').style.cssText=`opacity:${o.colori?0:g};left:${m?-14:62}%`;
+ const n=q('.nu'),giorno=S(a,3,14);n.style.opacity=o.nuvole??(.12+.62*Math.max(g,giorno)).toFixed(2);n.style.backgroundColor=o.tinta||(giorno>.6?'#ffffff':a>-6?(m?'#ffd9c4':'#ff9f7a'):'#5b6aa8')}
+const LUCI=['notte','tramonto','mattino','pomeriggio'];
+/* accende le immagini che servono per quest'ora; richiamata ogni minuto e quando si torna sull'app */
+function casaLuce(d){const k=document.querySelector('.casa');if(!k)return;d=d||new Date();const o=CIELO.sole(d),L=CIELO.luci(o),mz=Math.min(1,Math.max(0,(o.h+15)/30)),a=o.alt,v=L.giorno;cieloDipingi(k.querySelector('.cielo'),o);
+ const w={notte:L.tramonto<1?1:0,tramonto:v<1?L.tramonto:0,mattino:mz<1?v:0,pomeriggio:v*mz};
+ k.querySelectorAll('.luce').forEach(x=>{const q=w[x.dataset.l];x.hidden=!q;x.style.opacity=q;if(q&&!x.getAttribute('src'))x.src='casa/'+x.dataset.l+'.webp'});
+ k.style.setProperty('--mb',(.95+.05*L.tramonto+.07*v).toFixed(3));k.style.setProperty('--fb',(.6+.4*L.tramonto+.15*v).toFixed(3));
+ k.parentNode.style.background=CIELO.col(a,o.mat)[0]}
+setInterval(()=>{if(!document.hidden)casaLuce()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)casaLuce()});
 function renderHome(){
  pfToken++;theme('t-home');$('#crumb').textContent='';updStreak();
  const done=progress();
  const PO=[['left:22.76%;top:48.85%;width:26.02%;height:33.41%', 'left:22.76%;top:48.85%;width:26.02%;height:7.70%', 'left:27.93%;top:56.87%;width:15.85%;height:25.39%'], ['left:51.23%;top:48.85%;width:26.02%;height:33.41%', 'left:51.23%;top:48.85%;width:26.02%;height:7.70%', 'left:56.22%;top:56.87%;width:15.85%;height:25.39%']];/* [zona da toccare, insegna, porta]: una riga per ogni porta disegnata in tools/casa.py */
  const nl=c=>{const n=c.lessons.length,d=c.lessons.filter(l=>done[c.id+'-'+l.n]).length;return d===n?'Finito':d?`${d} ${d===1?'lezione fatta':'lezioni fatte'} su ${n}`:`${n} lezioni`},tut=c=>String(c.sub||'').split('·')[0].trim();
  $('#app').innerHTML=`<div class="hpag"><section class="scena"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arcof" clipPathUnits="objectBoundingBox"><path d="M0 1V.1493A.5804 .3032 0 0 1 1 .1493V1Z"/></clipPath></svg>
-  <div class="casa"><h1 class="vh">Nola School</h1><button style="left:0;top:23.03%;width:100%;height:25.17%" data-go="nola-ascolti" aria-label="Repertorio: i brani e i maestri"></button>${['left:24.19%;top:29.32%;width:8.48%;height:14.76%', 'left:34.97%;top:29.32%;width:8.48%;height:14.76%', 'left:45.76%;top:29.32%;width:8.48%;height:14.76%', 'left:56.54%;top:29.32%;width:8.48%;height:14.76%', 'left:67.33%;top:29.32%;width:8.48%;height:14.76%', 'left:83.45%;top:29.32%;width:8.73%;height:14.76%', 'left:7.83%;top:29.32%;width:8.73%;height:14.76%'].map(p=>`<button class="mae" style="${p}" tabindex="-1"><i></i></button>`).join('')}<img class="ferro" style="top:39.080%" src="casa/ferro.webp" alt="">
+  <div class="casa"><div class="cielo"></div>${LUCI.map(l=>`<img class="luce" data-l="${l}" alt="" hidden>`).join('')}<h1 class="vh">Nola School</h1><button style="left:0;top:23.03%;width:100%;height:25.17%" data-go="nola-ascolti" aria-label="Repertorio: i brani e i maestri"></button>${['left:24.19%;top:29.32%;width:8.48%;height:14.76%', 'left:34.97%;top:29.32%;width:8.48%;height:14.76%', 'left:45.76%;top:29.32%;width:8.48%;height:14.76%', 'left:56.54%;top:29.32%;width:8.48%;height:14.76%', 'left:67.33%;top:29.32%;width:8.48%;height:14.76%', 'left:83.45%;top:29.32%;width:8.73%;height:14.76%', 'left:7.83%;top:29.32%;width:8.73%;height:14.76%'].map(p=>`<button class="mae" style="${p}" tabindex="-1"><i></i></button>`).join('')}<img class="ferro" style="top:39.080%" src="casa/ferro.webp" alt="">
   
-  ${DATA.courses.slice(0,PO.length).map((c,i)=>`<i class="anta" style="${PO[i][2]};background-image:url(casa/porta${i+1}.webp)"></i><div class="ins" style="${PO[i][1]}"><b>${esc(tut(c))}</b><span>${nl(c)}</span></div><button style="${PO[i][0]}" data-porta="${c.id}" aria-label="Videocorso ${esc(c.title)}, ${esc(tut(c))}, ${nl(c)}"></button>`).join('')}
-  <button style="left:44.12%;top:64.10%;width:12.39%;height:19.90%" data-go="groove" tabindex="-1" aria-hidden="true"></button><button style="left:24.00%;top:82.60%;width:52.00%;height:17.40%" data-go="groove" aria-label="Groove: batteria e basso in loop"></button></div></section>
- <div class="hbelow" id="hOggi">${homeOggi()}</div></div>`;window.scrollTo(0,0);
+  ${DATA.courses.slice(0,PO.length).map((c,i)=>`<i class="anta" data-n="${i+1}" style="${PO[i][2]}"></i><div class="ins" style="${PO[i][1]}"><b>${esc(tut(c))}</b><span>${nl(c)}</span></div><button style="${PO[i][0]}" data-porta="${c.id}" aria-label="Videocorso ${esc(c.title)}, ${esc(tut(c))}, ${nl(c)}"></button>`).join('')}
+  <button style="left:24%;top:82.6%;width:58%;height:17.4%" data-go="groove" aria-label="Groove: batteria e basso in loop"></button><button style="left:71.51%;top:70.51%;width:9.99%;height:13.49%" data-go="groove" tabindex="-1" aria-hidden="true"></button><button style="left:42%;top:77.5%;width:16%;height:6%" data-go="groove" tabindex="-1" aria-hidden="true"></button></div></section>
+ <div class="hbelow" id="hOggi">${homeOggi()}</div></div>`;window.scrollTo(0,0);casaLuce();
  document.querySelectorAll('[data-porta]').forEach(b=>b.onclick=()=>{const a=b.previousElementSibling.previousElementSibling;if(a.classList.contains('apre'))return;const to=b.dataset.porta;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go(to);a.classList.add('apre');setTimeout(()=>{if(b.isConnected)go(to)},430)});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go(to);a.innerHTML=[...document.querySelectorAll('.luce:not([hidden])')].map(x=>`<i style="background-image:url(casa/porta${a.dataset.n}-${x.dataset.l}.webp);opacity:${x.style.opacity||1}"></i>`).join('');a.classList.add('apre');setTimeout(()=>{if(b.isConnected)go(to)},430)});
  ascCat().then(k=>{
   /* i maestri del Repertorio affacciati al balcone: uno per pianista */
   const M=new Map();Object.entries(k).forEach(([b,x])=>VERS(x).forEach(v=>{if(v.img&&!M.has(v.a))M.set(v.a,[b,v])}));
