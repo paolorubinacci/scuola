@@ -89,7 +89,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   Le caricature arrivano dal catalogo (`v[].img`, cifrate): prima chi non ha una porta; dal sesto in poi alle finestre laterali.
   **Testata** (regola di Paolo, 23/12/2026): continua la fascia del titolo, stesso colore (`--hc`, deciso da `theme()`); mai una striscia bianca, mai la scritta «Indietro», mai il logo nel quadrato, mai il nome della pagina ripetuto.
   Solo il giglio trasparente (`icons/giglio.webp`, porta alla home) e il fuoco con i giorni; la freccia senza testo compare solo nelle lezioni, nei brani e nei singoli groove. Il titolo è sempre l'elemento più grande: «Continua» sta su una riga, con il solo contorno.
-  **Colori degli strumenti:** niente azzurro. Tempo e metronomo mattone (Groove), pratica blu notte (mai ocra, regola di Paolo, 23/12/2026), libreria viola (Repertorio); il Diario usa blu notte e oro.
+  **Colori degli strumenti:** niente azzurro. Tempo e metronomo mattone (Groove), pratica blu notte (mai ocra, regola di Paolo, 23/12/2026), libreria viola smorzato (`#533a6b`, mai più acceso degli altri: i colori della barra hanno tutti lo stesso peso); il Diario usa blu notte e oro.
   Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi.
   **Ingresso con la password** (`#gate`, regola di Paolo, 23/12/2026: coerente con l'app, mai più pagina bianca): la stessa casa e la stessa luce della home, senza maestri; entrando si affacciano. Immagini d'avvio di iPhone e iPad in `icons/avvio-*.jpg`.
   L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`).
@@ -98,6 +98,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   Su iPhone in basso, si rimpicciolisce scorrendo; su iPad in orizzontale sta in verticale nel margine sinistro. Regola di Paolo (22/12/2026): pochi pulsanti, solo gli essenziali, raggruppati per contesto; mai altri bottoni sparsi sulla pagina.
   Il groove della barra continua cambiando pagina; i loop pronti sono quelli salvati da Paolo e uno per registrazione (`dkPronti`): il giro intero più rappresentativo (`rap`, calcolato da `rappresentativo` in `tools/griglia.py`), mai il primo che capita.
   La libreria si apre sopra la barra, bassa (quattro brani in vista), con lo stesso vetro degli altri pannelli (`.dk-g`), e si riduce dal suo stesso bottone in basso. Il bottone del pannello aperto è colorato, uguale per tutti e tre, con la sua icona (mai una freccia).
+  Tutti e tre i pannelli si aprono e si chiudono con la stessa animazione «a risucchio» dal loro bottone (`dkRisucchio`, regola di Paolo, 23/12/2026): mai transizioni diverse per uno solo.
 - **Pratica automatica** (regola di Paolo, 23/12/2026): groove e ritmi non avviano mai la pratica; la avvia lui, o il metronomo (`autoPrac`).
 - **Groove** (`#groove`, `#groove-<brano>-<reg>`): batteria (e basso) in loop su battute intere.
   `lavori/battute-*.json.enc` (Beat This!, SongFormer) + `tools/griglie-forma.json` (sezioni controllate a mano) → `python3 tools/griglia.py` → `groove/griglie.json.enc`.

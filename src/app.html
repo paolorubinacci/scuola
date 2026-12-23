@@ -411,7 +411,7 @@ figure.zf{position:relative;padding-bottom:2px}figure.zf figcaption{min-height:4
 .dk-g::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 18% -20%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),radial-gradient(90% 80% at 90% 125%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);opacity:.8}
 .dk-b{position:relative;display:flex;padding:5px;border-radius:31px}
 .dk-i{all:unset;box-sizing:border-box;position:relative;z-index:1;cursor:pointer;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:26px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:width .38s var(--sp),height .38s var(--sp),opacity .22s,transform .3s var(--sp)}
-.dk-i[data-k=tempo],.dk-p[data-p=tempo]{--dk:#a23c28;--dkl:rgba(162,60,40,.15)}.dk-i[data-k=prac],.dk-p[data-p=prac]{--dk:#27406b;--dkl:rgba(39,64,107,.15)}.dk-i[data-k=lib]{--dk:#6b4394}.dk-i[data-k=home]{--dk:#0f5a68;--dkl:rgba(15,90,104,.15)}.dk-i{color:var(--dk)}
+.dk-i[data-k=tempo],.dk-p[data-p=tempo]{--dk:#a23c28;--dkl:rgba(162,60,40,.15)}.dk-i[data-k=prac],.dk-p[data-p=prac]{--dk:#27406b;--dkl:rgba(39,64,107,.15)}.dk-i[data-k=lib]{--dk:#533a6b}.dk-i[data-k=home]{--dk:#0f5a68;--dkl:rgba(15,90,104,.15)}.dk-i{color:var(--dk)}
 .dk-i svg{width:27px;height:27px;flex:none;overflow:visible;transition:transform .35s var(--sp)}
 .dk-i:active svg{transform:scale(1.24)}
 .dk-i:focus-visible{outline:3px solid var(--dk);outline-offset:-3px}
@@ -430,9 +430,9 @@ figure.zf{position:relative;padding-bottom:2px}figure.zf figcaption{min-height:4
 .dk-i .b1{transform-origin:20px 3px}.dk-i .b2{transform-origin:4px 3px}.dk-i.on .b1{animation:dkb1 var(--gb,.64s) ease-in infinite}.dk-i.on .b2{animation:dkb2 var(--gb,.64s) ease-in infinite calc(var(--gb,.64s)/-2)}
 @keyframes dkb1{0%,100%{transform:none}50%{transform:rotate(17deg)}}@keyframes dkb2{0%,100%{transform:none}50%{transform:rotate(-17deg)}}
 /* pannello di vetro sopra la barra */
-.dk-p{position:absolute;left:50%;bottom:calc(100% + 10px);width:min(340px,calc(100vw - 20px));border-radius:26px;padding:14px;transform:translate(-50%,14px) scale(.86);transform-origin:var(--ox,50%) 100%;opacity:0;visibility:hidden;transition:transform .34s var(--sp),opacity .18s,visibility 0s .2s;
+.dk-p{position:absolute;left:50%;bottom:calc(100% + 10px);width:min(340px,calc(100vw - 20px));border-radius:26px;padding:14px;transform:translate(-50%,14px) scale(.86);transform-origin:var(--ox,50%) 100%;opacity:0;visibility:hidden;
  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.74))}
-.dk-p.v{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:transform .38s var(--sp),opacity .16s}
+.dk-p.v{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .dk-p>*{position:relative}
 :where(.dk-p) button{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :where(.dk-p) button:focus-visible{outline:3px solid var(--dk);outline-offset:1px}
@@ -452,7 +452,7 @@ figure.zf{position:relative;padding-bottom:2px}figure.zf figcaption{min-height:4
 .dk-b{transition:transform .4s var(--sp)}#dock.min .dk-b{transform:scale(.74);transform-origin:50% 100%}
 body.p-tools #dock{opacity:0;pointer-events:none}
 /* la libreria sta sopra la barra, come gli altri due pannelli: quattro brani in vista, poi si scorre */
-#lib{bottom:calc(82px + var(--safe-b));max-height:min(452px,calc(100dvh - 160px - var(--safe-t)));padding-bottom:0;overflow:hidden}
+#lib,#lib:not(.show){transition:none}#lib{bottom:calc(82px + var(--safe-b));max-height:min(452px,calc(100dvh - 160px - var(--safe-t)));padding-bottom:0;overflow:hidden}
 @media (max-width:759px){#lib{left:10px;right:10px;width:auto}#lib:not(.show){transform:translateY(calc(100% + 100px))}}
 /* stesso vetro degli altri due pannelli (regola di Paolo, 23/12/2026) */
 #lib{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.74));border-radius:26px;--ink:#26313a;--muted:#4c5964;--line:rgba(38,49,58,.14);--surf:rgba(38,49,58,.07)}#lib>*{position:relative}#lib .grab{background:rgba(38,49,58,.2)}
@@ -462,7 +462,7 @@ body.p-tools #dock{opacity:0;pointer-events:none}
 @media (min-width:1060px) and (min-height:560px){
  #dock{left:14px;bottom:auto;top:50%;transform:translateY(-50%)}.dk-b{flex-direction:column}#dock.min .dk-b{transform:none}
  .dk-i.t.on{width:52px;height:70px;flex-direction:column;gap:3px}.dk-i.t.on .q{font-size:12px}
- .dk-p{left:calc(100% + 12px);bottom:auto;top:var(--oy,50%);transform-origin:0 50%;transform:translate(-14px,-50%) scale(.86)}.dk-p.v{transform:translate(0,-50%) scale(1)}
+ .dk-p{left:calc(100% + 12px);bottom:auto;top:var(--oy,50%);transform-origin:0 50%;transform:translate(-14px,-50%) scale(.86)}.dk-p.v{transform:translate(0,-50%)}
  body.p-tools #dock{opacity:1;pointer-events:auto}
  #lib{left:84px;bottom:calc(16px + var(--safe-b))}
 }
@@ -502,7 +502,7 @@ html,button,[data-mm],[data-pr],.chk{touch-action:manipulation}
 @media (max-width:420px){.mc .m5{display:none}}
 @media (max-width:430px){.film.big .fov .ot{display:none}.film .fov button{min-width:0;flex:1 1 0;padding:0 2px;font-size:14px}}
 /* libreria */
-.lib{--blue:#6b4394;--ink:#35234a;--muted:#6f637c;--line:#e2d7ec;--surf:#f3ecf8;--surf2:#e6daf0;color:var(--ink)}.sheet{--blue:#a23c28;--blue2:#f8e6dd;--surf:#f8efe6;--surf2:#efdfd0;--line:#e8d6c6}
+.lib{--blue:#533a6b;--ink:#35234a;--muted:#6f637c;--line:#e2d7ec;--surf:#f3ecf8;--surf2:#e6daf0;color:var(--ink)}.sheet{--blue:#a23c28;--blue2:#f8e6dd;--surf:#f8efe6;--surf2:#efdfd0;--line:#e8d6c6}
 .lib .tabs,.sheet .tabs{gap:18px;border-bottom:1px solid var(--line);padding-bottom:0;margin-bottom:12px}.lib .tabs button,.sheet .tabs button{background:none;border-radius:0;padding:9px 0 10px;color:var(--muted);border-bottom:3px solid transparent}.lib .tabs button.on,.sheet .tabs button.on{background:none;color:var(--ink);border-bottom-color:var(--blue)}
 .lnew{display:flex;align-items:center;gap:12px;margin:0 14px 12px;padding:11px 14px;border:0;background:var(--surf);cursor:pointer;width:calc(100% - 28px);text-align:left;font-family:var(--font);color:var(--ink)}
 .lnew b{font-size:24px;color:var(--blue)}.lnew small{display:block;color:var(--muted);font-size:12.5px}
@@ -2332,9 +2332,9 @@ function catOf(x){if(x.cat)return{k:x.cat,s:false};if(x.cat_sugg)return{k:x.cat_
  if(ASC.disco.some(d=>artistsOf(x).some(a=>normA(d.a)===normA(a))))return{k:'piano',s:true};return{k:a?'stile':'piano',s:true}}
 function lezOf(id,x){const L=(x.lez||[]).slice();if(!L.includes(1)&&ASC.disco.some(d=>artistsOf(x).some(a=>normA(d.a)===normA(a))))L.unshift(1);return L.sort((a,b)=>a-b)}
 function readyAudio(x){return x.r.find(r=>r.k==='audio'&&r.st==='pronto'&&r.f)||x.r.find(r=>r.k==='yt'&&r.solo_audio&&r.u)||x.r.find(r=>r.k==='sp'&&r.u)}
-function openLib(tab){const L=curLesson();LIB.tab=tab||(L?'lez':LIB.tab&&LIB.tab!=='lez'?LIB.tab:'piano');LIB.view='list';
- $('#lib').classList.add('show');document.body.classList.add('p-lib');dkLib(true);drawLib()}
-function closeLib(){$('#lib').classList.remove('show');document.body.classList.remove('p-lib');dkLib(false)}
+function openLib(tab){const L=curLesson();LIB.tab=tab||(L?'lez':LIB.tab&&LIB.tab!=='lez'?LIB.tab:'piano');LIB.view='list';const chiusa=!$('#lib').classList.contains('show');
+ $('#lib').classList.add('show');document.body.classList.add('p-lib');if(chiusa)dkEntra($('#lib'),'lib');dkLib(true);drawLib()}
+function closeLib(){const p=$('#lib');if(p.classList.contains('show'))dkEsce(p,'lib');p.classList.remove('show');document.body.classList.remove('p-lib');dkLib(false)}
 /* il bottone del pannello aperto è colorato (regola di Paolo, 23/12/2026): tutti e tre allo stesso modo, sempre con la loro icona; ritoccandolo si chiude */
 function dkLib(){dkAp()}
 function dkAp(){if(!DK.el)return;const l=$('#lib').classList.contains('show');DK.el.querySelectorAll('.dk-i').forEach(b=>{const k=b.dataset.k,a=k==='lib'?l:k==='home'?document.body.classList.contains('home')&&!l&&!DK.p:DK.p===k;b.classList.toggle('ap',a);b.setAttribute(k==='home'?'aria-current':'aria-expanded',a)})}
@@ -3328,11 +3328,26 @@ const DKP={
  prac(){const run=!!D.start,ms=tNow();return`<div class="dk-r"><span class="dk-n" data-tnow>${hms(ms)}</span></div>
   <div class="dk-r"><button class="dk-x f g" data-d="pp">${run?'Pausa':ms>0?'Riprendi':'Comincia'}</button>${ms>0?'<button class="dk-x g" data-d="fine">Fine</button>':''}</div>
   <div class="dk-r"><button class="dk-x g" data-d="rec"><u></u>Registra</button><button class="dk-x g" data-d="diario">Diario</button></div>`}};
-function dkApri(k){const el=DK.el;if(!el)return;if(DK.p!==k)DK.lista=false;DK.p=k;const p=el.querySelector('.dk-p');p.dataset.p=k;dkPan();p.classList.add('v');dkAp();dkPosto();if(k==='tempo')dkCarica()}
+/* apertura e chiusura dei tre pannelli (regola di Paolo, 23/12/2026: uguali per tutti, «a risucchio» come le finestre del Mac, senza esagerare).
+   Il pannello esce dal suo bottone e ci rientra: il lato vicino al bottone si stringe per primo, il resto lo segue. Chi si chiude è una copia, così un altro può aprirsi intanto */
+function dkRisucchio(p,k,apre){const b=DK.el.querySelector(`[data-k="${k}"]`);if(!p||!b||!p.animate)return null;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return p.animate([{opacity:apre?0:1},{opacity:apre?1:0}],{duration:160,fill:'both'});
+ const m=getComputedStyle(p).transform,M=m&&m!=='none'?new DOMMatrix(m):new DOMMatrix(),r=p.getBoundingClientRect(),q=b.getBoundingClientRect(),X=q.left+q.width/2,Y=q.top+q.height/2,lato=X<r.left;
+ const ix=X-r.left+M.e,iy=Y-r.top+M.f,ic=Math.max(.05,Math.min(.95,lato?(Y-r.top)/r.height:(X-r.left)/r.width)),N=12,F=[],lis=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ for(let i=0;i<=18;i++){const t=i/18,lu=1-.95*Math.pow(t,2.3),st=1-.97*Math.pow(t,1.45),sx=lato?lu:st,sy=lato?st:lu,A=[],B=[];   // lungo la strada verso il bottone si accorcia piano, di lato si stringe prima
+  for(let j=0;j<=N;j++){const v=j/N,e=lis(t*1.9-(1-v)*.85),c=.5+(ic-.5)*e*.38,h=.5*(1-.4*e)+.1*(1-e),o=((v*1.24-.12)*100).toFixed(1),l=((c-h)*100).toFixed(1),d=((c+h)*100).toFixed(1);
+   lato?(A.push(`${(100-o).toFixed(1)}% ${l}%`),B.unshift(`${(100-o).toFixed(1)}% ${d}%`)):(A.push(`${l}% ${o}%`),B.unshift(`${d}% ${o}%`))}
+  F.push({transformOrigin:'0 0',transform:`translate(${(ix*(1-sx)).toFixed(2)}px,${(iy*(1-sy)).toFixed(2)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)}) translate(${M.e}px,${M.f}px)`,clipPath:`polygon(${A.concat(B).join(',')})`,opacity:t>.8?((1-t)*5).toFixed(2):1})}
+ return p.animate(apre?F.reverse():F,{duration:apre?360:330,easing:apre?'cubic-bezier(.16,.8,.3,1)':'cubic-bezier(.45,.05,.7,.6)'})}
+function dkEntra(p,k){requestAnimationFrame(()=>dkRisucchio(p,k,true))}
+function dkEsce(p,k){if(!DK.el||!p)return;const c=p.cloneNode(true),L=p.querySelectorAll('.lbody,.dk-li'),A=p.querySelector('audio');c.style.pointerEvents='none';c.setAttribute('aria-hidden','true');c.classList.add('copia');if(A)c.querySelectorAll('audio').forEach(a=>{a.removeAttribute('src');a.removeAttribute('preload')});p.after(c);
+ c.querySelectorAll('.lbody,.dk-li').forEach((x,i)=>{x.scrollTop=L[i].scrollTop});const a=dkRisucchio(c,k,false);if(!a)return c.remove();
+ const via=()=>{if(!c.isConnected)return;c.remove();const g=DK.el.querySelector(`[data-k="${k}"] svg`);if(g&&g.animate)g.animate([{transform:'scale(1)'},{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:220,easing:'ease-out'})};a.onfinish=via;a.oncancel=via;setTimeout(via,700)}
+function dkApri(k){const el=DK.el;if(!el)return;const era=DK.p,p=el.querySelector('.dk-p');if(era&&era!==k)dkEsce(p,era);if(era!==k)DK.lista=false;DK.p=k;p.dataset.p=k;dkPan();p.classList.add('v');dkAp();dkPosto();if(era!==k)dkEntra(p,k);if(k==='tempo')dkCarica()}
 function dkCarica(){dkPronti().then(l=>{DK.pronti=l;if(!DK.o&&l.length)DK.o=l[0];const u=DK.o&&l.find(q=>q.id===DK.o.id);if(u&&!DK.g)DK.o=Object.assign({},u,{rate:DK.o.rate});if(DK.p==='tempo'){dkPan();dkPosto()}}).catch(()=>{})}
 function dkPosto(){dkLente();requestAnimationFrame(()=>{if(!DK.p)return;const el=DK.el,p=el.querySelector('.dk-p'),r=el.querySelector(`[data-k="${DK.p}"]`).getBoundingClientRect(),R=el.getBoundingClientRect();p.style.setProperty('--ox',Math.max(8,Math.min(92,(r.left+r.width/2-innerWidth/2)/p.offsetWidth*100+50))+'%');
  const h=p.offsetHeight/2+12;p.style.setProperty('--oy',Math.max(h-R.top,Math.min(innerHeight-h-R.top,r.top+r.height/2-R.top))+'px')})}
-function dkChiudi(){if(!DK.p)return;DK.p=null;DK.el.querySelector('.dk-p').classList.remove('v');dkAp();dkLente()}
+function dkChiudi(){if(!DK.p)return;const p=DK.el.querySelector('.dk-p');dkEsce(p,DK.p);DK.p=null;p.classList.remove('v');dkAp();dkLente()}
 function dkPan(){if(!DK.p)return;const p=DK.el.querySelector('.dk-pi'),l=p.querySelector('.dk-li'),y=l?l.scrollTop:0;p.innerHTML=DKP[DK.p]();const n=p.querySelector('.dk-li');if(n)n.scrollTop=y}
 function dkLente(){const l=DK.el.querySelector('.dk-l'),b=DK.p&&DK.el.querySelector(`[data-k="${DK.p}"]`);l.classList.toggle('v',!!b);if(b){const f=()=>{l.style.width=b.offsetWidth+'px';l.style.height=b.offsetHeight+'px';l.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};f();setTimeout(f,420)}}
 function dkDraw(){const el=DK.el;if(!el)return;const g=DK.g||(GR.st&&GR.st.set?GR.st:null),S={prac:!!D.start||!!RECORDING,tempo:M.playing||R.playing||!!g};
