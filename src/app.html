@@ -396,7 +396,7 @@ figure.zf{position:relative;padding-bottom:2px}figure.zf figcaption{min-height:4
 .dk-g::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 18% -20%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),radial-gradient(90% 80% at 90% 125%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);opacity:.8}
 .dk-b{position:relative;display:flex;padding:5px;border-radius:31px}
 .dk-i{all:unset;box-sizing:border-box;position:relative;z-index:1;cursor:pointer;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:26px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:width .38s var(--sp),height .38s var(--sp),opacity .22s,transform .3s var(--sp)}
-.dk-i[data-k=tempo],.dk-p[data-p=tempo]{--dk:#a23c28;--dkl:rgba(162,60,40,.15)}.dk-i[data-k=prac],.dk-p[data-p=prac]{--dk:#8f6112;--dkl:rgba(184,137,58,.22)}.dk-i[data-k=lib]{--dk:#6b4394}.dk-i{color:var(--dk)}
+.dk-i[data-k=tempo],.dk-p[data-p=tempo]{--dk:#a23c28;--dkl:rgba(162,60,40,.15)}.dk-i[data-k=prac],.dk-p[data-p=prac]{--dk:#27406b;--dkl:rgba(39,64,107,.15)}.dk-i[data-k=lib]{--dk:#6b4394}.dk-i{color:var(--dk)}
 .dk-i svg{width:27px;height:27px;flex:none;overflow:visible;transition:transform .35s var(--sp)}
 .dk-i:active svg{transform:scale(1.24)}
 .dk-i:focus-visible{outline:3px solid var(--dk);outline-offset:-3px}
@@ -816,7 +816,7 @@ details.fpdf{margin:4px 0 8px}details.fpdf summary{cursor:pointer;font:600 14px 
 .elenco h2{font:700 13px var(--font);color:var(--nmuted);margin:18px 0 2px}.elenco ul{list-style:none;margin:0;padding:0}.elenco li{border-bottom:1px solid var(--nline)}
 .bro{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t t k" "f s k";gap:6px 11px;align-items:center;padding:11px 2px 12px}.bro:active{opacity:.6}.bro:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .bt{grid-area:t;min-width:0;font:700 22px/1.15 "BarlowSC","Arial Narrow",var(--font);color:var(--navy)}.bs{grid-area:s;min-width:0;font:500 14px/1.3 var(--font);color:var(--nmuted)}
-.bk{grid-area:k;min-width:54px;text-align:right;font:700 31px/1 "BarlowSC","Arial Narrow",var(--font)}
+.bk{grid-area:k;color:var(--navy);min-width:54px;text-align:right;font:700 31px/1 "BarlowSC","Arial Narrow",var(--font)}
 .bf{grid-area:f;display:flex;gap:5px}.bf>span{display:inline-flex;align-items:center;gap:7px}.bf .fa{width:34px;height:34px;font-size:12px}.bf em{display:none;font:500 14px var(--font);font-style:normal;color:var(--nink)}
 .fa{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pc,var(--gold2)) center 30%/cover;display:grid;place-items:center;font:700 15px var(--font);font-style:normal;color:var(--navy)}.fa.pic{color:transparent}
 .elenco details{border-bottom:1px solid var(--nline);margin-top:18px}.elenco summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 15px var(--font);color:var(--wine)}.nb{all:unset;cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 15px var(--font);color:var(--wine)}
@@ -1534,7 +1534,7 @@ let mTimer=null,mNext=0,mStep=0,mBar=0;
 function mSave(){const {playing,...s}=M;LS.set('metro',s)}
 function startMetro(){if(kbActive)kbActive();stopRhythm();ac(true);if(M.playing)return;autoPrac();M.playing=true;mStep=0;mBar=0;mNext=AC.currentTime+.08;mTimer=TICK.add(mTick);live();drawPrac();if(curTab==='metro')paneMetro();else if(curTab==='diary')paneDiary()}
 /* la pratica partita da sola (metronomo, ritmo o groove) finisce quando non suona più niente; passando dall'uno all'altro continua */
-function pracAutoFine(){if(D.start&&D.auto==='metro')setTimeout(()=>{if(!M.playing&&!R.playing&&!DK.g&&!(GR.st&&GR.st.set)&&D.start&&D.auto==='metro')timerFinish()},400)}
+function pracAutoFine(){if(D.start&&D.auto==='metro')setTimeout(()=>{if(!M.playing&&D.start&&D.auto==='metro')timerFinish()},400)}
 function stopMetro(){const was=M.playing;if(M.playing)cutBus();M.playing=false;if(was)pracAutoFine();TICK.del(mTimer);live();drawPrac();if(curTab==='metro')paneMetro();else if(curTab==='diary')paneDiary()}
 function mTick(){const spb=60/M.bpm,stepDur=spb/M.sub;
  while(mNext<AC.currentTime+LA()){const beat=Math.floor(mStep/M.sub),s=mStep%M.sub;let t=mNext;
@@ -1599,7 +1599,7 @@ const R=Object.assign({id:'rumba',bpm:100,playing:false,mute:{}},LS.get('rhythm'
 let rTimer=null,rNext=0,rStep=0;
 function rSave(){const {playing,...s}=R;LS.set('rhythm',s)}
 let rTok=0;
-async function startRhythm(){if(kbActive)kbActive();stopMetro();ac(true);autoPrac();const tok=++rTok;R.playing=true;TICK.del(rTimer);live();if(curTab==='rhythm')paneRhythm();
+async function startRhythm(){if(kbActive)kbActive();stopMetro();ac(true);const tok=++rTok;R.playing=true;TICK.del(rTimer);live();if(curTab==='rhythm')paneRhythm();
  await loadDrums();if(tok!==rTok||!R.playing)return;if(AC.state!=='running'){try{await AC.resume()}catch(e){}}
  rStep=0;rNext=AC.currentTime+.08;TICK.del(rTimer);rTimer=TICK.add(rTick)}
 function stopRhythm(){rTok++;if(R.playing)cutBus();R.playing=false;TICK.del(rTimer);live();if(curTab==='rhythm')paneRhythm()}
@@ -1683,13 +1683,11 @@ async function renderAscolti(c,tid,mode){
  const groups=Object.entries(LCAT).map(([k,n])=>[n,ids.filter(i=>catOf(cat[i]).k===k)]).filter(g=>g[1].length);
  renderElenco(c,cat,groups)}
 /* l'elenco (regole di Paolo, 23/12/2026): un tocco porta dritti ai pianeti del brano; accanto al titolo le facce di chi l'ha suonato;
-   a destra la tonalità, grande e con un colore per ogni tonalità, sempre nella stessa colonna, per confrontarle scorrendo */
-const TCOL={'Do':'#1f6a5c','Sol':'#8f6112','Re':'#a0522d','La':'#96305e','Mi':'#1f5688','Si':'#4a5a1e','Fa':'#6b4394','Si♭':'#b03a24','Mi♭':'#0f6f86','La♭':'#7a4a2b','Re♭':'#3c4a8c','Sol♭':'#5b5b2a'};
-const tcol=t=>TCOL[String(t||'').split(' ')[0]]||'#6f637c';
+   a destra la tonalità, grande, tutta dello stesso colore, sempre nella stessa colonna, per confrontarle scorrendo */
 function renderElenco(c,cat,groups){
  const riga=(id,x)=>{const V=VERS(x).length?VERS(x):[{id:'',a:x.a||x.t}];return`<li><button class="bro" data-go="${c.id}-ascolti-${id}"><b class="bt">${esc(x.t)}</b><small class="bs">${esc(x.bar||'')}${busy(x)?`${x.bar?' · ':''}in preparazione`:''}</small>
   <span class="bf">${V.map(v=>`<span><i class="fa" style="--pc:${v.id?pcol(x,v.id):'#d9c0f2'}" ${v.id?`data-vpic="${id}|${v.id}"`:''}>${esc(initials(v.a))}</i><em>${esc(v.a)}</em></span>`).join('')}</span>
-  <span class="bk" style="color:${tcol(x.ton)}">${esc(x.ton||'')}</span></button></li>`};
+  <span class="bk">${esc(x.ton||'')}</span></button></li>`};
  const n=groups.flatMap(g=>g[1]).length;
  $('#app').innerHTML=`<section class="chero corso"><div class="wrap"><div><h1 class="nt">Repertorio</h1><p>${n} brani</p></div><button class="cont" data-go="${c.id}-ascolti-nuovo"><span><b>Carica file</b></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></section>
  <div class="wrap corso elenco">${groups.map(([t,l])=>`<h2>${esc(t)}</h2><ul>${l.map(k=>riga(k,cat[k])).join('')}</ul>`).join('')||'<h2>Ancora nessun brano</h2>'}
@@ -2612,7 +2610,7 @@ async function grPagina({k,b,x,r,g}){const ap=GR.apri&&GR.apri.k===k?GR.apri:nul
  const A=$('#app'),q=s=>A.querySelector(s);st.el=A;
  ASCP={destroy(){st.dead=true;grStop(st);if(!DK.g){GR.dec={};GR.buf={};grLibera();GR.job={}}const au=q('[data-au]');if(au)au.pause();if(GR.st===st)GR.st=null}};
  const cambia=dc=>{grDisegna(st);if(st.set||st.wait&&st.vuole)grVai(st,dc)};st.cambia=cambia;
- q('[data-pp]').onclick=()=>{if(st.set||st.vuole&&st.wait){st.vuole=false;grStop(st);pracAutoFine()}else{autoPrac();const au=q('[data-au]');if(au)au.pause();if(kbActive)kbActive();if(M.playing)stopMetro();if(DK.g)dkGrStop();st.vuole=true;ac();if(st.A||!nb&&st.man)grVai(st,true);else grStato(st)}};
+ q('[data-pp]').onclick=()=>{if(st.set||st.vuole&&st.wait){st.vuole=false;grStop(st);pracAutoFine()}else{const au=q('[data-au]');if(au)au.pause();if(kbActive)kbActive();if(M.playing)stopMetro();if(DK.g)dkGrStop();st.vuole=true;ac();if(st.A||!nb&&st.man)grVai(st,true);else grStato(st)}};
  q('[data-on]').onclick=e=>{const t=e.target.closest('[data-q]');if(!t)return;Object.assign(st.on,{drums:t.dataset.q!=='tb',bass:t.dataset.q==='bb',mix:t.dataset.q==='tb'});cambia()};
  let vt;const vel=v=>{st.rate=Math.round(Math.max(.5,Math.min(1.25,v))*100)/100;grDisegna(st);clearTimeout(vt);vt=setTimeout(()=>cambia(),260)};
  A.querySelectorAll('[data-v]').forEach(z=>z.onclick=()=>vel(st.rate+ +z.dataset.v));
@@ -2737,7 +2735,10 @@ document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.
    · Ogni sessione salvata va nel diario sincronizzato su GitHub (cifrato): diario/voci/<id>.json.enc (+ messaggio vocale).
      GitHub Actions (tools/diario.py) trascrive i vocali e, con la chiave Anthropic, mette in ordine le note e scrive il
      «diario di viaggio» della settimana: solo riassunti di quello che Paolo ha scritto o detto, mai consigli. */
-const D=Object.assign({start:null,acc:0,what:'',lez:null},LS.get('timer',{}));let dInt=null,LESSON=null;
+const D=Object.assign({start:null,acc:0,what:'',lez:null},LS.get('timer',{}));
+/* riaprendo l'app non suona più niente: di una pratica partita da sola resta solo il tempo vero di metronomo */
+if(D.start&&D.auto==='metro'){D.acc=Math.max(D.acc||0,1000*(D.tempi||[]).filter(x=>x.s==='Metronomo').reduce((a,x)=>a+x.sec,0));D.start=null;if(!D.acc)Object.assign(D,{what:'',lez:null,tempi:[],sid:null,auto:null});LS.set('timer',D)}
+let dInt=null,LESSON=null;
 /* Tap: media degli ultimi intervalli (fino a 6), riparte da capo dopo 2 secondi di pausa, ignora i colpi doppi */
 let TAPS=[];function tapBpm(){const n=performance.now();if(TAPS.length&&n-TAPS[TAPS.length-1]>2000)TAPS=[];if(TAPS.length&&n-TAPS[TAPS.length-1]<120)return 0;TAPS.push(n);TAPS=TAPS.slice(-7);
  if(TAPS.length<2)return 0;const iv=[];for(let i=1;i<TAPS.length;i++)iv.push(TAPS[i]-TAPS[i-1]);const md=[...iv].sort((a,b)=>a-b)[iv.length>>1],ok=iv.filter(x=>Math.abs(x-md)<md*.25);
@@ -2748,7 +2749,7 @@ function dStore(){LS.set('timer',D)}
 function timerStart(o){D.auto=null;if(!D.start){if(!D.acc||!D.sid)D.sid=Date.now();D.start=Date.now();if(o){if(o.what&&!D.what)D.what=o.what;if(o.lez)D.lez=o.lez}}dStore();pracChanged()}
 function timerPause(){if(D.start){D.acc=tNow();D.start=null}dStore();pracChanged()}
 function timerReset(){D.start=null;D.acc=0;D.what='';D.lez=null;D.tempi=[];D.sid=null;D.auto=null;dStore();pracChanged()}
-/* col metronomo (o un ritmo) parte anche la pratica, se non è già in corso; si può spegnere dal metronomo */
+/* solo il metronomo fa partire la pratica (si può spegnere lì); ritmi e groove mai: ascoltare un beat non è esercitarsi */
 function autoPrac(){if(D.start||!LS.get('autoPrac',true))return;timerStart({what:lessonWhat(),lez:LESSON&&LESSON.l.n});D.auto='metro';dStore();if(!DK.p)toast('Pratica avviata: il tempo va nel diario')}
 /* percorso del tempo durante la sessione: [{s:'♩'|nome ritmo, bpm, sec}] */
 function tempiTick(){const gr=DK.g&&DK.g.set?DK.g:GR.st&&GR.st.set?GR.st:null;if(!D.start||!(M.playing||R.playing||gr))return;const k=M.playing?'Metronomo':R.playing?RHY[R.id].name:'Groove',b=M.playing?M.bpm:R.playing?R.bpm:Math.round(gr.g.bpm*gr.rate);D.tempi=D.tempi||[];
@@ -3230,7 +3231,7 @@ function dkGrStop(){if(DK.g){DK.g.dead=true;grStop(DK.g);DK.g=null;pracAutoFine(
 async function dkGrPlay(o){if(DK.g){DK.g.dead=true;grStop(DK.g)}if(M.playing)stopMetro();if(R.playing)stopRhythm();if(GR.st&&GR.st.set){GR.st.vuole=false;grStop(GR.st)}ac();
  DK.o=o;DK.src='groove';LS.set('dk-groove',o);LS.set('dk-src','groove');const g=(await grGriglie())[o.k];if(!g)return;
  const st=DK.g={k:o.k,g,da:o.da||0,n:o.n||4,man:o.man||null,nome:o.nome,rate:o.rate||1,semi:o.semi||0,on:Object.assign({drums:true,bass:false,clic:false,mix:false},o.on||{}),hasBass:true,sposta:(grMiei().corr[o.k]||{}).sp||0,tk:0,set:null,dead:false,A:null,bars:g.bars,wait:true,vuole:true,el:null,onstato:dkDraw};
- autoPrac();dkDraw();try{const d=await grDec(o.k,'drums');if(st.dead)return;st.A=grAttacchi(d);grAggancia(st);await grVai(st,true)}catch(e){toast('Non riesco a caricare il groove: '+e.message);if(DK.g===st)dkGrStop()}}
+ dkDraw();try{const d=await grDec(o.k,'drums');if(st.dead)return;st.A=grAttacchi(d);grAggancia(st);await grVai(st,true)}catch(e){toast('Non riesco a caricare il groove: '+e.message);if(DK.g===st)dkGrStop()}}
 async function dkPronti(){const [cat,gri]=await Promise.all([ascCat(),grGriglie()]),out=[],nomi={};
  Object.entries(cat).forEach(([b,x])=>x.r.forEach(r=>{const k=b+'/'+r.id,g=gri[k];if(!g||g.no||!g.sez)return;nomi[k]=[x.t,grTitolo(x,r)];const s=grPrima(g);if(!s)return;out.push({id:k,k,da:s.i,n:s.n,nome:s.nome,t:x.t,s:`${grTitolo(x,r)}, ${s.n} battute`,bpm:g.bpm})}));
  const miei=Object.entries(grMiei().loop).filter(([,l])=>!l.via&&nomi[l.k]).sort((a,b)=>b[1].t-a[1].t).map(([id,l])=>Object.assign({},l,{id,t:l.nome,s:nomi[l.k][0]+', '+nomi[l.k][1],bpm:gri[l.k].bpm}));out.sort((a,b)=>/^junco/.test(b.k)-/^junco/.test(a.k));return miei.concat(out)}

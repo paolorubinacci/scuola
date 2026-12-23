@@ -61,7 +61,7 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 - colori in `.t-nola.t-jc` e `.course.nola.jc`.
 
 **Repertorio · navigazione** (regola di Paolo, 23/12/2026: come i videocorsi, ben navigabile, font leggero quando i titoli sono tanti):
-- elenco (`renderElenco`): un tocco sul brano porta DRITTO ai suoi pianeti, mai un passaggio in mezzo. Accanto al titolo le facce delle versioni; a destra la tonalità, grande, con un colore fisso per ogni tonalità (`TCOL`), per confrontarle scorrendo.
+- elenco (`renderElenco`): un tocco sul brano porta DRITTO ai suoi pianeti, mai un passaggio in mezzo. Accanto al titolo le facce delle versioni; a destra la tonalità, grande, tutta dello stesso colore: mai associare le tonalità ai colori (regola di Paolo, 23/12/2026).
 - ogni brano ha nel catalogo `ton`, `bar` (struttura in poche parole: «Blues di 8 battute»), `breve` (storia in due o tre frasi, da fonti verificate) e `strut` (la struttura in una frase, contata sul corso o sul Groove): si mettono sempre quando si aggiunge un brano. Ogni brano ha almeno una versione (`v`), così ha i suoi pianeti.
 - «Il brano» è la prima voce di ogni brano: storia, struttura e tutti gli spartiti, di qualunque versione (`mieBrano`).
 - brano (`ascCosmo`): su iPad in orizzontale il cielo resta fermo a sinistra e il materiale scorre a destra (`.mondo`); si apre sempre su «Storia e struttura».
@@ -85,7 +85,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   Le caricature arrivano dal catalogo (`v[].img`, cifrate): prima chi non ha una porta; dal sesto in poi alle finestre laterali.
   **Testata** (regola di Paolo, 23/12/2026): continua la fascia del titolo, stesso colore (`--hc`, deciso da `theme()`); mai una striscia bianca, mai la scritta «Indietro», mai il logo nel quadrato, mai il nome della pagina ripetuto.
   Solo il giglio trasparente (`icons/giglio.webp`, porta alla home) e il fuoco con i giorni; la freccia senza testo compare solo nelle lezioni, nei brani e nei singoli groove. Il titolo è sempre l'elemento più grande: «Continua» sta su una riga, con il solo contorno.
-  **Colori degli strumenti:** niente azzurro. Tempo e metronomo mattone (Groove), pratica oro, libreria viola (Repertorio); il Diario usa blu notte e oro.
+  **Colori degli strumenti:** niente azzurro. Tempo e metronomo mattone (Groove), pratica blu notte (mai ocra, regola di Paolo, 23/12/2026), libreria viola (Repertorio); il Diario usa blu notte e oro.
   Ogni stanza ha i suoi colori: Paddy blu notte/oro, Cleary petrolio/corallo (`t-jc`), Repertorio viola (`t-rep`), Groove mattone (`t-gr`). Angoli vivi.
   **Ingresso con la password** (`#gate`, regola di Paolo, 23/12/2026: coerente con l'app, mai più pagina bianca): la stessa casa e la stessa luce della home, senza maestri; entrando si affacciano. Immagini d'avvio di iPhone e iPad in `icons/avvio-*.jpg`.
   L'app si apre sulla home. «Oggi» legge `pref.domani` in `progresso/stato.json.enc` (`{testo,t,da:'chat',quando:'Stasera',prima:'piano precedente'}`).
@@ -93,6 +93,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Barra** (`#dock`, `dkDraw`): l'unico posto per gli strumenti, tre icone: tempo (metronomo e groove insieme, un solo numero), pratica (cronometro, registra, diario), brani.
   Su iPhone in basso, si rimpicciolisce scorrendo; su iPad in orizzontale sta in verticale nel margine sinistro. Regola di Paolo (22/12/2026): pochi pulsanti, solo gli essenziali, raggruppati per contesto; mai altri bottoni sparsi sulla pagina.
   Il groove della barra continua cambiando pagina; i loop pronti sono quelli salvati da Paolo e uno per brano (`dkPronti`).
+- **Pratica automatica** (regola di Paolo, 23/12/2026): groove e ritmi non avviano mai la pratica; la avvia lui, o il metronomo (`autoPrac`).
 - **Groove** (`#groove`, `#groove-<brano>-<reg>`): batteria (e basso) in loop su battute intere.
   `lavori/battute-*.json.enc` (Beat This!, SongFormer) + `tools/griglie-forma.json` (sezioni controllate a mano) → `python3 tools/griglia.py` → `groove/griglie.json.enc`.
   Un brano nuovo con tracce separate si analizza da solo (`battute.yml`, dopo «Ascolti»). Poi controlla le sezioni: note del basso per battuta, voce, forma del corso; scrivile in `griglie-forma.json`. Mai dare un nome (strofa, chorus) se non è certo: «Parte 1» e una nota.
