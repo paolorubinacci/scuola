@@ -43,7 +43,8 @@
     "st": "pronto",
     "midi_auto": false,
     "pdf_auto": false,
-    "rep": 52.5
+    "rep": 52.5,
+    "v": "drjohn"
    },
    {
     "id": "rmwo3795z0",
@@ -51,7 +52,8 @@
     "c": "Live",
     "t": "Dr. John - Pianist Paddy Milner covers Mac Rebennack live at New Orleans' BJ's Lounge · “Eckspecially … to The Lakeview Kid”",
     "u": "https://youtu.be/wRulsHZMiGw?is=W-XF1VBcXnJvS_DE",
-    "st": "pronto"
+    "st": "pronto",
+    "v": "drjohn"
    },
    {
     "id": "rmwo39gra0",
@@ -59,7 +61,8 @@
     "c": "Lezione",
     "t": "Intro to \"Dorothy\" by Dr John Played by Paddy Milner Workshop Part 1 · MusicGurus · MusicGurus",
     "u": "https://youtu.be/mV0AptRfjbY?is=bvofWKJfIQFDvMio",
-    "st": "pronto"
+    "st": "pronto",
+    "v": "drjohn"
    },
    {
     "id": "rmwo3cur90",
@@ -67,7 +70,8 @@
     "c": "Tutorial",
     "t": "How To Play Dr, John's `DOROTHY´, Blues Gospel Piano · Christian Fuchs",
     "u": "https://youtu.be/fIIpCD00rsg?is=obZaQzUEmw6fnoJh",
-    "st": "pronto"
+    "st": "pronto",
+    "v": "drjohn"
    },
    {
     "id": "rmwo5a8y10",
@@ -81,7 +85,8 @@
      "rmwo5a8y10/p4.jpg.enc"
     ],
     "st": "pronto",
-    "omr": "fatto"
+    "omr": "fatto",
+    "v": "drjohn"
    },
    {
     "id": "rmwo5a8y10-omr",
@@ -99,12 +104,25 @@
      "metro": "3/4",
      "bpm": 80,
      "parti": 2
-    }
+    },
+    "v": "drjohn"
    }
   ],
   "agg": "2026-11-19",
   "cat_sugg": "piano",
-  "tema": "È un brano strumentale, per pianoforte solo: non ha un testo. Il titolo è il nome della madre di Mac Rebennack, Dorothy, e il pezzo è scritto per lei."
+  "tema": "È un brano strumentale, per pianoforte solo: non ha un testo. Il titolo è il nome della madre di Mac Rebennack, Dorothy, e il pezzo è scritto per lei.",
+  "ton": "Do",
+  "bar": "Ballad gospel, a tempo libero",
+  "breve": "Dr. John l’ha scritto per sua madre, Dorothy Cronin Rebennack. Apre il suo primo disco di piano solo, «Dr. John Plays Mac Rebennack», del 1981.",
+  "strut": "Una ballad in stile gospel, per piano solo, a tempo libero. La tonalità di Do è quella della trascrizione pubblicata.",
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "nota": "Piano solo · 1981",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ]
  },
  "streetparade": {
   "r": [
@@ -175,7 +193,11 @@
     "a": "Earl King",
     "img": "ver/earlking.jpg.enc"
    }
-  ]
+  ],
+  "ton": "Mi",
+  "bar": "Strofe di 16 battute",
+  "breve": "Di Earl King, inciso con Allen Toussaint e i Meters tra il 1969 e il 1972. È uno dei classici del Carnevale di New Orleans.",
+  "strut": "Strofe di 16 battute, con il V alle battute 13 e 15; un’introduzione e un intermezzo di 6 battute."
  },
  "juncopartner": {
   "r": [
@@ -429,7 +451,10 @@
     "u": "https://www.guernicamag.com/on-stoicism/"
    }
   ],
-  "ton": "Sol"
+  "ton": "Sol",
+  "bar": "16 battute",
+  "breve": "Inciso per la prima volta nel 1951 da James Waynes, ma più vecchio del disco: viene da «Junker’s Blues», ed era un inno di strada di New Orleans. Lo hanno suonato tutti i grandi: Longhair, Dr. John, Booker.",
+  "strut": "16 battute, non un blues di 12: ci sono 4 battute di Sol in più prima di andare al V."
  },
  "somebodychangedthelock": {
   "t": "Somebody Changed the Lock",
@@ -582,7 +607,10 @@
     }
    }
   ],
-  "ton": "Si♭"
+  "ton": "Si♭",
+  "bar": "A e B di 8 battute",
+  "breve": "Nasce da un blues di Casey Bill Weldon del 1935. Dr. John lo incide nel 1972 in «Dr. John’s Gumbo», il disco omaggio ai classici di New Orleans.",
+  "strut": "Sezione A di 8 battute (I, VI, II, V) per le strofe; sezione B di 8 battute (III, VI, II, V), nella versione di Dr. John per l’assolo."
  },
  "junkieblues": {
   "t": "Junkie Blues",
@@ -642,6 +670,15 @@
     "id": "cleary",
     "a": "Jon Cleary",
     "img": "ver/cleary.jpg.enc"
+   }
+  ],
+  "bar": "Blues di 8 battute",
+  "breve": "Jon Cleary lo suona dal vivo con gli Absolute Monster Gentlemen, al Crescent City Blues & BBQ Festival del 2022. Il titolo e la forma ricordano «Junker’s Blues», il blues di New Orleans inciso da Champion Jack Dupree nel 1941, ma non ho trovato una fonte che lo confermi.",
+  "strut": "Blues di 8 battute, sempre uguale dall’inizio alla fine. Contato su questa registrazione.",
+  "fonti": [
+   {
+    "t": "Wikipedia · Junker Blues",
+    "u": "https://en.wikipedia.org/wiki/Junker_Blues"
    }
   ]
  },
@@ -703,6 +740,19 @@
     "id": "cleary",
     "a": "Jon Cleary",
     "img": "ver/cleary.jpg.enc"
+   }
+  ],
+  "bar": "Chorus di 24 battute",
+  "breve": "Canzone di Carnevale scritta da Jon Cleary, uscita come singolo il 5 gennaio 2024. Parla delle noci di cocco decorate che la Zulu Social Aid & Pleasure Club regala alla folla durante la sua parata, il giorno del Mardi Gras.",
+  "strut": "Strofe di 8 o 16 battute e chorus di 24, con un assolo di 32. Le battute sono contate in 2, sulla versione del 2025.",
+  "fonti": [
+   {
+    "t": "OffBeat · New Single, Zulu Coconuts",
+    "u": "https://offbeat.com/news/new-single-zulu-coconuts-from-jon-cleary"
+   },
+   {
+    "t": "Wikipedia · Zulu Social Aid & Pleasure Club",
+    "u": "https://en.wikipedia.org/wiki/Zulu_Social_Aid_%26_Pleasure_Club"
    }
   ]
  },
@@ -807,6 +857,19 @@
     "id": "drjohn",
     "a": "Dr. John",
     "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "bar": "Strofa di 28, chorus di 8",
+  "breve": "Scritto da Dr. John e uscito nel 1973 in «In the Right Place», prodotto da Allen Toussaint con i Meters. Nel 1976 lo suona al concerto d’addio di The Band, filmato da Martin Scorsese in «The Last Waltz».",
+  "strut": "La strofa ha tre parti, di 8, 8 e 12 battute; il chorus è di 8 e gira tra I e IV. Contata sulla versione di The Last Waltz.",
+  "fonti": [
+   {
+    "t": "Wikipedia · In the Right Place",
+    "u": "https://en.wikipedia.org/wiki/In_the_Right_Place"
+   },
+   {
+    "t": "Ultimate Classic Rock · In the Right Place",
+    "u": "https://ultimateclassicrock.com/dr-john-in-the-right-place/"
    }
   ]
  },
@@ -1008,6 +1071,9 @@
     "t": "Discogs · Such a Night! Live in London",
     "u": "https://www.discogs.com/release/1408580"
    }
-  ]
+  ],
+  "bar": "Blues di 8 battute",
+  "breve": "Il pezzo più celebre di Professor Longhair, inciso a New Orleans nel novembre del 1953. Viene dalla famiglia di «Junker’s Blues»; Dr. John lo riprende nel 1972 in «Dr. John’s Gumbo».",
+  "strut": "8 battute che si ripetono: Fa, Fa7, Si♭, Si♭, poi Fa, Do e due battute di turnaround Fa–Do."
  }
 }

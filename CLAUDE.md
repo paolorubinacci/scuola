@@ -61,9 +61,10 @@ restano quelli del player del corso, il lettore li converte da solo. `dur` = min
 - colori in `.t-nola.t-jc` e `.course.nola.jc`.
 
 **Repertorio · navigazione** (regola di Paolo, 23/12/2026: come i videocorsi, ben navigabile, font leggero quando i titoli sono tanti):
-- elenco (`renderElenco`): come i capitoli di un corso (`.caps.rep`), un brano aperto alla volta; dentro, le versioni con i pulsanti Video, Spartiti, Ascolto che portano dritti al materiale.
+- elenco (`renderElenco`): un tocco sul brano porta DRITTO ai suoi pianeti, mai un passaggio in mezzo. Accanto al titolo le facce delle versioni; a destra la tonalità, grande, con un colore fisso per ogni tonalità (`TCOL`), per confrontarle scorrendo.
+- ogni brano ha nel catalogo `ton`, `bar` (struttura in poche parole: «Blues di 8 battute»), `breve` (storia in due o tre frasi, da fonti verificate) e `strut` (la struttura in una frase, contata sul corso o sul Groove): si mettono sempre quando si aggiunge un brano. Ogni brano ha almeno una versione (`v`), così ha i suoi pianeti.
 - «Il brano» è la prima voce di ogni brano: storia, struttura e tutti gli spartiti, di qualunque versione (`mieBrano`).
-- brano (`ascCosmo`): su iPad in orizzontale il cielo resta fermo a sinistra e il materiale scorre a destra (`.mondo`); arrivando dall'elenco, su iPhone si va dritti al materiale (`DALL`).
+- brano (`ascCosmo`): su iPad in orizzontale il cielo resta fermo a sinistra e il materiale scorre a destra (`.mondo`); si apre sempre su «Storia e struttura».
 - più video nella stessa versione: si scelgono da un elenco (`.vsel`), uno solo alla volta in pagina. Il font Nola resta solo nel titolo «Repertorio» e sul sole.
 
 **Repertorio · video:** già grandi, un tocco e partono, con la scritta del caricamento; comandi nostri (`videoCtl`), così a schermo intero restano i pallini degli strumenti.
