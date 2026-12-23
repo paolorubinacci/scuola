@@ -94,7 +94,13 @@ body.home header.top{display:none}
 .casa>*{position:absolute}
 .casa .ferro{filter:brightness(var(--fb));left:0;width:100%;height:auto;pointer-events:none}
 .casa .mae{clip-path:url(#arcof);overflow:hidden;pointer-events:none}.casa .mae.c{pointer-events:auto}
-.casa .mae i{position:absolute;inset:0;background:no-repeat 50% 66%/auto 135%;filter:brightness(var(--mb));opacity:0;transform-origin:50% 42%;transition:opacity .5s,transform .45s cubic-bezier(.2,.8,.25,1),filter .3s}.casa .mae i.pic{opacity:1}
+.casa .mae i{position:absolute;inset:0;background:no-repeat 50% 66%/auto 135%;filter:brightness(var(--mb));opacity:0;transform-origin:50% 42%;transition:opacity .5s,transform .45s cubic-bezier(.2,.8,.25,1),filter .3s}.casa .mae i{transform:translateY(34%)}.casa .mae i.pic{opacity:1;transform:none}
+/* ingresso (casaIntro) */
+.casa .luce,.casa .ferro,.casa .mae,.casa .ins{transition:opacity .28s}.casa.att .luce,.casa.att .ferro,.casa.att .mae,.casa.att .ins{opacity:0!important}.casa.entra .luce{visibility:hidden}.casa.att::before{content:'';position:absolute;inset:26.8% 0 0;background:linear-gradient(var(--c3,#1a2658),#2a2440 78%)}
+.intro{inset:0;pointer-events:none}.intro u{position:absolute;inset:26.8% 0 0}.intro span{position:absolute;overflow:hidden;backface-visibility:hidden;animation:.56s cubic-bezier(.2,.85,.25,1) both}.intro em{position:absolute}.intro i,.intro em>i{position:absolute;inset:0;background:0 0/100% 100% no-repeat}.intro b{position:absolute;left:16%;top:66.5%;width:70%;height:33.5%;background:0 0/100% 100% no-repeat}
+.intro .su{animation-name:insu}.intro .giu{animation-name:ingiu}.intro .acc{animation-name:inluce;border-radius:50% 50% 0 0/28% 28% 0 0}.intro s{position:absolute;background:#241a33;border-radius:50% 50% 0 0/28% 28% 0 0}.intro .cresce{animation-name:incresce;animation-duration:.62s}
+@keyframes insu{from{opacity:0;transform:translateY(26%)}}@keyframes ingiu{from{opacity:0;transform:translateY(-34%)}}@keyframes inluce{from{opacity:0;filter:brightness(.2)}60%{opacity:1;filter:brightness(1.25)}}@keyframes incresce{from{clip-path:inset(100% 0 0);opacity:.2}to{clip-path:inset(0)}}
+.casa.entra .ferro,.casa.entra .mae{animation:insu2 .56s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(440ms + var(--e))}.casa.entra .ins{animation:ingiu .56s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(1200ms + var(--e))}.casa.entra .ins~.ins{animation-delay:calc(1310ms + var(--e))}@keyframes insu2{from{opacity:0}}
 .casa .mae::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(38,18,46,.45),transparent 16%),linear-gradient(rgba(38,18,46,.4),transparent 14%),linear-gradient(transparent 58%,rgba(30,14,40,.55));transition:opacity .3s}
 /* si affaccia: col cursore (iPad con mouse, computer) o al tocco */
 @media (hover:hover){.casa .mae.c:hover i{transform:scale(1.24);filter:brightness(calc(var(--mb)*1.12))}.casa .mae.c:hover::after{opacity:.45}}
@@ -404,7 +410,7 @@ figure.zf{position:relative;padding-bottom:2px}figure.zf figcaption{min-height:4
 .dk-i svg{width:27px;height:27px;flex:none;overflow:visible;transition:transform .35s var(--sp)}
 .dk-i:active svg{transform:scale(1.24)}
 .dk-i:focus-visible{outline:3px solid var(--dk);outline-offset:-3px}
-.dk-i.on{color:#fff}.dk-i.on::before{content:'';position:absolute;inset:2px;z-index:-1;border-radius:24px;background:var(--dk);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -2px 5px rgba(0,0,0,.22),0 3px 9px rgba(18,26,42,.28);animation:dkin .42s var(--sp)}
+.dk-i.on,.dk-i.ap{color:#fff}.dk-i.on::before,.dk-i.ap::before{content:'';position:absolute;inset:2px;z-index:-1;border-radius:24px;background:var(--dk);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -2px 5px rgba(0,0,0,.22),0 3px 9px rgba(18,26,42,.28);animation:dkin .42s var(--sp)}
 @keyframes dkin{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
 .dk-i .o{position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.95),var(--dkl) 60%,rgba(255,255,255,0) 72%);opacity:0}
 .dk-i.tap .o{animation:dkonda .55s ease-out}@keyframes dkonda{0%{opacity:.95;transform:scale(.35)}100%{opacity:0;transform:scale(1.75)}}
@@ -891,7 +897,7 @@ body.home .modal.sinc .ghk input{border-radius:0;border:0;background:#fbf3e3;col
 </style>
 </head>
 <body>
-<div id="gate" class="t-home auto"><div class="hpag"><section class="scena"><div class="casa"><div class="cielo"></div><img class="luce" data-l="notte" alt="" hidden><img class="luce" data-l="tramonto" alt="" hidden><img class="luce" data-l="mattino" alt="" hidden><img class="luce" data-l="pomeriggio" alt="" hidden><img class="ferro" style="top:39.080%" src="casa/ferro.webp" alt=""><h1 class="vh">Nola School</h1></div></section>
+<div id="gate" class="t-home auto"><div class="hpag"><section class="scena" style="background:#101a44"><div class="casa att"><div class="cielo"></div><img class="luce" data-l="notte" alt="" hidden><img class="luce" data-l="tramonto" alt="" hidden><img class="luce" data-l="mattino" alt="" hidden><img class="luce" data-l="pomeriggio" alt="" hidden><img class="ferro" style="top:39.080%" src="casa/ferro.webp" alt=""><h1 class="vh">Nola School</h1></div></section>
  <div class="hbelow"><form id="gf"><label for="gp">Password</label><div class="gr"><input id="gp" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">Entra</button></div><div class="err" id="ge" role="status"></div></form></div></div></div>
 
 <header class="top"><div class="wrap"><button class="indi" id="indietro" aria-label="Indietro" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg></button><div class="brand" data-go="home" role="button" tabindex="0" aria-label="Nola School, torna alla home"><img src="icons/giglio.webp" alt="" height="36"></div><span class="streak" id="streak" hidden></span></div></header>
@@ -1073,9 +1079,30 @@ const LUCI=['notte','tramonto','mattino','pomeriggio'];
 function casaLuce(d){const k=document.querySelector('.casa');if(!k)return;d=d||new Date();const o=CIELO.sole(d),L=CIELO.luci(o),mz=Math.min(1,Math.max(0,(o.h+15)/30)),a=o.alt,v=L.giorno;cieloDipingi(k.querySelector('.cielo'),o);
  const w={notte:L.tramonto<1?1:0,tramonto:v<1?L.tramonto:0,mattino:mz<1?v:0,pomeriggio:v*mz};
  k.querySelectorAll('.luce').forEach(x=>{const q=w[x.dataset.l];x.hidden=!q;x.style.opacity=q;if(q&&!x.getAttribute('src'))x.src='casa/'+x.dataset.l+'.webp'});
- k.style.setProperty('--mb',(.95+.05*L.tramonto+.07*v).toFixed(3));k.style.setProperty('--fb',(.6+.4*L.tramonto+.15*v).toFixed(3));
+ k.style.setProperty('--c3',CIELO.col(a,o.mat)[2]);k.style.setProperty('--mb',(.95+.05*L.tramonto+.07*v).toFixed(3));k.style.setProperty('--fb',(.6+.4*L.tramonto+.15*v).toFixed(3));
  k.parentNode.style.background=CIELO.col(a,o.mat)[0];barra(CIELO.col(a,o.mat)[0])}
 setInterval(()=>{if(!document.hidden)casaLuce()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)casaLuce()});
+/* l'ingresso: solo quando si apre l'app. La casa si compone un pezzo alla volta appena le immagini sono pronte; comincia sulla pagina della password
+   e continua sulla home senza ripartire (INTRO.t0 è comune). Ogni pezzo è un ritaglio della stessa immagine; casa/strada-*.webp è la strada senza la band */
+const INTRO={t0:0,fine:0,dura:2650,vivo:null};
+const PEZZI=[['0 84 100 16','su',0],['0 48.2 100 36','su',190],['0 23.03 100 25.3','su',440],['0 0 100 23.2','giu',700],
+ ['27.93 56.87 15.85 25.5','acc',1000],['56.22 56.87 15.85 25.5','acc',1130],
+ ['16 66.5 52 33.5','cresce',1720],['68 66.5 18 33.5','cresce',1960]];
+const introT=ms=>INTRO.fine?0:INTRO.t0?ms-(performance.now()-INTRO.t0):ms;
+function casaIntro(){const k=document.querySelector('.casa');if(!k)return;const fermo=matchMedia('(prefers-reduced-motion: reduce)').matches;k.classList.add('att');
+ const L=[...k.querySelectorAll('.luce:not([hidden])')],pronte=u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})};
+ Promise.race([Promise.all(L.map(x=>pronte(x.src)).concat(INTRO.fine||fermo?[]:L.map(x=>pronte('casa/strada-'+x.dataset.l+'.webp')))),new Promise(r=>setTimeout(r,9000))]).then(()=>{if(!k.isConnected)return;
+  if(INTRO.fine||fermo){INTRO.fine=1;k.classList.remove('att');return}
+  if(!INTRO.t0)INTRO.t0=performance.now();const e=performance.now()-INTRO.t0;if(e>=INTRO.dura){INTRO.fine=1;k.classList.remove('att');return}
+  const o=CIELO.sole(new Date()),c3=CIELO.col(o.alt,o.mat)[2],v=document.createElement('div');v.className='intro';
+  const strato=(band)=>L.map(x=>`<i style="opacity:${x.style.opacity||1};background-image:url(casa/${x.dataset.l}.webp)">${band?'':`<b style="background-image:url(casa/strada-${x.dataset.l}.webp)"></b>`}</i>`).join('');
+  v.innerHTML=`<u style="background:linear-gradient(${c3},#2a2440 78%)"></u>`+PEZZI.map(([b,t,d],n)=>{const [x,y,w,h]=b.split(' ').map(Number),buio=n===1?PEZZI.filter(p=>p[1]==='acc').map(p=>{const [a,b2,c,d2]=p[0].split(' ');return`<s style="left:${a}%;top:${b2}%;width:${c}%;height:${d2}%"></s>`}).join(''):'';
+   return`<span class="${t}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;animation-delay:${d-e}ms"><em style="left:${-x/w*100}%;top:${-y/h*100}%;width:${1e4/w}%;height:${1e4/h}%">${strato(t==='cresce')}${buio}</em></span>`}).join('');
+  k.querySelector('.cielo').after(v);k.style.setProperty('--e',-e+'ms');k.classList.add('entra');k.classList.remove('att');INTRO.vivo=v;
+  clearTimeout(INTRO.tm);INTRO.tm=setTimeout(introFine,INTRO.dura-e)})}
+function introFine(){INTRO.fine=1;document.querySelectorAll('.casa').forEach(k=>{k.classList.remove('entra','att');const v=k.querySelector('.intro');if(v)v.remove()});document.querySelectorAll('.mae i').forEach(i=>{i.style.transitionDelay=''})}
+/* un tocco durante l'ingresso lo salta */
+document.addEventListener('pointerdown',()=>{if(INTRO.t0&&!INTRO.fine)introFine()},true);
 let SINC1=0;
 function renderHome(){
  pfToken++;theme('t-home');updStreak();
@@ -1087,20 +1114,20 @@ function renderHome(){
   
   ${DATA.courses.slice(0,PO.length).map((c,i)=>`<i class="anta" data-n="${i+1}" style="${PO[i][2]}"></i><div class="ins" style="${PO[i][1]}"><b>${esc(tut(c))}</b><span>${nl(c)}</span></div><button style="${PO[i][0]}" data-porta="${c.id}" aria-label="Videocorso ${esc(c.title)}, ${esc(tut(c))}, ${nl(c)}"></button>`).join('')}
   <button style="left:24%;top:82.6%;width:58%;height:17.4%" data-go="groove" aria-label="Groove: batteria e basso in loop"></button><button style="left:71.51%;top:70.51%;width:9.99%;height:13.49%" data-go="groove" tabindex="-1" aria-hidden="true"></button><button style="left:42%;top:77.5%;width:16%;height:6%" data-go="groove" tabindex="-1" aria-hidden="true"></button></div></section>
- <div class="hbelow" id="hOggi">${homeOggi()}</div></div>`;window.scrollTo(0,0);casaLuce();
- if(!SINC1&&(!ghTok()||LS.get('key-bad',0))){SINC1=1;setTimeout(()=>{if(!location.hash&&!document.querySelector('.modal'))syncModal()},900)}
+ <div class="hbelow" id="hOggi">${homeOggi()}</div></div>`;window.scrollTo(0,0);casaLuce();casaIntro();
+ if(!SINC1&&(!ghTok()||LS.get('key-bad',0))){SINC1=1;setTimeout(()=>{if(!location.hash&&!document.querySelector('.modal'))syncModal()},INTRO.fine?900:3400)}
  document.querySelectorAll('[data-porta]').forEach(b=>b.onclick=()=>{const a=b.previousElementSibling.previousElementSibling;if(a.classList.contains('apre'))return;const to=b.dataset.porta;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go(to);a.innerHTML=[...document.querySelectorAll('.luce:not([hidden])')].map(x=>`<i style="background-image:url(casa/porta${a.dataset.n}-${x.dataset.l}.webp);opacity:${x.style.opacity||1}"></i>`).join('');a.classList.add('apre');setTimeout(()=>{if(b.isConnected)go(to)},430)});
  ascCat().then(k=>{
   /* i maestri del Repertorio affacciati al balcone: uno per pianista */
-  const M=new Map();Object.entries(k).forEach(([b,x])=>VERS(x).forEach(v=>{if(v.img&&!M.has(v.a))M.set(v.a,[b,v])}));
+  const M=new Map();Object.entries(k).forEach(([b,x])=>VERS(x).forEach(v=>{if(v.img&&!v.altro&&!M.has(v.a))M.set(v.a,[b,v])}));
   /* prima chi non ha già una porta; dal sesto in poi vanno alle finestre laterali, che si vedono solo sugli schermi larghi */
   const pt=DATA.courses.map(tut),F=[...M.values()].sort((a,b)=>pt.includes(a[1].a)-pt.includes(b[1].a)||pt.indexOf(b[1].a)-pt.indexOf(a[1].a));
-  /* finestre: 0-4 al centro, 5 a destra, 6 a sinistra. Paddy sta a sinistra; Cleary per ora al centro, a destra quando ci saranno abbastanza pianisti */
-  const E=[...document.querySelectorAll('.mae')],pd=F.findIndex(f=>f[1].a===tut(DATA.courses[0])),sx=pd>=0?F.splice(pd,1)[0]:null;
-  const metti=(el,f)=>{if(!el||!f)return;el.classList.add('c');el.tabIndex=0;el.setAttribute('aria-label',f[1].a+': apri il Repertorio');verPic(f[0],f[1],el.firstChild);
+  /* finestre: 0-4 al centro (le uniche su iPhone), 5 a destra, 6 a sinistra. I maestri che hanno una porta stanno sopra la loro: Paddy il primo a sinistra, Cleary l'ultimo a destra */
+  const E=[...document.querySelectorAll('.mae')],di=n=>{const i=F.findIndex(f=>f[1].a===pt[n]);return i>=0?F.splice(i,1)[0]:null},pd=di(0),cl=di(1);
+  const metti=(el,f)=>{if(!el||!f)return;el.classList.add('c');el.tabIndex=0;el.setAttribute('aria-label',f[1].a+': apri il Repertorio');const a=introT(1420+110*E.indexOf(el));if(a>0)el.firstChild.style.transitionDelay=a+'ms';verPic(f[0],f[1],el.firstChild);
    el.onclick=()=>{if(el.classList.contains('vic'))return;el.classList.add('vic');setTimeout(()=>{if(el.isConnected)go('nola-ascolti')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:380)}};
-  F.slice(0,6).forEach((f,i)=>metti(E[i],f));metti(E[6],sx)}).catch(()=>{});
+  const C=[pd,...F.slice(0,3),cl].filter(Boolean);C.forEach((f,i)=>metti(E[i],f));F.slice(3,5).forEach((f,i)=>metti(E[5+i],f))}).catch(()=>{});
  if(!DIARIO)loadDiario().then(()=>{const o=$('#hOggi');if(o)o.innerHTML=homeOggi()}).catch(()=>{});
 }
 /* pagina di un corso: prima i capitoli, poi le lezioni del capitolo aperto (accanto su iPad, sotto il capitolo su iPhone). Il font decorato sta solo nel titolo */
@@ -2284,8 +2311,9 @@ function readyAudio(x){return x.r.find(r=>r.k==='audio'&&r.st==='pronto'&&r.f)||
 function openLib(tab){const L=curLesson();LIB.tab=tab||(L?'lez':LIB.tab&&LIB.tab!=='lez'?LIB.tab:'piano');LIB.view='list';
  $('#lib').classList.add('show');document.body.classList.add('p-lib');dkLib(true);drawLib()}
 function closeLib(){$('#lib').classList.remove('show');document.body.classList.remove('p-lib');dkLib(false)}
-/* mentre la libreria è aperta, il suo bottone nella barra diventa «riduci»: si chiude da lì, in basso */
-function dkLib(ap){const b=DK.el&&DK.el.querySelector('[data-k=lib]');if(!b)return;b.classList.toggle('on',ap);b.querySelector('svg').outerHTML=ap?DKI.giu:DKI.lib;b.setAttribute('aria-label',ap?'Riduci la libreria':'Brani');b.title=ap?'Riduci la libreria':'Brani'}
+/* il bottone del pannello aperto è colorato (regola di Paolo, 23/12/2026): tutti e tre allo stesso modo, sempre con la loro icona; ritoccandolo si chiude */
+function dkLib(){dkAp()}
+function dkAp(){if(!DK.el)return;const l=$('#lib').classList.contains('show');DK.el.querySelectorAll('.dk-i').forEach(b=>{const a=b.dataset.k==='lib'?l:DK.p===b.dataset.k;b.classList.toggle('ap',a);b.setAttribute('aria-expanded',a)})}
 $('#libClose').onclick=closeLib;swipeClose($('#libHead'),closeLib);
 window.addEventListener('hashchange',()=>{if($('#lib').classList.contains('show')&&LIB.view==='list')drawLib()});
 async function drawLib(){const c=nolaCourse(),L=curLesson(),body=$('#libBody');if(!c){body.innerHTML='<p class="lhint">Nessun corso con libreria.</p>';return}
@@ -3275,11 +3303,11 @@ const DKP={
  prac(){const run=!!D.start,ms=tNow();return`<div class="dk-r"><span class="dk-n" data-tnow>${hms(ms)}</span></div>
   <div class="dk-r"><button class="dk-x f g" data-d="pp">${run?'Pausa':ms>0?'Riprendi':'Comincia'}</button>${ms>0?'<button class="dk-x g" data-d="fine">Fine</button>':''}</div>
   <div class="dk-r"><button class="dk-x g" data-d="rec"><u></u>Registra</button><button class="dk-x g" data-d="diario">Diario</button></div>`}};
-function dkApri(k){const el=DK.el;if(!el)return;if(DK.p!==k)DK.lista=false;DK.p=k;const p=el.querySelector('.dk-p');p.dataset.p=k;dkPan();p.classList.add('v');dkPosto();if(k==='tempo')dkCarica()}
+function dkApri(k){const el=DK.el;if(!el)return;if(DK.p!==k)DK.lista=false;DK.p=k;const p=el.querySelector('.dk-p');p.dataset.p=k;dkPan();p.classList.add('v');dkAp();dkPosto();if(k==='tempo')dkCarica()}
 function dkCarica(){dkPronti().then(l=>{DK.pronti=l;if(!DK.o&&l.length)DK.o=l[0];const u=DK.o&&l.find(q=>q.id===DK.o.id);if(u&&!DK.g)DK.o=Object.assign({},u,{rate:DK.o.rate});if(DK.p==='tempo'){dkPan();dkPosto()}}).catch(()=>{})}
 function dkPosto(){dkLente();requestAnimationFrame(()=>{if(!DK.p)return;const el=DK.el,p=el.querySelector('.dk-p'),r=el.querySelector(`[data-k="${DK.p}"]`).getBoundingClientRect(),R=el.querySelector('.dk-b').getBoundingClientRect();p.style.setProperty('--ox',Math.max(8,Math.min(92,(r.left+r.width/2-innerWidth/2)/p.offsetWidth*100+50))+'%');
  const h=p.offsetHeight/2+12;p.style.setProperty('--oy',Math.max(h-R.top,Math.min(innerHeight-h-R.top,r.top+r.height/2-R.top))+'px')})}
-function dkChiudi(){if(!DK.p)return;DK.p=null;DK.el.querySelector('.dk-p').classList.remove('v');dkLente()}
+function dkChiudi(){if(!DK.p)return;DK.p=null;DK.el.querySelector('.dk-p').classList.remove('v');dkAp();dkLente()}
 function dkPan(){if(!DK.p)return;const p=DK.el.querySelector('.dk-pi'),l=p.querySelector('.dk-li'),y=l?l.scrollTop:0;p.innerHTML=DKP[DK.p]();const n=p.querySelector('.dk-li');if(n)n.scrollTop=y}
 function dkLente(){const l=DK.el.querySelector('.dk-l'),b=DK.p&&DK.el.querySelector(`[data-k="${DK.p}"]`);l.classList.toggle('v',!!b);if(b){const f=()=>{l.style.width=b.offsetWidth+'px';l.style.height=b.offsetHeight+'px';l.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};f();setTimeout(f,420)}}
 function dkDraw(){const el=DK.el;if(!el)return;const g=DK.g||(GR.st&&GR.st.set?GR.st:null),S={prac:!!D.start||!!RECORDING,tempo:M.playing||R.playing||!!g};
@@ -3322,7 +3350,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
  navigator.serviceWorker.addEventListener('message',e=>{const s=e.data&&e.data.offline;if(s&&s.ok===s.total&&!LS.get('offok-'+s.total,false)){LS.set('offok-'+s.total,true);toast('✓ La Scuola ora funziona anche offline')}});
  navigator.serviceWorker.addEventListener('controllerchange',ask);setTimeout(ask,4000);setTimeout(ask,30000)}
 const saved=LS.get('pw',null);
-if($('#gate'))casaLuce();
+if($('#gate')){casaLuce();if($('#gate').offsetParent!==null||getComputedStyle($('#gate')).display!=='none')casaIntro()}
 if($('#enc').textContent.trim()==='__ENC__')unlock('');else if(saved)unlock(saved,true);else $('#gate').classList.remove('auto');
 </script>
 </body>

@@ -211,26 +211,8 @@ random.seed(4);v=[]
 for j in range(16):
     for i in range(-15,16):
         x=i*.42+(j%2)*.21;y=-1.95-j*.26;o=box(x-.195,x+.195,y-.115,y+.115,-.22,-.165+random.uniform(-.008,.008),M['strada'],.03)
-# ---- groove: batteria e contrabbasso
-G=bpy.data.objects.new('kit',None);C.objects.link(G)
-def tamb(x,y,z,r,h,asse='z',m='fusto'):
-    cil(x,y,z,r,h,M[m],asse,96,.002,par=G)
-    for s in(-1,1):
-        d=s*(h/2-.012);q=(x,y,z+d) if asse=='z' else (x,y+d,z);cil(*q,r+.012,.034,M['cromo'],asse,96,.006,par=G);q=(x,y,z+s*(h/2+.004)) if asse=='z' else (x,y+s*(h/2+.004),z);cil(*q,r-.004,.012,M['pelle'],asse,96,0,par=G)
-    for k in range(8):
-        a=k*math.pi/4+.39
-        if asse=='z':curva([(x+(r+.02)*math.cos(a),y+(r+.02)*math.sin(a),z-h/2),(x+(r+.02)*math.cos(a),y+(r+.02)*math.sin(a),z+h/2)],M['cromo'],.006,par=G)
-def piatto(x,y,z,r,inc=.12):
-    o=cil(x,y,z,r,.03,M['ottone'],seg=96,bev=0,r2=.03,par=G);o.rotation_euler=(inc,inc*.6,0);cil(x,y,z+.02,.035,.03,M['ottone'],seg=32,par=G);curva([(x,y,-.17),(x,y,z+.05)],M['cromo'],.01,par=G)
-    for k in range(3):a=k*2.09+.5;curva([(x,y,.1),(x+.2*math.cos(a),y+.2*math.sin(a),-.16)],M['cromo'],.008,par=G)
-KX,KY=0,-3.35;R0=.47
-tamb(KX,KY,.31,R0,.36,'y');testo('Groove',KX,.31,.76,KY-.195,'blusc',.004)
-tamb(KX-.24,KY+.02,.93,.17,.2);tamb(KX+.24,KY+.02,.93,.18,.21);tamb(KX+.76,KY-.02,.18,.235,.4);tamb(KX-.74,KY-.08,.34,.2,.14,m='cromo')
-curva([(KX,KY+.05,.7),(KX,KY+.05,.98)],M['cromo'],.014);curva([(KX-.2,KY+.05,.93),(KX+.2,KY+.05,.93)],M['cromo'],.012)
-for a in range(3):
-    t=a*2.09+.5;curva([(KX+.76+.245*math.cos(t),KY-.02+.245*math.sin(t),.22),(KX+.76+.255*math.cos(t),KY-.02+.255*math.sin(t),-.17)],M['cromo'],.009);curva([(KX-.74,KY-.08,.24),(KX-.74+.2*math.cos(t),KY-.08+.2*math.sin(t),-.16)],M['cromo'],.009)
-piatto(KX-1.06,KY+.05,.66,.2,.03);piatto(KX+.78,KY+.28,1.1,.28,-.16);piatto(KX-.72,KY+.3,1.13,.25,-.2)
-# contrabbasso
+# ---- groove: batteria e contrabbasso. BAND = oggi | niente (strada vuota, per l'animazione d'ingresso) | A | B | C | D (proposte del 23/12/2026)
+BAND=os.environ.get('BAND','oggi')
 def basso(cx,y,z0,s,rot):
     e=bpy.data.objects.new('cb',None);C.objects.link(e)
     P=[(0,0),(.16,.01),(.29,.07),(.335,.2),(.32,.36),(.25,.45),(.215,.5),(.21,.56),(.225,.62),(.26,.68),(.265,.78),(.23,.9),(.15,.985),(.06,1.03),(.035,1.08)]
@@ -247,14 +229,89 @@ def basso(cx,y,z0,s,rot):
         curva([(v*(.115+.03*math.sin(t/20*2*math.pi)),-.083,.46+.16*t/20) for t in range(21)],M['nero'],.009,par=e)
     box(-.09,.09,-.14,-.08,.5,.53,M['avorio'],.006,e);box(-.035,.035,-.125,-.085,.16,.4,M['nero'],.01,e)
     curva([[(k*.012-.018,-.145,.38),(k*.016-.024,-.15,.53),(k*.009-.0135,-.118,1.76)] for k in range(4)],M['cromo'],.0022,par=e,res=1)
-    e.scale=(s,)*3;e.location=(cx,y,z0);e.rotation_euler=(-.1,rot,0)
-BX,BY=1.62,-3.2
-basso(BX,BY,-.08,.92,-.1)
-curva([(BX+.02,BY-.02,-.17),(BX+.02,BY-.02,-.05)],M['cromo'],.012)  # puntale
-# reggicontrabbasso
-for v in(-1,1):curva([(BX+.03,BY+.2,.42),(BX+v*.27,BY+.02,.3),(BX+v*.29,BY-.12,.3)],M['ferro'],.014);curva([(BX+.03,BY+.2,.45),(BX+v*.3,BY+.12,-.17)],M['ferro'],.014)
-curva([(BX+.03,BY+.2,.45),(BX+.03,BY+.5,-.17)],M['ferro'],.014)
-punto('kit',KX-1.3,KX+1.1,-.2,1.2,KY);punto('cb',BX-.36,BX+.42,-.17,1.72,BY)
+    e.scale=(s,)*3;e.location=(cx,y,z0);e.rotation_euler=(-.1,rot,0);return e
+def tamburo(K,loc,r,h,rot=(0,0,0),m='fusto',tir=8):
+    e=bpy.data.objects.new('t',None);C.objects.link(e);e.parent=K;e.location=loc;e.rotation_euler=rot
+    cil(0,0,0,r,h,M[m],'z',96,.002,par=e)
+    for v in(-1,1):
+        cil(0,0,v*(h/2-.012),r+.012,.03,M['cromo'],'z',96,.006,par=e);cil(0,0,v*(h/2+.003),r-.003,.012,M['pelle'],'z',96,0,par=e)
+    for k in range(tir):
+        a=k*2*math.pi/tir+.39;x,y=(r+.012)*math.cos(a),(r+.012)*math.sin(a);curva([(x,y,-h/2+.02),(x,y,h/2-.02)],M['cromo'],.005,par=e);box(x-.012,x+.012,y-.012,y+.012,-.035,.035,M['cromo'],.004,e)
+    return e
+def disco(K,x,y,z,r,rot,base=None,doppio=False):
+    """piatto con la sua asta: la base puo' stare altrove (asta a giraffa)"""
+    e=bpy.data.objects.new('p',None);C.objects.link(e);e.parent=K;e.location=(x,y,z);e.rotation_euler=rot
+    cil(0,0,0,r,.028,M['ottone'],seg=128,bev=0,r2=.035,par=e);cil(0,0,.022,.036,.026,M['ottone'],seg=48,r2=.02,par=e);cil(0,0,.05,.009,.05,M['cromo'],seg=16,par=e)
+    if doppio:q=cil(0,0,-.035,r,.028,M['ottone'],seg=128,bev=0,r2=.035,par=e);q.rotation_euler=(math.pi,0,0)
+    bx,by=base or (x,y);zg=z-.2 if base else z
+    curva([(bx,by,-.12),(bx,by,zg)],M['cromo'],.012,par=K)
+    if base:curva([(bx,by,zg),(x,y,z)],M['cromo'],.009,par=K);cil(bx,by,zg,.02,.04,M['cromo'],seg=20,par=K)
+    for k in range(3):a=k*2.09+.5;curva([(bx,by,.12),(bx+.17*math.cos(a),by+.17*math.sin(a),-.16)],M['cromo'],.009,par=K)
+def batteria(kx,ky,giro=0,s=1):
+    """compatta come una vera: tutto tocca o si sovrappone alla grancassa"""
+    K=bpy.data.objects.new('kit',None);C.objects.link(K)
+    tamburo(K,(0,0,.305),.46,.38,(math.pi/2,0,0),tir=10);testo('Groove',0,.305,.74,-.205,'blusc',.004);C.objects[-1].parent=K
+    for v in(-1,1):curva([(v*.3,-.1,.02),(v*.47,-.2,-.16)],M['cromo'],.012,par=K)      # speroni
+    tamburo(K,(-.19,.02,.885),.165,.18,(-.1,.09,0));tamburo(K,(.2,.02,.89),.182,.19,(-.1,-.09,0))
+    cil(0,.04,.8,.022,.12,M['cromo'],seg=24,par=K);curva([(-.1,.04,.86),(.1,.04,.86)],M['cromo'],.014,par=K)
+    tamburo(K,(.6,.14,.2),.235,.4)
+    for a in(-2.3,-.75,1.2):x,y=.6+.25*math.cos(a),.14+.25*math.sin(a);curva([(x,y,.3),(x,y,-.17)],M['cromo'],.01,par=K)
+    tamburo(K,(-.55,.16,.44),.19,.13,(-.06,0,0),'cromo')
+    curva([(-.55,.16,.38),(-.55,.16,.08)],M['cromo'],.014,par=K)
+    for k in range(3):a=k*2.09+.9;curva([(-.55,.16,.12),(-.55+.2*math.cos(a),.16+.2*math.sin(a),-.16)],M['cromo'],.009,par=K);curva([(-.55,.16,.3),(-.55+.17*math.cos(a),.16+.17*math.sin(a),.38)],M['cromo'],.008,par=K)
+    disco(K,-.83,.1,.68,.19,(.03,0,0),doppio=True)
+    disco(K,-.47,.2,1.17,.25,(.2,.16,0),(-.62,.42));disco(K,.53,.2,1.12,.3,(.2,-.18,0),(.72,.42))
+    K.location=(kx,ky,.035);K.rotation_euler=(0,0,giro);K.scale=(s,)*3;return K
+def tappeto(x0,x1,y0,y1):
+    T=mat('tap','#6b1f2e',.95,noise=.18,bump=.5,scale=9);T2=mat('tap2','#243058',.95,noise=.15,bump=.5,scale=9);O=mat('tapo','#c99a4a',.9,noise=.1,scale=9)
+    for d,m,h in((0,T,.03),(.07,O,.0315),(.095,T2,.033),(.2,O,.0345),(.215,T,.036)):box(x0+d,x1-d,y0+d*1.3,y1-d*1.3,-.185,-.165+h,m,.004)
+    for y,v in((x0,-1),(x1,1)):curva([[(y,y0+.03+k*.03,-.145),(y+v*.06,y0+.03+k*.03,-.155)] for k in range(int((y1-y0-.04)/.03))],M['avorio'],.006,res=1)
+def reggi(bx,by):
+    for v in(-1,1):curva([(bx,by+.2,.42),(bx+v*.27,by+.02,.3),(bx+v*.29,by-.12,.3)],M['ferro'],.014);curva([(bx,by+.2,.45),(bx+v*.3,by+.12,-.14)],M['ferro'],.014)
+    curva([(bx,by+.2,.45),(bx,by+.5,-.14)],M['ferro'],.014)
+def sgabello(x,y,h=.62):
+    cil(x,y,h,.17,.05,M['legno'],bev=.015);cil(x,y,h+.035,.155,.04,M['nero'],bev=.018)
+    for k in range(4):a=k*math.pi/2+.6;curva([(x+.11*math.cos(a),y+.11*math.sin(a),h),(x+.2*math.cos(a),y+.2*math.sin(a),-.15)],M['legno'],.016)
+    curva([(x+.165*math.cos(t*math.pi/12),y+.165*math.sin(t*math.pi/12),.18) for t in range(24)],M['cromo'],.009,cyc=True)
+if BAND=='oggi':
+    G=bpy.data.objects.new('kit',None);C.objects.link(G)
+    def tamb(x,y,z,r,h,asse='z',m='fusto'):
+        cil(x,y,z,r,h,M[m],asse,96,.002,par=G)
+        for s in(-1,1):
+            d=s*(h/2-.012);q=(x,y,z+d) if asse=='z' else (x,y+d,z);cil(*q,r+.012,.034,M['cromo'],asse,96,.006,par=G);q=(x,y,z+s*(h/2+.004)) if asse=='z' else (x,y+s*(h/2+.004),z);cil(*q,r-.004,.012,M['pelle'],asse,96,0,par=G)
+        for k in range(8):
+            a=k*math.pi/4+.39
+            if asse=='z':curva([(x+(r+.02)*math.cos(a),y+(r+.02)*math.sin(a),z-h/2),(x+(r+.02)*math.cos(a),y+(r+.02)*math.sin(a),z+h/2)],M['cromo'],.006,par=G)
+    def piatto(x,y,z,r,inc=.12):
+        o=cil(x,y,z,r,.03,M['ottone'],seg=96,bev=0,r2=.03,par=G);o.rotation_euler=(inc,inc*.6,0);cil(x,y,z+.02,.035,.03,M['ottone'],seg=32,par=G);curva([(x,y,-.17),(x,y,z+.05)],M['cromo'],.01,par=G)
+        for k in range(3):a=k*2.09+.5;curva([(x,y,.1),(x+.2*math.cos(a),y+.2*math.sin(a),-.16)],M['cromo'],.008,par=G)
+    KX,KY=0,-3.35;R0=.47
+    tamb(KX,KY,.31,R0,.36,'y');testo('Groove',KX,.31,.76,KY-.195,'blusc',.004)
+    tamb(KX-.24,KY+.02,.93,.17,.2);tamb(KX+.24,KY+.02,.93,.18,.21);tamb(KX+.76,KY-.02,.18,.235,.4);tamb(KX-.74,KY-.08,.34,.2,.14,m='cromo')
+    curva([(KX,KY+.05,.7),(KX,KY+.05,.98)],M['cromo'],.014);curva([(KX-.2,KY+.05,.93),(KX+.2,KY+.05,.93)],M['cromo'],.012)
+    for a in range(3):
+        t=a*2.09+.5;curva([(KX+.76+.245*math.cos(t),KY-.02+.245*math.sin(t),.22),(KX+.76+.255*math.cos(t),KY-.02+.255*math.sin(t),-.17)],M['cromo'],.009);curva([(KX-.74,KY-.08,.24),(KX-.74+.2*math.cos(t),KY-.08+.2*math.sin(t),-.16)],M['cromo'],.009)
+    piatto(KX-1.06,KY+.05,.66,.2,.03);piatto(KX+.78,KY+.28,1.1,.28,-.16);piatto(KX-.72,KY+.3,1.13,.25,-.2)
+    # contrabbasso
+    BX,BY=1.62,-3.2
+    basso(BX,BY,-.08,.92,-.1)
+    curva([(BX+.02,BY-.02,-.17),(BX+.02,BY-.02,-.05)],M['cromo'],.012)  # puntale
+    # reggicontrabbasso
+    for v in(-1,1):curva([(BX+.03,BY+.2,.42),(BX+v*.27,BY+.02,.3),(BX+v*.29,BY-.12,.3)],M['ferro'],.014);curva([(BX+.03,BY+.2,.45),(BX+v*.3,BY+.12,-.17)],M['ferro'],.014)
+    curva([(BX+.03,BY+.2,.45),(BX+.03,BY+.5,-.17)],M['ferro'],.014)
+    punto('kit',KX-1.3,KX+1.1,-.2,1.2,KY);punto('cb',BX-.36,BX+.42,-.17,1.72,BY)
+elif BAND=='A':   # affiancati sul tappeto
+    tappeto(-1.62,1.72,-4.0,-2.72);batteria(-.36,-3.38);basso(.99,-3.5,-.05,.98,-.05);reggi(1.01,-3.5);curva([(.99,-3.5,-.14),(.99,-3.5,0)],M['cromo'],.012)
+elif BAND=='B':   # contrabbasso coricato davanti, come in una pausa
+    tappeto(-1.75,1.8,-4.25,-2.75);batteria(-.55,-3.3)
+    e=basso(-.02,-3.98,.165,.95,0);e.rotation_euler=(0,math.radians(86),0);e.location=(.02,-3.98,.17)
+elif BAND=='C':   # contrabbasso inclinato verso la batteria, appoggiato allo sgabello
+    tappeto(-1.6,1.75,-4.1,-2.72);batteria(-.42,-3.35);sgabello(.93,-3.2)
+    e=basso(1.17,-3.72,-.08,.98,0);e.rotation_euler=(-.16,-.2,.12)
+elif BAND=='D':   # si guardano: batteria di tre quarti, contrabbasso girato verso di lei
+    tappeto(-1.62,1.75,-4.1,-2.65);batteria(-.42,-3.38,.42)
+    e=basso(1.02,-3.55,-.06,.98,0);e.rotation_euler=(-.08,-.04,-.5);reggi(1.04,-3.47)
+if BAND!='oggi':punto('kit',-1.3,1.1,-.2,1.2,-3.35);punto('cb',1.26,2.04,-.17,1.72,-3.2)
 # felci appese
 def felce(x,z,r=.2,y=GY+.12):
     random.seed(int(x*100));cil(x,y,z,.09,.12,M['ferro'],r2=.11,seg=32);curva([(x,y,z),(x,y,3.15)],M['ferro'],.004)
@@ -296,6 +353,8 @@ def qq(p):v=w2c(S,cam,Vector(p));return v.x*100,(1-v.y)*100
 json.dump({k:[round(z,3) for z in(*qq((x0,y,z1)),*(lambda a,b:(b[0]-a[0],b[1]-a[1]))(qq((x0,y,z1)),qq((x1,y,z0))))] for k,(x0,x1,z0,z1,y) in PUNTI.items()},open(OUT+'/punti.json','w'))
 def fai(n):S.render.filepath=f'{OUT}/{n}.png';bpy.ops.render.render(write_still=True)
 if 'base' in COSA:fai('base')
+if 'strada' in COSA:   # solo la zona della band (BAND=niente: la strada vuota che copre la band finché non entra)
+    S.render.use_border=True;S.render.border_min_x=.16;S.render.border_max_x=.86;S.render.border_min_y=0;S.render.border_max_y=.335;fai('strada');S.render.use_border=False
 if 'alto' in COSA:
     S.render.use_border=True;S.render.border_min_x=0;S.render.border_max_x=1;S.render.border_max_y=1;S.render.border_min_y=.76;fai('alto');S.render.use_border=False
 if 'scritta' in COSA:
