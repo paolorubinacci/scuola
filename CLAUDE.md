@@ -146,10 +146,15 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Prima di pubblicare: controlla la pagina su iPad in orizzontale e su iPhone (niente sovrapposizioni, pulsanti grandi abbastanza).
 
 ## iPad a tutta pagina, barra e matita (Paolo, 25/12/2026)
-- **iPad in orizzontale**: la home è la casa intera a tutto schermo (`casa/larga-<luce>.webp`, `.hpag.larga`), Oggi è la stanza con cinque manifesti (`oggi/stanza/`). Niente colonne scure accanto al disegno. Su iPhone restano le versioni verticali.
+- **iPad in orizzontale**: la home è la casa intera a tutto schermo (`casa/larga-<luce>.webp`, `.hpag.larga`), Oggi è la stanza con cinque manifesti (`oggi/stanza/`). Niente colonne scure accanto al disegno.
+- **iPhone e iPad in verticale** (25/12 sera): la casa cresce di un piano con le stesse due vetrine (`casa/alta-<luce>.webp`, `.hpag.alta`, `tools/scene/casa_alta.py`); Oggi ha i manifesti su due file (`oggi/stanza/verticale.webp`). Mai un elenco attaccato sotto un disegno: ogni cosa sta nella scena, senza rimpicciolirla.
 - La vetrina di sinistra apre il **Diario**, quella di destra **Oggi**.
 - **Barra**: su iPad nell'angolo in basso a sinistra, dove cade il pollice; Home sempre nello stesso punto. Verticale nelle pagine, orizzontale sul selciato della casa. Non copre mai testo né pulsanti: in verticale il testo le lascia una corsia di 96 px. I pannelli si aprono di fianco.
 - **Nola Mardi Gras** solo per insegna, titoli di pagina e scritta scolpita OGGI. Cartelli, numeri, nomi e titoli interni in Barlow Semi Condensed.
 - **Lampade di Oggi**: si accendono con i minuti suonati. Le finestre della stanza hanno gli scuri chiusi, perché di giorno abbiano senso.
 - **Apple Pencil** (`matita.js`): la Pencil scrive sugli spartiti, il dito scorre. Nessuna modalità da attivare. La barretta compare solo quando si scrive, a destra se c'è margine, altrimenti nella testata. Segni in `scuola-mat-<spartito>`, sincronizzati.
 - Scene 3D: `tools/scene/` (Blender, bpy); le trascrizioni MIDI automatiche dei brani vanno sempre dichiarate come automatiche.
+- **Pratica di Oggi**: il tempo conta SOLO dopo «Inizia la pratica» e la conferma (1, 2, 3 o 4 ore). Esplorare, ascoltare o aprire una tastiera non conta mai. Pausa e ripresa a mano; riaprendo l'app resta in pausa.
+- **Le mani** (`#mani-<brano>-<registrazione>`, motore del Groove + `renderMani`): trascrizioni MIDI divise in battute e sezioni con la griglia del Groove, piano dal disco, dalla tastiera o muto, batteria/basso/band, loop, velocità, tonalità, nota per nota, MIDI da scaricare. Serve un brano con tracce separate, griglia e `*-mid` con `da`.
+- **Luna**: fase vera (`luna()`), sempre intera nello schermo.
+- Julien Brunetaud: scrivere solo il nome, senza «Trio».

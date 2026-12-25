@@ -275,14 +275,15 @@
     "id": "rmwqf2dnh0-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano: 90 note su 100 confermate da un secondo controllo",
+    "t": "Il piano, battuta per battuta",
     "f": "rmwqf2dnh0/auto.mid.enc",
     "auto": true,
     "da": "rmwqf2dnh0",
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 2686
+     "note": 2686,
+     "nota": "90 note su 100 confermate da un secondo controllo."
     }
    },
    {
@@ -374,14 +375,15 @@
     "id": "rmww3l7170-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano: 93 note su 100 confermate da un secondo controllo",
+    "t": "Il piano, battuta per battuta",
     "f": "rmww3l7170/auto.mid.enc",
     "auto": true,
     "da": "rmww3l7170",
     "st": "pronto",
     "v": "longhair",
     "info": {
-     "note": 2014
+     "note": 2014,
+     "nota": "93 note su 100 confermate da un secondo controllo."
     }
    },
    {
@@ -586,14 +588,15 @@
     "id": "rdrjohn-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano: 98 note su 100 confermate da un secondo controllo",
+    "t": "Il piano, battuta per battuta",
     "f": "rdrjohn/auto.mid.enc",
     "auto": true,
     "da": "rdrjohn",
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1791
+     "note": 1791,
+     "nota": "98 note su 100 confermate da un secondo controllo."
     }
    },
    {
@@ -703,12 +706,27 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "dur": 451.77,
     "f": "rclearya/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
     "v": "cleary"
+   },
+   {
+    "id": "rclearya-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano, battuta per battuta",
+    "f": "rclearya/auto.mid.enc",
+    "auto": true,
+    "da": "rclearya",
+    "st": "pronto",
+    "v": "cleary",
+    "info": {
+     "note": 5882,
+     "nota": "97 note su 100 confermate da un secondo controllo."
+    }
    }
   ],
   "v": [
@@ -773,12 +791,27 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "dur": 255.42,
     "f": "rclearya/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
     "v": "cleary"
+   },
+   {
+    "id": "rclearya-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano, battuta per battuta",
+    "f": "rclearya/auto.mid.enc",
+    "auto": true,
+    "da": "rclearya",
+    "st": "pronto",
+    "v": "cleary",
+    "info": {
+     "note": 2188,
+     "nota": "97 note su 100 confermate da un secondo controllo."
+    }
    }
   ],
   "v": [
@@ -858,14 +891,15 @@
     "id": "rdrjohna-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano: 98 note su 100 confermate da un secondo controllo",
+    "t": "Il piano, battuta per battuta",
     "f": "rdrjohna/auto.mid.enc",
     "auto": true,
     "da": "rdrjohna",
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1643
+     "note": 1643,
+     "nota": "98 note su 100 confermate da un secondo controllo."
     }
    },
    {
@@ -906,14 +940,15 @@
     "id": "rrocka-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano: 95 note su 100 confermate da un secondo controllo",
+    "t": "Il piano, battuta per battuta",
     "f": "rrocka/auto.mid.enc",
     "auto": true,
     "da": "rrocka",
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 4797
+     "note": 4797,
+     "nota": "95 note su 100 confermate da un secondo controllo."
     }
    },
    {
@@ -1036,14 +1071,15 @@
     "id": "rlonghaira-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano: 94 note su 100 confermate da un secondo controllo",
+    "t": "Il piano, battuta per battuta",
     "f": "rlonghaira/auto.mid.enc",
     "auto": true,
     "da": "rlonghaira",
     "st": "pronto",
     "v": "longhair",
     "info": {
-     "note": 1469
+     "note": 1469,
+     "nota": "94 note su 100 confermate da un secondo controllo."
     }
    },
    {
@@ -1072,14 +1108,15 @@
     "id": "rdrjohn-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano: 93 note su 100 confermate da un secondo controllo",
+    "t": "Il piano, battuta per battuta",
     "f": "rdrjohn/auto.mid.enc",
     "auto": true,
     "da": "rdrjohn",
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 2307
+     "note": 2307,
+     "nota": "93 note su 100 confermate da un secondo controllo."
     }
    },
    {
@@ -1226,14 +1263,15 @@
     "id": "rf2-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano di Dr. John: buono nel primo minuto, da 1:45 indicativo",
+    "t": "Il piano di Dr. John",
     "f": "rf2/auto.mid.enc",
     "auto": true,
     "da": "rf2",
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1117
+     "note": 1117,
+     "nota": "Buono nel primo minuto; da 1:45 è indicativo."
     }
    },
    {
@@ -1262,21 +1300,22 @@
     "id": "rf3-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano del finale: buono fino a 1:10",
+    "t": "Il piano del finale",
     "f": "rf3/auto.mid.enc",
     "auto": true,
     "da": "rf3",
     "st": "pronto",
     "v": "finale",
     "info": {
-     "note": 834
+     "note": 834,
+     "nota": "Buono fino a 1:10."
     }
    },
    {
     "id": "rf1",
     "k": "audio",
     "c": "Registrazione",
-    "t": "Altra versione, 2:37",
+    "t": "Julien Brunetaud",
     "tipo": "band",
     "stems": [
      "drums",
@@ -1292,18 +1331,18 @@
     "dur": 156.97,
     "f": "rf1/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "altra"
+    "v": "brunetaud"
    },
    {
     "id": "rf1-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "Piano: circa 95 note su 100",
+    "t": "Il piano di Julien Brunetaud",
     "f": "rf1/auto.mid.enc",
     "auto": true,
     "da": "rf1",
     "st": "pronto",
-    "v": "altra",
+    "v": "brunetaud",
     "info": {
      "note": 1195
     }
@@ -1320,8 +1359,9 @@
     "a": "Anika Noni Rose, finale"
    },
    {
-    "id": "altra",
-    "a": "Altra versione"
+    "id": "brunetaud",
+    "a": "Julien Brunetaud",
+    "img": "ver/brunetaud.jpg.enc"
    }
   ],
   "bar": "Dal film Disney del 2009",
@@ -1356,7 +1396,7 @@
     "id": "rbrunv",
     "k": "video",
     "c": "Live",
-    "t": "Julien Brunetaud Trio · live al Folmer Club, Tolone",
+    "t": "Julien Brunetaud · live al Folmer Club, Tolone",
     "f": "rbrunv/video.mp4.enc",
     "poster": "rbrunv/poster.jpg.enc",
     "dur": 467.2,
@@ -1367,7 +1407,8 @@
   "v": [
    {
     "id": "brunetaud",
-    "a": "Julien Brunetaud Trio"
+    "a": "Julien Brunetaud",
+    "img": "ver/brunetaud.jpg.enc"
    }
   ],
   "bar": "In trio, con contrabbasso",
