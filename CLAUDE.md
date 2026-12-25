@@ -124,7 +124,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Media in `oggi/{audio,dischi,video,note}/*.enc`, stesso sale; i video passano da `flusso/oggi/video/…`, il resto lo decifra la pagina (`fetch` ridefinito in testa a `tool.html`).
 - Per modificarlo: decifra `tool.html.enc` (salt|iv|testo), modifica, ricifra con `tools/scuola.py enc`, poi `pwa.py`.
 - Stato in `scuola-oggi` (chiave `oggi` di PREFK: si sincronizza); i minuti vanno in `scuola-giorni` come il cronometro. Il tempo di una tappa parte solo quando si suona qualcosa aperto da «Oggi».
-- Solo esercizi dei corsi, note rilette sugli spartiti. Mancano i video dei «10 lick» e di sei tecniche del tutorial di comping: da richiedere a Paolo.
+- Giro dei giorni (regola di Paolo, 25/12/2026): blues, New Orleans, jazz, funk; la tonalità gira a parte. Titoli: «Materiale» (non Repertorio) e «Comping»; font Nola solo nel titolo della pagina.
+- Solo esercizi dei corsi, note rilette sugli spartiti. Mancano i video dei «10 lick» e di sette tecniche del tutorial di comping: da richiedere a Paolo.
 
 ## Video e uso offline (23/12/2026)
 - I video partono subito e si scaricano mentre si guardano: `videoIn` (pagina) + `flusso/<file>.mp4.enc` (service worker, `tools/sw.tpl.js`), che decifra solo i pezzi richiesti (AES-GCM = AES-CTR dal contatore 2; chiave in IndexedDB, `flussoPronto`). Se non va, si torna da soli al file intero. Per questo ogni mp4 va fatto con `-movflags +faststart` e cifrato con `tools/scuola.py enc` (stesso sale).
