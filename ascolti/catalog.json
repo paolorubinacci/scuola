@@ -1088,5 +1088,159 @@
   "breve": "Il pezzo più celebre di Professor Longhair, inciso a New Orleans nel novembre del 1953. Viene dalla famiglia di «Junker’s Blues»; Dr. John lo riprende nel 1972 in «Dr. John’s Gumbo».",
   "strut": "8 battute che si ripetono: Fa, Fa7, Si♭, Si♭, poi Fa, Do e due battute di turnaround Fa–Do.",
   "pri": 3
+ },
+ "downinneworleans": {
+  "t": "Down in New Orleans",
+  "a": "Dr. John",
+  "al": "The Princess and the Frog",
+  "anno": 2009,
+  "ton": "Do",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "agg": "2026-12-25",
+  "tag": [
+   "Da «La principessa e il ranocchio»"
+  ],
+  "r": [
+   {
+    "id": "rf2",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Dr. John, dai titoli del film",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": false,
+    "pdf_auto": false,
+    "dur": 145.48,
+    "f": "rf2/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "drjohn"
+   },
+   {
+    "id": "rf3",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Finale, cantato da Anika Noni Rose",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": false,
+    "pdf_auto": false,
+    "dur": 95.56,
+    "f": "rf3/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "finale"
+   },
+   {
+    "id": "rf1",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Altra versione, 2:37",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": false,
+    "pdf_auto": false,
+    "dur": 156.97,
+    "f": "rf1/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "altra"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   },
+   {
+    "id": "finale",
+    "a": "Anika Noni Rose, finale"
+   },
+   {
+    "id": "altra",
+    "a": "Altra versione"
+   }
+  ],
+  "bar": "Dal film Disney del 2009",
+  "breve": "Scritta da Randy Newman per il film Disney «La principessa e il ranocchio», del 2009. Dr. John la canta nei titoli; Anika Noni Rose, la voce di Tiana, canta il prologo e il finale.",
+  "fonti": [
+   {
+    "t": "Wikipedia · Down in New Orleans",
+    "u": "https://www.wikipedia.com/wiki/Down_in_New_Orleans_(song)"
+   },
+   {
+    "t": "Wikipedia · The Princess and the Frog (soundtrack)",
+    "u": "https://en.wikipedia.org/wiki/The_Princess_and_the_Frog_(soundtrack)"
+   }
+  ]
+ },
+ "mardigrasinneworleans": {
+  "t": "Mardi Gras in New Orleans",
+  "a": "Professor Longhair",
+  "al": "",
+  "anno": "",
+  "ton": "",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "video",
+  "agg": "2026-12-25",
+  "tag": [
+   "Da vedere",
+   "Trio con contrabbasso"
+  ],
+  "r": [
+   {
+    "id": "rbrunv",
+    "k": "video",
+    "c": "Live",
+    "t": "Julien Brunetaud Trio · live al Folmer Club, Tolone",
+    "f": "rbrunv/video.mp4.enc",
+    "poster": "rbrunv/poster.jpg.enc",
+    "dur": 467.2,
+    "st": "pronto",
+    "v": "brunetaud"
+   }
+  ],
+  "v": [
+   {
+    "id": "brunetaud",
+    "a": "Julien Brunetaud Trio"
+   }
+  ],
+  "bar": "In trio, con contrabbasso",
+  "breve": "Il brano più celebre di Professor Longhair, scritto con Theresa Terry. Lo incise per la prima volta nel 1949 per la Star Talent, poi per la Atlantic; nel 1953 lo riprese Fats Domino.",
+  "fonti": [
+   {
+    "t": "Wikipedia · Go to the Mardi Gras",
+    "u": "https://en.wikipedia.org/wiki/Go_to_the_Mardi_Gras"
+   },
+   {
+    "t": "NPR · The soundtrack to Mardi Gras",
+    "u": "https://www.npr.org/2022/03/01/1082823376/the-soundtrack-to-mardi-gras-from-its-first-wave-to-its-golden-age"
+   }
+  ]
  }
 }
