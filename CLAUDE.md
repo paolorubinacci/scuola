@@ -147,7 +147,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 
 ## iPad a tutta pagina, barra e matita (Paolo, 25/12/2026)
 - **iPad in orizzontale**: la home è la casa intera a tutto schermo (`casa/larga-<luce>.webp`, `.hpag.larga`), Oggi è la stanza con cinque manifesti (`oggi/stanza/`). Niente colonne scure accanto al disegno.
-- **iPhone e iPad in verticale** (25/12 sera): la casa cresce di un piano con le stesse due vetrine (`casa/alta-<luce>.webp`, `.hpag.alta`, `tools/scene/casa_alta.py`); Oggi ha i manifesti su due file (`oggi/stanza/verticale.webp`). Mai un elenco attaccato sotto un disegno: ogni cosa sta nella scena, senza rimpicciolirla.
+- **iPhone e iPad in verticale** (25/12 sera): la casa cresce di un piano con le stesse due vetrine, cinque finestre soltanto, cielo sopra il tetto e poco selciato (`casa/alta-<luce>.webp`, `.hpag.alta`, `tools/scene/casa_alta.py`); Oggi ha i manifesti su due file (`oggi/stanza/verticale.webp`). Mai un elenco attaccato sotto un disegno: ogni cosa sta nella scena, senza rimpicciolirla.
 - La vetrina di sinistra apre il **Diario**, quella di destra **Oggi**.
 - **Barra**: su iPad nell'angolo in basso a sinistra, dove cade il pollice; Home sempre nello stesso punto. Verticale nelle pagine, orizzontale sul selciato della casa. Non copre mai testo né pulsanti: in verticale il testo le lascia una corsia di 96 px. I pannelli si aprono di fianco.
 - **Nola Mardi Gras** solo per insegna, titoli di pagina e scritta scolpita OGGI. Cartelli, numeri, nomi e titoli interni in Barlow Semi Condensed.
@@ -160,3 +160,4 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Julien Brunetaud: scrivere solo il nome, senza «Trio».
 - **La principessa e il ranocchio** (`#bayou`, 25/12/2026): mondo a sé del Repertorio, il bayou di notte. Ogni ninfea grande è una canzone (`mondo:'principessa'`, `ord` nel catalogo, otto posti), dentro restano i pianeti con le versioni, con la palette `t-bay`. Ci si arriva dalla fascia nel Repertorio e dal cartello «Bayou» davanti alla casa. Niente personaggi né immagini Disney. Scene: `tools/scene/bayou.py`, `cartello.py`.
 - **Pianoforte**: `piano/dinamiche/<nota>_<0-3>.mp3`, Salamander V3 a quattro dinamiche; `sampleFor(m,v)` sceglie il campione dalla forza della nota.
+- **Balcone**: i ritratti sono solo cinque (Milner, Dr. John, Booker, Longhair, Cleary). Julien Brunetaud no, finché Paolo non manda il disegno nuovo.
