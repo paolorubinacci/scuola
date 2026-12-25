@@ -125,6 +125,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Per modificarlo: decifra `tool.html.enc` (salt|iv|testo), modifica, ricifra con `tools/scuola.py enc`, poi `pwa.py`.
 - Stato in `scuola-oggi` (chiave `oggi` di PREFK: si sincronizza); i minuti vanno in `scuola-giorni` come il cronometro. Il tempo di una tappa parte solo quando si suona qualcosa aperto da «Oggi».
 - Giro dei giorni (regola di Paolo, 25/12/2026): blues, New Orleans, jazz, funk; la tonalità gira a parte. Titoli: «Materiale» (non Repertorio) e «Comping»; font Nola solo nel titolo della pagina.
+- **Voicing e concatenazioni solo dai didatti** (regola di Paolo, 25/12/2026): mai un accordo, un passaggio o una linea senza spartito, MIDI o video che li mostri. Trasporre va bene, ma ogni esercizio si sposta tutto insieme e tra una tonalità e l'altra al massimo di una quinta (`trE`), con una battuta vuota in mezzo.
+- **Priorità: New Orleans.** Giro di sei giorni: New Orleans, blues, New Orleans, jazz, New Orleans, funk. Lo shuffle ribattuto (stile Chicago) sta solo in fondo alla pagina Comping, mai proposto. Blues: le 12 battute di Cleary lontano dallo shuffle, poi una tecnica del tutorial di comping. Jazz: il tutorial.
+- La giornata si fa in due giri (metà tempo e poi l'altra metà), così le cose si alternano. Nessuna spiegazione a schermo: Paolo vuole che i metodi per restare costante siano impliciti.
 - Solo esercizi dei corsi, note rilette sugli spartiti. Video tutti presenti (25/12/2026), compresi i «10 lick» e le otto tecniche del comping.
 
 ## Video e uso offline (23/12/2026)
