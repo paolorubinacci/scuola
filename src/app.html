@@ -1524,7 +1524,7 @@ function initKb(el){
  if(strip){stShow(0);strip.querySelectorAll('[data-stp]').forEach(x=>x.onclick=()=>{const was=st.playing;if(was)stop();stShow(Math.max(0,Math.min(SC.length-1,cs+ +x.dataset.stp)));from=SC[cs].b0;if(was)start()})}
  function stop(){if(st.playing)cutBus();curOff();st.playing=false;TICK.del(st.timer);cancelAnimationFrame(st.raf);st.on.clear();el.querySelector('.play').classList.remove('on');el.querySelector('.play').textContent='▶';el.querySelector('.prog i').style.width='0';draw();if(kbActive===stop)kbActive=null}
  async function start(){if(kbActive)kbActive();stopMetro();stopRhythm();ac();const pb=el.querySelector('.play');
-  if(!st.ready){pb.textContent='…';await loadPiano(lo+Math.min(0,st.tr)-6,hi+Math.max(0,st.tr)+6);st.ready=true}
+  if(!st.ready){pb.textContent='…';await loadPiano(lo+Math.min(0,st.tr)-6,hi+Math.max(0,st.tr)+6,b.notes.map(n=>n[4]||(n[3]==='L'?.55:.7)));st.ready=true}
   kbActive=stop;st.playing=true;st.t0=AC.currentTime+.1-from*60/bpm();st.next=0;
   el.querySelector('.play').classList.add('on');el.querySelector('.play').textContent='■';
   const spb=60/bpm(),SW=x=>{if(!st.sw)return x;const k=Math.floor(x),f=x-k;return k+(f<.5?f*4/3:2/3+(f-.5)*2/3)};
@@ -1547,7 +1547,7 @@ function initKb(el){
  el.querySelector('[data-kloop]').onclick=e=>{st.loop=!st.loop;e.currentTarget.classList.toggle('on',st.loop)};
  el.querySelector('[data-kclick]').onclick=e=>{st.click=!st.click;e.currentTarget.classList.toggle('on',st.click)};
  upd();new ResizeObserver(draw).observe(cv);
- setTimeout(()=>loadPiano(lo-6,hi+6).then(()=>{st.ready=true}),1200)}
+ setTimeout(()=>loadPiano(lo-6,hi+6,b.notes.map(n=>n[4]||(n[3]==='L'?.55:.7))).then(()=>{st.ready=true}),1200)}
 /* tempi solidi anche con la Scuola in secondo piano (altra scheda, YouTube, altra app):
    · il «tic» del programmatore viene da un Web Worker, che il browser non rallenta come i timer della pagina;
    · in secondo piano si programmano le note con più anticipo (1,2 s invece di 0,15 s), così i rallentamenti non si sentono;
@@ -1565,11 +1565,12 @@ let BUSN=null;function bus(){if(!BUSN){BUSN=AC.createGain();BUSN.connect(MASTER)
 function cutBus(){if(!BUSN||!AC)return;const b=BUSN;BUSN=null;try{b.gain.cancelScheduledValues(AC.currentTime);b.gain.setValueAtTime(b.gain.value,AC.currentTime);b.gain.linearRampToValueAtTime(0,AC.currentTime+.02)}catch(e){}setTimeout(()=>{try{b.disconnect()}catch(e){}},200)}
 /* real piano: Salamander Grand Piano samples (Alexander Holm, CC-BY 3.0), one every minor third, repitched */
 const PSMP={},PNAMES={0:'C',3:'Ds',6:'Fs',9:'A'};let pianoLoading=null;
-function sampleFor(m){let best=null;for(const k in PSMP){const d=Math.abs(m-k);if(best==null||d<Math.abs(m-best))best=+k}return best}
-function loadPiano(lo,hi){ac();const want=[];for(let m=Math.max(24,lo-3);m<=Math.min(105,hi+3);m++){if(PNAMES[m%12]!=null&&!PSMP[m])want.push(m)}
- return Promise.all(want.map(m=>fetch('piano/'+PNAMES[m%12]+(Math.floor(m/12)-1)+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(buf=>{PSMP[m]=buf}).catch(()=>{})))}
-function pianoNote(t,dur,m,v){const k=sampleFor(m);if(k==null)return synthNote(t,dur,m,v);
- const s=AC.createBufferSource(),g=AC.createGain();s.buffer=PSMP[k];s.playbackRate.value=Math.pow(2,(m-k)/12);
+const PDIN=v=>v<.38?0:v<.58?1:v<.8?2:3,PNOM=(m,l)=>'piano/dinamiche/'+PNAMES[m%12]+(Math.floor(m/12)-1)+'_'+l+'.mp3';   // PSMP: chiave = dinamica*1000 + nota
+function sampleFor(m,v){let b=null,bd=1e9;const l=PDIN(v??.7);for(const k in PSMP){const d=Math.abs(m-k%1000)+4*Math.abs(l-Math.floor(k/1000));if(d<bd){bd=d;b=+k}}return b}
+const pianoServe=(lo,hi,vv)=>{const L=[...new Set((vv&&vv.length?vv:[.55,.7]).map(PDIN))],w=[];for(let m=Math.max(24,lo-3);m<=Math.min(105,hi+3);m++)if(PNAMES[m%12]!=null)for(const l of L)if(!PSMP[l*1000+m])w.push([m,l]);return w}
+function loadPiano(lo,hi,vv){ac();return Promise.all(pianoServe(lo,hi,vv).map(([m,l])=>fetch(PNOM(m,l)).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(buf=>{PSMP[l*1000+m]=buf}).catch(()=>{})))}
+function pianoNote(t,dur,m,v){const k=sampleFor(m,v);if(k==null)return synthNote(t,dur,m,v);
+ const s=AC.createBufferSource(),g=AC.createGain();s.buffer=PSMP[k];s.playbackRate.value=Math.pow(2,(m-k%1000)/12);
  s.connect(g);g.connect(bus());const end=t+Math.max(.12,dur);const lvl=.9*v;
  g.gain.setValueAtTime(lvl,t);g.gain.setValueAtTime(lvl,end);g.gain.exponentialRampToValueAtTime(.001,end+.35);
  s.start(t);s.stop(end+.4)}
@@ -2816,15 +2817,13 @@ const MNQ=[['0','Da solo',[]],['1','Batteria',['drums']],['2','Con il basso',['d
 const maniHTML=st=>`<div class="mnv"><canvas data-mv aria-label="Le note del piano sui tasti"></canvas><div class="mnl"><span><i style="background:#6fa8ff"></i>Destra</span><span><i style="background:#ff8a5c"></i>Sinistra</span><span class="mns"><button data-nt="-1" aria-label="Nota prima">‹</button><em>Nota per nota</em><button data-nt="1" aria-label="Nota dopo">›</button></span></div></div>
  <div class="mnc"><span class="mnt">Piano</span><div class="grq mnq" data-mp role="group" aria-label="Da dove viene il piano">${MNP.map(([v,t])=>`<button data-pv="${v}"><span>${t}</span></button>`).join('')}</div><span class="mnt">Con</span><div class="grmix"><div class="grq" data-ms role="group" aria-label="Chi suona insieme">${MNQ.map(([v,t,i])=>`<button data-sv="${v}">${i.length?`<i>${i.map(z=>VSICO[z]).join('')}</i>`:`<i>${VSICO.piano}</i>`}<span>${t}</span></button>`).join('')}</div></div></div>`;
 function maniQuali(st){const p=st.on.pn,s=+st.on.so;if(s===3)return p==='d'?['mix']:p==='m'?['np','midi']:['np'];return['drums','bass'].slice(0,s).concat(p==='d'?['piano']:p==='m'?['midi']:[])}
-async function maniNote(st,mr,b){const u=await mediaURL('ascolti/'+b+'/'+mr.f,'audio/midi'),kb=midiToKb(await(await fetch(u)).arrayBuffer(),'');st.midi=u;const s=60/kb.bpm;st.note=kb.notes.map(n=>[n[0]*s,Math.max(.05,n[1]*s),n[2],n[3],n[4]]);
- /* ogni browser taglia l'inizio degli MP3 a modo suo (fino a 25 ms): le note si allineano agli attacchi veri del piano */
- try{const A=grAttacchi(await grDec(st.k,'piano')),o=[];let u0=-1;for(const n of st.note){if(n[4]<.45||n[0]-u0<.12){u0=n[0];continue}u0=n[0];const p=grPicco(A,n[0],.05);if(p&&p.f>9)o.push(p.t-n[0]);if(o.length>300)break}o.sort((a,b)=>a-b);st.sf=o.length>20?o[o.length>>1]:0;if(Math.abs(st.sf)>.004)for(const n of st.note)n[0]+=st.sf}catch(e){}}
+async function maniNote(st,mr,b){const u=await mediaURL('ascolti/'+b+'/'+mr.f,'audio/midi'),kb=midiToKb(await(await fetch(u)).arrayBuffer(),'');st.midi=u;const s=60/kb.bpm;st.note=kb.notes.map(n=>[n[0]*s,Math.max(.05,n[1]*s),n[2],n[3],n[4]]);}
 /* i campioni del pianoforte senza accendere il Web Audio (su iPhone il suono esce da un lettore audio) */
-async function maniPiano(lo,hi,sr){const w=[];for(let m=Math.max(24,lo-3);m<=Math.min(105,hi+3);m++)if(PNAMES[m%12]!=null&&!PSMP[m])w.push(m);const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,sr);
- await Promise.all(w.map(m=>fetch('piano/'+PNAMES[m%12]+(Math.floor(m/12)-1)+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,ko)=>{const p=oc.decodeAudioData(a,ok,ko);if(p&&p.then)p.then(ok,ko)})).then(x=>{PSMP[m]=x}).catch(()=>{})))}
+async function maniPiano(lo,hi,sr,vv){const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,sr);
+ await Promise.all(pianoServe(lo,hi,vv).map(([m,l])=>fetch(PNOM(m,l)).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,ko)=>{const p=oc.decodeAudioData(a,ok,ko);if(p&&p.then)p.then(ok,ko)})).then(x=>{PSMP[l*1000+m]=x}).catch(()=>{})))}
 async function maniMidi(st,P){const sr=(await grDec(st.k,'drums')).sr,R=1/st.rate,a=Math.round(P[0]*sr),b=Math.round(P[1]*sr),N=Math.round((b-a)*R),ns=st.note.filter(n=>n[0]>=P[0]-.035&&n[0]<P[1]-.035),T=Math.round(1.5*sr),o=grVuoto(2,N,sr);
- if(!ns.length){o._pk=0;return o}await maniPiano(Math.min(...ns.map(n=>n[2]))+Math.min(0,st.semi),Math.max(...ns.map(n=>n[2]))+Math.max(0,st.semi),sr);
- const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,N+T,sr);for(const[t0,d,m0,,v]of ns){const m=m0+st.semi,k=sampleFor(m);if(k==null)continue;const t=Math.max(0,(t0-P[0])*R),e=t+Math.max(.1,d*R),s=oc.createBufferSource(),g=oc.createGain();s.buffer=PSMP[k];s.playbackRate.value=Math.pow(2,(m-k)/12);s.connect(g);g.connect(oc.destination);g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,e);g.gain.exponentialRampToValueAtTime(.001,e+.3);s.start(t);s.stop(e+.32)}
+ if(!ns.length){o._pk=0;return o}await maniPiano(Math.min(...ns.map(n=>n[2]))+Math.min(0,st.semi),Math.max(...ns.map(n=>n[2]))+Math.max(0,st.semi),sr,ns.map(n=>n[4]));
+ const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,N+T,sr);for(const[t0,d,m0,,v]of ns){const m=m0+st.semi,k=sampleFor(m,v);if(k==null)continue;const t=Math.max(0,(t0-P[0])*R),e=t+Math.max(.1,d*R),s=oc.createBufferSource(),g=oc.createGain();s.buffer=PSMP[k];s.playbackRate.value=Math.pow(2,(m-k%1000)/12);s.connect(g);g.connect(oc.destination);g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,e);g.gain.exponentialRampToValueAtTime(.001,e+.3);s.start(t);s.stop(e+.32)}
  const x=await new Promise((ok,ko)=>{oc.oncomplete=e=>ok(e.renderedBuffer);const p=oc.startRendering();if(p&&p.catch)p.catch(ko)});let pk=1e-6;for(let c=0;c<2;c++){const i=x.getChannelData(c),y=o.getChannelData(c);for(let j=0;j<i.length;j++)y[j%N]+=i[j];for(let j=0;j<N;j+=2)if(Math.abs(y[j])>pk)pk=Math.abs(y[j])}
  const g=.62/pk;for(let c=0;c<2;c++){const y=o.getChannelData(c);for(let j=0;j<N;j++)y[j]*=g}o._pk=.62;return o}
 /* disegno: le due battute che arrivano scendono verso i tasti */
@@ -2843,7 +2842,7 @@ function maniVista(st){const cv=st.el.querySelector('[data-mv]'),cx=cv.getContex
  st.disF=()=>{if(st.r)st.disT(st.fermo??P()[0]+.004)};
  /* nota per nota, da fermo: salta all'attacco prima o dopo e lo fa sentire */
  st.passo=async v=>{const[a,b]=P(),A=[];for(const n of st.note)if(n[0]>=a-.05&&n[0]<b-.03&&(!A.length||n[0]-A.at(-1)>.045))A.push(n[0]);if(!A.length)return;const t=st.fermo??(v>0?a-1:b+1);st.fermo=v>0?(A.find(q=>q>t+.03)??A[0]):(A.filter(q=>q<t-.03).at(-1)??A.at(-1));st.fermo+=.0451;st.disF();st.fermo-=.0451;{let j=st.da;while(j<st.da+st.n-1&&st.r[j+1]<=st.fermo+.03)j++;st.el.querySelector('[data-bar]').textContent=j-st.da+1;st.el.querySelectorAll('[data-b].ora').forEach(b=>b.classList.remove('ora'));const c=st.el.querySelector(`[data-b="${j}"]`);if(c)c.classList.add('ora')}
-  const l=st.note.filter(n=>Math.abs(n[0]-st.fermo-.0225)<=.0235);ac();await loadPiano(Math.min(...l.map(n=>n[2]))-6,Math.max(...l.map(n=>n[2]))+6);const q=AC.currentTime+.04;l.forEach(n=>pianoNote(q,.7,n[2]+st.semi,n[4]))};
+  const l=st.note.filter(n=>Math.abs(n[0]-st.fermo-.0225)<=.0235);ac();await loadPiano(Math.min(...l.map(n=>n[2]))-6,Math.max(...l.map(n=>n[2]))+6,l.map(n=>n[4]));const q=AC.currentTime+.04;l.forEach(n=>pianoNote(q,.7,n[2]+st.semi,n[4]))};
  new ResizeObserver(()=>st.set||st.disF()).observe(cv)}
 /*<GROOVE*/
 

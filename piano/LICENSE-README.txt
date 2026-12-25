@@ -51,3 +51,6 @@ axeldenstore (at) gmail (dot) com
 
 
 
+
+
+Cartella dinamiche/ (25/12/2026): Salamander Grand Piano V3 (Yamaha C5), Alexander Holm, CC-BY 3.0, quattro dinamiche (velocity 5, 9, 12, 15 su 16), dai pacchetti npm @audio-samples/piano-mp3-velocityN; volumi pareggiati, 9 secondi, 96 kbps.
