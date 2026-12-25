@@ -144,3 +144,12 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
   GitHub Actions (`parlato.yml`) scrive `lavori/<nome>.trascr.json.enc` con i tempi parola per parola.
 - Se `git pull --rebase` va in conflitto su `index.html`/`sw.js`: prendi la versione del remoto, `decrypt`, riapplica la tua modifica a `data.json` o `src/app.html`, `build`, `pwa.py`.
 - Prima di pubblicare: controlla la pagina su iPad in orizzontale e su iPhone (niente sovrapposizioni, pulsanti grandi abbastanza).
+
+## iPad a tutta pagina, barra e matita (Paolo, 25/12/2026)
+- **iPad in orizzontale**: la home è la casa intera a tutto schermo (`casa/larga-<luce>.webp`, `.hpag.larga`), Oggi è la stanza con cinque manifesti (`oggi/stanza/`). Niente colonne scure accanto al disegno. Su iPhone restano le versioni verticali.
+- La vetrina di sinistra apre il **Diario**, quella di destra **Oggi**.
+- **Barra**: su iPad nell'angolo in basso a sinistra, dove cade il pollice; Home sempre nello stesso punto. Verticale nelle pagine, orizzontale sul selciato della casa. Non copre mai testo né pulsanti: in verticale il testo le lascia una corsia di 96 px. I pannelli si aprono di fianco.
+- **Nola Mardi Gras** solo per insegna, titoli di pagina e scritta scolpita OGGI. Cartelli, numeri, nomi e titoli interni in Barlow Semi Condensed.
+- **Lampade di Oggi**: si accendono con i minuti suonati. Le finestre della stanza hanno gli scuri chiusi, perché di giorno abbiano senso.
+- **Apple Pencil** (`matita.js`): la Pencil scrive sugli spartiti, il dito scorre. Nessuna modalità da attivare. La barretta compare solo quando si scrive, a destra se c'è margine, altrimenti nella testata. Segni in `scuola-mat-<spartito>`, sincronizzati.
+- Scene 3D: `tools/scene/` (Blender, bpy); le trascrizioni MIDI automatiche dei brani vanno sempre dichiarate come automatiche.

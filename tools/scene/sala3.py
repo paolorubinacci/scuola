@@ -1,6 +1,6 @@
 """La sala della pratica: l'interno della stessa casa (materiali, lampioni e lettere di casa.py). python3 sala.py OUT larghezza campioni accese(es. '' o '1' o '12345') nome"""
 import sys,os
-A=sys.argv[:];REPO=os.environ.get('REPO','/home/claude/scuola');os.environ['REPO']=REPO
+A=sys.argv[:];REPO='/home/claude/paolorubinacci/scuola';os.environ['REPO']=REPO
 src=open(REPO+'/tools/casa.py').read();testa=src[:src.index('# ---- muro con le aperture')]
 sys.argv=['x',A[1],A[2],A[3]];exec(testa)
 ACC=A[4];NOME=A[5];W=5.2;H=W*712/647
@@ -8,17 +8,21 @@ def pezzo(a,b):i=src.index(a);return src[i:src.index(b,i)]
 FERRO=[];GY=.95
 exec(pezzo('def spir(','zb,zt=3.32'))
 exec(pezzo('f=bpy.data.fonts.load','B=ALTO'));exec(pezzo('def tappeto','def reggi'))
-M['parete']=mat('parete','#38426a',.85,noise=.13,bump=.3,scale=1.4);M['bois']=mat('bois','#2a3358',.5,noise=.06,scale=3,coat=.25)
+M['pers']=mat('pers','#2c4a45',.45,coat=.2);M['parete']=mat('parete','#38426a',.85,noise=.13,bump=.3,scale=1.4);M['bois']=mat('bois','#2a3358',.5,noise=.06,scale=3,coat=.25)
 M['pav']=mat('pav','#5b3220',.42,noise=.28,bump=.12,scale=4,coat=.35);M['noce']=mat('noce','#6b2f17',.32,noise=.28,scale=4,coat=.8);M['feltro']=mat('feltro','#7a1f2b',.9);M['carta']=mat('carta','#f6efdc',.8);M['vet0']=mat('vet0','#40507c',.15,coat=.6)
 # parete con due finestre ad arco: dietro c'è il cielo vero della pagina
 FX=1.86;FW=.86;Z0,Z1=.98,3.0
 lastra([[(-5,-.2),(5,-.2),(5,6.4),(-5,6.4)],sag(-FX,FW,Z0,Z1,FW/2-.001),sag(FX,FW,Z0,Z1,FW/2-.001)],0,.3,M['parete'],.004)
 for x in(-FX,FX):
     lastra([sag(x,FW+.26,Z0-.02,Z1+.13,FW/2+.129),sag(x,FW,Z0,Z1,FW/2-.001)],-.06,.02,M['crema'],.014)
-    lastra([sag(x,FW,Z0,Z1,FW/2-.001),sag(x,FW-.09,Z0+.045,Z1-.045,FW/2-.046)],.14,.2,M['crema'],.008)
-    ce=Z1-FW/2;box(x-.014,x+.014,.146,.194,Z0+.02,ce+.02,M['crema'],.004)
-    for z in(Z0+(ce-Z0)*.5,ce):box(x-FW/2+.03,x+FW/2-.03,.15,.19,z-.013,z+.013,M['crema'],.004)
-    for k in range(1,4):a=k*math.pi/4;curva([(x,.17,ce),(x+(FW/2-.03)*math.cos(a),.17,ce+(FW/2-.03)*math.sin(a))],M['crema'],.013)
+    box(x-FW/2-.1,x+FW/2+.1,.2,.24,Z0-.1,Z1+.1,M['bois'],0)
+    for v in(-1,1):  # due ante intere: l'arco del muro le taglia da solo
+        a,b=sorted((x+v*.004,x+v*FW/2));f_=.05
+        for p in((a,a+f_,Z0,Z1),(b-f_,b,Z0,Z1),(a+f_,b-f_,Z0,Z0+f_),(a+f_,b-f_,1.72,1.78),(a+f_,b-f_,Z1-f_,Z1)):box(p[0],p[1],.1,.14,p[2],p[3],M['pers'],.006)
+        z=Z0+f_+.03
+        while z<Z1-f_:
+            if abs(z-1.75)>.045:o=box(-(b-a)/2+f_,(b-a)/2-f_,-.021,.021,-.004,.004,M['pers'],0);o.location=((a+b)/2,.12,z);o.rotation_euler=(.75,0,0)
+            z+=.052
     box(x-FW/2-.2,x+FW/2+.2,-.17,.02,Z0-.09,Z0-.02,M['crema'],.014);box(x-FW/2-.13,x+FW/2+.13,-.09,.02,Z0-.15,Z0-.09,M['crema'],.01)
 # ringhiera del balcone, fuori
 zb,zt=1.03,1.6;L=[]
@@ -89,14 +93,13 @@ def lamp(i,x,z,y=-.17):
     for q in set(C.objects)-prima-{E_}:q.parent=E_
     E_.scale=(k,k,k);E_.location=(X0,0,Z0_);x=X0;z=Z0_;y*=k
     if on:
-        l=bpy.data.lights.new('gas','POINT');l.energy=30;l.color=(1,.47,.14);l.shadow_soft_size=.05;o=bpy.data.objects.new('gas',l);C.objects.link(o);o.location=(x,y-.02,z+.05)
+        l=bpy.data.lights.new('gas','POINT');l.energy=60;l.color=(1,.47,.14);l.shadow_soft_size=.05;o=bpy.data.objects.new('gas',l);C.objects.link(o);o.location=(x,y-.02,z+.05)
 for i in range(5):lamp(i+1,(i-2)*.52,2.1)
 # luce: quella delle finestre e un riempimento freddo; il resto lo fanno le lampade
-wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;bg=wd.node_tree.nodes['Background'];bg.inputs[0].default_value=srgb('#6f79c8');bg.inputs[1].default_value=.34
+wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;bg=wd.node_tree.nodes['Background'];bg.inputs[0].default_value=srgb('#6f79c8');bg.inputs[1].default_value=.2
 def area(loc,to,size,e,col):
     l=bpy.data.lights.new('a','AREA');l.energy=e;l.size=size;l.color=col;o=bpy.data.objects.new('a',l);C.objects.link(o);o.location=loc;o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-area((-4.5,-6,5.5),(0,0,1.3),2.4,330,(.82,.78,1));area((4,-7,3),(0,0,1.5),4,90,(.7,.68,1));area((0,-3.2,4.6),(0,-.3,1),1.2,38,(1,.8,.6))
-for x in(-FX,FX):area((x,1.6,3.0),(x*.7,-1.6,0),.9,60,(1,.7,.55))
+area((-4.5,-6,5.5),(0,0,1.3),2.4,150,(.75,.75,1));area((4,-7,3),(0,0,1.5),4,60,(.7,.7,1));area((0,-3.2,4.6),(0,-.3,1),1.2,38,(1,.8,.6))
 D2=11;c=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',c);C.objects.link(cam);S.camera=cam;cam.location=(0,-D2,1.75);cam.rotation_euler=(math.pi/2,0,0);c.sensor_fit='HORIZONTAL';c.sensor_width=36;c.lens=36*D2/W;c.shift_y=((4.55-H/2)-1.75)/W
 S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=SPP;S.cycles.use_denoising=True;S.cycles.max_bounces=6;S.cycles.sample_clamp_indirect=4
 S.render.resolution_x=RW;S.render.resolution_y=round(RW*H/W);S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=.45;S.render.film_transparent=True;S.render.image_settings.color_mode='RGBA'

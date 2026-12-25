@@ -1117,12 +1117,26 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "dur": 145.48,
     "f": "rf2/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
     "v": "drjohn"
+   },
+   {
+    "id": "rf2-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano di Dr. John: buono nel primo minuto, da 1:45 indicativo",
+    "f": "rf2/auto.mid.enc",
+    "auto": true,
+    "da": "rf2",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 1117
+    }
    },
    {
     "id": "rf3",
@@ -1139,12 +1153,26 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "dur": 95.56,
     "f": "rf3/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
     "v": "finale"
+   },
+   {
+    "id": "rf3-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano del finale: buono fino a 1:10",
+    "f": "rf3/auto.mid.enc",
+    "auto": true,
+    "da": "rf3",
+    "st": "pronto",
+    "v": "finale",
+    "info": {
+     "note": 834
+    }
    },
    {
     "id": "rf1",
@@ -1161,12 +1189,26 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "dur": 156.97,
     "f": "rf1/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
     "v": "altra"
+   },
+   {
+    "id": "rf1-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano: circa 95 note su 100",
+    "f": "rf1/auto.mid.enc",
+    "auto": true,
+    "da": "rf1",
+    "st": "pronto",
+    "v": "altra",
+    "info": {
+     "note": 1195
+    }
    }
   ],
   "v": [
