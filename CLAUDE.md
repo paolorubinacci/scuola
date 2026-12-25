@@ -158,3 +158,5 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Le mani** (`#mani-<brano>-<registrazione>`, motore del Groove + `renderMani`): trascrizioni MIDI divise in battute e sezioni con la griglia del Groove, piano dal disco, dalla tastiera o muto, batteria/basso/band, loop, velocità, tonalità, nota per nota, MIDI da scaricare. Serve un brano con tracce separate, griglia e `*-mid` con `da`.
 - **Luna**: fase vera (`luna()`), sempre intera nello schermo.
 - Julien Brunetaud: scrivere solo il nome, senza «Trio».
+- **La principessa e il ranocchio** (`#bayou`, 25/12/2026): mondo a sé del Repertorio, il bayou di notte. Ogni ninfea grande è una canzone (`mondo:'principessa'`, `ord` nel catalogo, otto posti), dentro restano i pianeti con le versioni, con la palette `t-bay`. Ci si arriva dalla fascia nel Repertorio e dal cartello «Bayou» davanti alla casa. Niente personaggi né immagini Disney. Scene: `tools/scene/bayou.py`, `cartello.py`.
+- **Pianoforte**: `piano/dinamiche/<nota>_<0-3>.mp3`, Salamander V3 a quattro dinamiche; `sampleFor(m,v)` sceglie il campione dalla forza della nota.
