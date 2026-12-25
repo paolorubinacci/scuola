@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2b2f77"><title>Oggi, Nola School</title><style>html,body{margin:0;height:100%;background:#2b2f77}p{position:fixed;inset:auto 24px 24px;color:#fff;font:600 16px/1.5 system-ui}</style></head><body><p id="av"></p><script>
+(async()=>{let pw=null;try{pw=JSON.parse(localStorage.getItem('scuola-pw'))}catch(e){}if(!pw){location.replace('../');return}
+ try{const r=await fetch('tool.html.enc',{cache:'default'});if(!r.ok)throw new Error(r.status);const b=new Uint8Array(await r.arrayBuffer()),k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+  const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.subarray(28)));window.CHIAVE=k;document.open();document.write(h);document.close()}
+ catch(e){const a=document.getElementById('av');a.innerHTML='Non si è aperto. <a href="../" style="color:#ffb866">Torna alla Scuola</a>'}})();
+</script></body></html>

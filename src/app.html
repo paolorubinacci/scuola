@@ -124,7 +124,7 @@ html.entra .hbelow,html.entra #dock{animation:casaSu2 .8s ease-out both;animatio
 .hli{list-style:none;margin:10px 0 0;padding:0;counter-reset:n}.hli li{counter-increment:n;display:flex;gap:12px;font:500 17px/1.45 var(--font);padding:5px 0}.hli li::before{content:counter(n);flex:none;width:14px;color:var(--luce);font-weight:700}
 .hvai{margin-top:26px;border-top:1px solid var(--riga)}
 .hvai button{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:12px 2px;border-bottom:1px solid var(--riga)}
-.hvai button:active{opacity:.6}.hvai button:focus-visible{outline:3px solid var(--luce);outline-offset:2px}
+.hvai button.hog{background:var(--luce);padding:12px 16px;border-bottom:0;color:#1d1836}.hvai .hog small,.hvai .hog svg{color:#1d1836}.hvai button:active{opacity:.6}.hvai button:focus-visible{outline:3px solid var(--luce);outline-offset:2px}
 .hvai span{flex:1;min-width:0}.hvai b{display:block;font:700 17px/1.3 var(--font)}.hvai small{display:block;font:500 15px/1.35 var(--font);color:var(--tenue)}.hvai svg{flex:none;color:var(--luce)}
 .havv{margin-top:20px}.havv p{font:500 15px/1.45 var(--font);color:var(--tenue);margin:0 0 10px}.havv button{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:var(--luce);color:var(--notte);font:700 16px var(--font);touch-action:manipulation}
 .sq-t{font:700 22px/1.2 var(--font);margin:0 0 8px;color:#1b2440}.modal .sq-t~.go{width:100%;min-height:52px;background:#1b2440;border-radius:0;box-shadow:none}.sinc .box{gap:0}.sinc .note{margin:0 0 14px}.sinc [data-x]{align-self:center;justify-content:center;min-height:44px;width:100%;border:0;background:none}.sinc .ghk{margin:14px 0}.sinc .ghk input{width:100%;margin:10px 0}.sq-l{margin:0 0 14px;padding-left:20px;font:500 16px/1.5 var(--font)}
@@ -926,7 +926,7 @@ body.home .modal.sinc .ghk input{border-radius:0;border:0;background:#fbf3e3;col
 let DATA={courses:[]};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* PREFK: impostazioni che seguono Paolo su tutti i dispositivi (metronomo, ritmi, obiettivo, mix delle tracce, lettore video) */
-const PREFK=k=>/^(domani|metro|rhythm|goal|autoPrac|film-r|film-fit|film-sz|asc-.+)$/.test(k);
+const PREFK=k=>/^(domani|oggi|metro|rhythm|goal|autoPrac|film-r|film-fit|film-sz|asc-.+)$/.test(k);
 const LS={q:0,get(k,d){try{const v=localStorage.getItem('scuola-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('scuola-'+k,JSON.stringify(v))}catch(e){}
  if(!LS.q&&PREFK(k)){const t=LS.get('pref-t',{});t[k]=Date.now();try{localStorage.setItem('scuola-pref-t',JSON.stringify(t))}catch(e){}try{prefSoon()}catch(e){}}}};
 
@@ -993,7 +993,7 @@ window.addEventListener('hashchange',render);
 const VIA=[location.hash];window.addEventListener('hashchange',()=>{if(VIA.length>1&&VIA[VIA.length-2]===location.hash)VIA.pop();else VIA.push(location.hash)});
 function indietro(){if(VIA.length>1)return history.back();const h=location.hash.slice(1);go(/^groove-/.test(h)?'groove':/-ascolti-/.test(h)?h.replace(/(-ascolti-[a-z0-9]+)-.+$|-ascolti-[a-z0-9]+$/,(m,a)=>a||'-ascolti'):/-l\d+$/.test(h)?h.replace(/-l\d+$/,''):'')}
 $('#indietro').onclick=indietro;
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go==='home'?'':g.dataset.go)}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-oggi]')){location.href='oggi/index.html';return}const g=e.target.closest('[data-go]');if(g){go(g.dataset.go==='home'?'':g.dataset.go)}});
 const MG=new Set('EFHJLNOQSTWZ');
 function nolaText(s){let out='',st=true;for(const ch of s.toUpperCase()){out+=(st&&MG.has(ch))?ch.toLowerCase():ch;st=!/\p{L}/u.test(ch)}return out}
 let NOLA=false;
@@ -1076,11 +1076,13 @@ function oggiHTML(){const c=nolaCourse()||DATA.courses[0];if(!c)return'';const n
   ${ob?`<div class="og-ob"><small>Obiettivo della settimana</small><b>${esc(ob.testo)}</b></div>`:''}
   <div class="og-b"><small>Oggi voglio esercitarmi su</small>${oggi}</div></section>`}
 /* sotto la casa solo l'essenziale: cosa voglio fare oggi, la prossima lezione, il diario. Cronometro e registrazione sono nella barra; obiettivi e sincronizzazione nel Diario */
+/* «Pratica di oggi»: lo strumento quotidiano in oggi/ (pagina a parte, cifrata). Qui solo a che punto è */
+function oggiRiga(){const X=LS.get('oggi',null),s=X&&X.ses;if(s&&s.sec&&s.sec.some(x=>x>=60)){const P=['Comping','Lick','Turnaround','New Orleans','Tecnica'];return'Riprendi: '+P[s.p||0]}return'Comping, lick, turnaround, brano, tecnica'}
 function homeOggi(){const c=nolaCourse()||DATA.courses[0],nx=c&&nextLesson(c),dm=domaniOggi(),k=gday(),ms=gMs(k),st=streakDays();
  const fr='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',r=(to,t,d)=>`<button data-go="${to}"><span><b>${esc(t)}</b><small>${esc(d)}</small></span>${fr}</button>`;
  const L=dm?dm.testo.split('\n').map(x=>x.trim()).filter(Boolean):[],num=L.filter(x=>/^\d+[.)]\s/.test(x)),txt=L.filter(x=>!/^\d+[.)]\s/.test(x));
  return`${dm?`<h2>${esc(dm.quando&&gday(dm.t)===k?dm.quando:'Oggi')}</h2>${txt.map(x=>`<p class="hpl">${esc(x)}</p>`).join('')}${num.length?`<ol class="hli">${num.map(x=>`<li><span>${esc(x.replace(/^\d+[.)]\s*/,''))}</span></li>`).join('')}</ol>`:''}`:''}
- <div class="hvai"${dm?'':' style="margin-top:0"'}>${nx?r(c.id+'-l'+nx.n,'Continua dalla lezione '+nx.n,nx.title):''}
+ <div class="hvai"${dm?'':' style="margin-top:0"'}><button class="hog" data-oggi><span><b>Pratica di oggi</b><small>${esc(oggiRiga())}</small></span>${fr}</button>${nx?r(c.id+'-l'+nx.n,'Continua dalla lezione '+nx.n,nx.title):''}
  ${r('diario',seraOra()&&ms&&!(GG()[k]||{}).n?'Com’è andata oggi?':'Diario',(ms?'Oggi '+minTxt(ms):'Oggi non hai ancora iniziato')+(st>1?`, ${st} giorni di fila`:''))}</div>
  ${LS.get('key-bad',0)||!ghTok()?`<div class="havv"><p>${LS.get('key-bad',0)?'La chiave GitHub non vale più':'Questo dispositivo non è collegato'}: quello che fai resta solo qui.</p><button data-collega>Collega e sincronizza</button></div>`:''}`}
 /* cielo della home: segue il sole vero (Parigi). alt = altezza del sole in gradi, mat = true prima di mezzogiorno */
