@@ -162,3 +162,11 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Pianoforte**: `piano/dinamiche/<nota>_<0-3>.mp3`, Salamander V3 a quattro dinamiche; `sampleFor(m,v)` sceglie il campione dalla forza della nota.
 - **Balcone**: i ritratti sono solo cinque (Milner, Dr. John, Booker, Longhair, Cleary). Julien Brunetaud no, finché Paolo non manda il disegno nuovo.
 - **Bayou, titolo**: il logo del film mandato da Paolo (25/12/2026), senza sfondo, in `img/principessa.webp.enc` (cifrato: non metterlo mai in chiaro nel repository).
+
+## Cleary, lezioni 6 e 7 (25/12/2026)
+- Paolo a volte registra a velocità diverse (100–200%): prima di tutto si legge il timer e la percentuale del player fotogramma per fotogramma e si ricava la mappa file → minuto del corso (tratti di velocità costante), poi video e audio tornano a 1x.
+- **Le note vengono dai tasti che si illuminano di blu nel video** (`tools/cleary/tasti.py`): Do1 a x=106, tasto bianco 27,3 px a 1280 px di larghezza. Gli spartiti si leggono a occhio e si confrontano con quei tasti; le esecuzioni con i soli accordi scritti sono i tasti illuminati, scanditi sulle battute evidenziate in celeste.
+- Il testo delle tastiere «come lo suona qui» = esecuzione, non spartito: colori divisi al Do centrale, non per mano.
+- **Oggi, giorni in Do**: gli esempi di Jon Cleary vengono per primi in comping, lick, turnaround e tecnica (`inDo`, `diJC`, `primaJC`; regola di Paolo).
+- Casa dell'iPhone: porte, finestre di Diario e Oggi e balcone sulla stessa scala e sugli stessi assi (x=±1,5); le aperture diminuiscono salendo (2,5 · 2,05 · 1,34).
+- Trascrizioni, note e testi delle lezioni non vanno mai in chiaro in `tools/` (il repository è pubblico): restano solo in data.json cifrato.
