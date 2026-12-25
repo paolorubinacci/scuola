@@ -170,3 +170,6 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Oggi, giorni in Do**: gli esempi di Jon Cleary vengono per primi in comping, lick, turnaround e tecnica (`inDo`, `diJC`, `primaJC`; regola di Paolo).
 - Casa dell'iPhone: porte, finestre di Diario e Oggi e balcone sulla stessa scala e sugli stessi assi (x=±1,5); le aperture diminuiscono salendo (2,5 · 2,05 · 1,34).
 - Trascrizioni, note e testi delle lezioni non vanno mai in chiaro in `tools/` (il repository è pubblico): restano solo in data.json cifrato.
+- **Lezioni 8 («12 Bar Blues») e 9 («Frenchman Street Blues»)**: tutta l'esecuzione è in tastiera, rigo per rigo e intera col cursore; note = tasti illuminati, battute = riquadro celeste del video. Gli esempi della sinistra e della destra sono letti dallo spartito.
+- Il MIDI «12-Bar-Blues-Performance» mandato da Paolo NON è l'esecuzione della lezione 8 (controllato: note diverse): viene dal Blues Masterclass.
+- Programma del corso (dalla pagina di PianoGroove): 1 Course Introduction · 2–4 Rhythmic Studies · 5–7 Harmony & Improvisation · 8–11 Tunes & Arrangements. Mancano 10 «Moonburn Funk Tutorial» (3:50) e 11 «Go To The Mardi Gras» (3:57).
