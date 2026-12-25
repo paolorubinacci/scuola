@@ -272,6 +272,20 @@
     "sep": "BS-RoFormer SW"
    },
    {
+    "id": "rmwqf2dnh0-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano: 90 note su 100 confermate da un secondo controllo",
+    "f": "rmwqf2dnh0/auto.mid.enc",
+    "auto": true,
+    "da": "rmwqf2dnh0",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 2686
+    }
+   },
+   {
     "id": "rmilnerv",
     "k": "video",
     "c": "Performance",
@@ -355,6 +369,20 @@
     "dur": 208.54,
     "f": "rmww3l7170/mix.mp3.enc",
     "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rmww3l7170-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano: 93 note su 100 confermate da un secondo controllo",
+    "f": "rmww3l7170/auto.mid.enc",
+    "auto": true,
+    "da": "rmww3l7170",
+    "st": "pronto",
+    "v": "longhair",
+    "info": {
+     "note": 2014
+    }
    },
    {
     "id": "rmww3sj6a0",
@@ -540,7 +568,7 @@
     "v": "drjohn",
     "st": "pronto",
     "tipo": "band",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "stems": [
      "drums",
@@ -553,6 +581,20 @@
     "dur": 165.96,
     "f": "rdrjohn/mix.mp3.enc",
     "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdrjohn-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano: 98 note su 100 confermate da un secondo controllo",
+    "f": "rdrjohn/auto.mid.enc",
+    "auto": true,
+    "da": "rdrjohn",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 1791
+    }
    },
    {
     "id": "rmilnerv",
@@ -805,12 +847,26 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "dur": 186.2,
     "f": "rdrjohna/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
     "v": "drjohn"
+   },
+   {
+    "id": "rdrjohna-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano: 98 note su 100 confermate da un secondo controllo",
+    "f": "rdrjohna/auto.mid.enc",
+    "auto": true,
+    "da": "rdrjohna",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 1643
+    }
    },
    {
     "id": "rrockv",
@@ -839,12 +895,26 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "v": "drjohn",
     "dur": 396.83,
     "f": "rrocka/mix.mp3.enc",
     "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rrocka-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano: 95 note su 100 confermate da un secondo controllo",
+    "f": "rrocka/auto.mid.enc",
+    "auto": true,
+    "da": "rrocka",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 4797
+    }
    },
    {
     "id": "rtutor",
@@ -956,11 +1026,25 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "dur": 208.0,
     "f": "rlonghaira/mix.mp3.enc",
     "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rlonghaira-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano: 94 note su 100 confermate da un secondo controllo",
+    "f": "rlonghaira/auto.mid.enc",
+    "auto": true,
+    "da": "rlonghaira",
+    "st": "pronto",
+    "v": "longhair",
+    "info": {
+     "note": 1469
+    }
    },
    {
     "id": "rdrjohn",
@@ -978,11 +1062,25 @@
      "other"
     ],
     "st": "pronto",
-    "midi_auto": false,
+    "midi_auto": true,
     "pdf_auto": false,
     "dur": 302.11,
     "f": "rdrjohn/mix.mp3.enc",
     "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdrjohn-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Piano: 93 note su 100 confermate da un secondo controllo",
+    "f": "rdrjohn/auto.mid.enc",
+    "auto": true,
+    "da": "rdrjohn",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 2307
+    }
    },
    {
     "id": "rmilnerv",
