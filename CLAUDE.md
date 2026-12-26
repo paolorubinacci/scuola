@@ -238,3 +238,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Scritte**: nei quadri e nelle lavagne passa `ordina()`; un titolo lungo va a capo e si stringe, mai fuori. Prima di pubblicare: `t81.py` (tutti i titoli possibili) e `t82.py` (tutte le pagine). Niente frasi di riempimento («Tocca per scrivere», «La giornata è ancora da suonare»): se non c'è niente si mostra il programma, o la carta a righe.
 - L'inchiostro del Diario sta solo sulla pagina di destra (`.dcar`), così è uguale su iPad e iPhone.
 - Le vecchie migrazioni di Oggi non devono passare sopra ai dati arrivati da un altro dispositivo.
+
+## Comping, cascata e pianoforte (26/12/2026)
+- Comping: i voicing semplici vanno SEMPRE sulla forma intera (blues 12 battute; jazz progressioni come 2-5-1-6). Solo le figure New Orleans complesse (roll, frasi) stanno su 2 battute, massimo 4 e massimo 2 accordi. Ogni tecnica del tutorial ha il suo video, con Piano, Accenti, Niente, e gli stessi accenti nel lettore in tutte le tonalità.
+- Prima di cambiare un esercizio (comping, lick, turnaround, tecnica; Oggi e Domani) si apre l'anteprima: video, tastiera, suono; poi «Scegli questo» o «Vedi gli altri».
+- Cascata delle note: disegno «Bayou» uguale ovunque. In alto le note sono lucciole, verso i tasti diventano nastri netti col nome. Acqua e lucciole restano una finezza: mai a scapito della leggibilità.
+- Pianoforte: `piano/c7/` viene dagli originali del Salamander (Yamaha C5, A. Holm, CC-BY 3.0), 7 dinamiche. `piano/dinamiche/` è quello vecchio, tenuto per chi ha ancora la pagina in memoria: si può togliere più avanti.
