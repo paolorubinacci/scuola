@@ -1329,7 +1329,7 @@ let abbBusy=null;
 function abbPush(){return abbBusy=(abbBusy||Promise.resolve()).then(async()=>{const t=ghTok(),dirty=LS.get('abb-dirty',[]);if(!dirty.length)return 'same';if(!t)return 'nokey';if(navigator.onLine===false)return 'offline';
  for(let i=0;i<4;i++){let R={},sha=null;
   const r=await fetch(GHR+'/contents/'+ABBF+'?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});
-  if(r.ok){const j=await r.json();sha=j.sha;try{R=await decJSON(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))}catch(e){return 'err'}}else if(r.status!==404)return 'err';
+  if(r.ok){const j=await r.json();sha=j.sha;try{R=await decJSON(await ghIntero(j,ghTok()))}catch(e){return 'err'}}else if(r.status!==404)return 'err';
   const L=abbAll();for(const k of dirty){if(L[k]&&Object.keys(L[k]).length)R[k]=L[k];else delete R[k]}
   const body={message:'Lezioni: abbinamenti partiture–video',content:u2b(await encJSON(R)),branch:'main'};if(sha)body.sha=sha;
   const w=await fetch(GHR+'/contents/'+ABBF,{method:'PUT',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -2671,7 +2671,7 @@ function grSync(){return grBusy=(grBusy||Promise.resolve()).then(async()=>{const
  if(!t||!sporco){const u=await rawGet(GMF,true);if(u){const m=grUnisci(await decJSON(u),grMiei());LS.set('groove',m)}return sporco?'nokey':'ok'}
  if(navigator.onLine===false)return 'offline';
  for(let i=0;i<4;i++){let R={},sha=null;const r=await fetch(GHR+'/contents/'+GMF+'?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});
-  if(r.ok){const j=await r.json();sha=j.sha;R=await decJSON(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))}else if(r.status!==404)return 'err';
+  if(r.ok){const j=await r.json();sha=j.sha;R=await decJSON(await ghIntero(j,ghTok()))}else if(r.status!==404)return 'err';
   const M2=grUnisci(R,grMiei()),body={message:'Groove: i miei loop',content:u2b(await encJSON(M2)),branch:'main'};if(sha)body.sha=sha;
   const w=await fetch(GHR+'/contents/'+GMF,{method:'PUT',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
   if(w.ok){LS.set('groove',M2);if(LS.get('groove-dirty',0)===sporco)LS.set('groove-dirty',0);return 'ok'}if(w.status!==409&&w.status!==422)return 'err'}return 'err'}).catch(()=>'err')}
@@ -3066,6 +3066,7 @@ let DIARIO=null,diarioLoading=null;
 async function rawGet(path,bin){const t=ghTok();
  if(t&&navigator.onLine!==false){try{const r=await fetch(GHR+'/contents/'+path+'?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github.raw+json'}});if(r.status===404)return null;if(r.ok)return bin?new Uint8Array(await r.arrayBuffer()):await r.json()}catch(e){}}
  try{const r=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return null;return bin?new Uint8Array(await r.arrayBuffer()):await r.json()}catch(e){return null}}
+async function ghIntero(j,t){const u=Uint8Array.from(atob((j.content||'').replace(/\s/g,'')),c=>c.charCodeAt(0));if(j.size==null||u.length===j.size)return u;const h={Accept:'application/vnd.github+json'};if(t)h.Authorization='Bearer '+t;const b=await fetch(GHR+'/git/blobs/'+j.sha,{headers:h});if(!b.ok)throw new Error('blob '+b.status);return Uint8Array.from(atob((await b.json()).content.replace(/\s/g,'')),c=>c.charCodeAt(0))}
 async function decJSON(u8){const {pt}=await decBytes(u8,PW);return JSON.parse(new TextDecoder().decode(pt))}
 const encJSON=o=>encBytes(new TextEncoder().encode(JSON.stringify(o)));
 function settimanaDi(at){const d=new Date(at);d.setHours(0,0,0,0);d.setDate(d.getDate()+3-((d.getDay()+6)%7));const w1=new Date(d.getFullYear(),0,4);
@@ -3108,8 +3109,8 @@ function idb(){return new Promise((ok,ko)=>{try{const r=indexedDB.open('scuola',
 async function idbSet(k,v){try{const db=await idb();await new Promise(ok=>{const t=db.transaction('kv','readwrite',{durability:'strict'});t.objectStore('kv').put(v,k);t.oncomplete=t.onerror=t.onabort=ok})}catch(e){}}
 async function idbGet(k){try{const db=await idb();return await new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(undefined)})}catch(e){}}
 /* senza chiave (app reinstallata, dispositivo nuovo): le lezioni fatte si leggono lo stesso dal repository (cifrate con la password) */
-async function progPullPublic(){if(navigator.onLine===false)return;try{let r=await fetch(GHR+'/contents/'+PROG+'?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});
- if(!r.ok)r=await fetch(PROG+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const X=await decJSON(new Uint8Array(await r.arrayBuffer()));if(!X)return;
+async function progPullPublic(){if(navigator.onLine===false)return;try{let r=await fetch(GHR+'/contents/'+PROG+'?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github+json'},cache:'no-store'}),u=null;if(r.ok)u=await ghIntero(await r.json());
+ else{r=await fetch(PROG+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;u=new Uint8Array(await r.arrayBuffer())}const X=await decJSON(u);if(!X)return;
  const L=LS.get('done',{}),m=mergeProg(L,LS.get('done-del',{}),X.done||{},X.del||{});
  if(JSON.stringify(m.done)!==JSON.stringify(L)){saveProg(m.done,m.del);try{updStreak()}catch(e){}try{progRender()}catch(e){}}
  if(X.giorni){const GM=mergeGiorni(X.giorni,GG());if(JSON.stringify(GM)!==JSON.stringify(mergeGiorni(GG(),{}))){LS.set('giorni',GM);idbSet('giorni',GM);try{updStreak()}catch(e){}}}
@@ -3129,7 +3130,7 @@ let progGet=0;function syncProg(push){if(progBusy)return push?progBusy.then(()=>
  for(let i=0;i<4;i++){
   let R={done:{},del:{},auto:{}},sha=null;
   const r=await fetch(GHR+'/contents/'+PROG+'?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});
-  if(r.ok){const j=await r.json();sha=j.sha;try{R=Object.assign(R,await decJSON(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}catch(e){return 'err'}}
+  if(r.ok){const j=await r.json();sha=j.sha;try{R=Object.assign(R,await decJSON(await ghIntero(j,ghTok())))}catch(e){return 'err'}}
   else if(r.status===401||r.status===403){if(await keyRefresh()){t=ghTok();continue}await progPullPublic();return 'nokey'}
   else if(r.status!==404){await progPullPublic();return 'err'}
   R.pref=R.pref||{};const gPrima=JSON.stringify(mergeGiorni(R.giorni,{})),GLo=GG(),GM=mergeGiorni(R.giorni,GLo);R.giorni=GM;const gCh=JSON.stringify(GM)!==gPrima;
@@ -3255,7 +3256,7 @@ async function sincTutto(){const M=[];if(!ghTok())return{ok:false,manca:['Manca 
   await syncPending().catch(()=>{});const a=await syncProg(true).catch(()=>'err');if(a==='nokey'){LS.set('key-bad',Date.now());return{ok:false,manca:['La chiave GitHub non funziona.']}}
   if((await abbPush())==='err')M.push('Gli abbinamenti tra partiture e video.');if((await grSync())==='err')M.push('I groove salvati.');await loadDiario(true).catch(()=>{});
   const r=await fetch(GHR+'/contents/'+PROG+'?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw 0;
-  const X=await decJSON(Uint8Array.from(atob((await r.json()).content.replace(/\s/g,'')),c=>c.charCodeAt(0))),L=LS.get('done',{}),K=mergeGiorni(X.giorni,{});
+  const X=await decJSON(await ghIntero(await r.json(),ghTok())),L=LS.get('done',{}),K=mergeGiorni(X.giorni,{});
   if(Object.keys(L).some(k=>!(X.done||{})[k]&&!(X.del||{})[k]))M.push('Alcune lezioni fatte.');
   if(JSON.stringify(mergeGiorni(X.giorni,GG()))!==JSON.stringify(K))M.push('Alcuni giorni di pratica.');
   const PT=LS.get('pref-t',{});if(Object.keys(PT).some(k=>PREFK(k)&&!((X.pref||{})[k]&&X.pref[k].t>=PT[k])))M.push('Alcune impostazioni (metronomo, piano di oggi).')}
