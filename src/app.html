@@ -2255,7 +2255,7 @@ function formaHTML(f){if(!f)return'';const n0=[0];return`<div class="asec">La st
  ${f.img?`<details class="fpdf"><summary>La forma nella partitura del PDF${f.lez?' · lezione '+f.lez:''}</summary><img data-enc="${esc(f.img)}" alt="La forma nella partitura del PDF"></details>`:''}`}
 function tabScheda(el,c,id,x){
  el.innerHTML=`${x.tag&&x.tag.length&&!x.breve?`<div class="chips" style="margin-top:14px">${x.tag.map(t=>`<span class="chip s">${esc(t)}</span>`).join('')}</div>`:''}
- ${x.breve?`<div class="breve"><p>${esc(x.breve)}</p>${!x.forma&&(x.strut||x.bar)?`<p><b>Struttura.</b> ${esc(x.strut||x.bar)}</p>`:''}</div>`:''}
+ ${x.breve?`<div class="breve"><p>${esc(x.breve)}</p>${!x.forma&&(x.strut||!x.mondo&&x.bar)?`<p><b>Struttura.</b> ${esc(x.strut||x.bar)}</p>`:''}</div>`:''}
  ${x.forma?formaHTML(x.forma):x.breve?'':`<div class="asec">La struttura</div><p class="atext muted" style="margin-top:0">Arriva quando c'è la partitura o la sequenza degli accordi.</p>`}
  ${x.storia?(x.breve?`<details class="tst"><summary>Tutta la storia</summary><div class="atext">${paras(x.storia)}</div></details>`:`<div class="asec">La storia</div><div class="atext">${paras(x.storia)}</div>`):x.breve?'':'<div class="empty">Ancora nessuna storia: scrivila da «Modifica la scheda», o chiedi a Claude di prepararla.</div>'}
  ${x.tema?`<div class="asec">Di cosa parla</div><div class="atext">${paras(x.tema)}</div>`:''}

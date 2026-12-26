@@ -1462,5 +1462,144 @@
     "u": "https://www.npr.org/2022/03/01/1082823376/the-soundtrack-to-mardi-gras-from-its-first-wave-to-its-golden-age"
    }
   ]
+ },
+ "almostthere": {
+  "al": "The Princess and the Frog",
+  "anno": 2009,
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "agg": "2026-12-26",
+  "tag": [
+   "Da «La principessa e il ranocchio»"
+  ],
+  "r": [
+   {
+    "id": "ratfilm",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Anika Noni Rose, dal film",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 147.12,
+    "f": "ratfilm/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "rose"
+   },
+   {
+    "id": "ratfilm-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano",
+    "f": "ratfilm/auto.mid.enc",
+    "auto": true,
+    "da": "ratfilm",
+    "st": "pronto",
+    "v": "rose",
+    "info": {
+     "note": 737
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "rose",
+    "a": "Anika Noni Rose"
+   }
+  ],
+  "mondo": "principessa",
+  "t": "Almost There",
+  "a": "Anika Noni Rose",
+  "ton": "Do",
+  "ord": 2,
+  "bar": "Dal film Disney del 2009",
+  "breve": "Scritta da Randy Newman e cantata da Anika Noni Rose, la voce di Tiana: racconta il suo sogno di aprire un ristorante. Fu candidata all’Oscar per la miglior canzone, come «Down in New Orleans» dello stesso film.",
+  "fonti": [
+   {
+    "t": "Wikipedia · Almost There",
+    "u": "https://en.wikipedia.org/wiki/Almost_There_(The_Princess_and_the_Frog_song)"
+   },
+   {
+    "t": "uDiscover Music · The Princess and the Frog",
+    "u": "https://www.udiscovermusic.com/stories/the-princess-and-the-frog-disney-feature/"
+   }
+  ]
+ },
+ "whenwerehuman": {
+  "al": "The Princess and the Frog",
+  "anno": 2009,
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "agg": "2026-12-26",
+  "tag": [
+   "Da «La principessa e il ranocchio»"
+  ],
+  "r": [
+   {
+    "id": "rwhfilm",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Dal film, con la tromba di Terence Blanchard",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 155.12,
+    "f": "rwhfilm/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "film"
+   },
+   {
+    "id": "rwhfilm-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano",
+    "f": "rwhfilm/auto.mid.enc",
+    "auto": true,
+    "da": "rwhfilm",
+    "st": "pronto",
+    "v": "film",
+    "info": {
+     "note": 597,
+     "nota": "Qui il piano è quasi coperto dalla band: prendila come traccia, non come trascrizione sicura."
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "film",
+    "a": "Louis, Naveen e Tiana"
+   }
+  ],
+  "mondo": "principessa",
+  "t": "When We’re Human",
+  "a": "Michael-Leon Wooley, Bruno Campos, Anika Noni Rose",
+  "ton": "Mi♭",
+  "ord": 3,
+  "bar": "Con la tromba di Terence Blanchard",
+  "breve": "Scritta da Randy Newman. La cantano Louis, l’alligatore trombettista, Naveen e Tiana; gli assoli di tromba di Louis li suona Terence Blanchard. In questa registrazione comincia in Mi♭ e dopo un minuto e mezzo passa in Do.",
+  "fonti": [
+   {
+    "t": "Wikipedia · When We’re Human",
+    "u": "https://en.wikipedia.org/wiki/When_We%27re_Human"
+   }
+  ]
  }
 }
