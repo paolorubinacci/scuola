@@ -173,3 +173,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Lezioni 8 («12 Bar Blues») e 9 («Frenchman Street Blues»)**: tutta l'esecuzione è in tastiera, rigo per rigo e intera col cursore; note = tasti illuminati, battute = riquadro celeste del video. Gli esempi della sinistra e della destra sono letti dallo spartito.
 - Il MIDI «12-Bar-Blues-Performance» mandato da Paolo NON è l'esecuzione della lezione 8 (controllato: note diverse): viene dal Blues Masterclass.
 - Programma del corso (dalla pagina di PianoGroove): 1 Course Introduction · 2–4 Rhythmic Studies · 5–7 Harmony & Improvisation · 8–11 Tunes & Arrangements. Mancano 10 «Moonburn Funk Tutorial» (3:50) e 11 «Go To The Mardi Gras» (3:57).
+
+## Regole del 26/12/2026
+- **Ogni volta che un disegno cambia geometria, cambia NOME** (`casa/alta3-*.webp` → `alta4-*`): il telefono può mostrare la pagina nuova col disegno vecchio ancora in memoria, e le scritte cadono fuori dai cartelli (è successo a Paolo). Nome da cambiare in `mob.py` e `home.py`.
+- Le scritte dei cartelli si stringono da sole (`stringiInsegne`): mai fuori, mai sul filetto. Prova sempre con le misure del suo iPhone: 393×852, area sicura 59 sopra e 34 sotto, e con le scritte lunghe («Com’è andata oggi?», «New Orleans in Sol♭»).
+- **Carattere di titoli e cartelli: Philosopher Bold** (libero, OFL). La famiglia nel CSS si chiama ancora `BarlowSC` (e `Titolo`/`Targa` in Oggi). NolaMardiGras resta per i titoli grandi. A Paolo il Barlow non piaceva.
+- **Registrazioni con scorrimento**: Paolo a volte fa scorrere la pagina mentre registra. Si segue la barra grigia del player fotogramma per fotogramma, il ritaglio la segue, e alla fine si controlla che tutto il video resti fermo.

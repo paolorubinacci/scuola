@@ -1404,6 +1404,43 @@
     "dur": 467.2,
     "st": "pronto",
     "v": "brunetaud"
+   },
+   {
+    "id": "rbruna",
+    "k": "audio",
+    "c": "Live",
+    "t": "Julien Brunetaud",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 467.19,
+    "f": "rbruna/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "brunetaud"
+   },
+   {
+    "id": "rbruna-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano, battuta per battuta",
+    "f": "rbruna/auto.mid.enc",
+    "auto": true,
+    "da": "rbruna",
+    "st": "pronto",
+    "v": "brunetaud",
+    "info": {
+     "note": 5664,
+     "nota": "98 note su 100 confermate da un secondo controllo."
+    }
    }
   ],
   "v": [
