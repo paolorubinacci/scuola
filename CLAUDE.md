@@ -196,3 +196,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 
 ## Bayou
 - Nessuna freccia indietro in `#bayou`; la scritta del film è senza il marchio sopra. La pagina di un brano del mondo `principessa` non ha il sistema solare: `bayouSky`, ninfea al centro (`casa/bayou-acqua.webp`, `bayou-fiore.webp`) e versioni come lucciole.
+
+## Rubare una frase, e scriverla (26/12/2026)
+- Il disco sta **dentro** la pagina dove si scrive (`nastro` in `foglio.js`): bottone arancione = il pezzo scelto, in giro, dal 35% al 100%; i bordi del pezzo si trascinano. «La mia» risuona quello che ha scritto.
+- **A mano** (`foglio`, Apple Pencil; col dito solo se la Pencil non è mai stata usata): si scrive e, alla fine, «Trasforma in note». Legge `MANO.leggi`: una piccola rete allenata sulla raccolta HOMUS (100 musicisti) dà il nome ai segni, la geometria trova travi, altezze, accordi, terzine, legature. Note giuste circa 9 su 10 su mani mai viste: dopo si corregge coi tasti, e le note dubbie sono indicate.
+- Tasti: due tasti premuti insieme, o un tocco sopra o sotto una nota già scritta, fanno un accordo. Chiave e misura si scelgono. La bozza (`scuola-bozza`) resta sul dispositivo finché non si salva.
+- Tono del furto: entra, esci, portala via, il bottino, i gradi. Mai frasi inventate in bocca ai maestri.
