@@ -31,7 +31,7 @@
 .rmb svg.an{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:4}.rmb svg.an circle:first-child{stroke:#ffffff2e}.rmb svg.an circle:last-child{stroke:#ffb95f;stroke-linecap:round}
 @media(min-width:740px) and (min-height:560px){.stn{width:300px;height:58px;border-radius:29px;bottom:calc(18px + var(--sb,0px))}.stn .stt{border-radius:25px}.stn button{min-height:50px;font-size:18px}.rmb{width:62px;height:62px;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + var(--sb,0px))}}
 /* quando si arriva: prima la stanza, poi le scritte */
-.stz.arr .sto>:not(.fon):not(.luc):not(.rmt),.stz.arr .rmx,.stz.arr>.rmb,.stz.arr>.sin{animation:rmsc .45s ease-out both}@keyframes rmsc{from{opacity:0}}
+.stz.arr .sto>:not(.fon):not(.luc):not(.rmt),.stz.arr .tdo .ic,.stz.arr>.rmb,.stz.arr>.sin{animation:rmsc .45s ease-out both}@keyframes rmsc{from{opacity:0}}
 .stz.dac .rmw{animation:rmdac .62s cubic-bezier(.15,.7,.25,1) both}@keyframes rmdac{from{transform:scale(1.14);opacity:0}}
 .stz.pas .sto>:not(.fon):not(.luc):not(.rmt),.stz.pas>.sin{opacity:0;transition:opacity .16s}
 #rmc{position:fixed;z-index:120}#rmc.via{opacity:0;transition:opacity .28s;pointer-events:none}
@@ -42,3 +42,5 @@
 .rlf{position:absolute;left:0;top:0;width:319px;height:450px;box-sizing:border-box;padding:0 10px 0 26px;overflow:hidden;transform-origin:0 0;font:700 27px/var(--r) RmTesto,sans-serif;color:#2a2f45;text-align:left}
 .rlf>*{position:relative;top:4px}.rlf+.rlf{padding:0 26px 0 10px}.rlf canvas{position:absolute;left:10px;top:54px;width:283px;height:384px}
 .pic .rlf{font-size:42px;color:#2a3a6b}.pic .rlf p{margin:0;white-space:pre-wrap;overflow:hidden;max-height:360px}.pic path{stroke-width:.7px}
+/* mentre la parete scorre niente vetro sfocato sotto la barra: è quello che pesa di più */
+.stz.pas .stn,.stz.arr .stn,#rmc .stn{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#f8f3ea,#efe8dc)}.stz.pas .rmw{will-change:transform}
