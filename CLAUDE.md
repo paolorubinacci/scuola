@@ -212,3 +212,10 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Una giornata non è mai vuota: se tra i suoi materiali manca qualcosa per quello stile lo propone l'app (`PROP`). La tecnica scelta in un giorno resta fissata per quello stile (`X.fis`): nei giorni New Orleans tornano «I trilli del turnaround» finché non la cambia lui. La tonalità di un giorno si fissa con `prog[n].k`.
 - I trilli di Cleary sono **trilli** (parola sua), non tremolo.
 - `oggi-sinc.js`: se la chiave non si ricava si riprova; se il file in rete non si apre, si salva in `oggi-<dispositivo>.json.enc` (ramo `dati`), da unire a mano. Gli ultimi errori viaggiano nel campo `e`.
+
+## Regole dette nella notte del 26/12/2026
+- **La giornata va da un'alba all'altra** (`ALBA` in oggi-sinc.js, Parigi). Una giornata chiusa resta nella stanza, con i suoi minuti e le sue luci, fino all’alba; si può riaprire (`X.ria`, che vince nella sincronizzazione). Le cinque lampade della finestra di casa sono le stesse della stanza (`X.luci`, `g.lu`, `lampOggi`).
+- **Testata uguale ovunque**: giglio sempre in alto a sinistra, giorni sempre a destra, a filo dei bordi. La freccia indietro è un pallino in basso a destra nello stile della barra (`#indietro`), mai nella testata.
+- La barra gira sul perno della casetta passando da distesa (casa) a in piedi (altre pagine): `dkGira`.
+- Trascrizioni su iPad: la colonna di sinistra sta tutta nella schermata (`mnAlt`). Nessuna pagina deve lasciare una striscia vuota in fondo.
+- Bayou: su iPad il logo del film intero (`principessa.webp`), su iPhone quello senza la scritta sopra (`principessa2.webp`).
