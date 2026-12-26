@@ -1,7 +1,7 @@
 /* Le scelte e la pratica di «Oggi» uguali su tutti i dispositivi (Paolo, 26/12/2026).
    Un solo file cifrato, sul ramo «dati» (non fa ripubblicare il sito). Ogni voce porta l'ora dell'ultima modifica: vince la più recente. */
 (()=>{const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('scuola-'+k))??d}catch{return d}},M=(k,v)=>{try{localStorage.setItem('scuola-'+k,JSON.stringify(v))}catch{}};
-const U='https://api.github.com/repos/PaoloRubinacci/scuola/contents/oggi.json.enc',VOCI=['sc','ov','gs','dur','giorni','ses','bx','grx','bas','gt','k12','prog','noi','vi','frasi','rec','vg','man','riga','ab'],SALE=new TextEncoder().encode('nola-oggi-stato!');
+const U='https://api.github.com/repos/PaoloRubinacci/scuola/contents/oggi.json.enc',VOCI=['sc','ov','gs','dur','giorni','ses','bx','grx','bas','gt','k12','prog','noi','vi','frasi','rec','vg','man','riga','ab','fis'],SALE=new TextEncoder().encode('nola-oggi-stato!');
 let CH=null;const chiave=()=>CH=CH||(async()=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(L('pw','')),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:SALE,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})();
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
 const cifra=async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await chiave(),new TextEncoder().encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)};
@@ -25,13 +25,15 @@ let giro=Promise.resolve(),tm=null,ult=0,riprova=0;
 const ST={ok:L('oggi-ok',0),no:null},dico=(no)=>{const p=JSON.stringify([ST.no,Math.floor(ST.ok/6e4)]);ST.no=no;if(!no){ST.ok=Date.now();M('oggi-ok',ST.ok)}if(p!==JSON.stringify([ST.no,Math.floor(ST.ok/6e4)]))dispatchEvent(new Event('oggi-stato'))};
 /* una richiesta che non risponde (iPad che si addormenta) non deve fermare quelle dopo */
 const rete=(u,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);return fetch(u,{...o,signal:c.signal}).then(async r=>{const x=await r.text();return{ok:r.ok,status:r.status,x}}).finally(()=>clearTimeout(t))};
-const una=async()=>{if(!L('pw',''))return;segna();const t=L('gh',null);if(navigator.onLine===false){dico(t?'linea':'chiave');return}const h={Accept:'application/vnd.github+json'};if(t)h.Authorization='Bearer '+t;
- let r=await rete(U+'?ref=dati&x='+Math.floor(Date.now()/(t?1e4:9e4)),{headers:h,cache:'no-store'});if(t&&r.status===401){dico('scaduta');r=await rete(U+'?ref=dati&x='+Math.floor(Date.now()/9e4),{headers:{Accept:h.Accept},cache:'no-store'})}
- let sha,R=null;if(r.ok){const j=JSON.parse(r.x);sha=j.sha;try{R=await apri(j.content)}catch{dico('letto');return}}else if(r.status!==404){dico('rete '+r.status);return}
+/* un rifiuto passeggero di GitHub si riprova da solo: si dice solo se dura. Gli ultimi errori viaggiano col salvataggio, così si può capire da lontano */
+let fila=0,pausa=0;const no=(k,r)=>{let m='';try{m=JSON.parse(r.x).message||''}catch{}const e=L('oggi-err',[]);e.push([Date.now(),r?r.status:0,String(m).slice(0,90),k]);M('oggi-err',e.slice(-8));if(r&&(r.status===429||r.status===403&&/rate|limit|abuse/i.test(m))){pausa=Date.now()+75000;k='attesa'}if(++fila>=3||k==='scaduta'||k==='permesso')dico(k)};
+const una=async()=>{if(!L('pw','')||Date.now()<pausa)return;segna();const t=L('gh',null);if(navigator.onLine===false){dico(t?'linea':'chiave');return}const h={Accept:'application/vnd.github+json'};if(t)h.Authorization='Bearer '+t;
+ let r=await rete(U+'?ref=dati&x='+Math.floor(Date.now()/(t?1e4:9e4)),{headers:h,cache:'no-store'});let morta=0;if(t&&r.status===401){no('scaduta',r);morta=1;r=await rete(U+'?ref=dati&x='+Math.floor(Date.now()/9e4),{headers:{Accept:h.Accept},cache:'no-store'})}
+ let sha,R=null;if(r.ok){const j=JSON.parse(r.x);sha=j.sha;try{R=await apri(j.content)}catch{no('letto',r);return}}else if(r.status!==404){if(!morta)no('rete '+r.status,r);return}
  const{qui,manda,out}=unisci(R);if(Object.keys(qui).length)dispatchEvent(new CustomEvent('oggi-nuovo',{detail:qui}));
- if(!t){dico('chiave');return}if(ST.no==='scaduta')return;if(!manda){dico(null);return}
+ if(!t){dico('chiave');return}if(morta)return;if(!manda){fila=0;dico(null);return}out.e=L('oggi-err',[]);
  const w=await rete(U,{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({message:'Oggi: scelte e pratica',branch:'dati',content:await cifra(out),...(sha?{sha}:{})})});ult=Date.now();
- if(w.ok){riprova=0;dico(null)}else if((w.status===409||w.status===422)&&riprova<4){riprova++;setTimeout(vai,1200+Math.random()*1500)}else dico(w.status===401?'scaduta':w.status===403||w.status===404?'permesso':'rete '+w.status)};
+ if(w.ok){riprova=fila=0;dico(null);return}no(w.status===401?'scaduta':w.status===403||w.status===404?'permesso':'rete '+w.status,w);if((w.status===409||w.status===422)&&riprova<6){riprova++;setTimeout(vai,1200*riprova+Math.random()*1500)}else riprova=0};
 const vai=()=>giro=giro.then(una).catch(()=>dico('linea'));
 /* dopo una scelta si manda subito; mentre il tempo corre, una volta al minuto */
 const tocca=()=>{const c=segna();if(!c.length)return;const solo=c.every(k=>k==='ses'||k==='man'),X=L('oggi',{}),ms=solo&&X.ses&&X.ses.run?Math.max(1500,60000-(Date.now()-ult)):1200;if(tm&&tm.q<=Date.now()+ms)return;if(tm)clearTimeout(tm.id);tm={q:Date.now()+ms,id:setTimeout(()=>{tm=null;vai()},ms)}};
