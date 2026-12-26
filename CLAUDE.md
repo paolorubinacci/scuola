@@ -206,3 +206,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Turnaround: cosa lo è e cosa no (26/12/2026)
 - Paolo non si fida delle etichette dei corsi: prima di chiamarlo turnaround, controllare l'armonia e il testo. Milner chiama «turnaround» il **posto** (le ultime due battute): `fe2` e `fe3` sono riempitivi su Fa–Do, e l'app lo dice. `sos`, `slud`, `cro` sono passaggi che vengono prima.
 - «Il Do che torna» (`tdo`, nc/oggi_ex4.py): Professor Longhair, ultime due battute di tutti i dieci chorus di «Tipitina» 1974, dal piano separato. Se una cosa non ha spartito la si propone lo stesso, dicendo da dove viene e facendola sentire sul disco («Rubala dal disco»).
+
+## Oggi: titolo, proposte, salvataggio (26/12/2026, notte)
+- Il titolo su iPad è testo (`.tit`): «OGGI» e accanto stile e tonalità **della giornata** («Blues in Do»), niente altro. La stanza è `stanza/larga3.webp` con le luci `z1..5.webp`, senza titolo dipinto (larga/stanza_senza.py). Su iPhone resta dipinto.
+- Una giornata non è mai vuota: se tra i suoi materiali manca qualcosa per quello stile lo propone l'app (`PROP`). La tecnica scelta in un giorno resta fissata per quello stile (`X.fis`): nei giorni New Orleans tornano «I trilli del turnaround» finché non la cambia lui. La tonalità di un giorno si fissa con `prog[n].k`.
+- I trilli di Cleary sono **trilli** (parola sua), non tremolo.
+- `oggi-sinc.js`: se la chiave non si ricava si riprova; se il file in rete non si apre, si salva in `oggi-<dispositivo>.json.enc` (ramo `dati`), da unire a mano. Gli ultimi errori viaggiano nel campo `e`.
