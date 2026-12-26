@@ -244,3 +244,5 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Prima di cambiare un esercizio (comping, lick, turnaround, tecnica; Oggi e Domani) si apre l'anteprima: video, tastiera, suono; poi «Scegli questo» o «Vedi gli altri».
 - Cascata delle note: disegno «Bayou» uguale ovunque. In alto le note sono lucciole, verso i tasti diventano nastri netti col nome. Acqua e lucciole restano una finezza: mai a scapito della leggibilità.
 - Pianoforte: `piano/c7/` viene dagli originali del Salamander (Yamaha C5, A. Holm, CC-BY 3.0), 7 dinamiche. `piano/dinamiche/` è quello vecchio, tenuto per chi ha ancora la pagina in memoria: si può togliere più avanti.
+- Pagina di un esercizio in Oggi: tutto in una schermata, senza scorrere. iPad: a sinistra video o spartito, a destra tastiera e comandi; iPhone: due schede. I bottoni che galleggiano non coprono mai i comandi (prova: t96 nel lavoro locale).
+- Libro delle stanze: righe e scritte passano da `RM.libro` (stanze.js), che segue la forma vera della pagina. Mai righe dritte in CSS sopra il libro disegnato.

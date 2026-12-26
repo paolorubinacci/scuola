@@ -36,3 +36,9 @@
 .stz.pas .sto>:not(.fon):not(.luc):not(.rmt),.stz.pas>.sin{opacity:0;transition:opacity .16s}
 #rmc{position:fixed;z-index:120}#rmc.via{opacity:0;transition:opacity .28s;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.stz *,.stz.dac .rmw{animation:none!important;transition:none!important}}
+
+/* il libro della stanza: righe e scritte adagiate sulla pagina (RM.libro) */
+.rli,.rli svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.rli path{fill:none;stroke:#8fa3b8;stroke-opacity:.62;stroke-width:.9px}
+.rlf{position:absolute;left:0;top:0;width:319px;height:450px;box-sizing:border-box;padding:0 10px 0 26px;overflow:hidden;transform-origin:0 0;font:700 27px/var(--r) RmTesto,sans-serif;color:#2a2f45;text-align:left}
+.rlf>*{position:relative;top:4px}.rlf+.rlf{padding:0 26px 0 10px}.rlf canvas{position:absolute;left:10px;top:54px;width:283px;height:384px}
+.pic .rlf{font-size:42px;color:#2a3a6b}.pic .rlf p{margin:0;white-space:pre-wrap;overflow:hidden;max-height:360px}.pic path{stroke-width:.7px}
