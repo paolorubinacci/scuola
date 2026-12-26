@@ -145,7 +145,11 @@ html.entra .hbelow,html.entra #dock{animation:casaSu2 .8s ease-out both;animatio
 /* Repertorio: non appartiene a un corso solo, quindi ha i suoi colori (viola notte) */
 .t-nola.t-rep{--navy:#432a5e;--gold:#8a63ad;--gold2:#d9c0f2;--wine:#6a2a6e;--paper:#fdfcfe;--cream:#f7f3fb;--cream2:#ece4f4;--nline:#ddd0ea;--nmuted:#756a80}
 .t-nola.t-rep.t-bay{--navy:#12405a;--gold:#c79a45;--gold2:#ffdf9e;--wine:#12556a;--paper:#fbfdfc;--cream:#eff6f4;--cream2:#dfecea;--nline:#c8dcdb;--nmuted:#58707a}
-.t-nola.t-rep.t-bay .cosmo{background:linear-gradient(rgba(10,18,56,.66),rgba(8,30,56,.6)),url(casa/bayou-o.webp) 50% 30%/cover,#141d4e!important}
+.t-nola.t-rep.t-bay .cosmo{background:linear-gradient(#3c3a72,#1b2048 38%,#11274a)!important;overflow:hidden}.cosmo{position:relative}.t-bay .cosmo>*{position:relative;z-index:1}.t-bay .cosmo>.csky{z-index:0;position:static}.t-bay .csky canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.csky .onde ellipse{fill:none;stroke:#a9b9e8;stroke-width:1.4;opacity:0;animation:onda 7.8s linear infinite}@keyframes onda{0%{opacity:0;transform:scale(.94)}14%{opacity:.34}100%{opacity:0;transform:scale(1.26)}}
+.csky .cuore,.csky .fuoco{animation:fuoco 5.2s ease-in-out infinite;pointer-events:none}@keyframes fuoco{0%,100%{opacity:.55}50%{opacity:.95}}
+.csky .fiore text{fill:#fff2d8;paint-order:stroke;stroke:#0d1a3c;stroke-width:7px;stroke-linejoin:round}.csky .fiore.on text{fill:#ffd27a}.csky .lucc .rim{fill:none;stroke:#ffd98a;stroke-width:3}.csky .lucc.on .rim{stroke:#fff6da;stroke-width:5}.t-bay .csky .lab{paint-order:stroke;stroke:#0d1a3c;stroke-width:5px;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.csky .onde ellipse,.csky .cuore,.csky .fuoco{animation:none}}
 .by{position:fixed;inset:0;overflow:hidden;background:#0a2038;--alt:100vh}@supports(height:100dvh){.by{--alt:100dvh}}.by .cielo{position:absolute;inset:0 0 auto;height:52%;overflow:hidden}.by .cielo .lu{left:auto;right:31.5%;top:70px;width:54px}.bv .cielo .lu{right:auto;left:21%;top:calc(var(--alt)*.118);width:clamp(30px,8.5vw,56px)}
 .byb{--w:max(100vw,calc(var(--alt)*var(--ar)));position:absolute;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);bottom:min(0px,calc((var(--alt) - var(--w)/var(--ar))*.35));container-type:inline-size}.bv .byb{--w:max(100vw,calc(var(--alt)*1.03*var(--ar)));bottom:calc(var(--alt)*.02)}.bv::after{content:"";position:absolute;inset:auto 0 0;height:3%;background:#06182b}.byb>img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .byn{position:absolute;inset:14% 0 auto;height:26%;background:linear-gradient(transparent,rgba(120,104,190,.3) 45%,rgba(90,110,190,.16) 70%,transparent);mix-blend-mode:screen;pointer-events:none}
@@ -1880,9 +1884,9 @@ async function ascCosmo(c,id,x,want){
   sky.sel(v);drawRow();vPanel(c,id,x,v);const pt=$('#vpan').getBoundingClientRect().top;if(pt>innerHeight*.72)$('#vpan').scrollIntoView({behavior:'smooth',block:'start'})};
  const drawRow=()=>{$('#vrow').innerHTML=`<button class="vb sun ${sel==='_'?'on':''}" data-vp="_"><i>✦</i>Il brano</button>${V.map(v=>`<button class="vb ${sel===v.id?'on':''}" data-vp="${v.id}" style="--pc:${pcol(x,v.id)}"><i>${esc(initials(v.a))}</i>${esc(v.a)}</button>`).join('')}<button class="vb add" data-vadd><i>＋</i>Versione</button>`;
   $('#vrow').querySelectorAll('[data-vp]').forEach(b=>{b.onclick=()=>pick(b.dataset.vp);verPic(id,V.find(v=>v.id===b.dataset.vp),b.querySelector('i'))});$('#vrow').querySelector('[data-vadd]').onclick=()=>verModal(c,id,x,null)};
- const sky=cosmoSky($('#csky'),x,V,sel,pick,id);drawRow();vPanel(c,id,x,sel);if(DALL){DALL=false;const a=()=>{if(matchMedia('(min-width:1000px) and (orientation:landscape)').matches||!$('#vpan'))return;scrollTo(0,$('#vpan').getBoundingClientRect().top+scrollY-$('header.top').offsetHeight)};a();requestAnimationFrame(a)}
+ const SKY=x.mondo?bayouSky:cosmoSky,sky=SKY($('#csky'),x,V,sel,pick,id);drawRow();vPanel(c,id,x,sel);if(DALL){DALL=false;const a=()=>{if(matchMedia('(min-width:1000px) and (orientation:landscape)').matches||!$('#vpan'))return;scrollTo(0,$('#vpan').getBoundingClientRect().top+scrollY-$('header.top').offsetHeight)};a();requestAnimationFrame(a)}
  /* se cambia l'orientamento (iPad), ridisegno il cielo con le proporzioni giuste */
- let lw=$('#csky').clientWidth;const onR=()=>{const el=$('#csky');if(!el){removeEventListener('resize',onR);return}if(Math.abs(el.clientWidth-lw)>80){lw=el.clientWidth;sky.stop();Object.assign(sky,cosmoSky(el,x,V,sel,pick,id))}};addEventListener('resize',onR)}
+ let lw=$('#csky').clientWidth;const onR=()=>{const el=$('#csky');if(!el){removeEventListener('resize',onR);return}if(Math.abs(el.clientWidth-lw)>80){lw=el.clientWidth;sky.stop();Object.assign(sky,SKY(el,x,V,sel,pick,id))}};addEventListener('resize',onR)}
 /* ---- tieni premuto un pianeta: ascolti un momento rappresentativo della sua versione, con dissolvenza; rilasci e sfuma ----
    Il punto di partenza: r.rep (calcolato quando il brano viene elaborato), altrimenti lo calcolo qui una volta e lo ricordo. */
 const LPX={skip:false,cur:null,el:{}};
@@ -1916,6 +1920,40 @@ function lpBind(g,x,v,id){
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>g.addEventListener(ev,up))}
 /* appena si apre il brano, preparo in silenzio le registrazioni delle versioni, così tenendo premuto parte subito */
 function lpPrep(x,id){setTimeout(()=>{VERS(x).forEach(v=>{const r=lpRes(x,v);if(r)mediaURL('ascolti/'+id+'/'+r.f,'audio/mpeg').then(()=>lpRep(id,r)).catch(()=>{})})},800)}
+/* ---- la pagina di un brano del bayou: la ninfea in mezzo all'acqua, le versioni sono lucciole che le stanno intorno (niente sistema solare; Paolo, 26/12/2026) ---- */
+function bayouSky(el,x,V,sel,onPick,id){
+ lpPrep(x,id);
+ const wide=el.clientWidth>=640,alto=!wide&&matchMedia('(min-width:1000px) and (orientation:landscape)').matches,W=wide?1000:600,H=wide?570:alto?720:560,cx=W/2,cy=wide?318:alto?400:322,n=V.length,S=wide?1340:alto?1250:1080,rx=wide?330:204,ry=wide?196:alto?250:192;
+ const words_=x.t.split(/\s+/),lines=[];words_.forEach(w=>{const l=lines[lines.length-1];if(l&&(l+' '+w).length<=(wide?22:18))lines[lines.length-1]=l+' '+w;else lines.push(w)});const fs=wide?36:35;
+ const R=V.map(()=>wide?46:n>4?38:44),sp=Math.min(286,110*(n-1)),A=V.map((v,i)=>(-90-sp/2+(n>1?sp*i/(n-1):0))*Math.PI/180),ty=cy+S*.108;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Le versioni di ${esc(x.t)}"><defs>
+  <radialGradient id="cgFuoco"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc65c" stop-opacity=".42"/><stop offset="1" stop-color="#ffb23c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cgCuore"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffb88a" stop-opacity="0"/></radialGradient>
+  ${V.map((v,i)=>`<clipPath id="cgClip${i}"><circle r="${R[i]}"/></clipPath>`).join('')}</defs>
+  <image href="casa/bayou-acqua.webp" x="${cx-S/2}" y="${cy-S/2}" width="${S}" height="${S}" preserveAspectRatio="none"/>
+  <image href="casa/bayou-fiore.webp" x="${cx-S*.17}" y="${cy-S*.17}" width="${S*.34}" height="${S*.34}"/>
+  <g class="onde" transform="translate(${cx} ${cy+S*.018})">${[0,1,2].map(i=>`<ellipse rx="${S*.118}" ry="${S*.07}" style="animation-delay:-${i*2.6}s"/>`).join('')}</g>
+  <circle class="cuore" cx="${cx}" cy="${cy-S*.02}" r="${S*.1}" fill="url(#cgCuore)"/>
+  <g class="sun fiore ${sel==='_'?'on':''}" data-sun tabindex="0" role="button" aria-label="Il brano: ${esc(x.t)}"><ellipse cx="${cx}" cy="${cy}" rx="${S*.125}" ry="${S*.1}" fill="transparent"/>
+   <text x="${cx}" y="${ty+fs*.5}" font-size="${fs}">${lines.map((l,i)=>`<tspan x="${cx}" dy="${i?fs*1.05:0}">${esc(l)}</tspan>`).join('')}</text></g>
+  <g data-front></g><g class="labs" data-labs></g></svg><canvas aria-hidden="true"></canvas>`;
+ const svg=el.querySelector('svg'),front=svg.querySelector('[data-front]'),labs=svg.querySelector('[data-labs]'),NS='http://www.w3.org/2000/svg';
+ const P=V.map((v,i)=>{const g=document.createElementNS(NS,'g'),k=verKinds(x,v.id),r=R[i];
+  g.setAttribute('class','planet lucc'+(v.id===sel?' on':'')+(k.length?'':' empty'));g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',v.a);g.dataset.v=v.id;
+  g.innerHTML=`<circle class="hit" r="${r+26}"/><circle class="fuoco" r="${r*2.15}" fill="url(#cgFuoco)" style="animation-delay:-${(i*1.7).toFixed(1)}s"/><circle class="body" r="${r}" fill="${pcol(x,v.id)}"/><g clip-path="url(#cgClip${i})" data-img></g><circle class="rim" r="${r}"/>
+   <text class="ini" font-size="${r*.82}">${esc(initials(v.a))}</text>`;
+  front.appendChild(g);const lab=document.createElementNS(NS,'text');lab.setAttribute('class','lab'+(v.id===sel?' on':''));const lfs=wide?21:25,two=!wide&&v.a.length>12&&v.a.includes(' ');lab.setAttribute('font-size',lfs);if(two){const q=v.a.lastIndexOf(' ');[v.a.slice(0,q),v.a.slice(q+1)].forEach((s,j)=>{const ts=document.createElementNS(NS,'tspan');ts.textContent=s;ts.setAttribute('dy',j?lfs*1.08:0);lab.appendChild(ts)})}else lab.textContent=v.a;labs.appendChild(lab);lab.onclick=()=>onPick(v.id);g.onclick=()=>{if(LPX.skip)return;onPick(v.id)};lpBind(g,x,v,id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick(v.id)}};
+  if(v.img)mediaURL('ascolti/'+id+'/'+v.img,'image/jpeg').then(u=>{g.querySelector('[data-img]').innerHTML=`<image href="${u}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice"/>`;g.querySelector('.ini').style.display='none'}).catch(()=>{});
+  return{g,v,i,lab,dy:r+(wide?28:32)}});
+ const sun=svg.querySelector('[data-sun]');sun.onclick=()=>onPick('_');sun.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick('_')}};
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let t=0,last=null,hold=false,dead=false,raf=0;
+ /* volano piano, ognuna intorno al suo posto: non girano */
+ const place=()=>P.forEach(p=>{const a=A[p.i],f=p.i*2.1,px=cx+rx*Math.cos(a)+9*Math.sin(t*.42+f)+4*Math.sin(t*.93+f*2),py=cy-8+ry*Math.sin(a)+8*Math.sin(t*.55+f*1.3)+3*Math.cos(t*1.1+f);
+  p.g.setAttribute('transform',`translate(${px.toFixed(1)} ${py.toFixed(1)})`);p.lab.setAttribute('x',px.toFixed(1));p.lab.querySelectorAll('tspan').forEach(s=>s.setAttribute('x',px.toFixed(1)));p.lab.setAttribute('y',(py+p.dy).toFixed(1))});
+ const tick=ts=>{if(dead||!svg.isConnected)return;if(last!=null&&!hold&&!document.hidden)t+=Math.min(.1,(ts-last)/1000);last=ts;place();raf=requestAnimationFrame(tick)};
+ svg.addEventListener('pointerdown',()=>{hold=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>svg.addEventListener(ev,()=>{hold=false}));
+ place();if(!still)raf=requestAnimationFrame(tick);lucciole(el.querySelector('canvas'));
+ return{sel(v){P.forEach(p=>{p.g.classList.toggle('on',p.v.id===v);p.lab.classList.toggle('on',p.v.id===v)});sun.classList.toggle('on',v==='_')},stop(){dead=true;cancelAnimationFrame(raf)}}}
 function cosmoSky(el,x,V,sel,onPick,id){
  lpPrep(x,id);
  const wide=el.clientWidth>=640,alto=!wide&&matchMedia('(min-width:1000px) and (orientation:landscape)').matches,W=wide?1000:600,H=wide?570:alto?700:552,cx=W/2,cy=wide?281:alto?350:270,n=V.length,SR=wide?76:60;
