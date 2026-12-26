@@ -219,3 +219,13 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - La barra gira sul perno della casetta passando da distesa (casa) a in piedi (altre pagine): `dkGira`.
 - Trascrizioni su iPad: la colonna di sinistra sta tutta nella schermata (`mnAlt`). Nessuna pagina deve lasciare una striscia vuota in fondo.
 - Bayou: su iPad il logo del film intero (`principessa.webp`), su iPhone quello senza la scritta sopra (`principessa2.webp`).
+
+## Tre stanze: Diario, Domani, Oggi (26/12/2026)
+- In fila da sinistra: **Diario** (il passato: verde petrolio, libri, scrittoio) · **Domani** · **Oggi** (blu, quadri, pianoforte). Il domani sta in mezzo: è una scelta di Paolo e non va spiegata nell'app. Si passa con la pillola `.stn`, sempre nello stesso posto; la stanza nuova entra dal lato giusto (`sessionStorage stanza-da`).
+- **Domani** (`/oggi/#domani`, `nc/domani.js`): un ristorante di New Orleans prima dell'apertura, disegno nostro (non una copia di Tiana's Place: è Disney). Cinque lavagne e cinque pentole al posto dei quadri; toccando si sceglie e sotto la pentola si accende il fuoco. Le scelte stanno in `X.prog[n]` = {s,k,c,lick,ta,br,tec} e valgono quando quel giorno arriva (all'alba, se oggi è chiusa). Il libro apre la pagina di domani del Diario, il pianoforte porta a Oggi.
+- **Diario** (`#diario`, `#diario-AAAA-MM-GG`, `#diario-quaderni` = quello vecchio): a sinistra ciò che ha suonato (`g.rg`, `g.tx`; in corso `X.fg`, domani `X.fd`), a destra scrive: «A mano» (matita.js, chiave `mat-dia-<data>`) o «In testo». Deve motivare, non confondere: la volta prima, ultimi sette giorni, totale.
+- Disegni: Blender `stanza_diario.py`, `stanza_locale.py` (iPad e `alta` per iPhone). Geometria nuova = nome di file nuovo.
+## Comandi uguali dappertutto (26/12/2026)
+- Giglio in alto a sinistra = casa, sempre nello stesso punto. Freccia tonda in basso a destra = indietro. Mai frecce in alto a sinistra. Nelle stanze niente freccia.
+- La barra della pratica è una pillola che galleggia, non una striscia. Forme tonde in tutta Oggi; le targhe «Materiale» e «La giornata» restano come sono.
+- Prima di aggiungere una funzione in Oggi controllare che il nome non esista già (`colpo` doppio aveva rotto il loop).
