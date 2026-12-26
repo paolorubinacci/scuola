@@ -202,3 +202,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **A mano** (`foglio`, Apple Pencil; col dito solo se la Pencil non è mai stata usata): si scrive e, alla fine, «Trasforma in note». Legge `MANO.leggi`: una piccola rete allenata sulla raccolta HOMUS (100 musicisti) dà il nome ai segni, la geometria trova travi, altezze, accordi, terzine, legature. Note giuste circa 9 su 10 su mani mai viste: dopo si corregge coi tasti, e le note dubbie sono indicate.
 - Tasti: due tasti premuti insieme, o un tocco sopra o sotto una nota già scritta, fanno un accordo. Chiave e misura si scelgono. La bozza (`scuola-bozza`) resta sul dispositivo finché non si salva.
 - Tono del furto: entra, esci, portala via, il bottino, i gradi. Mai frasi inventate in bocca ai maestri.
+
+## Turnaround: cosa lo è e cosa no (26/12/2026)
+- Paolo non si fida delle etichette dei corsi: prima di chiamarlo turnaround, controllare l'armonia e il testo. Milner chiama «turnaround» il **posto** (le ultime due battute): `fe2` e `fe3` sono riempitivi su Fa–Do, e l'app lo dice. `sos`, `slud`, `cro` sono passaggi che vengono prima.
+- «Il Do che torna» (`tdo`, nc/oggi_ex4.py): Professor Longhair, ultime due battute di tutti i dieci chorus di «Tipitina» 1974, dal piano separato. Se una cosa non ha spartito la si propone lo stesso, dicendo da dove viene e facendola sentire sul disco («Rubala dal disco»).
