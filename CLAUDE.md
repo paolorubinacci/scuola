@@ -166,16 +166,33 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Cleary, lezioni 6 e 7 (25/12/2026)
 - Paolo a volte registra a velocità diverse (100–200%): prima di tutto si legge il timer e la percentuale del player fotogramma per fotogramma e si ricava la mappa file → minuto del corso (tratti di velocità costante), poi video e audio tornano a 1x.
 - **Le note vengono dai tasti che si illuminano di blu nel video** (`tools/cleary/tasti.py`): Do1 a x=106, tasto bianco 27,3 px a 1280 px di larghezza. Gli spartiti si leggono a occhio e si confrontano con quei tasti; le esecuzioni con i soli accordi scritti sono i tasti illuminati, scanditi sulle battute evidenziate in celeste.
-- Il testo delle tastiere «come lo suona qui» = esecuzione, non spartito: colori divisi al Do centrale, non per mano.
+- Il testo delle tastiere «come lo suona qui» = esecuzione, non spartito: mani ricavate seguendo i movimenti (vedi sotto).
 - **Oggi, giorni in Do**: gli esempi di Jon Cleary vengono per primi in comping, lick, turnaround e tecnica (`inDo`, `diJC`, `primaJC`; regola di Paolo).
 - Casa dell'iPhone: porte, finestre di Diario e Oggi e balcone sulla stessa scala e sugli stessi assi (x=±1,5); le aperture diminuiscono salendo (2,5 · 2,05 · 1,34).
 - Trascrizioni, note e testi delle lezioni non vanno mai in chiaro in `tools/` (il repository è pubblico): restano solo in data.json cifrato.
 - **Lezioni 8 («12 Bar Blues») e 9 («Frenchman Street Blues»)**: tutta l'esecuzione è in tastiera, rigo per rigo e intera col cursore; note = tasti illuminati, battute = riquadro celeste del video. Gli esempi della sinistra e della destra sono letti dallo spartito.
 - Il MIDI «12-Bar-Blues-Performance» mandato da Paolo NON è l'esecuzione della lezione 8 (controllato: note diverse): viene dal Blues Masterclass.
-- Programma del corso (dalla pagina di PianoGroove): 1 Course Introduction · 2–4 Rhythmic Studies · 5–7 Harmony & Improvisation · 8–11 Tunes & Arrangements. Mancano 10 «Moonburn Funk Tutorial» (3:50) e 11 «Go To The Mardi Gras» (3:57).
+- Programma del corso (dalla pagina di PianoGroove): 1 Course Introduction · 2–4 Rhythmic Studies · 5–7 Harmony & Improvisation · 8–11 Tunes & Arrangements. Manca solo la 10 «Moonburn Funk Tutorial» (3:50): il video non è mai arrivato.
 
 ## Regole del 26/12/2026
 - **Ogni volta che un disegno cambia geometria, cambia NOME** (`casa/alta3-*.webp` → `alta4-*`): il telefono può mostrare la pagina nuova col disegno vecchio ancora in memoria, e le scritte cadono fuori dai cartelli (è successo a Paolo). Nome da cambiare in `mob.py` e `home.py`.
 - Le scritte dei cartelli si stringono da sole (`stringiInsegne`): mai fuori, mai sul filetto. Prova sempre con le misure del suo iPhone: 393×852, area sicura 59 sopra e 34 sotto, e con le scritte lunghe («Com’è andata oggi?», «New Orleans in Sol♭»).
-- **Carattere di titoli e cartelli: Philosopher Bold** (libero, OFL). La famiglia nel CSS si chiama ancora `BarlowSC` (e `Titolo`/`Targa` in Oggi). NolaMardiGras resta per i titoli grandi. A Paolo il Barlow non piaceva.
+- **Carattere di titoli e cartelli: Barlow Semi Condensed** (`BarlowSC`, in Oggi `Titolo`/`Targa`): a Paolo piace (Repertorio). NolaMardiGras resta per i titoli grandi. Le proporzioni delle scritte sui cartelli della casa le sceglie lui da un artifact.
 - **Registrazioni con scorrimento**: Paolo a volte fa scorrere la pagina mentre registra. Si segue la barra grigia del player fotogramma per fotogramma, il ritaglio la segue, e alla fine si controlla che tutto il video resti fermo.
+
+## Oggi: regole della pratica (26/12/2026, dette da Paolo mentre si esercitava)
+- **Comping: uno solo al giorno**, corto (1–2 battute, massimo 4, massimo due accordi), ritmico, da portare nelle 12 tonalità. Altri esercizi solo se sono i passi del corso per arrivarci (metà del tempo resta a quello finale). Le forme intere (`fo:1`) stanno col brano del giorno. «Cambia comping» c'è sempre.
+- New Orleans a famiglie: la **rumba** (Tipitina come modello) è un terzo dei giorni; dentro ogni famiglia si propone quello fatto meno (`giorni[].c`), e uno già girato nelle 12 tonalità (`k12`) non torna finché ce ne sono altri.
+- Il tempo conta solo con un esercizio aperto e va alla tappa di quell'esercizio (`TAPPA`, `tocco`), anche in pausa. La lampada si accende solo a cose finite; nel comping cresce a ogni passo. Sotto i manifesti: «6 di 10′», poi «38′ fatti».
+- «Avanti» passa prima agli altri esercizi della stessa tappa. La giornata non finita resta il giorno dopo; si può chiudere con la versione da un'ora.
+- Ogni esercizio e ogni lick (blues, jazz, New Orleans, funk) ha: metronomo, batteria, batteria e basso, groove da scegliere, Ricomincia, 12 tonalità coi giri per tonalità, di seguito o con una battuta di conto. Un'anticipazione in levare è l'ultima nota del giro e fa da perno verso la tonalità dopo. Niente tastiera illuminata negli esercizi di comping, niente «La so in…».
+- **Cose da provare dai corsi**: solo indicazioni dette dai maestri, con lezione e minuto; lui le prende o le scarta (`noi`). La prima: la sesta nell'accordo di I (Cleary 11, 3:16).
+- Programma dei giorni (`prog`): lo decide lui, l'app glielo chiede quando chiude la giornata.
+- **Sincronizzazione**: `oggi-sinc.js`, file `oggi.json.enc` sul ramo `dati` (non fa ripubblicare il sito); ogni voce vince con l'ora più recente, il cronometro acceso resta del dispositivo. Una voce nuova di `X` da sincronizzare va aggiunta a `VOCI`.
+
+## Le mani (26/12/2026)
+- **Se c'è uno spartito, la divisione è quella dello spartito** (rigo sopra destra, rigo sotto sinistra): mai un taglio a un'altezza fissa. Le lezioni 8, 9 e 11 leggono le teste delle note dal rigo.
+- Le trascrizioni dei dischi non hanno spartito: si segue ogni mano nel tempo (apertura, salti, posizione) e si prende il percorso più comodo. Provato sui pezzi con lo spartito: 90–99 note su 100 alla mano giusta.
+
+## Bayou
+- Nessuna freccia indietro in `#bayou`; la scritta del film è senza il marchio sopra. La pagina di un brano del mondo `principessa` non ha il sistema solare: `bayouSky`, ninfea al centro (`casa/bayou-acqua.webp`, `bayou-fiore.webp`) e versioni come lucciole.
