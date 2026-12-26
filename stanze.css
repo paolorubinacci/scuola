@@ -1,0 +1,38 @@
+/* Le tre stanze (Diario, Domani, Oggi): stesse misure, stesso titolo, stessa barra, stesso pallino. Lo usano index.html, oggi/index.html e lo strumento cifrato. */
+@font-face{font-family:RmTitolo;src:url(/fonts/NolaMardiGras.ttf);font-display:block}
+@font-face{font-family:RmTesto;src:url(/fonts/BarlowSemiCondensed-700.woff2);font-weight:700;font-display:block}
+.stz{--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);position:absolute;inset:0;overflow:hidden;container-type:size;background:#122a45}
+.stz .rmw{position:absolute;inset:0;overflow:hidden;contain:paint}
+.stz .sto{position:absolute;left:50%;transform:translateX(-50%);width:max(100cqw,143.7cqh);aspect-ratio:9.7/6.75;top:calc((100cqh - max(100cqw,143.7cqh)/1.437)*.27);isolation:isolate;container-type:inline-size}
+.stz.vt,.stz.vt .sto{--u:clamp(100cqw/7.8,(100cqh - 78px)/8.2,100cqw/5.2)}
+.stz.vt .sto{width:calc(var(--u)*7.8);aspect-ratio:7.8/11.3;top:calc(var(--u)*-.85 + var(--st)*.8);container-type:normal}
+.stz .fon{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stz::after{content:"";position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(#06142ad9,#06142a00);pointer-events:none;z-index:2}.stz.vt::after{display:none}
+/* il titolo: su iPad accanto, su iPhone sotto, sempre nello stesso punto e con gli stessi corpi */
+.stz .rmt{position:absolute;left:0;right:0;top:9.8%;height:9.4%;display:flex;justify-content:center;align-items:center;gap:1.7cqw;margin:0;padding:0;pointer-events:none;z-index:3;font-size:0}
+.stz .rmt>b{text-transform:uppercase;font:400 6.4cqw/1 RmTitolo,NolaMardiGras,Georgia,serif;letter-spacing:.02em;color:#ffb95f;text-shadow:0 .09cqw 0 #d98a35,0 .18cqw 0 #b56c25,0 .27cqw 0 #8a4c1a,0 .6cqw 1.1cqw #04181dcc}
+.stz .rmt .rmx{display:grid;gap:.55cqw;padding:0 0 0 1.7cqw;border:0;border-left:.2cqw solid #ffb95f;text-align:left;text-shadow:0 1px 5px #04181d;font-family:RmTesto,"BarlowSC",sans-serif}
+.stz .rmt .rmx i{font:700 2.75cqw/1 RmTesto,"BarlowSC",sans-serif;color:#fdf3df;white-space:nowrap}.stz .rmt .rmx i::first-letter{text-transform:uppercase}.stz .rmt .rmx small{font:700 2.05cqw/1 RmTesto,"BarlowSC",sans-serif;color:#ffd79a;white-space:nowrap}
+.stz.vt .rmt{top:calc(var(--u)*.985);height:auto;flex-direction:column;gap:calc(var(--u)*.02)}
+.stz.vt .rmt>b{font-size:calc(var(--u)*.74);text-shadow:0 1px 0 #d98a35,0 2px 0 #b56c25,0 3px 0 #8a4c1a,0 5px 10px #04181dcc}
+.stz.vt .rmt .rmx{display:flex;align-items:baseline;justify-content:center;gap:.3em;padding:0;border:0;font-size:max(17px,calc(var(--u)*.255))}.stz.vt .rmt .rmx i,.stz.vt .rmt .rmx small{font-size:max(17px,calc(var(--u)*.255));line-height:1.1}
+/* giglio in alto a sinistra */
+.stz>.gig{position:absolute;z-index:4;left:max(16px,env(safe-area-inset-left));top:calc(4px + var(--st));width:44px;height:48px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center}.stz>.gig img{display:block;height:36px;width:auto}
+/* la barra delle stanze: la luce scorre insieme alla parete */
+.stn{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(18px + var(--sb,0px));width:222px;height:50px;box-sizing:border-box;padding:4px;display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:25px;background:linear-gradient(180deg,#fffdf8e6,#fffaf0c9);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:0 6px 22px #060a2455,inset 0 0 0 1px #ffffff8c}
+.stn .stt{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);border-radius:21px;background:#17555f;transition:transform var(--rmd,.74s) cubic-bezier(.6,.02,.2,1),background-color var(--rmd,.74s) linear}
+.stn[data-q="1"] .stt{transform:translateX(100%);background:#22466f}.stn[data-q="2"] .stt{transform:translateX(200%);background:#2b2f77}
+.stn button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:grid;place-items:center;min-height:42px;font:700 16px/1 RmTesto,"BarlowSC",sans-serif;color:#2a3358;border-radius:21px;transition:color .4s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.stn button::after{content:"";position:absolute;inset:-5px 0}.stn button[aria-current]{color:#fff}.stn button:focus-visible{outline:3px solid #ffb95f}
+/* un solo pallino, sempre nello stesso angolo: in ogni stanza fa la cosa di quella stanza */
+.rmb{all:unset;box-sizing:border-box;position:absolute;z-index:6;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + var(--sb,0px));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#1b2440;background:#ffb95f;box-shadow:0 6px 20px #060a2466,inset 0 0 0 1px #ffe0ae;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .16s}.rmb:active{transform:scale(.92)}.rmb:focus-visible{outline:3px solid #fff}
+.rmb svg.rmi{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.rmb svg.rmi.pi{fill:currentColor;stroke:none;width:28px;height:28px}
+.rmb.via::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 #ffb95fb3;animation:rmal 2.6s ease-out 1s 4}@keyframes rmal{70%,100%{box-shadow:0 0 0 17px #ffb95f00}}
+.rmb.cor{background:#1b2055;color:#ffb95f;box-shadow:0 6px 20px #060a2466}.rmb.dor{background:#1b2055;color:#ffdca6;box-shadow:0 6px 20px #060a2466,inset 0 0 0 1px #ffffff33}
+.rmb svg.an{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:4}.rmb svg.an circle:first-child{stroke:#ffffff2e}.rmb svg.an circle:last-child{stroke:#ffb95f;stroke-linecap:round}
+@media(min-width:740px) and (min-height:560px){.stn{width:300px;height:58px;border-radius:29px;bottom:calc(18px + var(--sb,0px))}.stn .stt{border-radius:25px}.stn button{min-height:50px;font-size:18px}.rmb{width:62px;height:62px;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + var(--sb,0px))}}
+/* quando si arriva: prima la stanza, poi le scritte */
+.stz.arr .sto>:not(.fon):not(.luc):not(.rmt),.stz.arr .rmx,.stz.arr>.rmb,.stz.arr>.sin{animation:rmsc .45s ease-out both}@keyframes rmsc{from{opacity:0}}
+.stz.dac .rmw{animation:rmdac .62s cubic-bezier(.15,.7,.25,1) both}@keyframes rmdac{from{transform:scale(1.14);opacity:0}}
+.stz.pas .sto>:not(.fon):not(.luc):not(.rmt),.stz.pas>.sin{opacity:0;transition:opacity .16s}
+#rmc{position:fixed;z-index:120}#rmc.via{opacity:0;transition:opacity .28s;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.stz *,.stz.dac .rmw{animation:none!important;transition:none!important}}

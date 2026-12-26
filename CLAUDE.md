@@ -229,3 +229,12 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Giglio in alto a sinistra = casa, sempre nello stesso punto. Freccia tonda in basso a destra = indietro. Mai frecce in alto a sinistra. Nelle stanze niente freccia.
 - La barra della pratica è una pillola che galleggia, non una striscia. Forme tonde in tutta Oggi; le targhe «Materiale» e «La giornata» restano come sono.
 - Prima di aggiungere una funzione in Oggi controllare che il nome non esista già (`colpo` doppio aveva rotto il loop).
+
+## Le tre stanze hanno un solo scheletro: `stanze.css` e `stanze.js` (26/12/2026, pomeriggio)
+- Misure, titolo (iPad accanto, iPhone sotto), barra Diario/Domani/Oggi e pallino stanno lì e valgono per la pagina della Scuola, per `oggi/index.html` e per lo strumento. Non rifarli in una stanza sola.
+- Nelle tre stanze niente barra degli strumenti e niente «Inizia la pratica»: c'è la barra delle stanze e **un pallino** in basso a destra (Diario: i quaderni di prima; Domani: scrivi; Oggi: play, anello dei minuti, freccia quando il passo è finito, luna quando è chiusa).
+- Passaggio: `RM.passa` (la parete scorre e la luce della barra scorre con lei, 740 ms). Tra due documenti la copertina `#rmc` tiene la stanza sullo schermo. Dalla casa si entra in Diario e in Oggi con la stessa animazione (`dentro`, poi `dac`).
+- I quaderni di prima si aprono dai libri sulla mensola, dallo scaffale o dal pallino: mai una targa.
+- **Scritte**: nei quadri e nelle lavagne passa `ordina()`; un titolo lungo va a capo e si stringe, mai fuori. Prima di pubblicare: `t81.py` (tutti i titoli possibili) e `t82.py` (tutte le pagine). Niente frasi di riempimento («Tocca per scrivere», «La giornata è ancora da suonare»): se non c'è niente si mostra il programma, o la carta a righe.
+- L'inchiostro del Diario sta solo sulla pagina di destra (`.dcar`), così è uguale su iPad e iPhone.
+- Le vecchie migrazioni di Oggi non devono passare sopra ai dati arrivati da un altro dispositivo.
