@@ -12,19 +12,30 @@ const segna=()=>{const X=L('oggi',null);if(!X)return[];const T=L('oggi-t',{}),V=
 /* la prima volta nessuno dei due è più nuovo: si tiene tutto quello che c'è */
 const somma=(k,a,b)=>{if(vuoto(a))return b;if(vuoto(b))return a;if(k==='sc'){const o={};for(const t of new Set([...Object.keys(a),...Object.keys(b)]))o[t]=[...new Set([...(a[t]||[]),...(b[t]||[])])];return o}if(k==='giorni')return b.length>a.length?b:a;if(k==='frasi'){const i=new Set(a.map(f=>f.id));return[...a,...b.filter(f=>!i.has(f.id))]}if(k==='ses'){const q=s=>(s.sec||[]).reduce((x,y)=>x+y,0);return q(b)>q(a)?b:a}if(['bx','grx','bas','gt','k12','prog','vi','rec','ab'].includes(k))return{...b,...a};return b};
 /* R = quello in rete. Ritorna quello che cambia qui e se c'è da mandare */
+/* la pratica non si perde mai: della stessa giornata si tengono i minuti più alti di ogni parte, chiunque li abbia scritti; una giornata chiusa resta chiusa */
+const pratica=(a,b,nuovo,ga,gb)=>{const q=s=>(s&&s.sec||[]).reduce((x,y)=>x+y,0);if(!a||!b){if(!a&&!b)return null;const v=a||b,gv=a?ga:gb,gn=a?gb:ga;return gn>gv?null:v}
+ if(ga!==gb)return ga>gb?a:b;if((a.az||0)!==(b.az||0))return(a.az||0)>(b.az||0)?a:b;const n=nuovo==='a'?a:b,v=n===a?b:a,mx=(x,y)=>x&&y&&x.length===y.length?x.map((z,i)=>Math.max(z||0,y[i]||0)):x||y||null;if(!n.sec||!v.sec)return q(b)>q(a)?b:a;const o={...n,sec:mx(n.sec,v.sec)};if('sz' in n||v.sz)o.sz=mx(n.sz,v.sz);return o};
 const unisci=R=>{const X=L('oggi',null)||{},T=L('oggi-t',{}),V=L('oggi-v',{}),qui={};let manda=false;const out={t:{},v:{}};
- for(const k of VOCI){const a=puro(k,X[k]),ta=T[k]||0,b=R?R.v[k]??null:null,tb=R?R.t[k]||0:0;let v=a,t=ta;if(tb>ta){v=b;t=tb}else if(tb===ta&&ta===1&&JSON.stringify(a)!==JSON.stringify(b)){v=somma(k,a,b);t=Date.now()}
+ const gl=[(X.giorni||[]).length,R?(R.v.giorni||[]).length:0];for(const k of VOCI){const a=puro(k,X[k]),ta=T[k]||0,b=R?R.v[k]??null:null,tb=R?R.t[k]||0:0;let v=a,t=ta;if(tb>ta){v=b;t=tb}else if(tb===ta&&ta===1&&JSON.stringify(a)!==JSON.stringify(b)){v=somma(k,a,b);t=Date.now()}
+  if(R&&k==='ses'){v=pratica(a,b,tb>ta?'b':'a',gl[0],gl[1]);t=Math.max(ta,tb)}if(R&&k==='giorni'&&gl[0]!==gl[1]){v=gl[0]>gl[1]?a:b;t=Math.max(ta,tb)}
   if(JSON.stringify(v)!==JSON.stringify(a)){qui[k]=k==='ses'&&v?{...v,run:!!(X.ses&&X.ses.run)}:v;V[k]=JSON.stringify(v)}T[k]=t;if(t!==tb||JSON.stringify(v)!==JSON.stringify(b))manda=true;out.t[k]=t;out.v[k]=v}
  if(Object.keys(qui).length){M('oggi',{...X,...qui})}M('oggi-t',T);M('oggi-v',V);return{qui,manda,out}};
-let giro=Promise.resolve(),et=null,tm=null,ult=0;
-const una=async()=>{if(navigator.onLine===false||!L('pw',''))return;segna();const t=L('gh',null),h={Accept:'application/vnd.github+json'};if(t)h.Authorization='Bearer '+t;
- const r=await fetch(U+'?ref=dati'+(t?'':'&x='+Math.floor(Date.now()/9e4)),{headers:h,cache:'no-cache'});let sha,R=null;if(r.ok){const j=await r.json();sha=j.sha;try{R=await apri(j.content)}catch{return}}else if(r.status!==404)return;
+let giro=Promise.resolve(),tm=null,ult=0,riprova=0;
+/* com'è andata, da mostrare in Oggi: ok = quando è stato salvato in rete, no = perché non ci riesce */
+const ST={ok:L('oggi-ok',0),no:null},dico=(no)=>{const p=JSON.stringify([ST.no,Math.floor(ST.ok/6e4)]);ST.no=no;if(!no){ST.ok=Date.now();M('oggi-ok',ST.ok)}if(p!==JSON.stringify([ST.no,Math.floor(ST.ok/6e4)]))dispatchEvent(new Event('oggi-stato'))};
+/* una richiesta che non risponde (iPad che si addormenta) non deve fermare quelle dopo */
+const rete=(u,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);return fetch(u,{...o,signal:c.signal}).then(async r=>{const x=await r.text();return{ok:r.ok,status:r.status,x}}).finally(()=>clearTimeout(t))};
+const una=async()=>{if(!L('pw',''))return;segna();const t=L('gh',null);if(navigator.onLine===false){dico(t?'linea':'chiave');return}const h={Accept:'application/vnd.github+json'};if(t)h.Authorization='Bearer '+t;
+ let r=await rete(U+'?ref=dati&x='+Math.floor(Date.now()/(t?1e4:9e4)),{headers:h,cache:'no-store'});if(t&&r.status===401){dico('scaduta');r=await rete(U+'?ref=dati&x='+Math.floor(Date.now()/9e4),{headers:{Accept:h.Accept},cache:'no-store'})}
+ let sha,R=null;if(r.ok){const j=JSON.parse(r.x);sha=j.sha;try{R=await apri(j.content)}catch{dico('letto');return}}else if(r.status!==404){dico('rete '+r.status);return}
  const{qui,manda,out}=unisci(R);if(Object.keys(qui).length)dispatchEvent(new CustomEvent('oggi-nuovo',{detail:qui}));
- if(manda&&t){const w=await fetch(U,{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({message:'Oggi: scelte e pratica',branch:'dati',content:await cifra(out),...(sha?{sha}:{})})});ult=Date.now();if(w.status===409||w.status===422)setTimeout(vai,1200+Math.random()*1500)}};
-const vai=()=>giro=giro.then(una).catch(()=>{});
+ if(!t){dico('chiave');return}if(ST.no==='scaduta')return;if(!manda){dico(null);return}
+ const w=await rete(U,{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({message:'Oggi: scelte e pratica',branch:'dati',content:await cifra(out),...(sha?{sha}:{})})});ult=Date.now();
+ if(w.ok){riprova=0;dico(null)}else if((w.status===409||w.status===422)&&riprova<4){riprova++;setTimeout(vai,1200+Math.random()*1500)}else dico(w.status===401?'scaduta':w.status===403||w.status===404?'permesso':'rete '+w.status)};
+const vai=()=>giro=giro.then(una).catch(()=>dico('linea'));
 /* dopo una scelta si manda subito; mentre il tempo corre, una volta al minuto */
 const tocca=()=>{const c=segna();if(!c.length)return;const solo=c.every(k=>k==='ses'||k==='man'),X=L('oggi',{}),ms=solo&&X.ses&&X.ses.run?Math.max(1500,60000-(Date.now()-ult)):1200;if(tm&&tm.q<=Date.now()+ms)return;if(tm)clearTimeout(tm.id);tm={q:Date.now()+ms,id:setTimeout(()=>{tm=null;vai()},ms)}};
-window.OSINC={tocca,vai,segna,unisci};if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||window.OSINC_PROVA){vai();setInterval(()=>document.hidden||tm||vai(),L('gh',null)?15000:120000);document.addEventListener('visibilitychange',()=>vai());addEventListener('online',vai)}})();
+window.OSINC={tocca,vai,segna,unisci,stato:ST,chiave:k=>{M('gh',k);M('key-bad',0);ST.no=null;return vai().then(()=>ST.no)}};if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||window.OSINC_PROVA){vai();setInterval(()=>document.hidden||tm||vai(),L('gh',null)?15000:120000);document.addEventListener('visibilitychange',()=>vai());addEventListener('online',vai)}})();
 
 /* versione nuova pronta mentre l'app è aperta: lo dice, e si aggiorna con un tocco (la pratica resta com'è) */
 (()=>{const s=navigator.serviceWorker;if(!s||!s.controller)return;const cerca=()=>s.getRegistration().then(r=>r&&r.update()).catch(()=>{});setInterval(()=>document.hidden||cerca(),240000);document.addEventListener('visibilitychange',()=>document.hidden||cerca());

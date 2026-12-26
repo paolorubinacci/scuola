@@ -956,7 +956,7 @@ body.home .modal.sinc .ghk input{border-radius:0;border:0;background:#fbf3e3;col
 let DATA={courses:[]};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* PREFK: impostazioni che seguono Paolo su tutti i dispositivi (metronomo, ritmi, obiettivo, mix delle tracce, lettore video) */
-const PREFK=k=>/^(domani|oggi|mat-.+|metro|rhythm|goal|autoPrac|film-r|film-fit|film-sz|asc-.+)$/.test(k);
+const PREFK=k=>/^(domani|mat-.+|metro|rhythm|goal|autoPrac|film-r|film-fit|film-sz|asc-.+)$/.test(k);
 const LS={q:0,get(k,d){try{const v=localStorage.getItem('scuola-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('scuola-'+k,JSON.stringify(v))}catch(e){}
  if(!LS.q&&PREFK(k)){const t=LS.get('pref-t',{});t[k]=Date.now();try{localStorage.setItem('scuola-pref-t',JSON.stringify(t))}catch(e){}try{prefSoon()}catch(e){}}}};
 
