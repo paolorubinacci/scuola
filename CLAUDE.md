@@ -172,7 +172,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Trascrizioni, note e testi delle lezioni non vanno mai in chiaro in `tools/` (il repository è pubblico): restano solo in data.json cifrato.
 - **Lezioni 8 («12 Bar Blues») e 9 («Frenchman Street Blues»)**: tutta l'esecuzione è in tastiera, rigo per rigo e intera col cursore; note = tasti illuminati, battute = riquadro celeste del video. Gli esempi della sinistra e della destra sono letti dallo spartito.
 - Il MIDI «12-Bar-Blues-Performance» mandato da Paolo NON è l'esecuzione della lezione 8 (controllato: note diverse): viene dal Blues Masterclass.
-- Programma del corso (dalla pagina di PianoGroove): 1 Course Introduction · 2–4 Rhythmic Studies · 5–7 Harmony & Improvisation · 8–11 Tunes & Arrangements. Manca solo la 10 «Moonburn Funk Tutorial» (3:50): il video non è mai arrivato.
+- Programma del corso (dalla pagina di PianoGroove): 1 Course Introduction · 2–4 Rhythmic Studies · 5–7 Harmony & Improvisation · 8–11 Tunes & Arrangements. Il corso è completo: la 10 «Moonburn» è arrivata il 26/12/2026 (minuto del corso = file + 5,1 s). I titoli delle sue sezioni sono di Claude (i «Lesson Chapters» originali non ci sono ancora: se Paolo manda lo screenshot, si sostituiscono). Il pannello «Congratulations» copre gli ultimi 3,4 s: lì l'immagine è ferma e continua l'audio.
 
 ## Regole del 26/12/2026
 - **Ogni volta che un disegno cambia geometria, cambia NOME** (`casa/alta3-*.webp` → `alta4-*`): il telefono può mostrare la pagina nuova col disegno vecchio ancora in memoria, e le scritte cadono fuori dai cartelli (è successo a Paolo). Nome da cambiare in `mob.py` e `home.py`.
