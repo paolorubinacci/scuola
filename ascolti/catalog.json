@@ -122,7 +122,8 @@
     "nota": "Piano solo · 1981",
     "img": "ver/drjohn.jpg.enc"
    }
-  ]
+  ],
+  "solo": 1
  },
  "streetparade": {
   "r": [
@@ -1616,7 +1617,7 @@
    "Piano solo all’inizio",
    "Con contrabbasso"
   ],
-  "bar": "Dal vivo al Marquee, 1983",
+  "bar": "Chorus di 32 battute",
   "breve": "La scrisse nel 1949 il batterista Paul Barbarin ed è diventata un classico delle parate di New Orleans; per Chris Barber era la sigla dei concerti. Qui Dr. John apre da solo al piano per quasi un minuto, poi entra la band di Barber. Al basso c’era Vic Pitt, il bassista del gruppo dal 1977 al 2007.",
   "r": [
    {
@@ -1676,6 +1677,905 @@
     "t": "UNT Libraries · On a Mardi Gras Day",
     "u": "https://discover.library.unt.edu/catalog/b2112614"
    }
-  ]
+  ],
+  "strut": "Chorus di 32 battute, contati su questa registrazione: Dr. John apre da solo al piano, poi cinque chorus con la band."
+ },
+ "frankieandjohnny": {
+  "t": "Frankie and Johnny",
+  "a": "Tradizionale",
+  "al": "",
+  "anno": "",
+  "ton": "Do",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Alla Professor Longhair",
+  "breve": "Dr. John la suona alla maniera di Professor Longhair, da solo al piano. Poi la smonta: la linea di basso, la destra, la salita verso il IV. Quello che distingue Longhair, dice, sono le cose ritmiche: preparare i cambi di accordo in modo forte, così un buon batterista le sente e le prende.",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "Frankie and Johnny · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 78.71,
+    "st": "pronto",
+    "v": "drjohn"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Frankie and Johnny · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 78.7,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Frankie and Johnny · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 840,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "Frankie and Johnny · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 475,
+    "st": "pronto",
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video",
+  "strut": "12 battute, contate sul chorus «molto dritto» che suona nella spiegazione."
+ },
+ "ccrider": {
+  "t": "C.C. Rider",
+  "a": "Tradizionale",
+  "al": "",
+  "anno": "",
+  "ton": "Do",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Con i turnaround",
+  "breve": "«Uno dei miei vecchi barrelhouse blues preferiti», dice Dr. John. L’ha scelta perché ha lo stesso movimento di «Frankie and Johnny» e soprattutto perché è piena di bei turnaround: nel resto della lezione ne suona molti, tutti in Do.",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "C.C. Rider · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 108.61,
+    "st": "pronto",
+    "v": "drjohn"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "C.C. Rider · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 108.6,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "C.C. Rider · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 998,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "C.C. Rider · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 434,
+    "st": "pronto",
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
+ },
+ "pinetopboogie": {
+  "t": "Pinetop’s Boogie Woogie",
+  "a": "Pinetop Smith",
+  "al": "",
+  "anno": "",
+  "ton": "Mi♭",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Boogie, 12 battute",
+  "breve": "Il boogie di Pinetop Smith, da solo al piano. Dopo averlo suonato Dr. John fa sentire la sinistra da sola, poi la destra da sola, l’introduzione e qualche passaggio improvvisato di Pinetop.",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "Pinetop’s Boogie Woogie · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 114.71,
+    "st": "pronto",
+    "v": "drjohn"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Pinetop’s Boogie Woogie · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 114.7,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Pinetop’s Boogie Woogie · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 1791,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "Pinetop’s Boogie Woogie · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 280,
+    "st": "pronto",
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video",
+  "strut": "12 battute: contate sulla sinistra e sulla destra che suona separate."
+ },
+ "iminloveagain": {
+  "t": "I’m in Love Again",
+  "a": "Fats Domino",
+  "al": "",
+  "anno": "",
+  "ton": "Fa",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Two beat, second line",
+  "breve": "Per Dr. John è un altro stile di Fats Domino che ha conquistato tanta gente: il vecchio ritmo di second line con quel piano. In sostanza, dice, è un piano «two beat»: la sinistra sul tempo, la destra che risponde.",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "I’m in Love Again · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 78.41,
+    "st": "pronto",
+    "v": "drjohn",
+    "tracce": "rdjdvda"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "I’m in Love Again · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [
+     "piano",
+     "vocals"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 78.4,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1,
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "I’m in Love Again · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 863,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "I’m in Love Again · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 172,
+    "st": "pronto",
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
+ },
+ "thefatman": {
+  "t": "The Fat Man",
+  "a": "Fats Domino",
+  "al": "",
+  "anno": "",
+  "ton": "Sol",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Dal «Junker Blues»",
+  "breve": "Dr. John mette una accanto all’altra due cose: «The Fat Man» di Fats Domino e il vecchio «Junker Blues» di Champion Jack Dupree, da cui viene. Fats, dice, l’ha ripulito per il pubblico dei ragazzi. È un groove che poi è finito in tantissimi dischi.",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "The Fat Man · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 66.8,
+    "st": "pronto",
+    "v": "drjohn",
+    "tracce": "rdjdvda"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "The Fat Man · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [
+     "piano",
+     "vocals"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 66.8,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1,
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "The Fat Man · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 1037,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdbv",
+    "k": "video",
+    "c": "Performance",
+    "t": "Junker Blues · Dr. John, da solo al piano",
+    "f": "rdjdvdbv/video.mp4.enc",
+    "poster": "rdjdvdbv/poster.jpg.enc",
+    "dur": 83.22,
+    "st": "pronto",
+    "v": "drjohn",
+    "tracce": "rdjdvdba"
+   },
+   {
+    "id": "rdjdvdba",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Junker Blues · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [
+     "piano",
+     "vocals"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 83.2,
+    "f": "rdjdvdba/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1,
+    "ton": "Fa",
+    "tit": "Junker Blues",
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdjdvdba-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Junker Blues · il piano di Dr. John",
+    "f": "rdjdvdba/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvdba",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 1068,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "The Fat Man · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 298,
+    "st": "pronto",
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
+ },
+ "allbymyself": {
+  "t": "All by Myself",
+  "a": "Fats Domino",
+  "al": "",
+  "anno": "",
+  "ton": "Do",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Second line, cantata",
+  "breve": "Un altro pezzo di Fats Domino, cantato e suonato da solo. Per Dr. John è una di quelle figure facili da suonare mentre si canta, e molto naturale: anche per la band, che ci mette sopra una buona second line. Da qui parte la sua spiegazione di che cosa sia la second line.",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "All by Myself · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 94.83,
+    "st": "pronto",
+    "v": "drjohn",
+    "tracce": "rdjdvda"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "All by Myself · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [
+     "piano",
+     "vocals"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 94.8,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1,
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "All by Myself · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 1153,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "All by Myself · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 124,
+    "st": "pronto",
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
+ },
+ "getoutofmylifewoman": {
+  "t": "Get Out of My Life, Woman",
+  "a": "Allen Toussaint",
+  "al": "",
+  "anno": "",
+  "ton": "Do",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Variazione sulla second line",
+  "breve": "Per spiegare come la second line passa al piano, Dr. John fa sentire tre pezzi con lo stesso ritmo suonato in modi diversi, con il basso più o meno sincopato: «Shoo Fly», «Working in the Coal Mine» e questa. È la versione di Allen Toussaint di Professor Longhair, dice: le stesse cose, solo con ingredienti diversi, come un gumbo.",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "Get Out of My Life, Woman · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 106.91,
+    "st": "pronto",
+    "v": "drjohn",
+    "tracce": "rdjdvda"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Get Out of My Life, Woman · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [
+     "piano",
+     "vocals"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 106.9,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1,
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Get Out of My Life, Woman · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 976,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "Get Out of My Life, Woman · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 278,
+    "st": "pronto",
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
+ },
+ "gonzo": {
+  "t": "Gonzo",
+  "a": "James Booker",
+  "al": "",
+  "anno": "",
+  "ton": "Do",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Il disco d’organo di Booker",
+  "breve": "Dr. John accenna al piano il disco d’organo che James Booker incise per la Duke, all’inizio degli anni Sessanta. Intorno racconta come è passato dalla chitarra alle tastiere: fu Booker a dargli lezioni d’organo. «Probabilmente l’unico che ho conosciuto che potesse essere un genio».",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "Gonzo · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 45.61,
+    "st": "pronto",
+    "v": "drjohn"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Gonzo · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 45.6,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Gonzo · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 334,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "Gonzo · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 374,
+    "st": "pronto",
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
+ },
+ "goodnightirene": {
+  "t": "Goodnight Irene",
+  "a": "Lead Belly",
+  "al": "",
+  "anno": "",
+  "ton": "Re♭",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Alla James Booker",
+  "breve": "Una canzone di Lead Belly, nella versione che James Booker suonava con la band di Dr. John e che incise da solo negli anni Settanta. Comincia con una parte difficile della mano sinistra: Dr. John la smonta e dice quando conviene semplificarla.",
+  "r": [
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Goodnight Irene · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [
+     "piano",
+     "vocals"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 252.1,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1,
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Goodnight Irene · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 3939,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
+ },
+ "swaneeriverboogie": {
+  "t": "Swanee River Boogie",
+  "a": "Stephen Foster",
+  "al": "",
+  "anno": "",
+  "ton": "Do",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Boogie",
+  "breve": "La vecchia «Swanee River» di Stephen Foster trasformata in un boogie, da solo al piano, a chiudere la lezione. Alla fine dice da dove viene: Fats Domino, forse Albert Ammons, e forse qualcun altro. E Stephen Foster, secondo lui, l’avrebbe riconosciuta.",
+  "r": [
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Swanee River Boogie · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 216.4,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Swanee River Boogie · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 3513,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
  }
 }

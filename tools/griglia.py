@@ -107,7 +107,7 @@ if __name__ == '__main__':
         if f.get('no'): out[k] = {'no': 1}; continue
         a = json.loads(dec(open(p, 'rb').read()))
         if 'beat' not in a or br not in cat: continue
-        g = griglia(a, f); g.setdefault('ton', cat[br].get('ton')); out[k] = g
+        g = griglia(a, f); g.setdefault('ton', next((q.get('ton') for q in cat[br]['r'] if q['id'] == rid), None) or cat[br].get('ton')); out[k] = g
         vec = dict(prima.get(k) or {}); rap = vec.pop('rap', None)
         if vec != json.loads(json.dumps(g)) or not rap: rap = rappresentativo(k, g)
         if rap: g['rap'] = rap

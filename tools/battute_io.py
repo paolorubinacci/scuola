@@ -10,7 +10,7 @@ def gia(b, r):
     f = f'{R}/lavori/battute-{b}-{r}.json.enc'
     return json.loads(dec(open(f, 'rb').read())) if os.path.exists(f) else {}
 cat = json.load(open(R + '/ascolti/catalog.json'))
-def con_batteria(r): return r['k'] == 'audio' and r.get('st') == 'pronto' and 'drums' in (r.get('stems') or [])
+def con_batteria(r): return r['k'] == 'audio' and r.get('st') == 'pronto' and ('drums' in (r.get('stems') or []) or r.get('griglia'))  # griglia: piano solo, battute dal piano
 if cosa == 'manca':  # quali registrazioni non hanno ancora i battiti (beat) o la struttura (forma)
     F = json.load(open(R + '/tools/griglie-forma.json'))
     # la struttura serve solo dove le sezioni non sono gia' controllate a mano; oltre 400 s SongFormer finisce la memoria
@@ -23,6 +23,7 @@ elif cosa == 'apri':
             if solo and b + '/' + r['id'] not in solo: continue
             d = os.path.join(T, b + '__' + r['id']); os.makedirs(d, exist_ok=True)
             for k in ('mix', 'drums'):
+                if not os.path.exists(f"{R}/ascolti/{b}/{r['id']}/{k}.mp3.enc"): continue
                 m = os.path.join(d, k + '.mp3'); open(m, 'wb').write(dec(open(f"{R}/ascolti/{b}/{r['id']}/{k}.mp3.enc", 'rb').read()))
                 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', m, '-ar', '44100', '-ac', '2', m[:-3] + 'wav'], check=True); os.remove(m)
             print(d, flush=True)
