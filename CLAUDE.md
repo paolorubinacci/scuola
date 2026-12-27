@@ -251,3 +251,10 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Un brano senza traccia `drums` è `st.solo`: la guida per colpi e battute (`grGuida`) è il piano isolato, o `mix` se è solo strumentale. Mai chiedere `drums`: dava «HTTP 404» in tutti i brani del DVD di Dr. John.
 - Comandi: con la voce → Disco / Tastiera / Muto e «Da solo / Con la voce»; strumentale → solo Disco / Tastiera. Scelta salvata a parte (`mani-solo`).
 - Aggiungendo un tipo nuovo di registrazione, premere play in `#mani-…` per OGNI brano prima di pubblicare.
+
+## Turnaround e DVD di Dr. John (27/12/2026)
+- **Materiale → Turnaround** (`#turnaround`; un esercizio solo: `#x-<id>`): a famiglie (`g`, nell'ordine di `EX`). La prima voce è la base, le altre sono varianti rientrate. Ogni riga dice la fonte (`fo2` o `l`) e cosa c'è: video, tastiera, spartito. In fondo quello che turnaround non è (`Riempire…`, `Passaggi…`). Paolo dirà quali tenere e quali togliere: gliene basta una decina.
+- Un turnaround uguale a uno che c'è già, con piccole variazioni (roll, trilli, tonica sotto), va nella sua famiglia, mai come famiglia nuova.
+- **Ogni `cl` deve avere il suo file** `oggi/video/<id>.mp4.enc`: i 15 video del DVD mancavano e «Come lo suona» non partiva. Prima di pubblicare, aprire e far partire ogni esercizio.
+- Brani del DVD, forme dette da Paolo e contate sulle note: All by Myself, C.C. Rider (ultimo 12 + 1), Frankie and Johnny (rhumba alla Longhair) = giri da 12 in Do; Blueberry Hill = sezioni da 8 in 12/8. Mai un'intro di una battuta staccata dal giro, mai 24 per 12 (`unite` in `griglie-forma.json`).
+- Trascrizione del piano nel sandbox: `pip install transkun audioop-lts`, e se `torch.jit.script` manca sostituirlo con l'identità. Seconda prova con l'audio alzato di un semitono, poi si confrontano.

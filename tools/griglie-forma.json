@@ -795,7 +795,27 @@
   "nota": "Chorus di 32 battute, contati su questa registrazione."
  },
  "frankieandjohnny/rdjdvda": {
-  "due": true
+  "due": true,
+  "unite": true,
+  "ton": "Do",
+  "sez": [
+   [
+    0,
+    12,
+    "Chorus 1"
+   ],
+   [
+    12,
+    12,
+    "Chorus 2"
+   ],
+   [
+    24,
+    12,
+    "Chorus 3"
+   ]
+  ],
+  "nota": "Blues di 12 battute in Do, in stile rhumba: tre chorus. IV alla quinta battuta, V alla nona."
  },
  "allbymyself/rdjdvda": {
   "ton": "Do",

@@ -3,7 +3,7 @@
 Per ogni registrazione: {b:[battiti], bars:[indici dei primi tempi in b], m, bpm, ton, sez:[{i,n,nome,tag}], nota}
 Le sezioni vengono, in ordine: da tools/griglie-forma.json (controllate a mano sull'armonia del basso e sulla voce),
 altrimenti da SongFormer (se c'e'), altrimenti gruppi di 8 battute. In griglie-forma.json: {"brano/reg": {"sez": [[prima battuta, quante, nome, tag]],
-"ton", "due": true (battute in 2: si tiene un battito ogni due), "doppio": true (ogni battuta riconosciuta ne vale due), "quale": "mix|drums", "fine": ultima battuta, "no": true (niente batteria)}}"""
+"ton", "due": true (battute in 2: si tiene un battito ogni due), "unite": true (due battute piccole = una vera, dopo «due»), "doppio": true (ogni battuta riconosciuta ne vale due), "quale": "mix|drums", "fine": ultima battuta, "no": true (niente batteria)}}"""
 import sys, os, json, glob, re, subprocess, tempfile
 import numpy as np
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scuola.py')).read().split("cmd=sys.argv[1]")[0])
@@ -35,6 +35,7 @@ def griglia(a, f):
     if f.get('due'):
         ten = [i for i in range(len(b)) if (i - fase) % 2 == 0]; pos = {i: j for j, i in enumerate(ten)}
         B = [pos[i] for i in B]; b = b[ten]; m //= 2
+    if f.get('unite'): B = B[::2]; m *= 2  # due battute piccole ne fanno una vera (brani contati in 2)
     if 'fine' in f: B = B[:f['fine'] + 1]
     b = b[:min(len(b), B[-1] + m)]
     bar = b[B]; g = {'b': [round(float(t), 3) for t in b], 'bars': B, 'm': m, 'bpm': round(60 / float(np.median(np.diff(b))), 1), 'sicuro': round(sicuro, 1)}
