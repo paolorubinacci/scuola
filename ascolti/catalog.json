@@ -2720,9 +2720,9 @@
  "goinbacktoneworleans": {
   "t": "Goin’ Back to New Orleans",
   "a": "Joe Liggins",
-  "al": "",
-  "anno": 1995,
-  "ton": "",
+  "al": "Goin’ Back to New Orleans",
+  "anno": 1992,
+  "ton": "Si♭",
   "cat": "piano",
   "cat_sugg": "piano",
   "apri": "video",
@@ -2731,10 +2731,47 @@
    "Con tutta la band",
    "Dal vivo"
   ],
-  "bar": "",
-  "breve": "Joe Liggins la incise nel 1950 con gli Honeydrippers. Dr. John la riprese nel 1992 e diede lo stesso titolo all’album, un viaggio nella storia musicale della città premiato con un Grammy. Qui la suona dal vivo a Stoccarda nel 1995, con fiati, chitarra e percussioni.",
+  "bar": "In minore",
+  "breve": "Joe Liggins la incise nel 1950 con gli Honeydrippers. Dr. John la riprese nel 1992, con i Neville Brothers tra gli ospiti del disco, e diede lo stesso titolo all’album: un viaggio nella storia musicale della città, premiato con un Grammy. Al basso c’è David Barard, alla batteria Freddy Staehle. C’è anche dal vivo, a Stoccarda nel 1995, con fiati, chitarra e percussioni.",
   "strut": "",
   "r": [
+   {
+    "id": "rdj92",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Dr. John (1992)",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 247.5,
+    "f": "rdj92/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "drjohn"
+   },
+   {
+    "id": "rdj92-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano di Dr. John",
+    "f": "rdj92/auto.mid.enc",
+    "auto": true,
+    "da": "rdj92",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 1848,
+     "nota": "Il piano è spesso coperto da fiati e voci: le note più sicure sono quelle dell’inizio."
+    }
+   },
    {
     "id": "rstoccv",
     "k": "video",
@@ -2778,6 +2815,10 @@
    {
     "t": "Wikipedia · Goin’ Back to New Orleans",
     "u": "https://en.wikipedia.org/wiki/Goin%27_Back_to_New_Orleans"
+   },
+   {
+    "t": "Louisiana Music Factory · scheda del disco",
+    "u": "https://www.louisianamusicfactory.com/?p=23310"
    }
   ]
  }
