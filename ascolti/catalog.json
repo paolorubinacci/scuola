@@ -1660,13 +1660,13 @@
     "id": "rbsp2",
     "k": "audio",
     "c": "Registrazione",
-    "t": "Seconda registrazione (interprete da confermare)",
+    "t": "Dr. John · seconda versione",
     "tipo": "band",
     "stems": [],
     "st": "elaborazione",
     "midi_auto": true,
     "pdf_auto": false,
-    "v": "altra"
+    "v": "drjohn"
    }
   ],
   "v": [
@@ -1674,10 +1674,6 @@
     "id": "drjohn",
     "a": "Dr. John",
     "img": "ver/drjohn.jpg.enc"
-   },
-   {
-    "id": "altra",
-    "a": "Interprete da confermare"
    }
   ],
   "fonti": [
