@@ -1618,7 +1618,7 @@
    "Con contrabbasso"
   ],
   "bar": "Chorus di 32 battute",
-  "breve": "La scrisse nel 1949 il batterista Paul Barbarin ed è diventata un classico delle parate di New Orleans; per Chris Barber era la sigla dei concerti. Qui Dr. John apre da solo al piano per quasi un minuto, poi entra la band di Barber. Al basso c’era Vic Pitt, il bassista del gruppo dal 1977 al 2007.",
+  "breve": "La scrisse nel 1949 il batterista Paul Barbarin ed è diventata un classico delle parate di New Orleans; per Chris Barber era la sigla dei concerti. Nella versione del 1983 Dr. John apre da solo al piano per quasi un minuto, poi entra la band di Barber. Al basso c’era Vic Pitt, il bassista del gruppo dal 1977 al 2007.",
   "r": [
    {
     "id": "rdjbarb",
@@ -1655,6 +1655,18 @@
      "note": 2302,
      "nota": "L’inizio in piano solo è la parte più sicura; quando suona tutta la band il piano è più coperto."
     }
+   },
+   {
+    "id": "rbsp2",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Seconda registrazione (interprete da confermare)",
+    "tipo": "band",
+    "stems": [],
+    "st": "elaborazione",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "v": "altra"
    }
   ],
   "v": [
@@ -1662,6 +1674,10 @@
     "id": "drjohn",
     "a": "Dr. John",
     "img": "ver/drjohn.jpg.enc"
+   },
+   {
+    "id": "altra",
+    "a": "Interprete da confermare"
    }
   ],
   "fonti": [
@@ -1678,7 +1694,7 @@
     "u": "https://discover.library.unt.edu/catalog/b2112614"
    }
   ],
-  "strut": "Chorus di 32 battute, contati su questa registrazione: Dr. John apre da solo al piano, poi cinque chorus con la band."
+  "strut": "Chorus di 32 battute, contati sulla versione del 1983: Dr. John apre da solo al piano, poi cinque chorus con la band."
  },
  "frankieandjohnny": {
   "t": "Frankie and Johnny",
@@ -2704,5 +2720,69 @@
    }
   ],
   "apri": "video"
+ },
+ "goinbacktoneworleans": {
+  "t": "Goin’ Back to New Orleans",
+  "a": "Joe Liggins",
+  "al": "",
+  "anno": 1995,
+  "ton": "",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "video",
+  "agg": "2026-12-27",
+  "tag": [
+   "Con tutta la band",
+   "Dal vivo"
+  ],
+  "bar": "",
+  "breve": "Joe Liggins la incise nel 1950 con gli Honeydrippers. Dr. John la riprese nel 1992 e diede lo stesso titolo all’album, un viaggio nella storia musicale della città premiato con un Grammy. Qui la suona dal vivo a Stoccarda nel 1995, con fiati, chitarra e percussioni.",
+  "strut": "",
+  "r": [
+   {
+    "id": "rstoccv",
+    "k": "video",
+    "c": "Live",
+    "t": "Dr. John · Jazz Open, Stoccarda (1995)",
+    "f": "rstoccv/video.mp4.enc",
+    "poster": "rstoccv/poster.jpg.enc",
+    "dur": 719.6,
+    "st": "pronto",
+    "v": "drjohn"
+   },
+   {
+    "id": "rstocca",
+    "k": "audio",
+    "c": "Registrazione live",
+    "t": "Audio del video · Stoccarda (1995)",
+    "tipo": "band",
+    "stems": [],
+    "st": "elaborazione",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "v": "drjohn"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "MusicBrainz · Goin’ Back to New Orleans",
+    "u": "https://musicbrainz.org/work/8061d0c8-4a82-32c4-aa9a-d231b5d6dbd5"
+   },
+   {
+    "t": "WWOZ · Goin’ Back To New Orleans",
+    "u": "https://wwoz.org/blog/3440"
+   },
+   {
+    "t": "Wikipedia · Goin’ Back to New Orleans",
+    "u": "https://en.wikipedia.org/wiki/Goin%27_Back_to_New_Orleans"
+   }
+  ]
  }
 }
