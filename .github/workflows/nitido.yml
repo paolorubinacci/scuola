@@ -1,5 +1,6 @@
 name: Video piu nitido
 on: {push: {branches: [lavoro-video]}}
+concurrency: {group: nitido, cancel-in-progress: true}
 permissions: {contents: write}
 jobs:
   v:
@@ -20,5 +21,8 @@ jobs:
           for m in realesr-general-x4v3 realesr-general-wdn-x4v3; do curl -sL -o $m.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/$m.pth; done
       - env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
         run: python nitido.py pz/p${{ matrix.p }}.enc n${{ matrix.p }}.enc
-      - env: {GH_TOKEN: '${{ github.token }}'}
-        run: gh release upload lavoro-video n${{ matrix.p }}.enc --clobber -R ${{ github.repository }}
+      - run: |
+          git config user.name "Scuola bot"
+          git config user.email "scuola-bot@users.noreply.github.com"
+          mkdir -p out; mv n${{ matrix.p }}.enc out/; git add out; git commit -q -m "Video piu' nitido ${{ matrix.p }} [skip ci]"
+          for i in $(seq 1 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM%20+3)); done; exit 1
