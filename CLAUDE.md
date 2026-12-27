@@ -265,3 +265,4 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Turnaround: elenco per lezione, nell'ordine in cui sono presentati. Uno sta sotto un altro (`v`) solo se l'insegnante o il PDF lo presenta come sua variazione. `no` = non è un turnaround, sta in fondo; `d` = la nota sul dubbio.
 - I principali sono `X.sc.ta` (al massimo 15), i nomi in codice `X.nomi`: li decide Paolo, gli altri non si cancellano.
 - `drj:1` = le frasi del tutorial su Dr. John, pagina `#drjohn`: note lette dai tasti accesi sullo schermo e controllate sull'audio.
+- **Anteprime (regola di Paolo, 27/12/2026)**: il tasto di ascolto nelle liste suona l'audio originale (`oggi/video/an-<id>.mp4.enc`, elenco `ANT`), tagliato dove la frase viene suonata; la tastiera solo se l'originale non esiste. Ogni voce nuova nasce con la sua anteprima, e si controlla il livello dell'audio, non solo che «parta».
