@@ -1601,5 +1601,81 @@
     "u": "https://en.wikipedia.org/wiki/When_We%27re_Human"
    }
   ]
+ },
+ "bourbonstreetparade": {
+  "t": "Bourbon Street Parade",
+  "a": "Paul Barbarin",
+  "al": "On a Mardi Gras Day",
+  "anno": 1983,
+  "ton": "Fa",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "agg": "2026-12-27",
+  "tag": [
+   "Second line",
+   "Piano solo all’inizio",
+   "Con contrabbasso"
+  ],
+  "bar": "Dal vivo al Marquee, 1983",
+  "breve": "La scrisse nel 1949 il batterista Paul Barbarin ed è diventata un classico delle parate di New Orleans; per Chris Barber era la sigla dei concerti. Qui Dr. John apre da solo al piano per quasi un minuto, poi entra la band di Barber. Al basso c’era Vic Pitt, il bassista del gruppo dal 1977 al 2007.",
+  "r": [
+   {
+    "id": "rdjbarb",
+    "k": "audio",
+    "c": "Registrazione live",
+    "t": "Dr. John & Chris Barber · Marquee Club, Londra (1983)",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 259.7,
+    "f": "rdjbarb/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "drjohn"
+   },
+   {
+    "id": "rdjbarb-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano di Dr. John",
+    "f": "rdjbarb/auto.mid.enc",
+    "auto": true,
+    "da": "rdjbarb",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 2302,
+     "nota": "L’inizio in piano solo è la parte più sicura; quando suona tutta la band il piano è più coperto."
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Wikipedia · Bourbon Street Parade",
+    "u": "https://en.wikipedia.org/wiki/Bourbon_Street_Parade"
+   },
+   {
+    "t": "chrisbarber.net · Vic Pitt",
+    "u": "https://chrisbarber.net/former/former-pitt.htm"
+   },
+   {
+    "t": "UNT Libraries · On a Mardi Gras Day",
+    "u": "https://discover.library.unt.edu/catalog/b2112614"
+   }
+  ]
  }
 }
