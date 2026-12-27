@@ -1662,11 +1662,43 @@
     "c": "Registrazione",
     "t": "Dr. John · seconda versione",
     "tipo": "band",
-    "stems": [],
-    "st": "elaborazione",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
     "midi_auto": true,
     "pdf_auto": false,
-    "v": "drjohn"
+    "v": "drjohn",
+    "dur": 352.0,
+    "f": "rbsp2/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rbsp2-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "MIDI automatico da «Dr. John · seconda versione»",
+    "f": "rbsp2/auto.mid.enc",
+    "auto": true,
+    "da": "rbsp2",
+    "st": "pronto",
+    "info": {
+     "contrasto": {
+      "2/4": 1.01,
+      "3/4": 1.04,
+      "4/4": 1.01
+     },
+     "metro": "4/4",
+     "bpm": 100,
+     "griglia": "1/4",
+     "note": 1232,
+     "battiti": "beat_this"
+    }
    }
   ],
   "v": [
@@ -2789,11 +2821,43 @@
     "c": "Registrazione live",
     "t": "Audio del video · Stoccarda (1995)",
     "tipo": "band",
-    "stems": [],
-    "st": "elaborazione",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
     "midi_auto": true,
     "pdf_auto": false,
-    "v": "drjohn"
+    "v": "drjohn",
+    "dur": 719.6,
+    "f": "rstocca/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rstocca-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "MIDI automatico da «Audio del video · Stoccarda (1995)»",
+    "f": "rstocca/auto.mid.enc",
+    "auto": true,
+    "da": "rstocca",
+    "st": "pronto",
+    "info": {
+     "contrasto": {
+      "2/4": 1.04,
+      "3/4": 1.01,
+      "4/4": 1.06
+     },
+     "metro": "4/4",
+     "bpm": 125,
+     "griglia": "1/4",
+     "note": 7030,
+     "battiti": "beat_this"
+    }
    }
   ],
   "v": [
