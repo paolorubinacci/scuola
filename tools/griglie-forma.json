@@ -891,5 +891,27 @@
    ]
   ],
   "nota": "Sezioni di 8 battute, in 12/8. Contate sulle note della sinistra e sulla voce."
+ },
+ "ccrider/rdjdvda": {
+  "ton": "Do",
+  "sez": [
+   [
+    0,
+    12,
+    "Chorus 1"
+   ],
+   [
+    12,
+    12,
+    "Chorus 2"
+   ],
+   [
+    24,
+    13,
+    "Chorus 3",
+    "12 + 1 finale"
+   ]
+  ],
+  "nota": "Slow blues di 12 battute in Do: tre chorus. L’ultimo ha una battuta in più, il finale."
  }
 }
