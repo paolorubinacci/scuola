@@ -802,12 +802,7 @@
   "sez": [
    [
     0,
-    1,
-    "Intro"
-   ],
-   [
-    1,
-    11,
+    12,
     "Giro 1",
     "cantato"
    ],
@@ -836,6 +831,65 @@
     "cantato"
    ]
   ],
-  "nota": "Blues di 12 battute in Do: IV alla quinta battuta, V alla nona e alla decima. Contato sulle note della sinistra; nel primo giro ne risultano 11."
+  "nota": "Blues di 12 battute in Do: cinque giri. Dal secondo in poi il IV cade sulla quinta battuta e il V sulla nona; nel primo c’è una battuta d’attacco in più e una in meno alla fine."
+ },
+ "blueberryhill/rdjdvda": {
+  "ton": "Si♭",
+  "sez": [
+   [
+    0,
+    4,
+    "Intro"
+   ],
+   [
+    4,
+    8,
+    "Strofa 1",
+    "cantata"
+   ],
+   [
+    12,
+    8,
+    "Strofa 2",
+    "cantata"
+   ],
+   [
+    20,
+    8,
+    "Bridge 1",
+    "cantato"
+   ],
+   [
+    28,
+    8,
+    "Strofa 3",
+    "cantata"
+   ],
+   [
+    36,
+    8,
+    "Assolo 1",
+    "piano solo"
+   ],
+   [
+    44,
+    8,
+    "Assolo 2",
+    "piano solo"
+   ],
+   [
+    52,
+    8,
+    "Bridge 2",
+    "cantato"
+   ],
+   [
+    60,
+    8,
+    "Strofa 4",
+    "cantata"
+   ]
+  ],
+  "nota": "Sezioni di 8 battute, in 12/8. Contate sulle note della sinistra e sulla voce."
  }
 }
