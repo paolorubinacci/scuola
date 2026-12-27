@@ -246,3 +246,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Pianoforte: `piano/c7/` viene dagli originali del Salamander (Yamaha C5, A. Holm, CC-BY 3.0), 7 dinamiche. `piano/dinamiche/` è quello vecchio, tenuto per chi ha ancora la pagina in memoria: si può togliere più avanti.
 - Pagina di un esercizio in Oggi: tutto in una schermata, senza scorrere. iPad: a sinistra video o spartito, a destra tastiera e comandi; iPhone: due schede. I bottoni che galleggiano non coprono mai i comandi (prova: t96 nel lavoro locale).
 - Libro delle stanze: righe e scritte passano da `RM.libro` (stanze.js), che segue la forma vera della pagina. Mai righe dritte in CSS sopra il libro disegnato.
+
+## Le mani nei brani di piano solo (27/12/2026)
+- Un brano senza traccia `drums` è `st.solo`: la guida per colpi e battute (`grGuida`) è il piano isolato, o `mix` se è solo strumentale. Mai chiedere `drums`: dava «HTTP 404» in tutti i brani del DVD di Dr. John.
+- Comandi: con la voce → Disco / Tastiera / Muto e «Da solo / Con la voce»; strumentale → solo Disco / Tastiera. Scelta salvata a parte (`mani-solo`).
+- Aggiungendo un tipo nuovo di registrazione, premere play in `#mani-…` per OGNI brano prima di pubblicare.
