@@ -796,5 +796,46 @@
  },
  "frankieandjohnny/rdjdvda": {
   "due": true
+ },
+ "allbymyself/rdjdvda": {
+  "ton": "Do",
+  "sez": [
+   [
+    0,
+    1,
+    "Intro"
+   ],
+   [
+    1,
+    11,
+    "Giro 1",
+    "cantato"
+   ],
+   [
+    12,
+    12,
+    "Giro 2",
+    "cantato"
+   ],
+   [
+    24,
+    12,
+    "Giro 3",
+    "cantato"
+   ],
+   [
+    36,
+    12,
+    "Assolo",
+    "piano solo"
+   ],
+   [
+    48,
+    12,
+    "Giro 5",
+    "cantato"
+   ]
+  ],
+  "nota": "Blues di 12 battute in Do: IV alla quinta battuta, V alla nona e alla decima. Contato sulle note della sinistra; nel primo giro ne risultano 11."
  }
 }
