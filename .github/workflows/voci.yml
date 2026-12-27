@@ -1,0 +1,25 @@
+name: Lezione - piano e voce separati
+on: {push: {branches: [lavoro-voci]}}
+permissions: {contents: write}
+jobs:
+  v:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: {p: ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15']}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          pip install -q imageio-ffmpeg; mkdir -p ~/b; ln -sf $(python -c "import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())") ~/b/ffmpeg; echo ~/b >> $GITHUB_PATH
+          pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "audio-separator==0.49.1" onnxruntime audioread cryptography faster-whisper
+      - env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
+        run: python voci.py ${{ matrix.p }}
+      - run: |
+          git config user.name "Scuola bot"
+          git config user.email "scuola-bot@users.noreply.github.com"
+          git add out; git commit -q -m "Piano e voce ${{ matrix.p }} [skip ci]"
+          for i in $(seq 1 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM%20+3)); done; exit 1
