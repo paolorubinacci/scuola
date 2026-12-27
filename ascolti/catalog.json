@@ -2465,6 +2465,18 @@
   "breve": "Una canzone di Lead Belly, nella versione che James Booker suonava con la band di Dr. John e che incise da solo negli anni Settanta. Comincia con una parte difficile della mano sinistra: Dr. John la smonta e dice quando conviene semplificarla.",
   "r": [
    {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "Goodnight Irene · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 252.12,
+    "st": "pronto",
+    "v": "drjohn",
+    "tracce": "rdjdvda"
+   },
+   {
     "id": "rdjdvda",
     "k": "audio",
     "c": "Registrazione",
@@ -2497,6 +2509,18 @@
      "note": 3939,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "Goodnight Irene · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 381,
+    "st": "pronto",
+    "v": "drjohn"
    }
   ],
   "v": [
@@ -2533,6 +2557,17 @@
   "breve": "La vecchia «Swanee River» di Stephen Foster trasformata in un boogie, da solo al piano, a chiudere la lezione. Alla fine dice da dove viene: Fats Domino, forse Albert Ammons, e forse qualcun altro. E Stephen Foster, secondo lui, l’avrebbe riconosciuta.",
   "r": [
    {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "Swanee River Boogie · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 216.42,
+    "st": "pronto",
+    "v": "drjohn"
+   },
+   {
     "id": "rdjdvda",
     "k": "audio",
     "c": "Registrazione",
@@ -2561,6 +2596,98 @@
      "note": 3513,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "fonti": [
+   {
+    "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
+    "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   }
+  ],
+  "apri": "video"
+ },
+ "blueberryhill": {
+  "t": "Blueberry Hill",
+  "a": "Nella versione di Fats Domino",
+  "al": "",
+  "anno": "",
+  "ton": "Si♭",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "solo": 1,
+  "dvd": 1,
+  "agg": "2026-12-27",
+  "tag": [
+   "Piano solo",
+   "Dr. John"
+  ],
+  "bar": "Alla Fats Domino",
+  "breve": "La versione di Fats Domino, cantata e suonata da solo al piano. Poi spiega quel modo potente e trascinante di suonare che aveva Fats, e come Fats faceva l’introduzione: non con la linea di basso, ma con tutte e due le mani che rotolano, per renderla più dinamica.",
+  "r": [
+   {
+    "id": "rdjdvdv",
+    "k": "video",
+    "c": "Performance",
+    "t": "Blueberry Hill · Dr. John, da solo al piano",
+    "f": "rdjdvdv/video.mp4.enc",
+    "poster": "rdjdvdv/poster.jpg.enc",
+    "dur": 161.23,
+    "st": "pronto",
+    "v": "drjohn",
+    "tracce": "rdjdvda"
+   },
+   {
+    "id": "rdjdvda",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Blueberry Hill · Dr. John, da solo al piano",
+    "tipo": "solo",
+    "stems": [
+     "piano",
+     "vocals"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 161.2,
+    "f": "rdjdvda/mix.mp3.enc",
+    "v": "drjohn",
+    "griglia": 1,
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rdjdvda-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Blueberry Hill · il piano di Dr. John",
+    "f": "rdjdvda/auto.mid.enc",
+    "auto": true,
+    "da": "rdjdvda",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 2359,
+     "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
+    }
+   },
+   {
+    "id": "rdjdvdt",
+    "k": "video",
+    "c": "Tutorial",
+    "t": "Blueberry Hill · Dr. John spiega (Dr. John Teaches New Orleans Piano, lezione 1)",
+    "f": "rdjdvdt/video.mp4.enc",
+    "poster": "rdjdvdt/poster.jpg.enc",
+    "dati": "rdjdvdt/film.json.enc",
+    "dur": 378,
+    "st": "pronto",
+    "v": "drjohn"
    }
   ],
   "v": [

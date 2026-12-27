@@ -751,5 +751,50 @@
    ]
   ],
   "nota": "Strofe e chorus hanno la stessa forma di The Last Waltz: confrontati sull’armonia. Dal chorus 2 in poi le sezioni non sono controllate."
+ },
+ "bourbonstreetparade/rdjbarb": {
+  "ton": "Fa",
+  "sez": [
+   [
+    0,
+    38,
+    "Piano solo",
+    "Dr. John"
+   ],
+   [
+    38,
+    32,
+    "Chorus 1"
+   ],
+   [
+    70,
+    32,
+    "Chorus 2"
+   ],
+   [
+    102,
+    32,
+    "Chorus 3"
+   ],
+   [
+    134,
+    32,
+    "Chorus 4"
+   ],
+   [
+    166,
+    32,
+    "Chorus 5"
+   ],
+   [
+    198,
+    3,
+    "Finale"
+   ]
+  ],
+  "nota": "Chorus di 32 battute, contati su questa registrazione."
+ },
+ "frankieandjohnny/rdjdvda": {
+  "due": true
  }
 }
