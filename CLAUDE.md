@@ -259,3 +259,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Brani del DVD, forme dette da Paolo e contate sulle note: All by Myself, C.C. Rider (ultimo 12 + 1), Frankie and Johnny (rhumba alla Longhair) = giri da 12 in Do; Blueberry Hill = sezioni da 8 in 12/8. Mai un'intro di una battuta staccata dal giro, mai 24 per 12 (`unite` in `griglie-forma.json`).
 - Trascrizione del piano nel sandbox: `pip install transkun audioop-lts`, e se `torch.jit.script` manca sostituirlo con l'identità. Seconda prova con l'audio alzato di un semitono, poi si confrontano.
 - **Più chat pubblicano insieme**: committare PRIMA di `git pull --rebase` (mai `stash pop` + `add -A`), e prima del push controllare che `grep -c '^<<<<<<<' index.html src/app.html` dia 0. `oggi/tool.html.enc` è cifrato e git non lo fonde: decifrare le tre versioni e unirle con `git merge-file`.
+
+## Oggi: si modifica sulla versione pubblicata (27/12/2026)
+- `oggi/tool.html.enc` non si ricostruisce da zero: si decifra l'ultima versione su origin, si cambia il pezzo che serve, si cifra di nuovo. Così il lavoro delle altre chat resta.
+- Turnaround: elenco per lezione, nell'ordine in cui sono presentati. Uno sta sotto un altro (`v`) solo se l'insegnante o il PDF lo presenta come sua variazione. `no` = non è un turnaround, sta in fondo; `d` = la nota sul dubbio.
+- I principali sono `X.sc.ta` (al massimo 15), i nomi in codice `X.nomi`: li decide Paolo, gli altri non si cancellano.
+- `drj:1` = le frasi del tutorial su Dr. John, pagina `#drjohn`: note lette dai tasti accesi sullo schermo e controllate sull'audio.
