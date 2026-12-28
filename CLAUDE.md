@@ -282,3 +282,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - In Oggi, play → «Oggi non posso» (anche da «La giornata»; vale pure per ieri e l'altro ieri): motivo e giorno del recupero, entro tre giorni. Il recupero è una doppia sessione: almeno due ore nello stesso giorno (118′ contati). Un giorno doppio ne recupera uno solo.
 - Dati in `X.sal` = [{d, m, r}], sincronizzati (`VOCI`). Le regole stanno in un posto solo, `SALTI` in `oggi-sinc.js`: le usano Oggi, il cartello della casa (`oggiRiga`), il Diario (`dSalto`) e i giorni di fila (`streakDays`).
 - La serie resta accesa finché si può recuperare; il giorno recuperato conta, uno perso la spegne. Se il giorno scelto passa senza doppia, il recupero slitta da solo fino al limite.
+
+## I Do sulle tastiere (Paolo, 28/12/2026)
+- Ogni Do porta sempre il suo numero (Do2, Do3…), anche sui tasti stretti; **Do4 = Do centrale (MIDI 60), sempre in oro**, con la riga dorata nella cascata. Mai scrivere solo «Do».
+- In «Le mani» la legenda dice in che zona sta ogni mano nelle battute scelte (es. «Sinistra Do2–Do4»): gli serve per capire in quale ottava accompagnare quando c'è il basso.
