@@ -274,3 +274,6 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Con un clone parziale non lanciare `tools/pwa.py` (perderebbe i file mancanti dall'elenco): si cambia solo l'impronta del file in `IDS` e la versione.
 - Foglio a mano, misure (Paolo, 28/12/2026): due righi su iPad, in cima a ognuno la fascia degli accordi (`FASC`) e poi molto spazio per le note alte (`im.su`); i fogli più vecchi si allargano da soli (`misF`). Accordi in `f.sg` = [rigo, x, sigla], sigle inglesi: bottone «Accordo» o un tocco della Pencil nella fascia; toccandoli si cambiano, trascinandoli si spostano.
 - **Oggi ↔ Diario passa da Domani** (Paolo, 28/12/2026): `RM.passa` attraversa la stanza di mezzo senza fermarsi, 1050 ms, con la luce della barra allo stesso passo.
+
+## Scrittoio del Diario (28/12/2026)
+- `casa/diario4.webp` e `diario4-v.webp`: lampada a sinistra, calamaio di cristallo con penna d'oca a destra (Paolo: la penna di prima sembrava una cannuccia). Rifatto in Blender: `tools/scene/calamaio.py`, `scrittoio_specchio.py`, `calamaio_monta.py`.

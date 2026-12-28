@@ -4,7 +4,7 @@
 window.ALBA=d=>{const[y,m,g]=d.split('-').map(Number),R=Math.PI/180,la=48.79,lo=2.36,T=Date.UTC(y,m-1,g+1),n=T/864e5-10957.5+.5-lo/360,M=(357.5291+.98560028*n)%360,C=1.9148*Math.sin(M*R)+.02*Math.sin(2*M*R),l=(M+C+282.9372)%360,tr=n+.0053*Math.sin(M*R)-.0069*Math.sin(2*l*R),de=Math.asin(Math.sin(l*R)*Math.sin(23.44*R)),w=Math.acos((Math.sin(-.833*R)-Math.sin(la*R)*Math.sin(de))/(Math.cos(la*R)*Math.cos(de)))/R;return(tr-w/360+10957.5)*864e5};
 window.RM=(()=>{
 const N=['diario','domani','oggi'],L=matchMedia('(orientation:landscape) and (min-width:900px)'),B=/\/oggi\//.test(location.pathname)?'../':'',MS=740,EA='cubic-bezier(.6,.02,.2,1)',
- F={diario:['casa/diario3.webp','casa/diario3-v.webp'],domani:['oggi/stanza/locale.webp','oggi/stanza/locale2-v.webp'],oggi:['oggi/stanza/larga3.webp','oggi/stanza/verticale2.webp']},
+ F={diario:['casa/diario4.webp','casa/diario4-v.webp'],domani:['oggi/stanza/locale.webp','oggi/stanza/locale2-v.webp'],oggi:['oggi/stanza/larga3.webp','oggi/stanza/verticale2.webp']},
  src=k=>B+F[k][+!L.matches],G=B+'icons/giglio.webp',calma=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,
  E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const X=()=>{try{return JSON.parse(localStorage.getItem('scuola-oggi'))||{}}catch(e){return{}}},iso=t=>{const x=new Date(t);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
