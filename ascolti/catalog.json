@@ -237,16 +237,7 @@
     "da": "rmwqf2v6x0",
     "st": "pronto",
     "info": {
-     "contrasto": {
-      "2/4": 1.04,
-      "3/4": 1.04,
-      "4/4": 1.09
-     },
-     "metro": "4/4",
-     "bpm": 143,
-     "griglia": "1/4",
-     "note": 5266,
-     "battiti": "beat_this"
+     "note": 5605
     }
    },
    {
@@ -283,8 +274,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 2686,
-     "nota": "90 note su 100 confermate da un secondo controllo."
+     "note": 3073
     }
    },
    {
@@ -383,8 +373,7 @@
     "st": "pronto",
     "v": "longhair",
     "info": {
-     "note": 2014,
-     "nota": "93 note su 100 confermate da un secondo controllo."
+     "note": 2241
     }
    },
    {
@@ -596,8 +585,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1791,
-     "nota": "98 note su 100 confermate da un secondo controllo."
+     "note": 1873
     }
    },
    {
@@ -725,8 +713,7 @@
     "st": "pronto",
     "v": "cleary",
     "info": {
-     "note": 5882,
-     "nota": "97 note su 100 confermate da un secondo controllo."
+     "note": 6442
     }
    }
   ],
@@ -810,8 +797,7 @@
     "st": "pronto",
     "v": "cleary",
     "info": {
-     "note": 2188,
-     "nota": "97 note su 100 confermate da un secondo controllo."
+     "note": 2450
     }
    }
   ],
@@ -899,8 +885,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1643,
-     "nota": "98 note su 100 confermate da un secondo controllo."
+     "note": 1770
     }
    },
    {
@@ -948,8 +933,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 4797,
-     "nota": "95 note su 100 confermate da un secondo controllo."
+     "note": 5495
     }
    },
    {
@@ -1079,8 +1063,7 @@
     "st": "pronto",
     "v": "longhair",
     "info": {
-     "note": 1469,
-     "nota": "94 note su 100 confermate da un secondo controllo."
+     "note": 1822
     }
    },
    {
@@ -1116,8 +1099,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 2307,
-     "nota": "93 note su 100 confermate da un secondo controllo."
+     "note": 2809
     }
    },
    {
@@ -1271,7 +1253,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1117,
+     "note": 1212,
      "nota": "Buono nel primo minuto; da 1:45 è indicativo."
     }
    },
@@ -1308,7 +1290,7 @@
     "st": "pronto",
     "v": "finale",
     "info": {
-     "note": 834,
+     "note": 891,
      "nota": "Buono fino a 1:10."
     }
    },
@@ -1345,7 +1327,7 @@
     "st": "pronto",
     "v": "brunetaud",
     "info": {
-     "note": 1195
+     "note": 1222
     }
    }
   ],
@@ -1439,8 +1421,7 @@
     "st": "pronto",
     "v": "brunetaud",
     "info": {
-     "note": 5664,
-     "nota": "98 note su 100 confermate da un secondo controllo."
+     "note": 6226
     }
    }
   ],
@@ -1507,7 +1488,7 @@
     "st": "pronto",
     "v": "rose",
     "info": {
-     "note": 737
+     "note": 745
     }
    }
   ],
@@ -1578,7 +1559,7 @@
     "st": "pronto",
     "v": "film",
     "info": {
-     "note": 597,
+     "note": 536,
      "nota": "Qui il piano è quasi coperto dalla band: prendila come traccia, non come trascrizione sicura."
     }
    }
@@ -1652,7 +1633,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 2302,
+     "note": 2458,
      "nota": "L’inizio in piano solo è la parte più sicura; quando suona tutta la band il piano è più coperto."
     }
    },
@@ -1689,8 +1670,7 @@
     "da": "rbsp2",
     "st": "pronto",
     "info": {
-     "note": 1304,
-     "nota": "Trascrizione automatica del piano isolato: solo 79 note su 100 confermate da un secondo riconoscimento, perché la band copre spesso il piano."
+     "note": 1471
     },
     "v": "drjohn"
    }
@@ -1773,7 +1753,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 840,
+     "note": 841,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -1861,7 +1841,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 998,
+     "note": 1002,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -1949,7 +1929,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1791,
+     "note": 1806,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2042,7 +2022,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 863,
+     "note": 882,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2134,7 +2114,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1037,
+     "note": 1031,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2182,7 +2162,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1068,
+     "note": 1070,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2274,7 +2254,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1153,
+     "note": 1169,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2367,7 +2347,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 976,
+     "note": 986,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2454,7 +2434,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 334,
+     "note": 341,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2546,7 +2526,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 3939,
+     "note": 3976,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2633,7 +2613,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 3513,
+     "note": 3530,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    }
@@ -2713,7 +2693,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 2359,
+     "note": 2401,
      "nota": "Trascrizione automatica dal video, controllata con due riconoscimenti diversi. Non viene da un PDF."
     }
    },
@@ -2797,7 +2777,7 @@
     "st": "pronto",
     "v": "drjohn",
     "info": {
-     "note": 1848,
+     "note": 2251,
      "nota": "Il piano è spesso coperto da fiati e voci: le note più sicure sono quelle dell’inizio."
     }
    },
@@ -2845,8 +2825,7 @@
     "da": "rstocca",
     "st": "pronto",
     "info": {
-     "note": 7081,
-     "nota": "Trascrizione automatica del piano isolato: 93 note su 100 confermate da un secondo riconoscimento."
+     "note": 7183
     },
     "v": "drjohn"
    }

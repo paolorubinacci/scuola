@@ -293,3 +293,10 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Salva in IndexedDB `nola-scrivi`; con rete e chiave manda tutto cifrato (stessa cifratura di `oggi.json.enc`) in `scrittura-<dispositivo>.json.enc` sul ramo `dati`. Tratti: `s` = liste piatte x,y,pressione,ms; `g` = misure del foglio (`sp` spazio, `y` prima linea dall'alto).
 - Il bottone giallo sulla casa (`#volo`) è provvisorio: toglierlo quando non serve più.
 - Safari su iPhone e iPad non ha il Web MIDI: una tastiera USB non arriva a un sito.
+
+## Trascrizioni del piano rifatte (28/12/2026)
+- 32 brani: tre passate del riconoscimento (originale, un semitono sopra, uno sotto) e un giudice allenato su piano vero di Dr. John mescolato a una band. **Mai togliere le note gravi perché «la fondamentale è nel basso isolato»**: il separatore la dà quasi sempre al basso (in «Goin’ Back» ne mancavano 350).
+- Verifiche fatte: le gravi non sono il basso che trapela (tempi diversi di 20–27 ms, forma d’onda diversa); risuonate, somigliano al piano isolato più di prima.
+- Mani: percorso con apertura al massimo di 16 semitoni e senza salti impossibili, pesi tarati sugli spartiti dei corsi e sulle mani di Dr. John viste dall’alto nel DVD.
+- **Percentuali di accuratezza: si dicono a Paolo in chat, mai nell’app.**
+- Pagina `domani/`: programma di due sessioni senza rete (scrive in `X.prog`), con l’elenco cifrato `lista.json.enc`: rifarlo quando cambiano gli esercizi.
