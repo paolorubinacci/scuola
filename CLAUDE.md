@@ -300,3 +300,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Mani: percorso con apertura al massimo di 16 semitoni e senza salti impossibili, pesi tarati sugli spartiti dei corsi e sulle mani di Dr. John viste dall’alto nel DVD.
 - **Percentuali di accuratezza: si dicono a Paolo in chat, mai nell’app.**
 - Pagina `domani/`: programma di due sessioni senza rete (scrive in `X.prog`), con l’elenco cifrato `lista.json.enc`: rifarlo quando cambiano gli esercizi.
+
+## Pianoforte e tastiera vera (28/12/2026)
+- `piano-motore.js`: motore del pianoforte (AudioWorklet dal vivo, node per fare i file): 16 forze per nota, livelli pareggiati tra note vicine, tasti, risonanze, pedale anche a metà, stanza. Campioni in `piano/cs/` (Yamaha C5 «Salamander V3», A. Holm, CC BY 3.0): 111 MB, **fuori da `IDS`**: li scarica solo `tastiera.js` nella cache «nola-piano».
+- `tastiera.js`: compare solo dove c’è il Web MIDI (Safari no: su iPad MIDIWeb Browser). Suona, registra col clic o libera, partitura a due righi, MIDI. «Leggero» = 7 forze, scelto da solo se la memoria non basta.
+- La «Tastiera» delle pagine Le mani usa ancora `piano/c7/`: passare al motore nuovo solo se Paolo lo chiede dopo il confronto.
+- **Doppia sessione**: nel giorno di recupero, chiusa la prima giornata, Oggi propone «Comincia la seconda sessione» (`X.due`), con quello scelto in `domani/` (anche la nuova: `prog[n].nuova`).
