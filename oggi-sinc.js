@@ -2,8 +2,22 @@
    Un solo file cifrato, sul ramo «dati» (non fa ripubblicare il sito). Ogni voce porta l'ora dell'ultima modifica: vince la più recente. */
 /* l'alba (Parigi) del giorno dopo la giornata di pratica: fino ad allora la giornata chiusa resta com'è (Paolo, 26/12/2026) */
 window.ALBA=d=>{const[y,m,g]=d.split('-').map(Number),R=Math.PI/180,la=48.79,lo=2.36,T=Date.UTC(y,m-1,g+1),n=T/864e5-10957.5+.5-lo/360,M=(357.5291+.98560028*n)%360,C=1.9148*Math.sin(M*R)+.02*Math.sin(2*M*R),l=(M+C+282.9372)%360,tr=n+.0053*Math.sin(M*R)-.0069*Math.sin(2*l*R),de=Math.asin(Math.sin(l*R)*Math.sin(23.44*R)),w=Math.acos((Math.sin(-.833*R)-Math.sin(la*R)*Math.sin(de))/(Math.cos(la*R)*Math.cos(de)))/R;return(tr-w/360+10957.5)*864e5};
+/* giorni saltati per un motivo (Paolo, 28/12/2026): la serie non si spegne se entro tre giorni c'è una doppia sessione, almeno due ore in un giorno.
+   X.sal = [{d: giorno saltato, m: motivo, r: giorno scelto per recuperare}]. Un giorno doppio ne recupera uno solo. */
+window.SALTI=(()=>{const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('scuola-'+k))??d}catch{return d}},iso=t=>{const x=new Date(t);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`},piu=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)},oggi=()=>iso(Date.now()-5*3600e3),
+ ms=d=>{const g=(L('giorni',{})||{})[d.split('-').map(Number).join('-')];return g?Object.values(g.m||{}).reduce((a,b)=>a+(b||0),0):0},DOPPIA=118*6e4,GG=3,
+ stati=l=>{const q=oggi(),us=new Set(),o={};for(const s of [...(l||(L('oggi',null)||{}).sal||[])].sort((a,b)=>a.d<b.d?-1:1)){if(ms(s.d)>=6e4)continue;const lim=piu(s.d,GG),c=[s.r,1,2,3].map(x=>typeof x==='number'?piu(s.d,x):x).filter(x=>x&&x>s.d&&x<=lim&&x<=q),f=c.find(x=>!us.has(x)&&ms(x)>=DOPPIA);if(f)us.add(f);o[s.d]={...s,lim,fatto:f||null,st:f?'fatto':q<=lim?'attesa':'persa'}}return o},
+ nome=(d,b)=>{const q=oggi();return d===q?'oggi':d===piu(q,1)?'domani':d===piu(q,-1)?'ieri':new Date(d+'T12:00').toLocaleDateString('it-IT',b?{weekday:'long',day:'numeric'}:{weekday:'long'})};
+ return{oggi,piu,ms,stati,nome,GG,
+ /* quello che si recupera oggi: scelto per oggi, o rimasto indietro */
+ dovuto:()=>{const q=oggi();return Object.values(stati()).filter(s=>s.st==='attesa'&&s.d<q&&s.r<=q).sort((a,b)=>a.lim<b.lim?-1:1)[0]||null},
+ qui:()=>{const s=stati()[oggi()];return s&&s.st==='attesa'?s:null},
+ /* i giorni liberi per la doppia sessione */
+ liberi:d=>{const q=oggi(),S=stati(),pr=new Set(Object.values(S).filter(s=>s.d!==d).map(s=>s.st==='fatto'?s.fatto:s.st==='attesa'?s.r:''));return[1,2,3].map(n=>piu(d,n)).filter(x=>x>=q&&!pr.has(x)&&!(S[x]&&S[x].st!=='persa'))},
+ /* giorni senza pratica di cui si può ancora dire il motivo */
+ vuoti:()=>{const q=oggi(),S=(L('oggi',null)||{}).sal||[];return[0,-1,-2].map(n=>piu(q,n)).filter(d=>ms(d)<6e4&&!S.some(s=>s.d===d))}}})();
 (()=>{const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('scuola-'+k))??d}catch{return d}},M=(k,v)=>{try{localStorage.setItem('scuola-'+k,JSON.stringify(v))}catch{}};
-const U='https://api.github.com/repos/PaoloRubinacci/scuola/contents/oggi.json.enc',VOCI=['sc','ov','gs','dur','giorni','ses','bx','grx','bas','gt','k12','prog','noi','vi','frasi','rec','vg','man','riga','ab','fis','luci','ria','fg','fd','app','nomi'],SALE=new TextEncoder().encode('nola-oggi-stato!');
+const U='https://api.github.com/repos/PaoloRubinacci/scuola/contents/oggi.json.enc',VOCI=['sc','ov','gs','dur','giorni','ses','bx','grx','bas','gt','k12','prog','noi','vi','frasi','rec','vg','man','riga','ab','fis','luci','ria','fg','fd','app','nomi','sal'],SALE=new TextEncoder().encode('nola-oggi-stato!');
 /* la chiave si ricava dalla password; se una volta non riesce (iPad appena riacceso) non resta bloccata: si rifà */
 let CH=null;const chiave=()=>CH=CH||(async()=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(L('pw','')).trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:SALE,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})().catch(e=>{CH=null;throw e});
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};

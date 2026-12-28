@@ -277,3 +277,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 
 ## Scrittoio del Diario (28/12/2026)
 - `casa/diario4.webp` e `diario4-v.webp`: lampada a sinistra, calamaio di cristallo con penna d'oca a destra (Paolo: la penna di prima sembrava una cannuccia). Rifatto in Blender: `tools/scene/calamaio.py`, `scrittoio_specchio.py`, `calamaio_monta.py`.
+
+## Giorni saltati (Paolo, 28/12/2026)
+- In Oggi, play → «Oggi non posso» (anche da «La giornata»; vale pure per ieri e l'altro ieri): motivo e giorno del recupero, entro tre giorni. Il recupero è una doppia sessione: almeno due ore nello stesso giorno (118′ contati). Un giorno doppio ne recupera uno solo.
+- Dati in `X.sal` = [{d, m, r}], sincronizzati (`VOCI`). Le regole stanno in un posto solo, `SALTI` in `oggi-sinc.js`: le usano Oggi, il cartello della casa (`oggiRiga`), il Diario (`dSalto`) e i giorni di fila (`streakDays`).
+- La serie resta accesa finché si può recuperare; il giorno recuperato conta, uno perso la spegne. Se il giorno scelto passa senza doppia, il recupero slitta da solo fino al limite.
