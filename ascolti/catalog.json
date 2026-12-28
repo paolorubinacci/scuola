@@ -1660,7 +1660,7 @@
     "id": "rbsp2",
     "k": "audio",
     "c": "Registrazione",
-    "t": "Dr. John · seconda versione",
+    "t": "Dr. John · seconda versione, in La♭",
     "tipo": "band",
     "stems": [
      "drums",
@@ -1676,29 +1676,23 @@
     "v": "drjohn",
     "dur": 352.0,
     "f": "rbsp2/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "ton": "La♭"
    },
    {
     "id": "rbsp2-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "MIDI automatico da «Dr. John · seconda versione»",
+    "t": "Il piano di Dr. John",
     "f": "rbsp2/auto.mid.enc",
     "auto": true,
     "da": "rbsp2",
     "st": "pronto",
     "info": {
-     "contrasto": {
-      "2/4": 1.01,
-      "3/4": 1.04,
-      "4/4": 1.01
-     },
-     "metro": "4/4",
-     "bpm": 100,
-     "griglia": "1/4",
-     "note": 1232,
-     "battiti": "beat_this"
-    }
+     "note": 1304,
+     "nota": "Trascrizione automatica del piano isolato: solo 79 note su 100 confermate da un secondo riconoscimento, perché la band copre spesso il piano."
+    },
+    "v": "drjohn"
    }
   ],
   "v": [
@@ -1722,7 +1716,7 @@
     "u": "https://discover.library.unt.edu/catalog/b2112614"
    }
   ],
-  "strut": "Chorus di 32 battute, contati sulla versione del 1983: Dr. John apre da solo al piano, poi cinque chorus con la band."
+  "strut": "Chorus di 32 battute. Nel 1983, in Fa: Dr. John apre da solo al piano, poi cinque chorus con la band. Nella seconda versione, in La♭: introduzione di 14 battute, otto chorus e finale; il secondo, il terzo e il settimo sono cantati, il sesto è della batteria."
  },
  "frankieandjohnny": {
   "t": "Frankie and Johnny",
@@ -1739,7 +1733,7 @@
    "Piano solo",
    "Dr. John"
   ],
-  "bar": "Alla Professor Longhair",
+  "bar": "Blues di 12 battute, rhumba",
   "breve": "Dr. John la suona alla maniera di Professor Longhair, da solo al piano. Poi la smonta: la linea di basso, la destra, la salita verso il IV. Quello che distingue Longhair, dice, sono le cose ritmiche: preparare i cambi di accordo in modo forte, così un buon batterista le sente e le prende.",
   "r": [
    {
@@ -1810,7 +1804,7 @@
    }
   ],
   "apri": "video",
-  "strut": "12 battute, contate sul chorus «molto dritto» che suona nella spiegazione."
+  "strut": "Blues di 12 battute in Do, in stile rhumba alla Professor Longhair: tre chorus. È un esempio sia per il blues sia per la rhumba."
  },
  "ccrider": {
   "t": "C.C. Rider",
@@ -1827,7 +1821,7 @@
    "Piano solo",
    "Dr. John"
   ],
-  "bar": "Con i turnaround",
+  "bar": "Slow blues di 12 battute",
   "breve": "«Uno dei miei vecchi barrelhouse blues preferiti», dice Dr. John. L’ha scelta perché ha lo stesso movimento di «Frankie and Johnny» e soprattutto perché è piena di bei turnaround: nel resto della lezione ne suona molti, tutti in Do.",
   "r": [
    {
@@ -1897,7 +1891,8 @@
     "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
    }
   ],
-  "apri": "video"
+  "apri": "video",
+  "strut": "Slow blues in Do: tre chorus di 12 battute, e l’ultimo ne ha una in più per il finale (12 + 1)."
  },
  "pinetopboogie": {
   "t": "Pinetop’s Boogie Woogie",
@@ -2234,7 +2229,7 @@
    "Piano solo",
    "Dr. John"
   ],
-  "bar": "Second line, cantata",
+  "bar": "Blues di 12 battute",
   "breve": "Un altro pezzo di Fats Domino, cantato e suonato da solo. Per Dr. John è una di quelle figure facili da suonare mentre si canta, e molto naturale: anche per la band, che ci mette sopra una buona second line. Da qui parte la sua spiegazione di che cosa sia la second line.",
   "r": [
    {
@@ -2309,7 +2304,8 @@
     "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
    }
   ],
-  "apri": "video"
+  "apri": "video",
+  "strut": "Cinque giri di 12 battute in Do; il quarto è l’assolo di piano (0:57–1:16). È il brano di riferimento per studiare un assolo in stile New Orleans."
  },
  "getoutofmylifewoman": {
   "t": "Get Out of My Life, Woman",
@@ -2672,7 +2668,7 @@
    "Piano solo",
    "Dr. John"
   ],
-  "bar": "Alla Fats Domino",
+  "bar": "Sezioni di 8 battute, in 12/8",
   "breve": "La versione di Fats Domino, cantata e suonata da solo al piano. Poi spiega quel modo potente e trascinante di suonare che aveva Fats, e come Fats faceva l’introduzione: non con la linea di basso, ma con tutte e due le mani che rotolano, per renderla più dinamica.",
   "r": [
    {
@@ -2747,7 +2743,8 @@
     "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
    }
   ],
-  "apri": "video"
+  "apri": "video",
+  "strut": "Quattro battute d’introduzione, poi otto sezioni di 8 battute in 12/8; la quinta e la sesta sono l’assolo di piano. È lo stile della lezione 2 di Jon Cleary, «12/8 Grooves & Rhythms»."
  },
  "goinbacktoneworleans": {
   "t": "Goin’ Back to New Orleans",
@@ -2765,7 +2762,7 @@
   ],
   "bar": "In minore",
   "breve": "Joe Liggins la incise nel 1950 con gli Honeydrippers. Dr. John la riprese nel 1992, con i Neville Brothers tra gli ospiti del disco, e diede lo stesso titolo all’album: un viaggio nella storia musicale della città, premiato con un Grammy. Al basso c’è David Barard, alla batteria Freddy Staehle. C’è anche dal vivo, a Stoccarda nel 1995, con fiati, chitarra e percussioni.",
-  "strut": "",
+  "strut": "A Stoccarda, parti cantate di 8 battute: quattro di voce e quattro di risposta della band. Poi gli assoli: sax tenore (1:18), sax baritono (2:56), tromba (4:15), chitarra (5:54), percussioni (7:51) e batteria (8:25); la band rientra a 9:26.",
   "r": [
    {
     "id": "rdj92",
@@ -2813,7 +2810,8 @@
     "poster": "rstoccv/poster.jpg.enc",
     "dur": 719.6,
     "st": "pronto",
-    "v": "drjohn"
+    "v": "drjohn",
+    "tracce": "rstocca"
    },
    {
     "id": "rstocca",
@@ -2841,23 +2839,16 @@
     "id": "rstocca-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "MIDI automatico da «Audio del video · Stoccarda (1995)»",
+    "t": "Il piano di Dr. John",
     "f": "rstocca/auto.mid.enc",
     "auto": true,
     "da": "rstocca",
     "st": "pronto",
     "info": {
-     "contrasto": {
-      "2/4": 1.04,
-      "3/4": 1.01,
-      "4/4": 1.06
-     },
-     "metro": "4/4",
-     "bpm": 125,
-     "griglia": "1/4",
-     "note": 7030,
-     "battiti": "beat_this"
-    }
+     "note": 7081,
+     "nota": "Trascrizione automatica del piano isolato: 93 note su 100 confermate da un secondo riconoscimento."
+    },
+    "v": "drjohn"
    }
   ],
   "v": [

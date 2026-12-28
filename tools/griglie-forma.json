@@ -933,5 +933,151 @@
    ]
   ],
   "nota": "Slow blues di 12 battute in Do: tre chorus. L’ultimo ha una battuta in più, il finale."
+ },
+ "bourbonstreetparade/rbsp2": {
+  "ton": "La♭",
+  "sez": [
+   [
+    0,
+    14,
+    "Intro"
+   ],
+   [
+    14,
+    32,
+    "Chorus 1"
+   ],
+   [
+    46,
+    32,
+    "Chorus 2",
+    "cantato"
+   ],
+   [
+    78,
+    32,
+    "Chorus 3",
+    "cantato"
+   ],
+   [
+    110,
+    32,
+    "Chorus 4"
+   ],
+   [
+    142,
+    32,
+    "Chorus 5"
+   ],
+   [
+    174,
+    32,
+    "Chorus 6",
+    "assolo di batteria"
+   ],
+   [
+    206,
+    32,
+    "Chorus 7",
+    "cantato"
+   ],
+   [
+    238,
+    32,
+    "Chorus 8"
+   ],
+   [
+    270,
+    12,
+    "Finale"
+   ]
+  ],
+  "nota": "Chorus di 32 battute, contati su questa registrazione e confrontati con gli accordi di quella del 1983."
+ },
+ "goinbacktoneworleans/rstocca": {
+  "sez": [
+   [
+    0,
+    7,
+    "Intro"
+   ],
+   [
+    7,
+    8,
+    "Canto 1"
+   ],
+   [
+    15,
+    8,
+    "Canto 2"
+   ],
+   [
+    23,
+    8,
+    "Canto 3"
+   ],
+   [
+    31,
+    40,
+    "Sax tenore",
+    "assolo"
+   ],
+   [
+    71,
+    32,
+    "Sax baritono",
+    "assolo"
+   ],
+   [
+    103,
+    40,
+    "Tromba",
+    "assolo"
+   ],
+   [
+    143,
+    48,
+    "Chitarra",
+    "assolo"
+   ],
+   [
+    191,
+    14,
+    "Percussioni",
+    "assolo"
+   ],
+   [
+    205,
+    26,
+    "Batteria",
+    "assolo"
+   ],
+   [
+    231,
+    16,
+    "Rientro della band"
+   ],
+   [
+    247,
+    20,
+    "Voci"
+   ],
+   [
+    267,
+    8,
+    "Canto 4"
+   ],
+   [
+    275,
+    8,
+    "Canto 5"
+   ],
+   [
+    283,
+    8,
+    "Finale"
+   ]
+  ],
+  "nota": "Sezioni controllate sul video e sulle tracce separate. Durante gli assoli di percussioni e batteria le battute sono meno sicure."
  }
 }
