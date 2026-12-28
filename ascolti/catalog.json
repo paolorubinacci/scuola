@@ -2855,5 +2855,52 @@
     "u": "https://www.louisianamusicfactory.com/?p=23310"
    }
   ]
+ },
+ "hermindisgone": {
+  "t": "Her Mind Is Gone",
+  "a": "Professor Longhair",
+  "al": "Crawfish Fiesta",
+  "anno": 1980,
+  "ton": "",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "audio",
+  "agg": "2026-12-29",
+  "tag": [
+   "Rumba",
+   "Blues di 12 battute"
+  ],
+  "r": [
+   {
+    "id": "rfiesta",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Professor Longhair · Crawfish Fiesta (1980)",
+    "v": "longhair",
+    "tipo": "band",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "st": "elaborazione"
+   }
+  ],
+  "v": [
+   {
+    "id": "longhair",
+    "a": "Professor Longhair",
+    "img": "ver/longhair.jpg.enc"
+   }
+  ],
+  "bar": "Blues di 12 battute, rumba",
+  "breve": "Un brano di Professor Longhair, dal suo ultimo disco in studio: registrato nel 1979 e uscito all’inizio del 1980. Alla chitarra c’è Dr. John, alle congas Alfred «Uganda» Roberts, al basso David Lee Watson, alla batteria Johnny Vidacovich.",
+  "fonti": [
+   {
+    "t": "Wikipedia · Crawfish Fiesta",
+    "u": "https://en.wikipedia.org/wiki/Crawfish_Fiesta"
+   },
+   {
+    "t": "Alligator Records · Crawfish Fiesta",
+    "u": "https://alligator.com/albums/Crawfish-Fiesta/"
+   }
+  ]
  }
 }
