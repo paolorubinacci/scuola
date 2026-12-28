@@ -1,0 +1,77 @@
+# Verifica delle trascrizioni del piano (Paolo, 28/12/2026). Ramo di lavoro: non tocca il sito.
+name: Analisi trascrizioni
+on: {push: {branches: [analisi]}}
+permissions: {contents: read}
+jobs:
+  brani:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix: {r: ["goinbacktoneworleans/rstocca", "mardigrasinneworleans/rbruna", "junkieblues/rclearya", "suchanight/rrocka", "bourbonstreetparade/rbsp2", "juncopartner/rmwqf2v6x0", "tipitina/rdrjohn", "juncopartner/rmwqf2dnh0", "bourbonstreetparade/rdjbarb", "zulucoconuts/rclearya", "goodnightirene/rdjdvda", "goinbacktoneworleans/rdj92", "swaneeriverboogie/rdjdvda", "juncopartner/rmww3l7170", "tipitina/rlonghaira", "suchanight/rdrjohna", "tipitina/rmilnera", "somebodychangedthelock/rdrjohn", "blueberryhill/rdjdvda", "downinneworleans/rf1", "whenwerehuman/rwhfilm", "almostthere/ratfilm", "downinneworleans/rf2", "pinetopboogie/rdjdvda", "ccrider/rdjdvda", "getoutofmylifewoman/rdjdvda", "downinneworleans/rf3", "allbymyself/rdjdvda", "thefatman/rdjdvdba", "frankieandjohnny/rdjdvda", "iminloveagain/rdjdvda", "thefatman/rdjdvda", "gonzo/rdjdvda"]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: main, path: sito, persist-credentials: false, sparse-checkout: "ascolti/${{ matrix.r }}/", sparse-checkout-cone-mode: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Apri
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
+        run: |
+          pip install -q cryptography
+          mkdir -p /tmp/e && cp sito/ascolti/${{ matrix.r }}/*.mp3.enc /tmp/e/ && python io_.py apri /tmp/e /tmp/in && ls /tmp/in
+      - name: Strumenti
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transkun soxr mido librosa piano_transcription_inference "numpy<2" "setuptools<80"
+      - name: Trascrivi
+        run: python an.py /tmp/in /tmp/out
+      - name: Chiudi
+        if: always()
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
+        run: |
+          python io_.py chiudi /tmp/out /tmp/fine; echo "N=$(echo '${{ matrix.r }}' | tr / -)" >> $GITHUB_ENV
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "${{ env.N }}", path: /tmp/fine}
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: {r: ["s1", "s2", "s3", "s4", "s5"]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Apri
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
+        run: |
+          pip install -q cryptography
+          mkdir -p /tmp/e /tmp/in && cp sim/${{ matrix.r }}.mp3.enc /tmp/e/ && python io_.py apri /tmp/e /tmp/w && mv /tmp/w/*.mp3 /tmp/in/mix.mp3
+      - name: Strumenti
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transkun soxr mido librosa piano_transcription_inference "numpy<2" "setuptools<80"
+      - name: Separa
+        run: |
+          python -m venv ~/sep && ~/sep/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          ~/sep/bin/pip install -q "audio-separator==0.49.1" onnxruntime audioread
+          ffmpeg -v error -i /tmp/in/mix.mp3 /tmp/mix.wav
+          ~/sep/bin/python separa_rof.py /tmp/mix.wav /tmp/sep | tee /tmp/r.txt
+          python spezza.py
+      - name: Trascrivi
+        run: python an.py /tmp/in /tmp/out && cp /tmp/in/piano.mp3 /tmp/in/bass.mp3 /tmp/out/
+      - name: Chiudi
+        if: always()
+        env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
+        run: |
+          python io_.py chiudi /tmp/out /tmp/fine; echo "N=$(echo '${{ matrix.r }}' | tr / -)" >> $GITHUB_ENV
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "${{ env.N }}", path: /tmp/fine}
