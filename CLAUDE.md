@@ -286,3 +286,10 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## I Do sulle tastiere (Paolo, 28/12/2026)
 - Ogni Do porta sempre il suo numero (Do2, Do3…), anche sui tasti stretti; **Do4 = Do centrale (MIDI 60), sempre in oro**, con la riga dorata nella cascata. Mai scrivere solo «Do».
 - In «Le mani» la legenda dice in che zona sta ogni mano nelle battute scelte (es. «Sinistra Do2–Do4»): gli serve per capire in quale ottava accompagnare quando c'è il basso.
+- Legenda sotto la tastiera di «Le mani»: **sinistra a sinistra, destra a destra**, come le note (Paolo, 28/12/2026).
+
+## Palestra di scrittura (`scrivi/`, Paolo, 28/12/2026)
+- Pagina a sé, senza contenuti dei corsi, che funziona senza rete: Paolo insegna la sua mano (segni New Orleans per primi, battute da ricopiare, parole), prova tre modi di inserire le note e dice come vuole il suo sistema.
+- Salva in IndexedDB `nola-scrivi`; con rete e chiave manda tutto cifrato (stessa cifratura di `oggi.json.enc`) in `scrittura-<dispositivo>.json.enc` sul ramo `dati`. Tratti: `s` = liste piatte x,y,pressione,ms; `g` = misure del foglio (`sp` spazio, `y` prima linea dall'alto).
+- Il bottone giallo sulla casa (`#volo`) è provvisorio: toglierlo quando non serve più.
+- Safari su iPhone e iPad non ha il Web MIDI: una tastiera USB non arriva a un sito.
