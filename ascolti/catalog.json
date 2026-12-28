@@ -2865,7 +2865,7 @@
   "cat": "piano",
   "cat_sugg": "piano",
   "apri": "audio",
-  "agg": "2026-12-29",
+  "agg": "2026-12-28",
   "tag": [
    "Rumba",
    "Blues di 12 battute"
@@ -2891,7 +2891,40 @@
     "tipo": "band",
     "midi_auto": true,
     "pdf_auto": false,
-    "st": "elaborazione"
+    "st": "pronto",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "dur": 264.2,
+    "f": "rfiesta/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rfiesta-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "MIDI automatico da «Professor Longhair · Crawfish Fiesta (1980)»",
+    "f": "rfiesta/auto.mid.enc",
+    "auto": true,
+    "da": "rfiesta",
+    "st": "pronto",
+    "info": {
+     "contrasto": {
+      "2/4": 1.06,
+      "3/4": 1.02,
+      "4/4": 1.16
+     },
+     "metro": "4/4",
+     "bpm": 120,
+     "griglia": "1/4",
+     "note": 2475,
+     "battiti": "beat_this"
+    }
    }
   ],
   "v": [
