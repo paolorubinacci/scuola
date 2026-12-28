@@ -39,7 +39,7 @@ def griglia(a, f):
     if 'fine' in f: B = B[:f['fine'] + 1]
     b = b[:min(len(b), B[-1] + m)]
     bar = b[B]; g = {'b': [round(float(t), 3) for t in b], 'bars': B, 'm': m, 'bpm': round(60 / float(np.median(np.diff(b))), 1), 'sicuro': round(sicuro, 1)}
-    if f.get('sez'): sez = [dict(zip(('i', 'n', 'nome', 'tag'), x)) for x in f['sez']]
+    if f.get('sez'): sez = [dict(zip(('i', 'n', 'nome', 'tag', 'lev'), x)) for x in f['sez']]
     elif a.get('forma'):
         seg = a['forma'] if isinstance(a['forma'], list) else a['forma'].get('segments', []); sez = []; conta = {}
         near = lambda t: int(np.argmin(abs(bar - t)))

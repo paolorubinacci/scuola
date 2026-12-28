@@ -306,3 +306,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - `tastiera.js`: compare solo dove c’è il Web MIDI (Safari no: su iPad MIDIWeb Browser). Suona, registra col clic o libera, partitura a due righi, MIDI. «Leggero» = 7 forze, scelto da solo se la memoria non basta.
 - La «Tastiera» delle pagine Le mani usa ancora `piano/c7/`: passare al motore nuovo solo se Paolo lo chiede dopo il confronto.
 - **Doppia sessione**: nel giorno di recupero, chiusa la prima giornata, Oggi propone «Comincia la seconda sessione» (`X.due`), con quello scelto in `domani/` (anche la nuova: `prog[n].nuova`).
+
+## Mani da sole, e giri con l'attacco (Paolo, 28/12/2026)
+- «Le mani»: di base tutte e due; `st.mn` = 'L' o 'R' fa sentire e vedere una mano sola. Il disco non si può dividere: con una mano sola suona la tastiera, e tornando a tutte e due torna la scelta di prima.
+- `lev` in una sezione della griglia (quinto valore in `griglie-forma.json`) = battute di attacco prima della battuta 1: si vedono col punto e non si contano. «All by Myself»: il primo giro ha l'attacco e 11 battute (contato su voce, IV e V).

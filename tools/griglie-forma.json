@@ -824,7 +824,8 @@
     0,
     12,
     "Giro 1",
-    "cantato"
+    "cantato",
+    1
    ],
    [
     12,
@@ -851,7 +852,7 @@
     "cantato"
    ]
   ],
-  "nota": "Blues di 12 battute in Do: cinque giri. Dal secondo in poi il IV cade sulla quinta battuta e il V sulla nona; nel primo c’è una battuta d’attacco in più e una in meno alla fine."
+  "nota": "Blues di 12 battute in Do: cinque giri, contati sulla voce e sugli accordi. Il primo comincia dopo una battuta di attacco del piano e ne ha 11: Dr. John salta l’ultima."
  },
  "blueberryhill/rdjdvda": {
   "ton": "Si♭",
