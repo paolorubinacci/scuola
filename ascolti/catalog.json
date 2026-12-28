@@ -2872,6 +2872,17 @@
   ],
   "r": [
    {
+    "id": "rhome",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Professor Longhair · Fess at Home (1973), piano e percussioni",
+    "v": "longhair",
+    "tipo": "band",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "st": "elaborazione"
+   },
+   {
     "id": "rfiesta",
     "k": "audio",
     "c": "Registrazione",
