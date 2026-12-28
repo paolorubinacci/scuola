@@ -1066,7 +1066,7 @@ function vGuardia(V,src){if(V._g)return;V._g=1;let t=null,n=0;const via=()=>{cle
 async function offlineTutto(){if(offlineTutto.on)return;offlineTutto.on=1;let err=0;const att=ms=>new Promise(r=>setTimeout(r,ms));await att(12000);
  for(;;){if(document.hidden||navigator.onLine===false||PLAY.size||M.playing||R.playing||kbActive||RECORDING||[...document.querySelectorAll('video')].some(v=>!v.paused||v.currentSrc&&v.readyState<3&&v._src)||document.querySelector('.vload,.film.wait')){await att(4000);continue}
   try{const s=await swChiedi({t:'avanti'},600000);err=0;if(s.pieno)break;   /* spazio finito sul dispositivo: i video si guardano comunque dalla rete */
-   if(s.ok===s.total){if(!LS.get('offok-'+s.total,false)){LS.set('offok-'+s.total,true);toast('✓ La Scuola ora funziona anche offline')}break}await att(150)}catch(e){if(++err>4)break;await att(30000)}}offlineTutto.on=0}
+   if(s.ok===s.total)break;await att(150)}catch(e){if(++err>4)break;await att(30000)}}offlineTutto.on=0}
 /* i video interi sono grandi (80–90 MB): uscendo da una lezione si liberano, altrimenti su iPhone/iPad la memoria finisce e il video dopo non si carica */
 function freeVideos(keep){document.querySelectorAll('video').forEach(v=>{if(/\/flusso\//.test(v.currentSrc||v.src)){v._src=null;v.pause();v.removeAttribute('src');v.load()}});for(const k of Object.keys(blobCache)){if(!/\.mp4\.enc$/.test(k)||(keep&&keep.includes(k)))continue;const p=blobCache[k];delete blobCache[k];
  Promise.resolve(p).then(u=>{document.querySelectorAll('video').forEach(v=>{if(v.src===u){v.pause();v.removeAttribute('src');v.load()}});URL.revokeObjectURL(u)}).catch(()=>{})}}
