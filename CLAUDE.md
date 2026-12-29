@@ -324,3 +324,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Un riquadro deve dire **che cosa si apre**: brano, pianista e disco («Fess at Home, 1973», «Dal vivo a Londra, 1983»), con chi suona. Mai descrivere il lavoro fatto («Il piano, battuta per battuta»). `trCard`; una sola trascrizione = riquadro grande.
 - Nel catalogo ogni registrazione ha `disco` e `con`: si mettono SEMPRE aggiungendo un brano. Se il disco non si sa, si chiede a Paolo, mai inventarlo (mancano i due Junco Partner di Booker e Dr. John).
 - Senza traccia di basso niente tasto «Con il basso» (`MNB`).
+
+## Lick jazz sul 2-5-1-6 (Paolo, 29/12/2026)
+- Un lick jazz è un esercizio (`EX`, `c:'lick'`, `j:1`) più una voce in `LIK` (`lk:3`, `ex`): pagina uguale al comping, stesse basi e opzioni, 12 tonalità. Destra = il lick, sinistra = le guide tones, per rinforzare il comping. Il primo è `jl1`; gli altri della raccolta «Major II V I Turn Around Licks» si aggiungono allo stesso modo.
+- Nei giorni jazz, se Paolo non sceglie altro, il lick è `jl1` (`tocca`).
