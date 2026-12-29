@@ -340,4 +340,5 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Minuti suonati fuori dall'app (Paolo, 29/12/2026)
 - Se con la pratica accesa passa a un'altra app (YouTube), iOS ferma la pagina e il cronometro. Al ritorno Oggi chiede se contare i minuti (`minutiDl`), nella tappa giusta; «Aggiungi minuti suonati fuori dall'app» sta anche ne «La giornata» e in ogni tappa. I minuti passano sempre da `aggiungi(p,sec)`: tappa, passi del comping e Diario.
 - **Doppia sessione = due ore in tutto** (Paolo, 29/12/2026): due sessioni da un'ora bastano, mai obbligarlo a due ore l'una. Nel giorno di recupero si parte proponendo 1 ora.
+- Seconda sessione: i due quadri della rumba («Nel groove», «Ruba») hanno la cornice d’oro (`stanza/oro-z.webp`, `oro-y.webp`); 29/12: 20, 25, 30 comping, 10 lick, 5 turnaround.
 - Minuti scelti da lui per una giornata sola: `prog[n].mi` = {d: durata sostituita, m: [comping, lick, turnaround, brano, tecnica], t: nome}, in un giro solo (`MIEI`). Il 29/12: 35, 15, 10, 25, 5 (30 minuti di tecnica per lui sono troppi).
