@@ -328,3 +328,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Lick jazz sul 2-5-1-6 (Paolo, 29/12/2026)
 - Un lick jazz è un esercizio (`EX`, `c:'lick'`, `j:1`) più una voce in `LIK` (`lk:3`, `ex`): pagina uguale al comping, stesse basi e opzioni, 12 tonalità. Destra = il lick, sinistra = le guide tones, per rinforzare il comping. Il primo è `jl1`; gli altri della raccolta «Major II V I Turn Around Licks» si aggiungono allo stesso modo.
 - Nei giorni jazz, se Paolo non sceglie altro, il lick è `jl1` (`tocca`).
+
+## Giorni jazz: turnaround e tecnica (Paolo, 29/12/2026)
+- Il giro del jazz è **II V I VI, un accordo per battuta**, mai I VI II V: il turnaround è `gtj` (accordi della sinistra letti dallo spartito dei «Major II V I Turn Around Licks»). `gt` e `op` (I VI II V, due accordi per battuta) restano solo per il blues.
+- Tecnica nei giorni jazz, se non sceglie altro: `acd`, acciaccature con un dito solo a due mani (`tecDi`). La sinistra è aggiunta da Claude su richiesta sua, e la pagina lo dice.
