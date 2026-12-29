@@ -1080,5 +1080,77 @@
    ]
   ],
   "nota": "Sezioni controllate sul video e sulle tracce separate. Durante gli assoli di percussioni e batteria le battute sono meno sicure."
+ },
+ "hermindisgone/rfiesta": {
+  "ton": "Sol",
+  "sez": [
+   [
+    0,
+    12,
+    "Giro 1",
+    "strumentale"
+   ],
+   [
+    12,
+    12,
+    "Giro 2",
+    "cantato"
+   ],
+   [
+    24,
+    12,
+    "Giro 3",
+    "cantato"
+   ],
+   [
+    36,
+    12,
+    "Giro 4",
+    "cantato"
+   ],
+   [
+    48,
+    12,
+    "Giro 5",
+    "cantato"
+   ],
+   [
+    60,
+    12,
+    "Giro 6",
+    "strumentale"
+   ],
+   [
+    72,
+    12,
+    "Giro 7",
+    "strumentale"
+   ],
+   [
+    84,
+    12,
+    "Giro 8",
+    "strumentale"
+   ],
+   [
+    96,
+    12,
+    "Giro 9",
+    "strumentale"
+   ],
+   [
+    108,
+    12,
+    "Giro 10",
+    "cantato"
+   ],
+   [
+    120,
+    8,
+    "Finale",
+    "cantato"
+   ]
+  ],
+  "nota": "Giri di 12 battute, contati sul basso e sulla sinistra del piano: I per quattro battute, IV, I, poi V o IV, e il turnaround nelle ultime due."
  }
 }

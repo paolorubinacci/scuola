@@ -2872,7 +2872,7 @@
   "a": "Professor Longhair",
   "al": "Crawfish Fiesta",
   "anno": 1980,
-  "ton": "",
+  "ton": "Sol",
   "cat": "piano",
   "cat_sugg": "piano",
   "apri": "audio",
@@ -2913,7 +2913,8 @@
     ],
     "dur": 264.2,
     "f": "rfiesta/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "ton": "Sol"
    },
    {
     "id": "rfiesta-mid",
@@ -2925,16 +2926,7 @@
     "da": "rfiesta",
     "st": "pronto",
     "info": {
-     "contrasto": {
-      "2/4": 1.06,
-      "3/4": 1.02,
-      "4/4": 1.16
-     },
-     "metro": "4/4",
-     "bpm": 120,
-     "griglia": "1/4",
-     "note": 2475,
-     "battiti": "beat_this"
+     "note": 2665
     }
    }
   ],
@@ -2956,7 +2948,8 @@
     "t": "Alligator Records · Crawfish Fiesta",
     "u": "https://alligator.com/albums/Crawfish-Fiesta/"
    }
-  ]
+  ],
+  "strut": "Blues di 12 battute in Sol: quattro sul I, due sul IV, due sul I, poi V e IV (a volte due battute di IV), e il turnaround nelle ultime due."
  },
  "hueysmithmedley": {
   "t": "Huey Smith Medley",

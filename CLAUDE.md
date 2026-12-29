@@ -310,3 +310,10 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Mani da sole, e giri con l'attacco (Paolo, 28/12/2026)
 - «Le mani»: di base tutte e due; `st.mn` = 'L' o 'R' fa sentire e vedere una mano sola. Il disco non si può dividere: con una mano sola suona la tastiera, e tornando a tutte e due torna la scelta di prima.
 - `lev` in una sezione della griglia (quinto valore in `griglie-forma.json`) = battute di attacco prima della battuta 1: si vedono col punto e non si contano. «All by Myself»: il primo giro ha l'attacco e 11 battute (contato su voce, IV e V).
+
+## Due sessioni in un giorno (Paolo, 29/12/2026)
+- Le sceglie prima di cominciare in `domani/` («Due sessioni»). La prima è una giornata normale; chiusa la prima, Oggi propone «Comincia la seconda sessione» (`X.due`, `SECONDA`, `NV2`).
+- La seconda con `prog[n].nv` è la **nuova** («La rumba»): Nel groove (`rz`, i tipi di rumba), Ruba (`rb`), Comping blues, Lick, Turnaround. Ordine in `ORD()`, minuti in `MINU()`. La rana dorme sulla poltrona e suona quando il comping è fatto (solo iPad in orizzontale). La giornata di sempre non cambia e non ha la rana.
+- Tipi di rumba: uno per disco, contati sulla sinistra del piano, mai inventati. Ogni tipo ha il disco da cui viene.
+- **Registrare una frase** (`VOCE`): quando non riesce a scriverla la suona e si registra (IndexedDB `nola-voci`, copia cifrata `voce-…` sul ramo `dati`). Una frase può essere un lick o un comping (`f.tp`).
+- `sw.js`: se una copia è sul dispositivo la rete ha al massimo 2,5 secondi, poi si usa la copia. Mai tornare ad aspettare una rete muta: in volo l'app restava bianca.
