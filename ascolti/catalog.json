@@ -1067,6 +1067,17 @@
     }
    },
    {
+    "id": "rhome",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Professor Longhair · Fess at Home (1973), piano e percussioni",
+    "v": "longhair",
+    "tipo": "band",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "st": "elaborazione"
+   },
+   {
     "id": "rdrjohn",
     "k": "audio",
     "c": "Registrazione live",
@@ -2944,6 +2955,53 @@
    {
     "t": "Alligator Records · Crawfish Fiesta",
     "u": "https://alligator.com/albums/Crawfish-Fiesta/"
+   }
+  ]
+ },
+ "hueysmithmedley": {
+  "t": "Huey Smith Medley",
+  "a": "Dr. John",
+  "al": "Dr. John’s Gumbo",
+  "anno": 1972,
+  "ton": "",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "audio",
+  "agg": "2026-12-29",
+  "tag": [
+   "Medley",
+   "Huey «Piano» Smith"
+  ],
+  "r": [
+   {
+    "id": "rgumbo",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Dr. John · Dr. John’s Gumbo (1972)",
+    "v": "drjohn",
+    "tipo": "band",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "st": "elaborazione"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "bar": "Tre canzoni di Huey Smith",
+  "breve": "Dr. John mette insieme tre canzoni di Huey «Piano» Smith: «High Blood Pressure», «Don’t You Just Know It» e «Well I’ll Be John Brown». Sta in «Dr. John’s Gumbo», il disco del 1972 con cui torna alla musica della sua città. Al basso c’è Jimmy Calhoun, alla batteria Fred Staehle.",
+  "fonti": [
+   {
+    "t": "Wikipedia · Dr. John’s Gumbo",
+    "u": "https://en.wikipedia.org/wiki/Dr._John%27s_Gumbo"
+   },
+   {
+    "t": "Sessiondays · 1972 Dr. John, Gumbo",
+    "u": "https://sessiondays.com/2021/08/16/1972-dr-john-gumbo/"
    }
   ]
  }
