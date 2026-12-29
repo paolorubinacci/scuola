@@ -992,7 +992,7 @@
    30,
    31
   ],
-  "agg": "2026-12-23",
+  "agg": "2026-12-29",
   "v": [
    {
     "id": "longhair",
@@ -1075,7 +1075,18 @@
     "tipo": "band",
     "midi_auto": true,
     "pdf_auto": false,
-    "st": "elaborazione"
+    "st": "pronto",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "dur": 230.9,
+    "f": "rhome/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    },
    {
     "id": "rdrjohn",
@@ -2876,7 +2887,7 @@
   "cat": "piano",
   "cat_sugg": "piano",
   "apri": "audio",
-  "agg": "2026-12-28",
+  "agg": "2026-12-29",
   "tag": [
    "Rumba",
    "Blues di 12 battute"
@@ -2891,7 +2902,18 @@
     "tipo": "band",
     "midi_auto": true,
     "pdf_auto": false,
-    "st": "elaborazione"
+    "st": "pronto",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "dur": 198.48,
+    "f": "rhome/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
    },
    {
     "id": "rfiesta",
@@ -2927,6 +2949,28 @@
     "st": "pronto",
     "info": {
      "note": 2665
+    }
+   },
+   {
+    "id": "rhome-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "MIDI automatico da «Professor Longhair · Fess at Home (1973), piano e percussioni»",
+    "f": "rhome/auto.mid.enc",
+    "auto": true,
+    "da": "rhome",
+    "st": "pronto",
+    "info": {
+     "contrasto": {
+      "2/4": 1.02,
+      "3/4": 1.08,
+      "4/4": 1.14
+     },
+     "metro": "4/4",
+     "bpm": 111,
+     "griglia": "1/4",
+     "note": 487,
+     "battiti": "beat_this"
     }
    }
   ],
@@ -2975,7 +3019,40 @@
     "tipo": "band",
     "midi_auto": true,
     "pdf_auto": false,
-    "st": "elaborazione"
+    "st": "pronto",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "dur": 198.53,
+    "f": "rgumbo/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rgumbo-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "MIDI automatico da «Dr. John · Dr. John’s Gumbo (1972)»",
+    "f": "rgumbo/auto.mid.enc",
+    "auto": true,
+    "da": "rgumbo",
+    "st": "pronto",
+    "info": {
+     "contrasto": {
+      "2/4": 1.01,
+      "3/4": 1.05,
+      "4/4": 1.06
+     },
+     "metro": "4/4",
+     "bpm": 187,
+     "griglia": "1/4",
+     "note": 1646,
+     "battiti": "beat_this"
+    }
    }
   ],
   "v": [
