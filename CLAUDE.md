@@ -336,3 +336,6 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Comping jazz: errore corretto, interfaccia da rifare con Paolo (29/12/2026, 19:14)
 - **Nel 2-5-1-6 jazz il I è maggiore settima (Fmaj7), mai settima di dominante**: vale per i voicing e per la base. Il tutorial di comping è un BLUES: le sue ultime quattro battute (F7, due accordi per battuta) non sono un 2-5-1-6 jazz e non si propongono nei giorni jazz. `tj1` porta a `tjg`.
 - L'interfaccia di comping e lick va rifatta (aspettare gli esempi di Paolo): **una sola**, uguale per guide tones, lick e giorni blues/jazz con rana e coccodrillo. **Al centro la backing track, fatta bene, con tutta la sequenza degli accordi visibile, divisa per battute, che passa da una tonalità all'altra.** Video e trascrizione MIDI servono (per vedere le mani) ma vengono dopo. Niente scritte incomprensibili tipo «Giro 1, battute 9–12».
+
+## Minuti suonati fuori dall'app (Paolo, 29/12/2026)
+- Se con la pratica accesa passa a un'altra app (YouTube), iOS ferma la pagina e il cronometro. Al ritorno Oggi chiede se contare i minuti (`minutiDl`), nella tappa giusta; «Aggiungi minuti suonati fuori dall'app» sta anche ne «La giornata» e in ogni tappa. I minuti passano sempre da `aggiungi(p,sec)`: tappa, passi del comping e Diario.
