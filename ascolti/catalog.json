@@ -92,7 +92,7 @@
     "id": "rmwo5a8y10-omr",
     "k": "midi",
     "c": "MIDI",
-    "t": "MIDI da «Trascrizione»",
+    "t": "Lo spartito sulla tastiera",
     "f": "rmwo5a8y10/omr.mid.enc",
     "da": "rmwo5a8y10",
     "omr": true,
@@ -149,7 +149,8 @@
     "rep": 74.5,
     "sep": "BS-RoFormer SW",
     "v": "earlking",
-    "nopiano": true
+    "nopiano": true,
+    "con": "Con la band e il basso"
    }
   ],
   "t": "Street Parade",
@@ -225,7 +226,9 @@
     "f": "rmwqf2v6x0/mix.mp3.enc",
     "v": "booker",
     "rep": 163.5,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Registrazione con la band",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rmwqf2v6x0-mid",
@@ -261,7 +264,9 @@
     "f": "rmwqf2dnh0/mix.mp3.enc",
     "v": "drjohn",
     "rep": 125.5,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Registrazione con la band",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rmwqf2dnh0-mid",
@@ -317,7 +322,7 @@
     "id": "rmilnerp-omr",
     "k": "midi",
     "c": "MIDI",
-    "t": "MIDI da «Trascrizione integrale (Paddy Milner)»",
+    "t": "Lo spartito di Paddy Milner sulla tastiera",
     "f": "rmilnerp/omr.mid.enc",
     "da": "rmilnerp",
     "omr": true,
@@ -360,7 +365,9 @@
     ],
     "dur": 208.54,
     "f": "rmww3l7170/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Rock ’n’ Roll Gumbo",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rmww3l7170-mid",
@@ -572,7 +579,9 @@
     ],
     "dur": 165.96,
     "f": "rdrjohn/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dr. John’s Gumbo, 1972",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rdrjohn-mid",
@@ -628,7 +637,7 @@
     "id": "rmilnerp-omr",
     "k": "midi",
     "c": "MIDI",
-    "t": "MIDI da «Trascrizione integrale (Paddy Milner)» · lettura automatica, battute riallineate",
+    "t": "Lo spartito di Paddy Milner sulla tastiera",
     "f": "rmilnerp/omr.mid.enc",
     "da": "rmilnerp",
     "omr": true,
@@ -700,7 +709,9 @@
     "dur": 451.77,
     "f": "rclearya/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "cleary"
+    "v": "cleary",
+    "disco": "Dal vivo, Crescent City Blues & BBQ Festival 2022",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rclearya-mid",
@@ -784,7 +795,9 @@
     "dur": 255.42,
     "f": "rclearya/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "cleary"
+    "v": "cleary",
+    "disco": "Nord Live, Jon Cleary Sessions",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rclearya-mid",
@@ -872,7 +885,9 @@
     "dur": 186.2,
     "f": "rdrjohna/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "drjohn"
+    "v": "drjohn",
+    "disco": "Dal vivo, The Last Waltz 1976",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rdrjohna-mid",
@@ -920,7 +935,9 @@
     "v": "drjohn",
     "dur": 396.83,
     "f": "rrocka/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal vivo, Rockpalast 1999",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rrocka-mid",
@@ -1050,7 +1067,9 @@
     "pdf_auto": false,
     "dur": 208.0,
     "f": "rlonghaira/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal vivo con The Meters, 1974",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rlonghaira-mid",
@@ -1084,7 +1103,9 @@
     "dur": 230.9,
     "f": "rhome/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "ton": "Fa"
+    "ton": "Fa",
+    "disco": "Fess at Home, 1973",
+    "con": "Piano e percussioni, senza basso"
    },
    {
     "id": "rhome-mid",
@@ -1120,7 +1141,9 @@
     "pdf_auto": false,
     "dur": 302.11,
     "f": "rdrjohn/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal vivo a Londra, 1983",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rdrjohn-mid",
@@ -1274,7 +1297,9 @@
     "dur": 145.48,
     "f": "rf2/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "drjohn"
+    "v": "drjohn",
+    "disco": "Dai titoli del film",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rf2-mid",
@@ -1311,7 +1336,9 @@
     "dur": 95.56,
     "f": "rf3/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "finale"
+    "v": "finale",
+    "disco": "Il finale del film",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rf3-mid",
@@ -1348,7 +1375,9 @@
     "dur": 156.97,
     "f": "rf1/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "brunetaud"
+    "v": "brunetaud",
+    "disco": "La versione di Julien Brunetaud",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rf1-mid",
@@ -1442,7 +1471,9 @@
     "dur": 467.19,
     "f": "rbruna/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "brunetaud"
+    "v": "brunetaud",
+    "disco": "Dal vivo",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rbruna-mid",
@@ -1509,7 +1540,9 @@
     "dur": 147.12,
     "f": "ratfilm/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "rose"
+    "v": "rose",
+    "disco": "Dal film",
+    "con": "Con la band e il basso"
    },
    {
     "id": "ratfilm-mid",
@@ -1580,7 +1613,9 @@
     "dur": 155.12,
     "f": "rwhfilm/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "film"
+    "v": "film",
+    "disco": "Dal film, con Terence Blanchard",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rwhfilm-mid",
@@ -1654,7 +1689,9 @@
     "dur": 259.7,
     "f": "rdjbarb/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "drjohn"
+    "v": "drjohn",
+    "disco": "Dal vivo con Chris Barber, Londra 1983",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rdjbarb-mid",
@@ -1692,7 +1729,9 @@
     "dur": 352.0,
     "f": "rbsp2/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "ton": "La♭"
+    "ton": "La♭",
+    "disco": "Seconda versione, in La♭",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rbsp2-mid",
@@ -1774,7 +1813,9 @@
     "dur": 78.7,
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
-    "griglia": 1
+    "griglia": 1,
+    "disco": "Dal suo DVD",
+    "con": "Da solo al piano"
    },
    {
     "id": "rdjdvda-mid",
@@ -1862,7 +1903,9 @@
     "dur": 108.6,
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
-    "griglia": 1
+    "griglia": 1,
+    "disco": "Dal suo DVD",
+    "con": "Da solo al piano"
    },
    {
     "id": "rdjdvda-mid",
@@ -1950,7 +1993,9 @@
     "dur": 114.7,
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
-    "griglia": 1
+    "griglia": 1,
+    "disco": "Dal suo DVD",
+    "con": "Da solo al piano"
    },
    {
     "id": "rdjdvda-mid",
@@ -2043,7 +2088,9 @@
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
     "griglia": 1,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal suo DVD",
+    "con": "Da solo, piano e voce"
    },
    {
     "id": "rdjdvda-mid",
@@ -2135,7 +2182,9 @@
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
     "griglia": 1,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal suo DVD",
+    "con": "Da solo, piano e voce"
    },
    {
     "id": "rdjdvda-mid",
@@ -2183,7 +2232,9 @@
     "griglia": 1,
     "ton": "Fa",
     "tit": "Junker Blues",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal suo DVD, come «Junker Blues»",
+    "con": "Da solo, piano e voce"
    },
    {
     "id": "rdjdvdba-mid",
@@ -2275,7 +2326,9 @@
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
     "griglia": 1,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal suo DVD",
+    "con": "Da solo, piano e voce"
    },
    {
     "id": "rdjdvda-mid",
@@ -2368,7 +2421,9 @@
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
     "griglia": 1,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal suo DVD",
+    "con": "Da solo, piano e voce"
    },
    {
     "id": "rdjdvda-mid",
@@ -2455,7 +2510,9 @@
     "dur": 45.6,
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
-    "griglia": 1
+    "griglia": 1,
+    "disco": "Dal suo DVD",
+    "con": "Da solo al piano"
    },
    {
     "id": "rdjdvda-mid",
@@ -2547,7 +2604,9 @@
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
     "griglia": 1,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal suo DVD",
+    "con": "Da solo, piano e voce"
    },
    {
     "id": "rdjdvda-mid",
@@ -2634,7 +2693,9 @@
     "dur": 216.4,
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
-    "griglia": 1
+    "griglia": 1,
+    "disco": "Dal suo DVD",
+    "con": "Da solo al piano"
    },
    {
     "id": "rdjdvda-mid",
@@ -2714,7 +2775,9 @@
     "f": "rdjdvda/mix.mp3.enc",
     "v": "drjohn",
     "griglia": 1,
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal suo DVD",
+    "con": "Da solo, piano e voce"
    },
    {
     "id": "rdjdvda-mid",
@@ -2798,7 +2861,9 @@
     "dur": 247.5,
     "f": "rdj92/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "v": "drjohn"
+    "v": "drjohn",
+    "disco": "Goin’ Back to New Orleans, 1992",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rdj92-mid",
@@ -2847,7 +2912,9 @@
     "v": "drjohn",
     "dur": 719.6,
     "f": "rstocca/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dal vivo a Stoccarda, 1995",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rstocca-mid",
@@ -2923,7 +2990,9 @@
     "dur": 198.48,
     "f": "rhome/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "ton": "Sol"
+    "ton": "Sol",
+    "disco": "Fess at Home, 1973",
+    "con": "Piano e percussioni, senza basso"
    },
    {
     "id": "rfiesta",
@@ -2946,7 +3015,9 @@
     "dur": 264.2,
     "f": "rfiesta/mix.mp3.enc",
     "sep": "BS-RoFormer SW",
-    "ton": "Sol"
+    "ton": "Sol",
+    "disco": "Crawfish Fiesta, 1980",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rfiesta-mid",
@@ -3032,7 +3103,9 @@
     ],
     "dur": 198.53,
     "f": "rgumbo/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "disco": "Dr. John’s Gumbo, 1972",
+    "con": "Con la band e il basso"
    },
    {
     "id": "rgumbo-mid",

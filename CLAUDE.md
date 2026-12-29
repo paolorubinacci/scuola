@@ -319,3 +319,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - `sw.js`: se una copia è sul dispositivo la rete ha al massimo 2,5 secondi, poi si usa la copia. Mai tornare ad aspettare una rete muta: in volo l'app restava bianca.
 - Alla pagina «Due sessioni» si arriva da dentro l'app: «Due sessioni in un giorno» sotto «Quanto tempo hai?», ne «La giornata» e nel cambio stile di Domani (`dueL`).
 - **Animali, regola completa (Paolo, 29/12/2026; da fare mercoledì 30/12 dopo le 19:30, iPhone e iPad)**: comping jazz = coccodrillo in Oggi e rana nel Diario; comping blues = rana in Oggi e coccodrillo nel Diario. In Oggi dorme e suona a comping finito. Nel Diario, toccandolo, si apre il diario dei giorni passati di quel genere (rana = blues, coccodrillo = jazz): NON cambia animale. Martedì 29, seconda sessione: solo la rana.
+
+## Trascrizioni nel Repertorio (Paolo, 29/12/2026)
+- Un riquadro deve dire **che cosa si apre**: brano, pianista e disco («Fess at Home, 1973», «Dal vivo a Londra, 1983»), con chi suona. Mai descrivere il lavoro fatto («Il piano, battuta per battuta»). `trCard`; una sola trascrizione = riquadro grande.
+- Nel catalogo ogni registrazione ha `disco` e `con`: si mettono SEMPRE aggiungendo un brano. Se il disco non si sa, si chiede a Paolo, mai inventarlo (mancano i due Junco Partner di Booker e Dr. John).
+- Senza traccia di basso niente tasto «Con il basso» (`MNB`).
