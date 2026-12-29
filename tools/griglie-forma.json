@@ -1152,5 +1152,137 @@
    ]
   ],
   "nota": "Giri di 12 battute, contati sul basso e sulla sinistra del piano: I per quattro battute, IV, I, poi V o IV, e il turnaround nelle ultime due."
+ },
+ "hermindisgone/rhome": {
+  "ton": "Sol",
+  "sez": [
+   [
+    0,
+    12,
+    "Giro 1",
+    "strumentale"
+   ],
+   [
+    12,
+    12,
+    "Giro 2",
+    "strumentale"
+   ],
+   [
+    24,
+    12,
+    "Giro 3",
+    "cantato"
+   ],
+   [
+    36,
+    12,
+    "Giro 4",
+    "cantato"
+   ],
+   [
+    48,
+    12,
+    "Giro 5",
+    "cantato"
+   ],
+   [
+    60,
+    12,
+    "Giro 6",
+    "strumentale"
+   ],
+   [
+    72,
+    12,
+    "Giro 7",
+    "cantato"
+   ],
+   [
+    84,
+    7,
+    "Finale",
+    "cantato"
+   ]
+  ],
+  "nota": "Giri di 12 battute, contati sulla sinistra del piano. Qui non c’è il basso: solo piano, voce e percussioni."
+ },
+ "tipitina/rhome": {
+  "ton": "Fa",
+  "sez": [
+   [
+    0,
+    10,
+    "Introduzione",
+    "strumentale"
+   ],
+   [
+    10,
+    8,
+    "Giro 1",
+    "strumentale"
+   ],
+   [
+    18,
+    8,
+    "Giro 2",
+    "strumentale"
+   ],
+   [
+    26,
+    8,
+    "Giro 3",
+    "cantato"
+   ],
+   [
+    34,
+    8,
+    "Giro 4",
+    "cantato"
+   ],
+   [
+    42,
+    8,
+    "Giro 5",
+    "cantato"
+   ],
+   [
+    50,
+    8,
+    "Giro 6",
+    "strumentale"
+   ],
+   [
+    58,
+    8,
+    "Giro 7",
+    "strumentale"
+   ],
+   [
+    66,
+    9,
+    "Giro 8",
+    "strumentale"
+   ],
+   [
+    75,
+    8,
+    "Giro 9",
+    "cantato"
+   ],
+   [
+    83,
+    8,
+    "Giro 10",
+    "cantato"
+   ],
+   [
+    91,
+    8,
+    "Giro 11",
+    "cantato"
+   ]
+  ],
+  "nota": "Giri di 8 battute, contati sulla sinistra del piano; il giro 8 ne ha 9. I primi 20 secondi sono fuori tempo e non hanno battute: si ascoltano dal disco."
  }
 }

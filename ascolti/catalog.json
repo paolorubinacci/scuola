@@ -1078,15 +1078,27 @@
     "st": "pronto",
     "stems": [
      "drums",
-     "bass",
-     "guitar",
      "piano",
-     "vocals",
-     "other"
+     "vocals"
     ],
     "dur": 230.9,
     "f": "rhome/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "ton": "Fa"
+   },
+   {
+    "id": "rhome-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano, battuta per battuta",
+    "f": "rhome/auto.mid.enc",
+    "auto": true,
+    "da": "rhome",
+    "st": "pronto",
+    "v": "longhair",
+    "info": {
+     "note": 2007
+    }
    },
    {
     "id": "rdrjohn",
@@ -2905,15 +2917,13 @@
     "st": "pronto",
     "stems": [
      "drums",
-     "bass",
-     "guitar",
      "piano",
-     "vocals",
-     "other"
+     "vocals"
     ],
     "dur": 198.48,
     "f": "rhome/mix.mp3.enc",
-    "sep": "BS-RoFormer SW"
+    "sep": "BS-RoFormer SW",
+    "ton": "Sol"
    },
    {
     "id": "rfiesta",
@@ -2955,23 +2965,15 @@
     "id": "rhome-mid",
     "k": "midi",
     "c": "Trascrizione automatica",
-    "t": "MIDI automatico da «Professor Longhair · Fess at Home (1973), piano e percussioni»",
+    "t": "Il piano, battuta per battuta",
     "f": "rhome/auto.mid.enc",
     "auto": true,
     "da": "rhome",
     "st": "pronto",
     "info": {
-     "contrasto": {
-      "2/4": 1.02,
-      "3/4": 1.08,
-      "4/4": 1.14
-     },
-     "metro": "4/4",
-     "bpm": 111,
-     "griglia": "1/4",
-     "note": 487,
-     "battiti": "beat_this"
-    }
+     "note": 1790
+    },
+    "v": "longhair"
    }
   ],
   "v": [
