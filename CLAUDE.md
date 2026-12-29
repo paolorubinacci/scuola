@@ -317,3 +317,5 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Tipi di rumba: uno per disco, contati sulla sinistra del piano, mai inventati. Ogni tipo ha il disco da cui viene.
 - **Registrare una frase** (`VOCE`): quando non riesce a scriverla la suona e si registra (IndexedDB `nola-voci`, copia cifrata `voce-…` sul ramo `dati`). Una frase può essere un lick o un comping (`f.tp`).
 - `sw.js`: se una copia è sul dispositivo la rete ha al massimo 2,5 secondi, poi si usa la copia. Mai tornare ad aspettare una rete muta: in volo l'app restava bianca.
+- Alla pagina «Due sessioni» si arriva da dentro l'app: «Due sessioni in un giorno» sotto «Quanto tempo hai?», ne «La giornata» e nel cambio stile di Domani (`dueL`).
+- **Animali, regola completa (Paolo, 29/12/2026; da fare mercoledì 30/12 dopo le 19:30, iPhone e iPad)**: comping jazz = coccodrillo in Oggi e rana nel Diario; comping blues = rana in Oggi e coccodrillo nel Diario. In Oggi dorme e suona a comping finito. Nel Diario, toccandolo, si apre il diario dei giorni passati di quel genere (rana = blues, coccodrillo = jazz): NON cambia animale. Martedì 29, seconda sessione: solo la rana.
