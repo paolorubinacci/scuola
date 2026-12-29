@@ -60,16 +60,24 @@ async function anello(req,nome){const [id,n0,sr0,ch0,g0]=nome.replace(/\.wav$/,'
    if(pos<44)u=new Uint8Array(h.buffer.slice(pos,Math.min(44,e+1)));else{const p=(pos-44)%n;u=new Uint8Array(await B.slice(p,Math.min(n,p+262144,p+e+1-pos)).arrayBuffer())}
    pos+=u.length;c.enqueue(u);if(pos>e)c.close()}catch(x){c.error(x)}}},{highWaterMark:1});
  const H={'Content-Type':'audio/wav','Accept-Ranges':'bytes','Content-Length':String(e-s+1),'Cache-Control':'no-store'};if(m)H['Content-Range']=`bytes ${s}-${e}/${tot}`;return new Response(body,{status:m?206:200,headers:H})}
+/* ---- senza rete, o con una rete che non risponde (Wi-Fi dell'aereo, hotspot senza segnale: Paolo, 28/12/2026, app bianca in volo).
+   Regola ferma: se una copia è sul dispositivo, la rete ha al massimo ATT millisecondi; poi si usa la copia, e quello che arriva dopo serve per la volta dopo. ---- */
+/* dopo la prima volta che non risponde, per mezzo minuto non si aspetta più */
+let muta=0;const ATT=2500,copia=async k=>(await (await caches.open(C)).match(k))||(await caches.match(k,{ignoreSearch:true}))||null;
+/* rete() = promessa della risposta; cop = la copia (o null) */
+async function presto(rete,cop){if(!cop)return rete();if(self.navigator.onLine===false)return cop;let t;const r=await Promise.race([rete().then(x=>x.ok||x.type==='opaque'?x:cop,()=>cop),new Promise(o=>t=setTimeout(()=>{muta=Date.now();o(cop)},Date.now()-muta<30000?200:ATT))]);clearTimeout(t);return r}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
- if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open(FONTS).then(async c=>{const hit=await c.match(r);const net=fetch(r).then(x=>{if(x.ok||x.type==='opaque')c.put(r,x.clone());return x}).catch(()=>hit);return hit||net}));return}
+ if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open(FONTS).then(async c=>{const hit=await c.match(r),net=()=>fetch(r).then(x=>{if(x.ok||x.type==='opaque')c.put(r,x.clone());return x});if(hit){e.waitUntil(net().catch(()=>{}));return hit}return presto(net,/googleapis/.test(u.hostname)?new Response('',{headers:{'Content-Type':'text/css'}}):Response.error())}));return}
  if(u.origin!==location.origin)return;
  const key=decodeURIComponent(u.pathname.replace(/^\//,''))||'./';
  if(key.startsWith('flusso/')){e.respondWith(flusso(r,key.slice(7)).catch(x=>new Response(String(x),{status:503})));return}
  if(key.startsWith('anello/')){e.respondWith(anello(r,key.slice(7)).catch(x=>new Response(String(x),{status:503})));return}
- if(NET_FIRST(u.pathname)||r.cache==='no-store'||u.searchParams.has('t')){const nav=NET_FIRST(u.pathname);
-  e.respondWith(fetch(r.mode==='navigate'?new Request(r.url,{cache:'no-store',credentials:'same-origin'}):new Request(r,{cache:'no-store'})).then(x=>{if(x.ok&&nav){const y=x.clone();caches.open(C).then(c=>c.put(key,y))}return x}).catch(async()=>(await (await caches.open(C)).match(key))||(await caches.match(key,{ignoreSearch:true}))||(r.mode==='navigate'&&await caches.match('./'))||Response.error()));return}
+ if(NET_FIRST(u.pathname)||r.cache==='no-store'||u.searchParams.has('t')){const nav=NET_FIRST(u.pathname);let fine;e.waitUntil(new Promise(o=>fine=o));
+  const net=()=>fetch(r.mode==='navigate'?new Request(r.url,{cache:'no-store',credentials:'same-origin'}):new Request(r,{cache:'no-store'})).then(async x=>{if(x.ok&&nav&&!x.redirected){const y=x.clone();caches.open(C).then(c=>c.put(key,y)).catch(()=>{}).then(fine)}else fine();return x},x=>{fine();throw x});
+  setTimeout(()=>fine(),20000);
+  e.respondWith(copia(key).then(async h=>{h=h||(r.mode==='navigate'?await copia('./'):null);return presto(net,h)}).catch(()=>Response.error()));return}
  if(r.headers.has('range'))return;
- e.respondWith(qui(key).then(h=>h||fetch(r).then(x=>{if(x.status===200&&IDS[key]){const y=x.clone();e.waitUntil(metti(key,y).catch(()=>{}))}return x})).catch(async()=>(await caches.match(key,{ignoreSearch:true}))||Response.error()))});
+ e.respondWith(qui(key).then(async h=>{if(h)return h;return presto(()=>fetch(r).then(x=>{if(x.status===200&&IDS[key]){const y=x.clone();metti(key,y).catch(()=>{})}return x}),await copia(key))}).catch(()=>Response.error()))});
 self.addEventListener('message',e=>{const d=e.data||{},p=e.ports&&e.ports[0];if(!p)return;
  if(d.t==='avanti')e.waitUntil(coda=coda.catch(()=>{}).then(avanti).then(x=>p.postMessage(x),x=>p.postMessage(/quota/i.test(x&&x.name||x)?{pieno:1}:{err:String(x)})));
  if(d.t==='anello')e.waitUntil(anelloMetti(d.id,d.b).then(()=>p.postMessage({ok:1}),x=>p.postMessage({err:String(x)})));

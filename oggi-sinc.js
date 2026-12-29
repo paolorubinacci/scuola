@@ -58,7 +58,11 @@ const una=async()=>{if(!L('pw','')||Date.now()<pausa)return;segna();const t=L('g
 const vai=()=>giro=giro.then(una).catch(()=>dico('linea'));
 /* dopo una scelta si manda subito; mentre il tempo corre, una volta al minuto */
 const tocca=()=>{const c=segna();if(!c.length)return;const solo=c.every(k=>k==='ses'||k==='man'),X=L('oggi',{}),ms=solo&&X.ses&&X.ses.run?Math.max(1500,60000-(Date.now()-ult)):1200;if(tm&&tm.q<=Date.now()+ms)return;if(tm)clearTimeout(tm.id);tm={q:Date.now()+ms,id:setTimeout(()=>{tm=null;vai()},ms)}};
-window.OSINC={tocca,vai,segna,unisci,stato:ST,chiave:k=>{M('gh',k);M('key-bad',0);ST.no=null;return vai().then(()=>ST.no)}};if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||window.OSINC_PROVA){vai();setInterval(()=>document.hidden||tm||vai(),L('gh',null)?15000:120000);document.addEventListener('visibilitychange',()=>vai());addEventListener('online',vai)}})();
+ /* un file a parte, cifrato, sul ramo «dati»: le registrazioni delle frasi (oggi-voce-<id>.json.enc) */
+const FU=n=>U.replace('oggi.json.enc','oggi-'+n+'.json.enc'),HD=()=>({Accept:'application/vnd.github+json',...(L('gh',null)?{Authorization:'Bearer '+L('gh',null)}:{})}),
+file=async(n,o)=>{if(!L('gh',null))throw Error('chiave');const h=HD(),g=await rete(FU(n)+'?ref=dati&x='+Date.now(),{headers:h,cache:'no-store'}),sha=g.ok?JSON.parse(g.x).sha:null,w=await rete(FU(n),{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({message:'Oggi: una registrazione',branch:'dati',content:await cifra(o),...(sha?{sha}:{})})});if(!w.ok)throw Error(w.status)},
+leggi=async n=>{const h=HD(),g=await rete(FU(n)+'?ref=dati&x='+Date.now(),{headers:h,cache:'no-store'});if(!g.ok)return null;const j=JSON.parse(g.x);if(!j.content&&j.sha)j.size=j.size||1;return apri(await intero(j,h))};
+window.OSINC={file,leggi,tocca,vai,segna,unisci,stato:ST,chiave:k=>{M('gh',k);M('key-bad',0);ST.no=null;return vai().then(()=>ST.no)}};if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||window.OSINC_PROVA){vai();setInterval(()=>document.hidden||tm||vai(),L('gh',null)?15000:120000);document.addEventListener('visibilitychange',()=>vai());addEventListener('online',vai)}})();
 
 /* versione nuova pronta mentre l'app è aperta: lo dice, e si aggiorna con un tocco (la pratica resta com'è) */
 (()=>{const s=navigator.serviceWorker;if(!s||!s.controller)return;const cerca=()=>s.getRegistration().then(r=>r&&r.update()).catch(()=>{});setInterval(()=>document.hidden||cerca(),240000);document.addEventListener('visibilitychange',()=>document.hidden||cerca());
