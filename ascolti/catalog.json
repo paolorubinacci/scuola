@@ -3149,5 +3149,54 @@
     "u": "https://sessiondays.com/2021/08/16/1972-dr-john-gumbo/"
    }
   ]
+ },
+ "lonelynights": {
+  "t": "Those Lonely Lonely Nights",
+  "a": "Earl King",
+  "al": "",
+  "anno": 1974,
+  "ton": "Si♭",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "audio",
+  "agg": "2026-12-30",
+  "tag": [
+   "Slow blues",
+   "12/8"
+  ],
+  "r": [
+   {
+    "id": "rking74",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Earl King, The Meters e Dr. John (1974)",
+    "v": "drjohn",
+    "tipo": "band",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "st": "elaborazione",
+    "disco": "1974",
+    "con": "Con Earl King e The Meters"
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "bar": "Ballata lenta in 12/8",
+  "breve": "È il primo successo di Earl King: esce nel 1955 per la Ace Records ed entra nella classifica rhythm and blues di Billboard. Dr. John la riprende nel 1972 in «Dr. John’s Gumbo». Qui la canta Earl King con The Meters, e al piano c’è Dr. John.",
+  "fonti": [
+   {
+    "t": "Wikipedia · Earl King",
+    "u": "https://en.wikipedia.org/wiki/Earl_King"
+   },
+   {
+    "t": "Rubber City Review · Earl King",
+    "u": "https://rubbercityreview.com/?p=20271"
+   }
+  ]
  }
 }
