@@ -2936,7 +2936,7 @@ async function renderGroove(k){theme('t-nola t-gr');updStreak();const cat=await 
 async function grPagina({k,b,x,r,g,mr}){const ap=GR.apri&&GR.apri.k===k?GR.apri:null;GR.apri=null;const chi=grTitolo(x,r),miaCorr=grMiei().corr[k];
  g=g||{b:[],bars:[],sez:[],bpm:0};const st=GR.st={mani:!!mr,k,g,da:0,n:0,man:null,nome:null,rate:1,semi:0,on:grOn(),hasBass:(r.stems||[]).includes('bass'),hasPiano:(r.stems||[]).includes('piano')&&!r.nopiano,solo:!!mr&&!(r.stems||[]).includes('drums'),hasVoce:(r.stems||[]).includes('vocals'),sposta:miaCorr?miaCorr.sp||0:0,tk:0,set:null,dead:false,A:null,bars:g.bars,wait:true};
  const s0=grPrima(g)||{i:0,n:Math.min(8,Math.max(1,g.bars.length-1))};st.da=s0.i;st.n=s0.n;if(mr){const f=RBK.fu(k);if(f&&f.nb&&f.da+f.nb<g.bars.length){st.da=f.da;st.n=f.nb}}
- const mnk=st.solo?'mani-solo':'mani';if(mr){const m=LS.get(mnk,{});st.on={pn:m.pn||'d',so:m.so||(st.solo?'0':'2'),clic:false};const fp=(RBK.fu(k)||{}).pn;if(fp==='-')st.on.pn='-';else if(fp&&st.on.pn==='-')st.on.pn='d';if(st.solo&&!st.hasVoce){st.on.so='0';if(st.on.pn==='-')st.on.pn='d'}}if(ap){Object.assign(st,{nome:ap.nome,rate:ap.rate||1,semi:ap.semi||0,on:grOn(ap.on)});if(ap.man)st.man=ap.man;else{st.da=ap.da;st.n=ap.n}}
+ const mnk=st.solo?'mani-solo':'mani';if(mr){const m=LS.get(mnk,{});st.on={pn:m.pn||'d',so:m.so||(st.solo?'0':'2'),clic:false};const fp=(RBK.fu(k)||{}).pn;if(fp==='-')st.on.pn='-';else if(fp&&st.on.pn==='-')st.on.pn='d';{const fs=RBK.fu(k);if(fs&&fs.semi!=null)st.semi=fs.semi}if(st.solo&&!st.hasVoce){st.on.so='0';if(st.on.pn==='-')st.on.pn='d'}}if(ap){Object.assign(st,{nome:ap.nome,rate:ap.rate||1,semi:ap.semi||0,on:grOn(ap.on)});if(ap.man)st.man=ap.man;else{st.da=ap.da;st.n=ap.n}}
  const ton=GRT.indexOf(g.ton||''),nb=g.bars.length;
  
  $('#app').innerHTML=`<section class="chero"><div class="wrap"><h1${mr?'':' class="nt"'}>${esc(x.t)}</h1><p>${esc(chi)}${r.disco?' · '+esc(r.disco):''}${g.ton?', in '+esc(g.ton):''}${g.bpm?', '+(g.m===2?'in 2, ':'')+'circa '+Math.round(g.bpm)+' bpm':''}</p></div></section>
@@ -3363,10 +3363,12 @@ setInterval(()=>syncProg().catch(()=>{}),5*60e3);
 window.addEventListener('hashchange',()=>{if(!location.hash||DATA.courses.some(c=>'#'+c.id===location.hash))syncProg().catch(()=>{})});
 
 /* ---- finestra «salva la sessione» (anche «aggiungi a mano»), con messaggio vocale ---- */
+/* le quattro cose della pratica (Paolo, 30/12/2026): anche senza aprire nessuna pagina, alla fine dice su cosa si è esercitato e i minuti vanno in quella tappa di Oggi */
+const QUATTRO=[['gr','Groove'],['comp','Comping'],['frase','Frase'],['ta','Turnaround']],quattroCoda=(w,m,day)=>{const d=new Date(),oggi=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),k=QUATTRO.filter(x=>w.split(' · ').includes(x[1])).map(x=>x[0]);if(!k.length||day!==oggi)return;try{localStorage.setItem('scuola-min-coda',JSON.stringify([...JSON.parse(localStorage.getItem('scuola-min-coda')||'[]'),...k.map(z=>({k:z,s:Math.round(m*60/k.length),t:Date.now()}))]))}catch(e){}};
 function sessionModal(o){const sh=document.createElement('div');sh.className='modal';const today=new Date(),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  sh.innerHTML=`<form class="af box sess"><div class="lbl">${o.manual?'Aggiungi pratica a mano':'Salva la sessione di pratica'}</div>
  <div class="two"><div><label>Giorno</label><input type="date" name="day" value="${iso(today)}" max="${iso(today)}"></div><div><label>Minuti</label><input type="number" name="min" min="1" max="600" inputmode="numeric" value="${o.ms?Math.max(1,Math.round(o.ms/60000)):''}" placeholder="es. 30"></div></div>
- <label>Su cosa ti sei esercitato</label><input type="text" name="what" value="${esc(o.what||'')}" placeholder="Scegli qui sotto o scrivi tu">${pracChips(o.lez)}
+ <label>Su cosa ti sei esercitato</label><input type="text" name="what" value="${esc(o.what||'')}" placeholder="Scegli qui sotto o scrivi tu"><div class="pchips">${QUATTRO.map(x=>`<button type="button" data-chip="${x[1]}">${x[1]}</button>`).join('')}</div>${pracChips(o.lez)}
  <label>Tempo raggiunto (bpm, facoltativo)</label><input type="number" name="bpm" inputmode="numeric" value="${o.fromTimer?(tempiReached(o.raw)||''):''}" placeholder="bpm">
  ${o.tempi&&o.tempi.length?`<p class="small muted" style="margin:6px 0 0">Percorso del tempo registrato: <b>${esc(tempiTxt(o.tempi))}</b></p>`:''}
  <label>Note: cosa hai imparato, cosa hai notato</label><textarea name="note" rows="3" placeholder="Scrivi qui, oppure registra un messaggio vocale"></textarea>
@@ -3412,7 +3414,7 @@ function sessionModal(o){const sh=document.createElement('div');sh.className='mo
   catch(e){RECORDING=false;sess('playback');rt.textContent='⚠️ Microfono non disponibile ('+(e.name||e.message)+'): consenti il microfono per questo sito nelle impostazioni di Safari.'}}
  rb.onclick=()=>{if(srOn||(rec&&rec.state==='recording'))return stopAll();if(useRec)record();else dictate()};
  const close0=close;close=()=>{stopAll();RECORDING=false;sess('playback');close0()};
- f.onsubmit=async e=>{e.preventDefault();const E=f.elements,min=+E.min.value;if(!(min>0)){say('Scrivi quanti minuti hai fatto.');return}
+ f.onsubmit=async e=>{e.preventDefault();const E=f.elements,min=+E.min.value;if(!(min>0)){say('Scrivi quanti minuti hai fatto.');return}quattroCoda(E.what.value,min,E.day.value);
   saved=true;clearInterval(dInt2);
   if(srOn){srOn=false;try{sr.stop()}catch(e){}await new Promise(r=>setTimeout(r,500))}
   if(rec&&rec.state==='recording'){rec.stop();await new Promise(r=>setTimeout(r,400))}

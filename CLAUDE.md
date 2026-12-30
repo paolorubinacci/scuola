@@ -361,8 +361,11 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Big Chief**: tra le versioni, sicuramente quella con **Donald Harrison**, buona per studiare i soli (il link o il file lo manda Paolo).
 
 ## I giorni New Orleans sono un brano solo (Paolo, 30/12/2026)
-- `NBR()`: tappe Ascolta (3, apre «Le mani» del brano, il tempo conta lì), Frase (1, quella presa da quel brano, se c'è), Turnaround (2), Comping (0), Con la band (4: stesse mani col piano muto, `X.fu.pn='-'`). Niente tappe «groove» e «tecnica» a parte: Paolo non le vuole. Un'ora: 15, 15, 10, 10, 10 (`MINB`). Il brano è `prog[n].br`, altrimenti `ZB()` tra i suoi preferiti; la tonalità del giorno è quella del brano (`kNB`).
-- `ses.nb` = giornata cominciata con questa struttura; quelle aperte prima restano com'erano. Blues, jazz e funk non cambiano. In Domani le lavagne seguono lo stesso ordine (`G.O`).
+- Superata la sera stessa da Paolo: **si comincia da Esplora** (`NBR`, `espN`, `X.esp` con `s:'nola'`), conto alla rovescia di 45 minuti al massimo, sempre obbligatorio nei giorni New Orleans; i minuti usati contano come pratica (tappa 3). È completa, e la luce si accende, quando ci sono le quattro ricette (`RS`): groove o tecnica, comping (un voicing), frase della destra, turnaround. Ognuna va almeno scritta a parole o registrata; la notazione arriverà. «Ruba» non esiste più.
+- Poi una tappa per ricetta (`pRic`, 15′ l'una nella versione da un'ora): comping, frase e turnaround in quattro tonalità, col metronomo (piano solo) o con la band (le mani col piano muto, `X.fu.semi`).
+- Le ricette stanno in `X.ricO` (giornata in corso o prossima) e `X.ricD` (preparate in Domani mentre quella di oggi è aperta): chiudendo la giornata D diventa O. In **Domani** c'è lo stesso Esplora: chi prepara la sera prima parte dalle quattro tappe. Disegno uguale nei due casi.
+- Rumba, esempi: «Tipitina», «Her Mind Is Gone», «Frankie and Johnny» (`EBR.nola`).
+- Pratica avviata dalla home senza aprire pagine: alla fine si sceglie tra Groove, Comping, Frase, Turnaround (`QUATTRO`), e i minuti vanno in quella tappa di Oggi (`scuola-min-coda`), senza contarli due volte.
 - La seconda sessione, se non sceglie, è il giorno dopo del programma (`prova` 0), non più «La rumba», che resta una scelta in `domani/`.
 
 ## Comping e lick jazz: una pagina sola, con la base vera (Paolo, 30/12/2026)
