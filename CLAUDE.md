@@ -359,3 +359,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Brani in arrivo (Paolo, 30/12/2026)
 - **Makin' Whoopee**, versione di Dr. John: da aggiungere tra i brani dei giorni **jazz**.
 - **Big Chief**: tra le versioni, sicuramente quella con **Donald Harrison**, buona per studiare i soli (il link o il file lo manda Paolo).
+
+## I giorni New Orleans sono un brano solo (Paolo, 30/12/2026)
+- `NBR()`: tappe Ascolta (3, apre «Le mani» del brano, il tempo conta lì), Frase (1, quella presa da quel brano, se c'è), Turnaround (2), Comping (0), Con la band (4: stesse mani col piano muto, `X.fu.pn='-'`). Niente tappe «groove» e «tecnica» a parte: Paolo non le vuole. Un'ora: 15, 15, 10, 10, 10 (`MINB`). Il brano è `prog[n].br`, altrimenti `ZB()` tra i suoi preferiti; la tonalità del giorno è quella del brano (`kNB`).
+- `ses.nb` = giornata cominciata con questa struttura; quelle aperte prima restano com'erano. Blues, jazz e funk non cambiano. In Domani le lavagne seguono lo stesso ordine (`G.O`).
+- La seconda sessione, se non sceglie, è il giorno dopo del programma (`prova` 0), non più «La rumba», che resta una scelta in `domani/`.

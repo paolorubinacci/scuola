@@ -31,14 +31,14 @@ dialog{border:0;padding:0;margin:auto;width:min(720px,100vw);height:min(88dvh,86
 'use strict';
 const $=s=>document.querySelector(s),L=(k,d)=>{try{return JSON.parse(localStorage.getItem('scuola-'+k))??d}catch{return d}},M=(k,v)=>localStorage.setItem('scuola-'+k,JSON.stringify(v)),
 el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)if(a[k]!=null){if(k==='on')e.onclick=a[k];else if(k==='h')e.innerHTML=a[k];else e.setAttribute(k,a[k])}e.append(...c.flat().filter(x=>x!=null));return e};
-const ST={nola:'New Orleans',blues:'Blues',jazz:'Jazz',funk:'Funk'},V=[['c','Comping'],['lick','Lick'],['ta','Turnaround'],['br','Brano'],['tec','Tecnica']];
+const ST={nola:'New Orleans',blues:'Blues',jazz:'Jazz',funk:'Funk'},V=[['c','Comping'],['lick','Lick'],['ta','Turnaround'],['br','Brano'],['tec','Tecnica']],/* New Orleans: un brano solo (Paolo, 30/12/2026) */VB=[['br','Ascolta'],['lick','Frase'],['ta','Turnaround'],['c','Comping']];
 let J=null,quale=0,pronta=false;
 /* ---------- lista e registrazioni: cifrate come il resto della Scuola ---------- */
 let CH={};const apri=async b=>{const u=new Uint8Array(b),s=u.slice(0,16),h=[...s].join();const k=await(CH[h]=CH[h]||(async()=>{const z=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(L('pw','')).trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:200000,hash:'SHA-256'},z,{name:'AES-GCM',length:256},false,['decrypt'])})());return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(16,28)},k,u.subarray(28))};
 const prendi=async f=>{const c=await caches.match(new URL(f,location.href).href).catch(()=>null);if(c)return c.arrayBuffer();const r=await fetch(f);if(!r.ok)throw Error(r.status);return r.arrayBuffer()};
 /* ---------- il programma: gli stessi campi della stanza Domani ---------- */
 const X=()=>{const x=L('oggi',null)||{};x.giorni=x.giorni||[];x.prog=x.prog||{};return x},N0=()=>X().giorni.length;
-const gio=(x,n)=>{const p=x.prog[n]||{},g=n===x.giorni.length&&x.gs&&x.gs.g==='g'+n?x.gs:{};return{s:g.s??p.s??J.GIRI[n%6],k:g.k??p.k??J.CH[(n+(n>>2))%4]}};
+const gio=(x,n)=>{const p=x.prog[n]||{},g=n===x.giorni.length&&x.gs&&x.gs.g==='g'+n?x.gs:{};return{s:g.s??p.s??J.GIRI[n%6],k:g.k??p.k??kNB(x,n,p,g.s??p.s??J.GIRI[n%6])}};const kNB=(x,n,p,s)=>{const k=J.CH[(n+(n>>2))%4];if(s!=='nola')return k;const c=b=>(J.br.find(q=>q.id===b)||{k:-1}).k;if(c(p.br)>=0)return c(p.br);const l=((x.sc||{}).br||['tippl','such76','lock','junco']).map(c).filter(q=>q>=0);return!l.length||l.includes(k)?k:l[n%l.length]};
 const val=(x,n,t)=>{const p=x.prog[n]||{},o=n===x.giorni.length&&x.ov&&x.ov.g==='g'+n?x.ov:{};return t==='c'?o.comp||p.c:t==='br'?p.br||p.ct:o[t]||p[t]};
 const metti=(n,c)=>{const x=X(),nn=n===x.giorni.length;if(nn&&('s'in c||'k'in c)&&x.gs)x.gs=null;if(nn&&x.ov){x.ov={...x.ov};for(const k in c)delete x.ov[k==='c'?'comp':k]}x.prog={...x.prog,[n]:{...x.prog[n],...c}};M('oggi',x);copia(x);try{OSINC.tocca()}catch{}dis()};
 window.metti_=metti;
@@ -52,11 +52,11 @@ const seg=(o,v,f)=>el('div',{class:'sg'},o.map(([k,t])=>el('button',{'aria-press
 /* se la prima di oggi è già chiusa, a sinistra resta com'è andata e a destra c'è la seconda */
 const fatta=x=>{const u=x.giorni.at(-1);return u&&u.d===OG()&&x.giorni.filter(q=>q.d===u.d).length===1?1:0};
 function sess(i){const x=X(),fa=fatta(x);if(fa&&!i){const u=x.giorni.at(-1);return el('section',{class:i===quale?'qui':''},el('h2',{},'Prima sessione, fatta'),el('p',{class:'so'},`${ST[u.s]} in ${J.N[u.k]}, ${Math.round(u.sec/60)} minuti.`),...(u.tx||[]).map(a=>el('div',{class:'vo',style:'pointer-events:none'},el('i',{},a[0]),el('span',{},el('b',{},a[1]||'')),el('u',{},a[2]+'′'))))}
- const n=x.giorni.length+i-fa,g=gio(x,n),p={prova:1,...x.prog[n]},pr=i&&p.prova,ks=[...new Set([...J.CH,g.k])].sort((a,b)=>a-b);
+ const n=x.giorni.length+i-fa,g=gio(x,n),p={prova:0,...x.prog[n]},pr=i&&p.prova,ks=[...new Set([...J.CH,g.k])].sort((a,b)=>a-b);
  const s=el('section',{class:i===quale?'qui':''},el('h2',{},i?'Seconda sessione':'Prima sessione'),el('p',{class:'so'},i?'Dopo la pausa, quando la prima è chiusa.':'Com’è adesso. Quando la chiudi, l’app ti propone la seconda.'));
- if(i)s.append(seg([[1,'La nuova: rumba'],[0,'Classica'],[2,'Decido dopo']],p.prova,k=>metti(n,{prova:k})));
+ if(i)s.append(seg([[0,'Come la prima'],[1,'La rumba'],[2,'Decido dopo']],p.prova,k=>metti(n,{prova:k})));
  if(pr!==1){s.append(seg(Object.entries(ST),g.s,k=>metti(n,{s:k,c:undefined,lick:undefined,ta:undefined,tec:undefined})),seg(ks.map(k=>[k,J.N[k]]),g.k,k=>metti(n,{k,br:undefined,ct:undefined})),
-  ...V.map(([t,T])=>{const id=val(x,n,t),q=nome(t,id,x);return el('button',{class:'vo',on:()=>lista(t,T,n)},el('i',{},T),el('span',{},q?[el('b',{},q[0]),el('small',{},q[1])]:el('small',{},'Lo propone l’app')),el('u',{},q?'Cambia':'Scegli'))}))}
+  ...(g.s==='nola'?VB:V).map(([t,T])=>{const id=val(x,n,t),q=nome(t,id,x);return el('button',{class:'vo',on:()=>lista(t,T,n)},el('i',{},T),el('span',{},q?[el('b',{},q[0]),el('small',{},q[1])]:el('small',{},'Lo propone l’app')),el('u',{},q?'Cambia':'Scegli'))}))}
  else{const q=nuo(x,n);s.append(el('div',{class:'an '+q.a},seg([['blues','Comping blues, la rana'],['jazz','Comping jazz']],q.a,a=>mettiN(n,{a,c:undefined})),seg(J.CH.concat(J.CH.includes(q.k)?[]:[q.k]).sort((a,b)=>a-b).map(k=>[k,J.N[k]]),q.k,k=>mettiN(n,{k})),
   VN.map(([t,T])=>{const id=q[t],w=nome(t,id,x);return el('button',{class:'vo',on:()=>lista(t,T,n,1)},el('i',{},T),el('span',{},w?[el('b',{},w[0]),el('small',{},w[1])]:el('small',{},t==='c'?'Le tecniche a turno':'Lo propone l’app')),el('u',{},w?'Cambia':'Scegli'))})))}
  const a=el('textarea',{placeholder:'Appunti per questa sessione','aria-label':'Appunti'});a.value=p.nota||'';a.oninput=()=>{const y=X();y.prog={...y.prog,[n]:{...y.prog[n],nota:a.value||undefined}};M('oggi',y);copia(y)};a.onchange=()=>{try{OSINC.tocca()}catch{}};s.append(a);return s}
