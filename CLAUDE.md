@@ -353,3 +353,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Passaggio dei dati: Oggi scrive `X.fu` {k, p, r, da, nb}; la pagina della Scuola conta i secondi visibili in `scuola-ruba-sec` e mette le frasi in `scuola-ruba-coda`; al ritorno `tornato` aggiunge i minuti alla stessa tappa (senza chiedere), riprende la pratica e salva le frasi (`f.mb` = {k, da, n}).
 - Salvare una frase non fa MAI partire la tappa Lick (`SALVD`). Niente scrittura a mano né sul pentagramma da «Ruba»: arriverà una notazione simile a Finale.
 - La pagina con la forma d'onda resta solo per i dischi senza trascrizione.
+- Anche i sette dischi di base (`tippl`, `tipdj`, `junco`, `jplong`, `lock`, `such76`, `such99`) aprono le loro mani: `b`, `r`, `ma` si aggiungono sopra `goMani`. Tolti gli «Accenti» dal comping (fuori tempo, Paolo 30/12/2026): non rimetterli.
+- Per i dischi senza trascrizione un solo tasto «Salva», con gli stessi tre usi e il nome già proposto («Titolo 1»).
+
+## Brani in arrivo (Paolo, 30/12/2026)
+- **Makin' Whoopee**, versione di Dr. John: da aggiungere tra i brani dei giorni **jazz**.
+- **Big Chief**: tra le versioni, sicuramente quella con **Donald Harrison**, buona per studiare i soli (il link o il file lo manda Paolo).
