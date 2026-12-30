@@ -385,3 +385,11 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 
 ## Oggi e Domani: solo il titolo (Paolo, 31/12/2026)
 - Accanto a OGGI e DOMANI niente stile né tonalità («Blues in Do»): blues e New Orleans non si alternano più, stanno nello stesso giorno; se è un giorno jazz o blues lo dice l'animale. Vale anche per l'insegna della casa. In Domani, toccando il titolo si cambiano stile e tonalità.
+
+## Rana e coccodrillo: la pratica blues o jazz (Paolo, 31/12/2026). Vale questo dove contrasta con quanto sopra
+- I cinque quadri di Oggi sono **sempre New Orleans** (Esplora, Groove, Comping, Frase, Turnaround). Blues o jazz, a turno (`altS(n)`, `prog[n].a`, `ses.a`, `g.a`), stanno nell'animale sulla poltrona: rana = blues, coccodrillo = jazz (`stanza/cocco-*.webp`). Dorme finché il comping non è fatto.
+- Toccandolo si apre a tutto schermo `pJb` (`#jb-0/1/2`): **Tutorial** (non conta), **Comping** 15′, **Lick** 15′. Pagina identica per i due generi: cambiano solo colori (presi dall'animale, `#v-jb[data-a]`), giro armonico e tonalità. Il play avvia insieme loop e pratica; fermando il loop si ferma il tempo. Minuti in `ses.sec[5]` e `[6]`.
+- **Sempre due giri** di tutte le tonalità, il secondo più veloce, velocità modificabili: comping 110 e 130, lick 90 e 100 (`X.cj.cv`, `.lv`). Comping: posizioni split, per tutti e due (`X.cj.tc`).
+- Jazz: solo 2-5-1 (accordo I per due battute), 4 volte per tonalità, 12 tonalità per quarte. Base `oggi/audio/jk1-<90|100|110|130>-<tonalità>.mp3.enc`: dal video di Paolo «2-5-1 All Keys, no piano», già suonato in tutte le tonalità (mai trasposto). Niente 2-5-1-6 né 1-6-2-5 finché non lo chiede.
+- Blues: 12 battute, una volta per tonalità, 8 tonalità (Fa, Si♭, Do, Sol, Re, La, Mi, Si). Base: quella del tutorial di comping. Mai lo shuffle di Chicago.
+- Lick del giorno: `jScegli`, ▶ fa sentire l'originale. I lick jazz sono nati sul 2-5-1-6: nella quarta battuta il 6, 7 e 8 suonano sul VI.
