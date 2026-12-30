@@ -342,3 +342,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Doppia sessione = due ore in tutto** (Paolo, 29/12/2026): due sessioni da un'ora bastano, mai obbligarlo a due ore l'una. Nel giorno di recupero si parte proponendo 1 ora.
 - Seconda sessione: i due quadri della rumba («Nel groove», «Ruba») hanno la cornice d’oro (`stanza/oro-z.webp`, `oro-y.webp`); 29/12: 20, 25, 30 comping, 10 lick, 5 turnaround.
 - Minuti scelti da lui per una giornata sola: `prog[n].mi` = {d: durata sostituita, m: [comping, lick, turnaround, brano, tecnica], t: nome}, in un giro solo (`MIEI`). Il 29/12: 35, 15, 10, 25, 5 (30 minuti di tecnica per lui sono troppi).
+
+## Playlist nella libreria (Paolo, 30/12/2026)
+- `LQ` / `LQA` in `src/app.html`: «Playlist» (tutte le registrazioni, di seguito), ordine casuale (`lib-caso`), ripeti il brano. Tenendo premuto un brano (480 ms) si apre «Metti in coda», con la versione da scegliere: parte subito dopo quello in ascolto, anche a caso.
+- Un solo lettore `<audio>`, mai ricreato: si sblocca nel tocco (`lqSblocca`) e il file del brano dopo è già pronto (`lqPronto`), così continua a schermo spento. Un brano che non si apre si salta. Una musica alla volta: `libZitto`.
+- In Oggi, Diario e Domani (`oggi/`, un altro documento) la playlist si ferma.
