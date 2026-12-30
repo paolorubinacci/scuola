@@ -3174,9 +3174,42 @@
     "tipo": "band",
     "midi_auto": true,
     "pdf_auto": false,
-    "st": "elaborazione",
+    "st": "pronto",
     "disco": "1974",
-    "con": "Con Earl King e The Meters"
+    "con": "Con Earl King e The Meters",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "dur": 226.35,
+    "f": "rking74/mix.mp3.enc",
+    "sep": "BS-RoFormer SW"
+   },
+   {
+    "id": "rking74-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "MIDI automatico da «Earl King, The Meters e Dr. John (1974)»",
+    "f": "rking74/auto.mid.enc",
+    "auto": true,
+    "da": "rking74",
+    "st": "pronto",
+    "info": {
+     "contrasto": {
+      "2/4": 1.01,
+      "3/4": 1.03,
+      "4/4": 1.06
+     },
+     "metro": "4/4",
+     "bpm": 75,
+     "griglia": "1/3",
+     "note": 2686,
+     "battiti": "beat_this"
+    }
    }
   ],
   "v": [
