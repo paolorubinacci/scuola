@@ -347,3 +347,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - `LQ` / `LQA` in `src/app.html`: «Playlist» (tutte le registrazioni, di seguito), ordine casuale (`lib-caso`), ripeti il brano. Tenendo premuto un brano (480 ms) si apre «Metti in coda», con la versione da scegliere: parte subito dopo quello in ascolto, anche a caso.
 - Un solo lettore `<audio>`, mai ricreato: si sblocca nel tocco (`lqSblocca`) e il file del brano dopo è già pronto (`lqPronto`), così continua a schermo spento. Un brano che non si apre si salta. Una musica alla volta: `libZitto`.
 - In Oggi, Diario e Domani (`oggi/`, un altro documento) la playlist si ferma.
+
+## Ruba, rifatto (Paolo, 30/12/2026)
+- Dove il brano ha la trascrizione, «Ruba» apre SUBITO «Le mani» (`goMani`): niente ricerca a orecchio, niente pagina in mezzo. Lì il riquadro `data-rbk` (`rubaD`, `rubaS`) salva le battute scelte: nome in codice e uso (Per gli assoli, Comping, Turnaround), senza cambiare pagina.
+- Passaggio dei dati: Oggi scrive `X.fu` {k, p, r, da, nb}; la pagina della Scuola conta i secondi visibili in `scuola-ruba-sec` e mette le frasi in `scuola-ruba-coda`; al ritorno `tornato` aggiunge i minuti alla stessa tappa (senza chiedere), riprende la pratica e salva le frasi (`f.mb` = {k, da, n}).
+- Salvare una frase non fa MAI partire la tappa Lick (`SALVD`). Niente scrittura a mano né sul pentagramma da «Ruba»: arriverà una notazione simile a Finale.
+- La pagina con la forma d'onda resta solo per i dischi senza trascrizione.
