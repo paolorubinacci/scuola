@@ -364,3 +364,13 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - `NBR()`: tappe Ascolta (3, apre «Le mani» del brano, il tempo conta lì), Frase (1, quella presa da quel brano, se c'è), Turnaround (2), Comping (0), Con la band (4: stesse mani col piano muto, `X.fu.pn='-'`). Niente tappe «groove» e «tecnica» a parte: Paolo non le vuole. Un'ora: 15, 15, 10, 10, 10 (`MINB`). Il brano è `prog[n].br`, altrimenti `ZB()` tra i suoi preferiti; la tonalità del giorno è quella del brano (`kNB`).
 - `ses.nb` = giornata cominciata con questa struttura; quelle aperte prima restano com'erano. Blues, jazz e funk non cambiano. In Domani le lavagne seguono lo stesso ordine (`G.O`).
 - La seconda sessione, se non sceglie, è il giorno dopo del programma (`prova` 0), non più «La rumba», che resta una scelta in `domani/`.
+
+## Comping e lick jazz: una pagina sola, con la base vera (Paolo, 30/12/2026)
+- `pJz` in `oggi/tool.html.enc`: comping (`tjg`) e lick (`jl1`–`jl10`: `j:1`, `h` di quattro accordi, `len:16`) hanno la stessa pagina. Al centro le tonalità con gli accordi, uno per battuta; battuta in corso e tonalità dopo in evidenza, un tocco su una riga parte da lì. Nel comping niente tastiera; nel lick solo se la chiede, in una tonalità sola.
+- La base è quella sotto i lick dell'MP3 di Paolo «Major II V I Turn Around Licks»: basso e batteria separati dal piano, quattro giri veri (`oggi/audio/jz1-<bpm>-<tonalità>.mp3.enc`; un impulso 0,2 secondi prima della musica dà l'inizio esatto). Mai rimettere basso e batteria finti nei giorni jazz.
+- `jl2`–`jl10` sono trascritti in automatico dall'audio (45 frasi in tutto): titoli veri solo dagli screenshot di Paolo.
+
+## Ogni giorno New Orleans, più jazz o blues (Paolo, 30/12/2026)
+- Prima sessione New Orleans; seconda jazz o blues, a turno (`altro2`). Il funk non torna da solo.
+- Jazz e blues (`JBR`, `ses.jb`): due tappe sole, comping 15′ e lick 15′, stessa base. Primo giro a 110, secondo a 130; tonalità per quarte o nell'ordine che sceglie lui (`X.cj`). Comping: posizioni split (terza e settima a sinistra; quinta e nona, o tredicesima e nona, a destra), poi close voicing; mai le guide tones da sole. Resta lo stesso finché non lo cambia. Il lick blues va su un solo accordo di settima, per quarte: manca la base blues.
+- **Esplora** (`X.esp`, `X.tes`): conto alla rovescia di 45 minuti, un brano, le mani. Nei giorni jazz e blues è una cosa in più, mai obbligatoria. Senza scriverla (o registrarla) una frase non si guadagna; premio = un oggetto per il coccodrillo (jazz) o la rana (blues). Pensata anche per pop e funk.

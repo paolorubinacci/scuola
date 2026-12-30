@@ -3073,7 +3073,7 @@
   "a": "Dr. John",
   "al": "Dr. John’s Gumbo",
   "anno": 1972,
-  "ton": "",
+  "ton": "Mi♭",
   "cat": "piano",
   "cat_sugg": "piano",
   "apri": "audio",
@@ -3117,16 +3117,7 @@
     "da": "rgumbo",
     "st": "pronto",
     "info": {
-     "contrasto": {
-      "2/4": 1.01,
-      "3/4": 1.05,
-      "4/4": 1.06
-     },
-     "metro": "4/4",
-     "bpm": 187,
-     "griglia": "1/4",
-     "note": 1646,
-     "battiti": "beat_this"
+     "note": 1680
     }
    }
   ],
@@ -3148,7 +3139,8 @@
     "t": "Sessiondays · 1972 Dr. John, Gumbo",
     "u": "https://sessiondays.com/2021/08/16/1972-dr-john-gumbo/"
    }
-  ]
+  ],
+  "strut": "Parti di 8 battute e blues di 12, tutte in Mi♭. Contate su questa registrazione."
  },
  "lonelynights": {
   "t": "Those Lonely Lonely Nights",
@@ -3199,16 +3191,7 @@
     "da": "rking74",
     "st": "pronto",
     "info": {
-     "contrasto": {
-      "2/4": 1.01,
-      "3/4": 1.03,
-      "4/4": 1.06
-     },
-     "metro": "4/4",
-     "bpm": 75,
-     "griglia": "1/3",
-     "note": 2686,
-     "battiti": "beat_this"
+     "note": 2880
     }
    }
   ],
@@ -3219,7 +3202,7 @@
     "img": "ver/drjohn.jpg.enc"
    }
   ],
-  "bar": "Ballata lenta in 12/8",
+  "bar": "Slow in 12/8, due accordi",
   "breve": "È il primo successo di Earl King: esce nel 1955 per la Ace Records ed entra nella classifica rhythm and blues di Billboard. Dr. John la riprende nel 1972 in «Dr. John’s Gumbo». Qui la canta Earl King con The Meters, e al piano c’è Dr. John.",
   "fonti": [
    {
@@ -3230,6 +3213,7 @@
     "t": "Rubber City Review · Earl King",
     "u": "https://rubbercityreview.com/?p=20271"
    }
-  ]
+  ],
+  "strut": "Giri di 8 battute in 12/8, con due soli accordi: quattro battute di Si♭ e quattro di Mi♭. Contati su questa registrazione."
  }
 }

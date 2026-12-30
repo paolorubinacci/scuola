@@ -1284,5 +1284,117 @@
    ]
   ],
   "nota": "Giri di 8 battute, contati sulla sinistra del piano; il giro 8 ne ha 9. I primi 20 secondi sono fuori tempo e non hanno battute: si ascoltano dal disco."
+ },
+ "lonelynights/rking74": {
+  "ton": "Si♭",
+  "sez": [
+   [
+    0,
+    2,
+    "Intro"
+   ],
+   [
+    2,
+    8,
+    "Giro 1",
+    "cantato"
+   ],
+   [
+    10,
+    8,
+    "Giro 2",
+    "cantato"
+   ],
+   [
+    18,
+    8,
+    "Giro 3",
+    "strumentale"
+   ],
+   [
+    26,
+    8,
+    "Giro 4",
+    "strumentale"
+   ],
+   [
+    34,
+    8,
+    "Giro 5",
+    "la voce torna alla fine"
+   ],
+   [
+    42,
+    8,
+    "Giro 6",
+    "cantato"
+   ],
+   [
+    50,
+    5,
+    "Finale",
+    "strumentale"
+   ]
+  ],
+  "nota": "Giri di 8 battute in 12/8, contati sul basso: quattro di Si♭, quattro di Mi♭."
+ },
+ "hueysmithmedley/rgumbo": {
+  "ton": "Mi♭",
+  "sez": [
+   [
+    0,
+    2,
+    "Intro"
+   ],
+   [
+    2,
+    8,
+    "Parte 1",
+    "8 battute"
+   ],
+   [
+    10,
+    8,
+    "Parte 2",
+    "8 battute"
+   ],
+   [
+    18,
+    8,
+    "Parte 3",
+    "8 battute"
+   ],
+   [
+    26,
+    12,
+    "Parte 4",
+    "blues di 12"
+   ],
+   [
+    38,
+    8,
+    "Parte 5",
+    "8 battute"
+   ],
+   [
+    46,
+    12,
+    "Parte 6",
+    "blues di 12"
+   ],
+   [
+    58,
+    12,
+    "Parte 7",
+    "blues di 12"
+   ],
+   [
+    70,
+    11,
+    "Finale",
+    "strumentale"
+   ]
+  ],
+  "nota": "Contate sul basso: parti di 8 battute e blues di 12, tutte in Mi♭. Dove comincia ognuna delle tre canzoni non è segnato."
  }
 }

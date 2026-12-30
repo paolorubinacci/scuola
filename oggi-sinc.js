@@ -17,7 +17,7 @@ window.SALTI=(()=>{const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('s
  /* giorni senza pratica di cui si può ancora dire il motivo */
  vuoti:()=>{const q=oggi(),S=(L('oggi',null)||{}).sal||[];return[0,-1,-2].map(n=>piu(q,n)).filter(d=>ms(d)<6e4&&!S.some(s=>s.d===d))}}})();
 (()=>{const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('scuola-'+k))??d}catch{return d}},M=(k,v)=>{try{localStorage.setItem('scuola-'+k,JSON.stringify(v))}catch{}};
-const U='https://api.github.com/repos/PaoloRubinacci/scuola/contents/oggi.json.enc',VOCI=['sc','ov','gs','dur','giorni','ses','bx','grx','bas','gt','k12','prog','noi','vi','frasi','rec','vg','man','riga','ab','fis','luci','ria','fg','fd','app','nomi','sal','due'],SALE=new TextEncoder().encode('nola-oggi-stato!');
+const U='https://api.github.com/repos/PaoloRubinacci/scuola/contents/oggi.json.enc',VOCI=['sc','ov','gs','dur','giorni','ses','bx','grx','bas','gt','k12','prog','noi','vi','frasi','rec','vg','man','riga','ab','fis','luci','ria','fg','fd','app','nomi','sal','due','cj','esp','tes'],SALE=new TextEncoder().encode('nola-oggi-stato!');
 /* la chiave si ricava dalla password; se una volta non riesce (iPad appena riacceso) non resta bloccata: si rifà */
 let CH=null;const chiave=()=>CH=CH||(async()=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(L('pw','')).trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:SALE,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})().catch(e=>{CH=null;throw e});
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
