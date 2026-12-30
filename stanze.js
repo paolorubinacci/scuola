@@ -11,7 +11,7 @@ const X=()=>{try{return JSON.parse(localStorage.getItem('scuola-oggi'))||{}}catc
 /* il giorno di pratica, da un'alba all'altra */
 const oggi=()=>{const x=X(),g=(x.giorni||[]).slice(-1)[0];if(x.ses&&x.ses.d0)return iso(new Date(x.ses.d0).getTime()+432e5);if(!x.ses&&g&&window.ALBA&&Date.now()<ALBA(g.d))return g.d;const i=iso(Date.now()-864e5);return window.ALBA&&Date.now()<ALBA(i)?i:iso(Date.now())};
 const due=r=>{const i=String(r||'').lastIndexOf(' in ');return i<0?[r||'','']:[r.slice(0,i),r.slice(i+1)]};
-const tit=k=>{const x=X();if(k==='diario'){const d=new Date(oggi()+'T12:00');return[d.toLocaleDateString('it-IT',{weekday:'long'}),d.toLocaleDateString('it-IT',{day:'numeric',month:'long'})]}if(k==='domani')return due(x.fd&&x.fd.r);const g=(x.giorni||[]).slice(-1)[0];return due(!x.ses&&g&&g.rg&&window.ALBA&&Date.now()<ALBA(g.d)?g.rg:x.riga)};
+const tit=k=>{const x=X();if(k==='diario'){const d=new Date(oggi()+'T12:00');return[d.toLocaleDateString('it-IT',{weekday:'long'}),d.toLocaleDateString('it-IT',{day:'numeric',month:'long'})]}/* Oggi e Domani: solo il titolo, niente stile né tonalità (Paolo, 31/12/2026) */return['','']};
 const titolo=k=>{const[a,b]=tit(k);return`<h1 class="rmt"><b>${k}</b>${a?`<span class="rmx"><i>${esc(a)}</i><small>${esc(b)}</small></span>`:''}</h1>`};
 const barra=(qui,va)=>{const n=E('nav','stn','<i class="stt"></i>');n.setAttribute('aria-label','Le stanze');n.dataset.q=N.indexOf(qui);for(const k of N){const b=E('button','',k[0].toUpperCase()+k.slice(1));b.type='button';if(k===qui)b.setAttribute('aria-current','page');b.onclick=()=>{if(k!==qui)va(k)};n.append(b)}return n};
 /* le altre due stanze si preparano mentre questa è ferma: quando si passa sono già pronte */
