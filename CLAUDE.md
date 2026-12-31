@@ -398,3 +398,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Lick del giorno: `jScegli`, ▶ fa sentire l'originale. I lick jazz sono nati sul 2-5-1-6: nella quarta battuta il 6, 7 e 8 suonano sul VI.
 - **Pratica breve** (`emDl`, `X.eme`): 10 o 15 minuti, metà comping e metà lick, quattro tonalità per volta; conta per i giorni di fila e la giornata resta aperta. Sta in «Quanto tempo hai?», «La giornata» e «Oggi non posso».
 - Esplora: sempre 45 minuti, è un timer.
+
+## Porta a casa, ovunque (Paolo, 31/12/2026)
+- `portaCasa(o)` in `src/app.html`: un solo pannello per prendere un passaggio da corsi e tutorial (`film`, `clip`), tastiere degli spartiti (`kbHTML`), video e dischi del Repertorio, mani e groove. Si ritoccano inizio e fine (mezzo secondo), si sceglie Lick / Comping / Turnaround / Groove, lo stile e il nome. «Salva e trascrivi» apre subito la notazione in Oggi (`#trascrivi-<id>`). Ogni lettore nuovo deve averlo.
+- In Oggi: `f.vi` = {s: file cifrato, a, b, au}, `f.nt` = le note (da una tastiera arrivano già scritte, `ntDaKb`), `pasV(f)` = il lettore del passaggio in giro e rallentato. Una frase scritta vale come lick su tutte le basi (`conEv`). In fondo alla lista si trovano solo i lick dei corsi: i suoi vengono prima.
+- **Esplora è un timer che gira in tutta l'app** (`espGiro`, `espDove`, `espChip` nella testata), non un brano solo.
