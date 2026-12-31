@@ -46,3 +46,5 @@
 .pic .rlf{font-size:42px;color:#2a3a6b}.pic .rlf p{margin:0;white-space:pre-wrap;overflow:hidden;max-height:360px}.pic path{stroke-width:.7px}
 /* mentre la parete scorre niente vetro sfocato sotto la barra: è quello che pesa di più */
 .stz.pas .stn,.stz.arr .stn,#rmc .stn{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#f8f3ea,#efe8dc)}.stz.pas .rmw{will-change:transform}
+/* in verticale il pavimento continua sotto la barra (Paolo, 31/12/2026): mai una striscia vuota */
+.stz.vt .fon{-webkit-box-reflect:below 0}
