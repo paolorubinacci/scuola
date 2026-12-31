@@ -48,3 +48,5 @@
 .stz.pas .stn,.stz.arr .stn,#rmc .stn{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#f8f3ea,#efe8dc)}.stz.pas .rmw{will-change:transform}
 /* in verticale il pavimento continua sotto la barra (Paolo, 31/12/2026): mai una striscia vuota */
 .stz.vt .fon{-webkit-box-reflect:below 0}
+/* iPad in verticale: la stanza intera, con l'animale sulla poltrona (Paolo, 31/12/2026) */
+@media (orientation:portrait) and (min-width:740px){.stz.vt,.stz.vt .sto{--u:calc(100cqw/7.8)!important}}
