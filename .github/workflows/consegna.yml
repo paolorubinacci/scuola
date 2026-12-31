@@ -1,0 +1,31 @@
+name: Animazioni - consegna
+on:
+  push:
+    branches: [animazioni]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  consegna:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: giu
+          run-id: 52926041886
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: paolorubinacci/scuola
+      - run: |
+          pip install -q pillow --break-system-packages
+          mkdir r; cd r; git init -q -b animazioni-out
+          cat > /tmp/c.py <<'P'
+          import glob,os
+          from multiprocessing import Pool
+          from PIL import Image
+          def f(p):
+              o='/'.join(p.split('/')[-2:])[:-4]+'.webp';os.makedirs(os.path.dirname(o),exist_ok=True);Image.open(p).save(o,lossless=True,quality=60,method=3,exact=True)
+          if __name__=='__main__':Pool(4).map(f,glob.glob('../giu/*/*/*.png'))
+          P
+          python3 /tmp/c.py
+          git add -A; git -c user.name=bot -c user.email=scuola-bot@users.noreply.github.com commit -qm f
+          git push -q -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/paolorubinacci/scuola animazioni-out
