@@ -384,7 +384,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - La rana c'è anche su iPhone e iPad in verticale nei giorni blues, sulla poltrona (`stanza/poltrona.webp`).
 
 ## Oggi e Domani: solo il titolo (Paolo, 31/12/2026)
-- Accanto a OGGI e DOMANI niente stile né tonalità («Blues in Do»): blues e New Orleans non si alternano più, stanno nello stesso giorno; se è un giorno jazz o blues lo dice l'animale. Vale anche per l'insegna della casa. In Domani, toccando il titolo si cambiano stile e tonalità.
+- Accanto a OGGI e DOMANI niente stile né tonalità («Blues in Do»): blues e New Orleans non si alternano più, stanno nello stesso giorno; se è un giorno jazz o blues lo dice l'animale. Vale anche per l'insegna della casa. Accanto (sotto, su iPhone) c'è solo la **data**, come nel Diario, in tutte e tre le stanze (`tit` in `stanze.js`; Paolo, 31/12/2026, 02:44). In Domani, toccando il titolo si cambiano stile e tonalità.
 
 ## Rana e coccodrillo: la pratica blues o jazz (Paolo, 31/12/2026). Vale questo dove contrasta con quanto sopra
 - I cinque quadri di Oggi sono **sempre New Orleans** (Esplora, Groove, Comping, Frase, Turnaround). Blues o jazz, a turno (`altS(n)`, `prog[n].a`, `ses.a`, `g.a`), stanno nell'animale sulla poltrona: rana = blues, coccodrillo = jazz (`stanza/cocco-*.webp`). Dorme finché il comping non è fatto.
