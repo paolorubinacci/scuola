@@ -997,8 +997,8 @@ body:has(.dst) #dock,body:has(.dlb) #dock,body:has(.dst) #lib,body:has(.dlb) #li
  .dse{margin-top:6px;padding-top:8px}.dba,.dul{display:none}.dse .dto{font-size:14.5px}.dgr textarea{font-size:18px}
  .dna{bottom:calc(17px + var(--safe-b))}.dna button{height:44px;min-width:42px;padding:0 13px;font-size:16px}.dna button[data-dv]{padding:0 8px}}
 /* gli animali del Diario: dormono sulla poltrona, senza strumento */
-.ani{all:unset;position:absolute;display:block;z-index:2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:url(oggi/stanza/rana4-dorme.webp) 0 0/100% 100% no-repeat;transform:scaleX(-1)}
-.ani.coc{background-image:url(oggi/stanza/cocco4-dorme.webp)}.ani:focus-visible{outline:3px solid #ffb95f}
+.ani{all:unset;position:absolute;display:block;z-index:2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:url(oggi/stanza/rana5-dorme.webp) 0 0/100% 100% no-repeat;transform:scaleX(-1)}
+.ani.coc{background-image:url(oggi/stanza/cocco5-dorme.webp)}.ani:focus-visible{outline:3px solid #ffb95f}
 .dst .ran{left:1.440%;top:64.555%;width:21.186%;height:26.797%}.dst .coc{left:-.250%;top:60.901%;width:24.153%;height:31.060%}
 .dst .vr.ran,.dst .dpol{left:13.1%;top:81.300%;width:32.2%;height:19.700%}.dst .vr.coc{left:11.170%;top:78.610%;width:36.710%;height:22.830%}.dst .vr{transform:none}.dst .dpol{position:absolute;z-index:1;pointer-events:none}
 
@@ -1010,7 +1010,7 @@ body:has(.dst) #dock,body:has(.dlb) #dock,body:has(.dst) #lib,body:has(.dlb) #li
 .gan>div{position:relative;height:100%;aspect-ratio:500/440}.gan.c>div{aspect-ratio:570/510}.gan .ani{position:absolute;inset:0;height:auto}.gan img{position:absolute;left:0;top:0;width:100%;height:100%}.gan.c img{left:5.260%;top:11.800%;width:87.700%;height:86.300%}
 
 /* webp animati, da 72 a 120 pose: niente fogli da scorrere */
-.ani.leg{background-image:url(oggi/stanza/rana4-legge.webp)}.ani.coc.leg{background-image:url(oggi/stanza/cocco4-legge.webp)}.ani.man{background-image:url(oggi/stanza/rana4-mangia.webp)}.ani.coc.man{background-image:url(oggi/stanza/cocco4-mangia.webp)}
+.ani.leg{background-image:url(oggi/stanza/rana5-legge.webp)}.ani.coc.leg{background-image:url(oggi/stanza/cocco5-legge.webp)}.ani.man{background-image:url(oggi/stanza/rana5-mangia.webp)}.ani.coc.man{background-image:url(oggi/stanza/cocco5-mangia.webp)}
 .mkt{width:min(480px,92vw)!important;display:grid;grid-template-columns:1fr 1fr;gap:10px}.mkt h2,.mkt p{grid-column:1/-1;margin:0!important}.mkt .btn{width:100%!important;margin:6px 0 0!important;text-decoration:none!important}.mkt .btn[data-x]{background:#fff!important;border:1px solid #d9cfb4!important}
 /* lezione: schede sopra, il video sta in una schermata */
 .lzh .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}.t-nola .chero.lzh{padding:2px 0 10px}.t-nola .chero.lzh h1{font-size:clamp(25px,7vw,34px);margin:2px 0 0;text-wrap:balance}.lzh .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3819,7 +3819,7 @@ const dSalto=d=>{const s=window.SALTI&&SALTI.stati()[d];return s?`<div class="df
 function dMini(cv,d){const I=dInk(d),W=cv.clientWidth,H=cv.clientHeight,r=Math.min(3,devicePixelRatio||1);if(!I||!W)return;cv.width=W*r;cv.height=H*r;const c=cv.getContext('2d'),z=W/10000*r;c.lineCap=c.lineJoin='round';for(const t of I.s){c.strokeStyle=['#2b3fb0','#c2331f','#0f7a68'][t.c]||'#2b3fb0';c.lineWidth=Math.max(.8*r,20*z);c.beginPath();for(let j=0;j<t.p.length;j+=2)c[j?'lineTo':'moveTo'](t.p[j]*z,t.p[j+1]*z);c.stroke()}}
 const dBox=q=>`left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%`;
 /* rana = blues, coccodrillo = jazz. In Oggi c'è quello del giorno, nel Diario l'altro (Paolo, 29/12/2026) */
-const genOggi=()=>{const X=dOggi(),n=(X.giorni||[]).length,v=q=>q==='jazz'||q==='blues'?q:null,p=(X.prog||{})[n]||{};if(X.ses&&v(X.ses.a))return X.ses.a;if(v(p.a||p.s))return p.a||p.s;for(const g of[...(X.giorni||[])].reverse()){const q=v(g.a)||v(g.s);if(q)return g.a&&(g.p[5]||0)+(g.p[6]||0)<180?q:q==='jazz'?'blues':'jazz'}return'jazz'},genDia=()=>genOggi()==='jazz'?'blues':'jazz',posDia=k=>'';/* legge e mangia: quando ci sono i fotogrammi */
+const genOggi=()=>{const X=dOggi(),n=(X.giorni||[]).length,v=q=>q==='jazz'||q==='blues'?q:null,p=(X.prog||{})[n]||{};if(X.ses&&v(X.ses.a))return X.ses.a;if(v(p.a||p.s))return p.a||p.s;for(const g of[...(X.giorni||[])].reverse()){const q=v(g.a)||v(g.s);if(q)return g.a&&(g.p[5]||0)+(g.p[6]||0)<180?q:q==='jazz'?'blues':'jazz'}return'jazz'},genDia=()=>genOggi()==='jazz'?'blues':'jazz',posDia=k=>['',' leg',' man'][(Math.round(dDat(dQui()).getTime()/864e5)+(k||0))%3];
 /* i giorni di un genere: solo quello che è davvero di quel genere, comping e lick (Paolo, 31/12/2026, 08:03) */
 const genGiorni=a=>{const X=dOggi(),D=[...new Set([...(X.giorni||[]).map(g=>g.d),dQui()])].sort().reverse(),o=[];for(const d of D){const l=[];for(const f of dFatto(d)){const tutto=new RegExp('^'+a,'i').test(f.r||'');for(const x of f.l)if(x[2]>0&&(new RegExp(a+'$','i').test(x[0])||(tutto&&/^(comping|lick)$/i.test(x[0]))))l.push([x[0].replace(new RegExp(' '+a+'$','i'),''),x[1]||'',x[2]])}if(l.length)o.push({d,l,m:l.reduce((s,x)=>s+x[2],0)})}return o};
 function renderGen(a){theme('t-nola t-dst');ascStop();updStreak();const G=genGiorni(a),T=G.reduce((s,g)=>s+g.m,0),J=a==='jazz',C={};for(const g of G)for(const x of g.l)if(x[1]){const k=x[0]+'|'+x[1];(C[k]=C[k]||{t:x[0],n:x[1],m:0,g:0}).m+=x[2];C[k].g++}const OG=[...new Set((dOggi().tes||[]).filter(t=>t.s===a).map(t=>(t.o||0)%7))].sort(),P=Object.values(C).sort((x,y)=>y.m-x.m).slice(0,OG.length?4:5);
