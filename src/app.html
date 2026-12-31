@@ -997,18 +997,20 @@ body:has(.dst) #dock,body:has(.dlb) #dock,body:has(.dst) #lib,body:has(.dlb) #li
  .dse{margin-top:6px;padding-top:8px}.dba,.dul{display:none}.dse .dto{font-size:14.5px}.dgr textarea{font-size:18px}
  .dna{bottom:calc(17px + var(--safe-b))}.dna button{height:44px;min-width:42px;padding:0 13px;font-size:16px}.dna button[data-dv]{padding:0 8px}}
 /* gli animali del Diario: dormono sulla poltrona, senza strumento */
-.ani{all:unset;position:absolute;display:block;z-index:2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:url(oggi/stanza/rana-diario.webp) 0 0/600% 400% no-repeat;animation:anx .8s steps(6,jump-none) infinite,any 3.2s steps(4,jump-none) infinite;transform:scaleX(-1)}
-@keyframes anx{from{background-position-x:0}to{background-position-x:100%}}@keyframes any{from{background-position-y:0}to{background-position-y:100%}}
-.ani.coc{background-image:url(oggi/stanza/cocco-diario.webp)}.ani:focus-visible{outline:3px solid #ffb95f}
+.ani{all:unset;position:absolute;display:block;z-index:2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:url(oggi/stanza/rana4-dorme.webp) 0 0/100% 100% no-repeat;transform:scaleX(-1)}
+.ani.coc{background-image:url(oggi/stanza/cocco4-dorme.webp)}.ani:focus-visible{outline:3px solid #ffb95f}
 .dst .ran{left:1.440%;top:64.555%;width:21.186%;height:26.797%}.dst .coc{left:-.250%;top:60.901%;width:24.153%;height:31.060%}
 .dst .vr.ran,.dst .dpol{left:13.1%;top:81.300%;width:32.2%;height:19.700%}.dst .vr.coc{left:11.170%;top:78.610%;width:36.710%;height:22.830%}.dst .vr{transform:none}.dst .dpol{position:absolute;z-index:1;pointer-events:none}
-.stz.pas .ani{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.ani{animation:none!important}}
+
 .gan{height:min(34%,230px);display:grid;place-items:center;margin:0 0 14px}.gan .ani{position:relative;height:100%;aspect-ratio:500/440;cursor:default;pointer-events:none;transform:none}.gan .ani.coc{aspect-ratio:570/510}
 .gpr{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin:-4px 0 12px}.gpr i{width:58px;height:58px;background:url(oggi/stanza/premi.webp) 0 0/700% 100% no-repeat}
 .dgen .dda i{font-size:34px!important}.dgen .dda{height:auto;min-height:58px}.dgen .df h3{font-size:20px;margin-bottom:8px}
 .gli button{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 2px;min-height:56px;align-content:center;border-top:1px solid #e0d4b6}.gli button:first-of-type{border-top:0}.gli button b{font:700 19px/1.2 "BarlowSC",sans-serif;color:#1d4a55}.gli button b::first-letter{text-transform:uppercase}.gli button i{font:700 18px/1.2 "BarlowSC",sans-serif;color:#a2552a}.gli button span{grid-column:1/-1;font:700 16px/1.3 "BarlowSC",sans-serif;color:#6a6653}.gli button:active{opacity:.6}.gli button:focus-visible{outline:3px solid #c9954a}.gvu{font-size:18px;color:#5b5746}
 @media(max-width:739px){.gan{height:170px;margin:0 0 6px}.dgen .dda i{font-size:28px!important}.gli{overflow:visible!important;padding-bottom:18px!important}.gli button{min-height:52px;padding:9px 2px}}
 .gan>div{position:relative;height:100%;aspect-ratio:500/440}.gan.c>div{aspect-ratio:570/510}.gan .ani{position:absolute;inset:0;height:auto}.gan img{position:absolute;left:0;top:0;width:100%;height:100%}.gan.c img{left:5.260%;top:11.800%;width:87.700%;height:86.300%}
+
+/* webp animati, da 72 a 120 pose: niente fogli da scorrere */
+.ani.leg{background-image:url(oggi/stanza/rana4-legge.webp)}.ani.coc.leg{background-image:url(oggi/stanza/cocco4-legge.webp)}.ani.man{background-image:url(oggi/stanza/rana4-mangia.webp)}.ani.coc.man{background-image:url(oggi/stanza/cocco4-mangia.webp)}
 .mkt{width:min(480px,92vw)!important;display:grid;grid-template-columns:1fr 1fr;gap:10px}.mkt h2,.mkt p{grid-column:1/-1;margin:0!important}.mkt .btn{width:100%!important;margin:6px 0 0!important;text-decoration:none!important}.mkt .btn[data-x]{background:#fff!important;border:1px solid #d9cfb4!important}
 /* lezione: schede sopra, il video sta in una schermata */
 .lzh .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}.t-nola .chero.lzh{padding:2px 0 10px}.t-nola .chero.lzh h1{font-size:clamp(25px,7vw,34px);margin:2px 0 0;text-wrap:balance}.lzh .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

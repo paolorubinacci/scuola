@@ -1,7 +1,7 @@
 /* Le tre stanze (Diario, Domani, Oggi): stesse misure, stesso titolo, stessa barra, stesso pallino. Lo usano index.html, oggi/index.html e lo strumento cifrato. */
 @font-face{font-family:RmTitolo;src:url(/fonts/NolaMardiGras.ttf);font-display:block}
 @font-face{font-family:RmTesto;src:url(/fonts/BarlowSemiCondensed-700.woff2);font-weight:700;font-display:block}
-.stz{--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);position:absolute;inset:0;overflow:hidden;container-type:size;background:#122a45}
+.stz{--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);position:absolute;inset:0;overflow:hidden;container-type:size;background:#3a221c}
 .stz .rmw{position:absolute;inset:0;overflow:hidden;contain:paint}
 .stz .sto{position:absolute;left:50%;transform:translateX(-50%);width:max(100cqw,143.7cqh);aspect-ratio:9.7/6.75;top:calc((100cqh - max(100cqw,143.7cqh)/1.437)*.27);isolation:isolate;container-type:inline-size}
 .stz.vt,.stz.vt .sto{--u:clamp(100cqw/7.8,(100cqh - 78px)/8.2,100cqw/5.2)}
