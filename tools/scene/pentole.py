@@ -1,6 +1,6 @@
 from base_gr import *
 # quattro pentole smaltate con le finiture di quelle della cucina di Domani; n = quanti pezzi dentro
-COL={'gr':'#0e7482','comp':'#d9c9a6','f':'#5b2c96','ta':'#1f6e4b'}
+COL={'gr':'#7d1f16','comp':'#d9c9a6','f':'#5b2c96','ta':'#1f6e4b'}
 def nota(par,x,y,z,ry,k,due):
     m=mat('notad','#ffc24a',.22,.9)
     e=bpy.data.objects.new('e',None);C.objects.link(e);e.parent=par;e.location=(x,y,z);e.rotation_euler=(-.12,ry,0);e.scale=(k,)*3
