@@ -3,9 +3,15 @@
 /* l'alba di Parigi del giorno dopo (la stessa di oggi-sinc.js) */
 window.ALBA=d=>{const[y,m,g]=d.split('-').map(Number),R=Math.PI/180,la=48.79,lo=2.36,T=Date.UTC(y,m-1,g+1),n=T/864e5-10957.5+.5-lo/360,M=(357.5291+.98560028*n)%360,C=1.9148*Math.sin(M*R)+.02*Math.sin(2*M*R),l=(M+C+282.9372)%360,tr=n+.0053*Math.sin(M*R)-.0069*Math.sin(2*l*R),de=Math.asin(Math.sin(l*R)*Math.sin(23.44*R)),w=Math.acos((Math.sin(-.833*R)-Math.sin(la*R)*Math.sin(de))/(Math.cos(la*R)*Math.cos(de)))/R;return(tr-w/360+10957.5)*864e5};
 window.RM=(()=>{
+/* fuori è giorno, tramonto o notte, come a Parigi in questo momento */
+const LX={},luceF=()=>{const t=Date.now();if(LX.t&&t-LX.t<6e4)return LX.l;const R=Math.PI/180,n=t/864e5-10957.5,g=(357.5291+.98560028*n)*R,l=(280.4665+.98564736*n+1.9148*Math.sin(g)+.02*Math.sin(2*g))*R,de=Math.asin(Math.sin(l)*Math.sin(23.44*R)),ar=Math.atan2(Math.cos(23.44*R)*Math.sin(l),Math.cos(l)),H=(280.46061837+360.98564736629*n+2.36)*R-ar,a=Math.asin(Math.sin(48.79*R)*Math.sin(de)+Math.cos(48.79*R)*Math.cos(de)*Math.cos(H))/R;LX.t=t;return LX.l=a>7?'g':a>-6?'t':'n'};
+const segna=()=>{document.documentElement.dataset.luce=luceF()};segna();setInterval(segna,6e4);
 const N=['diario','domani','oggi'],L=matchMedia('(orientation:landscape) and (min-width:900px)'),B=/\/oggi\//.test(location.pathname)?'../':'',MS=740,EA='cubic-bezier(.6,.02,.2,1)',
  F={diario:['casa/diario5.webp','casa/diario5-v.webp'],domani:['oggi/stanza/locale5.webp','oggi/stanza/locale4-v.webp'],oggi:['oggi/stanza/larga5.webp','oggi/stanza/verticale4.webp']},
- src=k=>B+F[k][+!L.matches],G=B+'icons/giglio.webp',calma=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,
+ /* le stanze con le due finestre: stesso punto e stessa misura in Domani e in Oggi. 'scuola-fin' = cosa si vede (m mercato) e cosa c'è sul davanzale (c cesto, v vasi); x = giorno senza finestre */
+ F4={domani:['oggi/stanza/domani6.webp','oggi/stanza/domani6-v.webp'],oggi:['oggi/stanza/oggi6.webp','oggi/stanza/oggi6-v.webp']},FP=[[[1.653,26.127,13.220,31.121],[85.127,26.127,13.220,31.121]],[[16.855,28.7,11.538,13.042],[71.606,28.7,11.538,13.042]]],
+ fst=k=>{try{return JSON.parse(localStorage.getItem('scuola-fin')||'{}')[k[0]]||(k==='domani'?'m':'c')}catch(e){return'm'}},q4=k=>!!F4[k]&&!!F4[k][+!L.matches]&&fst(k)!=='x',
+ /* di giorno le stesse stanze, con più luce (Paolo, 31/12/2026) */src=k=>{const f=(q4(k)?F4:F)[k][+!L.matches];return B+(q4(k)&&luceF()==='g'?f.replace('6','6g'):f)},G=B+'icons/giglio.webp',calma=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,
  E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const X=()=>{try{return JSON.parse(localStorage.getItem('scuola-oggi'))||{}}catch(e){return{}}},iso=t=>{const x=new Date(t);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
 /* il giorno di pratica, da un'alba all'altra */
@@ -17,7 +23,12 @@ const titolo=k=>{const[a,b]=tit(k);return`<h1 class="rmt"><b>${k}</b>${a?`<span 
 const barra=(qui,va)=>{const n=E('nav','stn','<i class="stt"></i>');n.setAttribute('aria-label','Le stanze');n.dataset.q=N.indexOf(qui);for(const k of N){const b=E('button','',k[0].toUpperCase()+k.slice(1));b.type='button';if(k===qui)b.setAttribute('aria-current','page');b.onclick=()=>{if(k!==qui)va(k)};n.append(b)}return n};
 /* le altre due stanze si preparano mentre questa è ferma: quando si passa sono già pronte */
 const PRE={},prepara=k=>{const u=src(k);return PRE[u]||(PRE[u]=(()=>{const i=new Image();i.className='fon';i.alt='';i.decoding='sync';i.src=u;return{i,p:i.decode?i.decode().catch(()=>{}):Promise.resolve()}})())},vicine=qui=>setTimeout(()=>N.forEach(k=>k!==qui&&prepara(k)),700);
-const quadro=k=>`<div class="sto"><img class="fon" src="${src(k)}" alt="" decoding="sync">${titolo(k)}</div>`;
+const pos=q=>`left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%`;
+/* le due finestre (Paolo, 31/12/2026) */
+const fin=k=>!q4(k)?[]:FP[+!L.matches].map((q,i)=>{const e=E('img','fin'),m=k==='domani'||fst(k)==='m'?'m':'s';e.src=B+`oggi/stanza/fin-${k[0]}-${i?'d':'s'}${m}${luceF()}.webp`;e.alt='';e.decoding='sync';e.draggable=false;e.style.cssText=pos(q);return e});
+/* il cesto, o i vasi, sul davanzale di sinistra: solo in Oggi */
+const cesto=f=>{if(!q4('oggi')||fst('oggi')==='m')return null;const q=FP[+!L.matches][0],c=fst('oggi')==='c',e=E('button','fin ces',`<img src="${B}oggi/stanza/${c?'cesto':'vasi'}.webp" alt="">`);e.type='button';e.setAttribute('aria-label','Gli ingredienti di oggi');e.style.cssText=`left:${q[0]+q[2]*.24}%;width:${q[2]*.52}%;top:${q[1]+q[3]*.62}%;height:${q[3]*.275}%`;if(f)e.onclick=f;return e};
+const quadro=k=>`<div class="sto"><img class="fon" src="${src(k)}" alt="" decoding="sync">${fin(k).map(e=>e.outerHTML).join('')}${k==='oggi'&&cesto()?cesto().outerHTML:''}${titolo(k)}</div>`;
 let corre=0;
 /* z = .stz della stanza di adesso */
 function passa(z,qui,a,fine){if(corre)return;const n=z.querySelector('.stn');if(calma()){fine();return}corre=1;const d=N.indexOf(a)>N.indexOf(qui)?1:-1,/* da Oggi a Diario e ritorno si attraversa Domani, senza fermarsi, come la luce della barra (Paolo, 28/12/2026) */K=Math.abs(N.indexOf(a)-N.indexOf(qui)),ms=K>1?1050:MS,ea=K>1?'cubic-bezier(.5,.08,.35,1)':EA,w=z.querySelector('.rmw'),q=E('div','rmw',quadro(a)),P=prepara(a),im=P.i;q.querySelector('.fon').replaceWith(im);q.style.transform=`translateX(${d*K*100}%)`;w.after(q);let mz=null,MP=null;if(K>1){const k=N[1];mz=E('div','rmw',quadro(k));MP=prepara(k);mz.querySelector('.fon').replaceWith(MP.i);mz.style.transform=`translateX(${d*100}%)`;w.after(mz);delete PRE[src(k)]}
@@ -40,4 +51,4 @@ function libro(sto,k,o={}){const P=PAG[k][+!L.matches],passo=o.passo||36,prima=o
  n.innerHTML=`<svg viewBox="0 0 ${W} ${W}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" vector-effect="non-scaling-stroke"/></svg><div class="rlf"></div><div class="rlf"></div>`;const F=[...n.querySelectorAll('.rlf')];F.forEach(f=>{f.style.setProperty('--r',passo+'px');f.style.paddingTop=prima-passo+'px'});
  const met=()=>{const w=sto.clientWidth/100,h=sto.clientHeight/100;if(!w)return;P.forEach((g,s)=>{const A=u=>[0,1].map(v=>{const p=sulla(g,u,v);return[p[0]*w,p[1]*h]}),de=A(1/12),ta=A(1),[l,r]=s?[de,ta]:[ta,de];F[s].style.transform=piega([l[0],r[0],r[1],l[1]],FW,FH)})};
  sto.append(n);met();if(window.ResizeObserver)new ResizeObserver(met).observe(sto);return{l:F[0],r:F[1],n}}
-return{libro,N,L,src,G,titolo,tit,barra,passa,arriva,copri,scopri,oggi,due}})();
+return{fin,cesto,q4,libro,N,L,src,G,titolo,tit,barra,passa,arriva,copri,scopri,oggi,due}})();

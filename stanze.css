@@ -7,7 +7,9 @@
 .stz.vt,.stz.vt .sto{--u:clamp(100cqw/7.8,(100cqh - 78px)/8.2,100cqw/5.2)}
 .stz.vt .sto{width:calc(var(--u)*7.8);aspect-ratio:7.8/11.3;top:calc(var(--u)*-.85 + var(--st)*.8);container-type:normal}
 .stz .fon{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stz .fin{position:absolute;display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.stz .ces{all:unset;position:absolute;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.stz .ces img{display:block;width:100%;filter:drop-shadow(0 3px 3px #0009)}.stz .ces:focus-visible{outline:3px solid #ffb95f}
 .stz::after{content:"";position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(#06142ad9,#06142a00);pointer-events:none;z-index:2}.stz.vt::after{display:none}
+:root[data-luce=g] .stz::after{opacity:.6}
 /* il titolo: su iPad accanto, su iPhone sotto, sempre nello stesso punto e con gli stessi corpi */
 .stz .rmt{position:absolute;left:0;right:0;top:9.8%;height:9.4%;display:flex;justify-content:center;align-items:center;gap:1.7cqw;margin:0;padding:0;pointer-events:none;z-index:3;font-size:0}
 .stz .rmt>b{text-transform:uppercase;font:400 6.4cqw/1 RmTitolo,NolaMardiGras,Georgia,serif;letter-spacing:.02em;color:#ffb95f;text-shadow:0 .09cqw 0 #d98a35,0 .18cqw 0 #b56c25,0 .27cqw 0 #8a4c1a,0 .6cqw 1.1cqw #04181dcc}
@@ -31,9 +33,9 @@
 .rmb svg.an{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:4}.rmb svg.an circle:first-child{stroke:#ffffff2e}.rmb svg.an circle:last-child{stroke:#ffb95f;stroke-linecap:round}
 @media(min-width:740px) and (min-height:560px){.stn{width:300px;height:58px;border-radius:29px;bottom:calc(18px + var(--sb,0px))}.stn .stt{border-radius:25px}.stn button{min-height:50px;font-size:18px}.rmb{width:62px;height:62px;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + var(--sb,0px))}}
 /* quando si arriva: prima la stanza, poi le scritte */
-.stz.arr .sto>:not(.fon):not(.luc):not(.rmt),.stz.arr .tdo .ic,.stz.arr>.rmb,.stz.arr>.sin{animation:rmsc .45s ease-out both}@keyframes rmsc{from{opacity:0}}
+.stz.arr .sto>:not(.fon):not(.fin):not(.luc):not(.rmt),.stz.arr .tdo .ic,.stz.arr>.rmb,.stz.arr>.sin{animation:rmsc .45s ease-out both}@keyframes rmsc{from{opacity:0}}
 .stz.dac .rmw{animation:rmdac .62s cubic-bezier(.15,.7,.25,1) both}@keyframes rmdac{from{transform:scale(1.14);opacity:0}}
-.stz.pas .sto>:not(.fon):not(.luc):not(.rmt),.stz.pas>.sin{opacity:0;transition:opacity .16s}
+.stz.pas .sto>:not(.fon):not(.fin):not(.luc):not(.rmt),.stz.pas>.sin{opacity:0;transition:opacity .16s}
 #rmc{position:fixed;z-index:120}#rmc.via{opacity:0;transition:opacity .28s;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.stz *,.stz.dac .rmw{animation:none!important;transition:none!important}}
 

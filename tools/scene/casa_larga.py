@@ -64,10 +64,14 @@ def ala(v):
         for z in(1.72,2.16):
             box(fx-.78,fx+.78,y1-.27,y1,z-.03,z,N,.006);x=fx-.72
             while x<fx+.68:
-                w=random.uniform(.045,.085);h=random.uniform(.25,.34);box(x,x+w-.006,y1-.23,y1-.03,z,z+h,M[random.choice(['q1','q2','q3','q4','crema'])],.004);x+=w
+                w=random.uniform(.045,.085);h=random.uniform(.25,.34);cc=random.choice(['q1','q2','q3','q4','crema','q5']);yf=y1-.23+random.uniform(0,.025);box(x,x+w-.006,yf,y1-.03,z,z+h,M[cc],.011)
+                for q_ in((.10,.17) if h>.29 else (.12,)) :   # nervi e filetti d'oro sul dorso
+                    for zz in(z+h*q_,z+h*(1-q_)):box(x+.002,x+w-.008,yf-.0035,yf+.004,zz-.0035,zz+.0035,M['oro'] if cc!='crema' else M['q1'],.001)
+                if w>.055 and random.random()<.7:box(x+.007,x+w-.013,yf-.003,yf+.004,z+h*.58,z+h*.76,M['q1' if cc in('crema','q3') else 'q4' if cc=='q1' else 'crema' if cc=='q5' else 'q1'],.001)
+                x+=w
                 if random.random()<.08:x+=.09
 M['fiammav']=mat('fiammav','#ffd9a0',.3,em='#ffc26b',es=26);M['stanzad']=mat('stanzad','#1d4650',.85,noise=.12,scale=1.5);M['pelle2']=mat('pelle2','#5c2419',.6);M['paral']=mat('paral','#f0c46e',.6,em='#ffb75c',es=1.6)
-for n_,c_ in(('q1','#7d2d22'),('q2','#24326a'),('q3','#c99a4a'),('q4','#3f2a5c')):M[n_]=mat(n_,c_,.7)
+for n_,c_ in(('q1','#7d2d22'),('q2','#24326a'),('q3','#c99a4a'),('q4','#3f2a5c'),('q5','#1f5a48')):M[n_]=mat(n_,c_,.7)
 ala(1);ala(-1)
 '''
 i=s.index('# ---- luce: tramonto viola');s=s[:i]+ALI+s[i:]

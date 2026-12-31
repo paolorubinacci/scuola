@@ -70,20 +70,19 @@ def cassetta(x,y,z,w,d,tipo,par,inc=.36,seme=0):
                 if tipo in('pom','mel','ara') and rr.random()<.45:pal(.012,(X,Y-(.0 if not lun else r*1.5),Z+r*.85),g,e,(1.4,1.4,.5))
 def ruota(x,y,z,R,par,rag=10):
     e=vuo((x,y,z),(0,0,0),1,par);m=M['assesc'];c=lambda R_,n=48:[(R_*math.cos(2*math.pi*i/n),0,R_*math.sin(2*math.pi*i/n)) for i in range(n)]
-    curva([c(R)],m,.026,True,e,3);curva([c(R+.024)],M['ferro'],.011,True,e,2)
-    for i in range(rag):a=2*math.pi*i/rag;curva([(0,0,0),(R*math.cos(a),0,R*math.sin(a))],m,.013,par=e)
+    curva([c(R)],m,.024,True,e,3);curva([c(R+.024)],M['ferro'],.011,True,e,2)
+    for i in range(rag):a=2*math.pi*i/rag;curva([(0,0,0),(R*math.cos(a),0,R*math.sin(a))],m,.0125,par=e)
     cil(0,0,0,.055,.11,m,'y',32,.008,par=e);cil(0,-.058,0,.03,.03,M['ottone'],'y',24,.004,par=e)
 def carretto(x,y,rot,c1,frutta,seme):
     """1,75 m di larghezza, piano a 75 cm, tenda a 1,95: misure di un carretto vero accanto a una porta di 2,3 m"""
-    e=vuo((x,y,-.12),(0,0,rot),.93);A='asse';L=1.62;W_=.78;leg=st('leg'+c1,c1,.42,noise=.12,scale=5,coat=.45);cre=M['crema'];z0=.5
+    e=vuo((x,y,-.12),(0,0,rot),.95);A='asse';L=1.72;W_=.74;leg=st('leg'+c1,c1,.42,noise=.12,scale=5,coat=.45);cre=M['crema'];z0=.5
     # cassa dipinta, con cornice d'oro e pannelli
     box(-L/2,L/2,-W_/2,W_/2,z0,z0+.27,leg,.012,e)
-    for k in range(3):
-        a=-L/2+.05+k*(L-.1)/3+.02;b=a+(L-.1)/3-.04
-        for p in((a,b,z0+.045,z0+.055),(a,b,z0+.215,z0+.225),(a,a+.01,z0+.045,z0+.225),(b-.01,b,z0+.045,z0+.225)):box(p[0],p[1],-W_/2-.008,-W_/2+.002,p[2],p[3],M['oro'],.002,e)
+    a,b=-L/2+.05,L/2-.05   # un pannello solo, col filo d'oro
+    for p in((a,b,z0+.04,z0+.052),(a,b,z0+.218,z0+.23),(a,a+.012,z0+.04,z0+.23),(b-.012,b,z0+.04,z0+.23)):box(p[0],p[1],-W_/2-.008,-W_/2+.002,p[2],p[3],M['oro'],.002,e)
     box(-L/2-.035,L/2+.035,-W_/2-.04,W_/2+.03,z0+.27,z0+.305,M['assesc'],.01,e);box(-L/2-.02,L/2+.02,-W_/2-.02,W_/2+.02,z0-.035,z0,M['assesc'],.01,e)
     # ruote, puntelli, stanghe
-    for s in(-1,1):ruota(s*.46,-W_/2-.075,.4,.36,e);ruota(s*.46,W_/2+.05,.4,.36,e)
+    for s in(-1,1):ruota(s*.56,-W_/2-.07,.375,.335,e,12);ruota(s*.56,W_/2+.05,.375,.335,e,12)
     for s in(-1,1):box(s*(L/2-.06)-.025,s*(L/2-.06)+.025,-W_/2+.03,-W_/2+.08,.0,z0,M['assesc'],.008,e)
     # gradini di cassette
     n=4;w=(L-.02)/n
@@ -113,27 +112,26 @@ def carretto(x,y,rot,c1,frutta,seme):
         me=bpy.data.meshes.new('ten');me.from_pydata(V,[],F);me.update();o=ob('ten',me,m,e);[setattr(p,'use_smooth',True) for p in me.polygons];z=o.modifiers.new('s','SOLIDIFY');z.thickness=.008
         curva([V[(N+J)*(Mx+1)+q] for q in range(Mx+1)],M['oro'],.007,par=e)
     curva([(-LL/2,-.56,1.665),(LL/2,-.56,1.665)],M['oro'],.009,par=e);curva([(-LL/2,.46,1.965),(LL/2,.46,1.965)],cre,.016,par=e)
-    # bilancia appesa e cartellino
-    X=L/2-.36;curva([(X,-.3,1.72),(X,-.3,1.42)],M['ottone'],.006,par=e);cil(X,-.3,1.4,.062,.03,M['ottone'],'y',40,.006,par=e);cil(X,-.318,1.4,.05,.006,cre,'y',40,0,par=e)
-    for a in range(3):q=a*2.09;curva([(X,-.3,1.34),(X+.09*math.cos(q),-.3+.09*math.sin(q),1.2)],M['ottone'],.003,par=e)
-    cil(X,-.3,1.19,.1,.025,M['ottone'],seg=40,bev=.004,par=e,r2=.1)
-carretto(-3.42,-4.62,.2,'#7a2417',['pom','lim','okr','mel','ver','ara','agl','pep'],1);carretto(3.42,-4.62,-.2,'#17594f',['coc','mela','pom','cip','lim','ver','ara','mel'],2)
+carretto(-3.42,-4.38,0,'#7a2417',['pom','lim','okr','mel','ver','ara','agl','pep'],1);carretto(3.42,-4.38,0,'#17594f',['coc','mela','pom','cip','lim','ver','ara','mel'],2)
 # le bandierine: grandi nel cielo, piccole sotto il balcone. Mai sopra insegne e ritratti
 for v in(-1,1):bandierine(((v*2.3,-.32,6.42),(v*7.22,.02,5.02),.3),.34,passo=.33,seme=3+v)
 for a,b,cc in((-4.35,-3.75,.02),(-3.75,-2.33,.05),(-2.33,0,.06),(0,2.33,.06),(2.33,3.75,.05),(3.75,4.35,.02)):bandierine(((a,-.93,3.1),(b,-.93,3.1),cc),.15,passo=.165,seme=int(a*10))
+import os
+if os.environ.get('CROP'):
+    q=[float(z) for z in os.environ['CROP'].split(',')];S.render.use_border=True;S.render.use_crop_to_border=True;S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=q
 '''
 s=open(REPO+'/tools/scene/casa_larga.py').read()
 a="s=s[:i]+ALI+s[i:]";assert s.count(a)==1
 s=s.replace(a,"s=s[:i]+ALI+GG+s[i:]");
 import os
 if os.environ.get('VF'):
-    CAM='''
+    CAM='VX_=%s'%os.environ.get('VX','-3.3')+'''
 _mu=mat('muro2','#c89a55',.85,noise=.16,bump=.35,scale=1.3)
 for o in C.objects:
     if o.type in('MESH','CURVE'):
         for q in range(len(o.data.materials)):
             if o.data.materials[q]==M['muro']:o.data.materials[q]=_mu
-cam.location=(-3.3,-11.7,1.62);c.lens=36*7.1/3.0;c.shift_y=0;S.render.resolution_x=RW;S.render.resolution_y=round(RW*4/3)
+cam.location=(VX_,-11.7,1.62);c.lens=36*7.1/3.0;c.shift_y=0;S.render.resolution_x=RW;S.render.resolution_y=round(RW*4/3)
 '''
     if os.environ['VF']!='mercato':G=G.replace("carretto(-3.42","if 0:carretto(-3.42").replace("carretto(3.42","\nif 0:carretto(3.42").replace("for v in(-1,1):bandierine(","for v in():bandierine(").replace("for a,b,cc in((","for a,b,cc in()and((")
     s=s.replace("s=s[:i]+ALI+GG+s[i:]","s=s[:i]+ALI+GG+s[i:];s=s.replace('bpy.context.view_layer.update()\\ndef qq(p)',CAM+'bpy.context.view_layer.update()\\ndef qq(p)')")
