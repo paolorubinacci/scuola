@@ -423,3 +423,22 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **La pagina di un pezzo** (`BOT.vedi`, `carta`): una schermata, mai scorrere su iPad: a sinistra il lettore, a destra «Torna dove l'hai presa», ingrediente, appunti, Trascrivi, Cambia. In alto Indietro e Chiudi. Mai «Torna a Esplora».
 - **Andata e ritorno**: ogni «Torna dove l'hai presa» scrive `scuola-rit` {u, id, n}; `ritPil` tiene in vista «Torna a …», che riporta alla stessa schermata (`oggi/#vedi-<o|d>-<ricetta>`, `oggi/#pezzo-<id>`, o il bottino sul posto).
 - **La pentola sta sempre nella barra**: spenta, apre «Andiamo al mercato?» (per domani, per oggi, decido dopo: `e.g`); passa a Oggi con `scuola-esp-via`. Alla fine, nel menu, si può cambiare: oggi, domani, un'altra volta (`m` = solo nel Materiale).
+
+## Una schermata, sempre (Paolo, 31/12/2026, 06:17)
+- **Regola**: ogni schermata che si apre deve stare in una pagina sola, su iPad e su iPhone. Si scorre solo se il contenuto è lungo per natura (testo di una lezione, PDF, elenchi). I comandi principali stanno sempre nella prima schermata. Prima di pubblicare si prova una giornata intera (mercato, quadri in ordine sparso, rana) e si misurano le pagine che scorrono.
+- **Lezione** (`lzSchede`, `lzApri`): schede Video, PDF, Testo, In breve; si apre sul video, con il primo fotogramma (`_ant`). Su iPad video a sinistra, sezione e indice a destra; su iPhone l'indice si apre toccando il titolo della sezione. `scrollIntoView` apre da solo la scheda giusta. Lezioni senza video intero: Lezione, In breve.
+- **Le mani e il Groove**: su iPhone prima le battute della sezione scelta, poi i comandi; le altre sezioni sono una riga. La barretta «Porta a casa» sta sotto la colonna di sinistra, mai sopra i comandi.
+- **Porta a casa**: su iPad il passaggio a sinistra, le scelte a destra. **Ingredienti**: tutti in vista su iPad, quattro schede su iPhone.
+- **Esercitarsi su un quadro** (`pRic`, `.r2`): passaggio, quattro tonalità, metronomo e band in una schermata. L'ordine dei quadri lo decide lui.
+- **Scegliere cosa va in un quadro** (`ricSc`): prima quello che ha già in casa, poi «Vai al mercato», poi «Scrivi o registra». Mai più «Torna a Esplora».
+
+## Finestre, mercato, animali (Paolo, 31/12/2026, 05:24–06:17)
+- Oggi e Domani hanno le stesse due finestre a ghigliottina, nello stesso punto e della stessa misura (`FP` in `stanze.js`): cambia solo quello che si vede fuori (`oggi/stanza/fin-<o|d>-<s|d><m|s><g|t|n>.webp`). In Oggi mercato finché manca la spesa, poi strada, con cesto o vasi sul davanzale. Mai scritte sulle finestre, mai zoom.
+- Di giorno le stanze sono più chiare (`…6g`), senza fasci di luce; `html[data-luce]` = g, t, n.
+- Quattro quadri nei giorni New Orleans (`.q4`); un quadro vuoto ha solo il nome fra due filetti, niente play né minuti.
+- **Mercato davanti alla casa** (`casaMerc`, `casa/mer-<larga|alta>-<luce>.webp`): solo mentre Esplora è in corso, sopra la casa di sempre. Scene `casa_mercato.py`, `casa_alta_mercato.py`; carretti dritti, mai storti.
+- **La pentola nella barra c'è sempre**, spenta; accesa solo durante Esplora. Toccandola chiede solo «Vuoi andare al mercato?», qualunque giorno sia; per quando usare la spesa si decide alla fine.
+- **Esplora della rana e del coccodrillo** (`mercJ`): stesse regole del mercato, più i brani di quel genere. Quello che prende diventa il lick della pagina; se lo scrive, lo registra o lo annota guadagna un oggetto (`oggi/stanza/premi.webp`, ordine di `OGT`).
+- **Diario**: sulla poltrona dorme l'animale che NON è in Oggi (`genDia`); toccandolo si aprono i giorni di quel genere (`#diario-blues`, `#diario-jazz`).
+- Il turno tra blues e jazz passa solo se quella parte è stata suonata almeno tre minuti (`altS`, `genOggi`, `alt` in `domani/`): altrimenti si ripropone.
+- In verticale il pavimento continua sotto la barra (riflesso dell'immagine): mai una striscia vuota.
