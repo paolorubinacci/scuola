@@ -42,11 +42,19 @@ def tubo(P,r,m,par=None,cic=False):
     for b,p in zip(s.bezier_points,P):b.co=p;b.handle_left_type=b.handle_right_type='AUTO'
     o=bpy.data.objects.new('t',c);C.objects.link(o);c.materials.append(m);o.parent=par;return o
 def scat(x,y,z,sx,sy,sz,m,bev=.0,rot=(0,0,0),par=None):
-    bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;o.scale=(sx,sy,sz);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.location=(x,y,z);o.rotation_euler=rot;o.data.materials.append(m);o.parent=par
+    a,b,c=sx/2,sy/2,sz/2;me=bpy.data.meshes.new('s');me.from_pydata([(p*a,q*b,r*c) for p in(-1,1) for q in(-1,1) for r in(-1,1)],[],[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]);me.update();o=ob(me,m,(x,y,z),rot,sm=bool(bev),par=par)
     if bev:
-        b=o.modifiers.new('b','BEVEL');b.width=bev;b.segments=3
-        for p in o.data.polygons:p.use_smooth=True
+        b=o.modifiers.new('b','BEVEL');b.width=bev;b.segments=3 if bev>.008 else 2
     return o
+SFE={}
+def sfera(r,loc,m,par=None,k=(1,1,1),n=20,rot=(0,0,0)):
+    key=(n,m.name)
+    if key not in SFE or SFE[key] is None:
+        P=[(math.sin(math.pi*i/(n//2)),-math.cos(math.pi*i/(n//2))) for i in range(n//2+1)];V=[(p*math.cos(2*math.pi*q/n),p*math.sin(2*math.pi*q/n),z) for p,z in P for q in range(n)];F=[(i*n+q,i*n+(q+1)%n,(i+1)*n+(q+1)%n,(i+1)*n+q) for i in range(n//2) for q in range(n)]
+        me=bpy.data.meshes.new('sf');me.from_pydata(V,[],F);me.update();me.materials.append(m);me.use_fake_user=True
+        for p in me.polygons:p.use_smooth=True
+        SFE[key]=me
+    o=bpy.data.objects.new('sf',SFE[key]);C.objects.link(o);o.location=loc;o.scale=tuple(r*q for q in k);o.rotation_euler=rot;o.parent=par;return o
 def luce(loc,verso,size,e,col='#ffd9a8',sy=None):
     l=bpy.data.lights.new('l','AREA');l.energy=e;l.color=lin(col)[:3];l.size=size
     if sy:l.shape='RECTANGLE';l.size_y=sy
@@ -56,7 +64,7 @@ def mondo(col,s=1):
 import os
 def rendi(f,W,H,sp=96):
     S.render.engine='CYCLES';S.cycles.samples=sp;S.cycles.use_denoising=True;S.cycles.max_bounces=6;S.render.film_transparent=(not os.environ.get("PIENO"));S.render.resolution_x=W;S.render.resolution_y=H;S.render.resolution_percentage=100
-    S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA';S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Punchy';S.render.filepath=f;S.view_settings.exposure=float(os.environ.get('ESP','.35'));S.render.threads_mode='AUTO';bpy.ops.render.render(write_still=True)
+    S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA';S.view_settings.view_transform=os.environ.get('VT','AgX');S.view_settings.look=os.environ.get('LOOK','AgX - Punchy');S.render.filepath=f;S.view_settings.exposure=float(os.environ.get('ESP','.35'));S.render.threads_mode='AUTO';bpy.ops.render.render(write_still=True)
 def camera(loc,verso,lens=50,orto=0):
     c=bpy.data.cameras.new('c');c.lens=lens
     if orto:c.type='ORTHO';c.ortho_scale=orto
