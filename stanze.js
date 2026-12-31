@@ -9,9 +9,9 @@ const segna=()=>{document.documentElement.dataset.luce=luceF()};segna();setInter
 const N=['diario','domani','oggi'],L=matchMedia('(orientation:landscape) and (min-width:900px)'),B=/\/oggi\//.test(location.pathname)?'../':'',MS=740,EA='cubic-bezier(.6,.02,.2,1)',
  F={diario:['casa/diario5.webp','casa/diario5-v.webp'],domani:['oggi/stanza/locale5.webp','oggi/stanza/locale4-v.webp'],oggi:['oggi/stanza/larga5.webp','oggi/stanza/verticale4.webp']},
  /* le stanze con le due finestre: stesso punto e stessa misura in Domani e in Oggi. 'scuola-fin' = cosa si vede (m mercato) e cosa c'è sul davanzale (c cesto, v vasi); x = giorno senza finestre */
- F4={domani:['oggi/stanza/domani6.webp','oggi/stanza/domani6-v.webp'],oggi:['oggi/stanza/oggi6.webp','oggi/stanza/oggi6-v.webp']},FP=[[[1.653,26.127,13.220,31.121],[85.127,26.127,13.220,31.121]],[[16.855,28.7,11.538,13.042],[71.606,28.7,11.538,13.042]]],
+ F4={domani:['oggi/stanza/domani6.webp','oggi/stanza/domani7-v.webp'],oggi:['oggi/stanza/oggi6.webp','oggi/stanza/oggi7-v.webp']},FP=[[[1.653,26.127,13.220,31.121],[85.127,26.127,13.220,31.121]],[[5.317,42.561,22.624,25.615],[72.059,42.561,22.624,25.615]]],
  fst=k=>{try{return JSON.parse(localStorage.getItem('scuola-fin')||'{}')[k[0]]||(k==='domani'?'m':'c')}catch(e){return'm'}},q4=k=>!!F4[k]&&!!F4[k][+!L.matches]&&fst(k)!=='x',
- /* di giorno le stesse stanze, con più luce (Paolo, 31/12/2026) */src=k=>{const f=(q4(k)?F4:F)[k][+!L.matches];return B+(q4(k)&&luceF()==='g'?f.replace('6','6g'):f)},G=B+'icons/giglio.webp',calma=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,
+ /* di giorno le stesse stanze, con più luce (Paolo, 31/12/2026) */src=k=>{const f=(q4(k)?F4:F)[k][+!L.matches];return B+(q4(k)&&luceF()==='g'?f.replace(/[67]/,'$&g'):f)},G=B+'icons/giglio.webp',calma=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,
  E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const X=()=>{try{return JSON.parse(localStorage.getItem('scuola-oggi'))||{}}catch(e){return{}}},iso=t=>{const x=new Date(t);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
 /* il giorno di pratica, da un'alba all'altra */
@@ -27,7 +27,7 @@ const pos=q=>`left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%`;
 /* le due finestre (Paolo, 31/12/2026) */
 const fin=k=>!q4(k)?[]:FP[+!L.matches].map((q,i)=>{const e=E('img','fin'),m=k==='domani'||fst(k)==='m'?'m':'s';e.src=B+`oggi/stanza/fin-${k[0]}-${i?'d':'s'}${m}${luceF()}.webp`;e.alt='';e.decoding='sync';e.draggable=false;e.style.cssText=pos(q);return e});
 /* il cesto, o i vasi, sul davanzale di sinistra: solo in Oggi */
-const cesto=f=>{if(!q4('oggi')||fst('oggi')==='m')return null;const q=FP[+!L.matches][0],c=fst('oggi')==='c',e=E('button','fin ces',`<img src="${B}oggi/stanza/${c?'cesto':'vasi'}.webp" alt="">`);e.type='button';e.setAttribute('aria-label','Gli ingredienti di oggi');e.style.cssText=`left:${q[0]+q[2]*.24}%;width:${q[2]*.52}%;top:${q[1]+q[3]*.62}%;height:${q[3]*.275}%`;if(f)e.onclick=f;return e};
+const cesto=f=>{if(!q4('oggi')||fst('oggi')==='m')return null;const q=FP[+!L.matches][0],c=fst('oggi')==='c',e=E('button','fin ces',`<img src="${B}oggi/stanza/${c?'cesto':'vasi'}.webp" alt="">`);e.type='button';e.setAttribute('aria-label','Gli ingredienti di oggi');e.style.cssText=`left:${q[0]+q[2]*(L.matches?.24:.47)}%;width:${q[2]*(L.matches?.52:.38)}%;top:${q[1]+q[3]*.62}%;height:${q[3]*.275}%`;if(f)e.onclick=f;return e};
 const quadro=k=>`<div class="sto"><img class="fon" src="${src(k)}" alt="" decoding="sync">${fin(k).map(e=>e.outerHTML).join('')}${k==='oggi'&&cesto()?cesto().outerHTML:''}${titolo(k)}</div>`;
 let corre=0;
 /* z = .stz della stanza di adesso */

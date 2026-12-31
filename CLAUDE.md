@@ -442,3 +442,6 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Diario**: sulla poltrona dorme l'animale che NON è in Oggi (`genDia`); toccandolo si aprono i giorni di quel genere (`#diario-blues`, `#diario-jazz`).
 - Il turno tra blues e jazz passa solo se quella parte è stata suonata almeno tre minuti (`altS`, `genOggi`, `alt` in `domani/`): altrimenti si ripropone.
 - In verticale il pavimento continua sotto la barra (riflesso dell'immagine): mai una striscia vuota.
+- **Quadri: volto del pianista e ingrediente insieme** (scelto da Paolo, 31/12/2026, 07:47; `figR`, `voR`): solo volto se manca l'ingrediente, solo ingrediente se la frase è sua. Le scritte dei quattro quadri stanno SEMPRE alla stessa altezza, con o senza figura, col play o senza. I volti si ritagliano dentro il loro anello dorato (115%) e l'anello lo disegna il CSS.
+- **Finestre in verticale**: più grandi e più basse, sull'iPhone tagliate a metà dal bordo dello schermo (`FP[1]`, `*7-v.webp`); stesso punto in Oggi e Domani.
+- **Risparmio** (Paolo, 31/12/2026, almeno fino al 4 gennaio 2027): meno crediti possibile. Un solo giro di modifiche, una sola prova con tutto insieme, poche immagini da guardare.
