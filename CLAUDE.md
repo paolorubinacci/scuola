@@ -456,3 +456,6 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Esplora jazz e blues**: due pentole sole, Comping e Lick, blu come la rana (blues) o verde acqua come il coccodrillo (jazz): `oggi/stanza/pentola3-<rana|cocco>-<comp|f>-<0..3>.webp`, `SG`/`CG`/`TG` in `bottino.js`. «Porta a casa» durante quell'Esplora propone solo Comping e Lick. Chiudendo, il comping scelto va in `X.cj.cm[genere]` e compare scritto nella prima scheda della pratica (`CM` in `pJb`), il lick nella seconda.
 - **Registrare un brano in Oggi**: BR, DISCHI, CTL, VERS (riga «brani del 1/1/2027») e `domani/lista.json.enc` (`br`, `ct`).
 - Separazione e passate di trascrizione: ramo `analisi` (workflow «Principessa»), un lavoro per brano, risultati cifrati in `fuori/`.
+
+## «Solo piano» nelle mani, su iPhone (Paolo, 1/1/2027)
+- Su iPhone i comandi «Piano» e «Con» stanno sotto l'elenco delle sezioni: accanto al titolo delle battute c'è `.mnso` (`data-solop`, solo fino a 640 px). Un tocco isola il piano del disco, un altro rimette quello che suonava prima (`st._sp`). È acceso anche quando si sceglie «Disco» + «Da solo» più in basso. Non compare dove il piano non è una traccia separata.
