@@ -2,3 +2,4 @@ data.json
 *.mp4
 *.mov
 *.whl
+__pycache__/
