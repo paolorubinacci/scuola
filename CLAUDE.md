@@ -459,3 +459,6 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 
 ## «Solo piano» nelle mani, su iPhone (Paolo, 1/1/2027)
 - Su iPhone i comandi «Piano» e «Con» stanno sotto l'elenco delle sezioni: accanto al titolo delle battute c'è `.mnso` (`data-solop`, solo fino a 640 px). Un tocco isola il piano del disco, un altro rimette quello che suonava prima (`st._sp`). È acceso anche quando si sceglie «Disco» + «Da solo» più in basso. Non compare dove il piano non è una traccia separata.
+
+## Una pratica rimasta aperta non ferma la data (Paolo, 1/1/2027)
+- La data delle tre stanze viene da `ses.d0`: una sessione mai chiusa le teneva ferme al 30 dicembre. Ora `rinnova` (`oggi-sinc.js`), dopo ogni lettura dalla rete: sotto i tre minuti la sessione riparte da oggi (`az` + 1, così vince nella sincronizzazione); dai tre minuti in su resta aperta il giorno dopo, poi si chiude da sola alla sua data.

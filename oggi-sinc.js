@@ -51,11 +51,18 @@ const intero=async(j,h)=>{const c=(j.content||'').replace(/\s/g,''),n=c.length/4
 const una=async()=>{if(!L('pw','')||Date.now()<pausa)return;segna();const t=L('gh',null);if(navigator.onLine===false){dico(t?'linea':'chiave');return}const h={Accept:'application/vnd.github+json'};if(t)h.Authorization='Bearer '+t;
  let r=await rete(U+'?ref=dati&x='+Math.floor(Date.now()/(t?1e4:9e4)),{headers:h,cache:'no-store'});let morta=0;if(t&&r.status===401){no('scaduta',r);morta=1;r=await rete(U+'?ref=dati&x='+Math.floor(Date.now()/9e4),{headers:{Accept:h.Accept},cache:'no-store'})}
  let sha,R=null;if(r.ok){const j=JSON.parse(r.x);sha=j.sha;const hh=morta?{Accept:h.Accept}:h;try{R=await apri(await intero(j,hh))}catch{CH=null;try{R=await apri(await intero(j,hh))}catch(e){no('letto',{status:r.status,x:JSON.stringify({message:[e&&e.name,e&&e.message,(j.content||'').length,j.encoding,j.size].join(' ')})});await scorta(h,t,e);return}}}else if(r.status!==404){if(!morta)no('rete '+r.status,r);return}
- const{qui,manda,out}=unisci(R);if(Object.keys(qui).length)dispatchEvent(new CustomEvent('oggi-nuovo',{detail:qui}));
+ const{qui,manda,out}=unisci(R);letto=1;if(Object.keys(qui).length)dispatchEvent(new CustomEvent('oggi-nuovo',{detail:qui}));
  if(!t){dico('chiave');return}if(morta)return;if(!manda){fila=0;dico(null);return}out.e=L('oggi-err',[]);
  const w=await rete(U,{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({message:'Oggi: scelte e pratica',branch:'dati',content:await cifra(out),...(sha?{sha}:{})})});ult=Date.now();
  if(w.ok){riprova=fila=0;dico(null);return}no(w.status===401?'scaduta':w.status===403||w.status===404?'permesso':'rete '+w.status,w);if((w.status===409||w.status===422)&&riprova<6){riprova++;setTimeout(vai,1200*riprova+Math.random()*1500)}else riprova=0};
-const vai=()=>giro=giro.then(una).catch(()=>dico('linea'));
+/* una pratica rimasta aperta non ferma il calendario (Paolo, 1/1/2027: il 1° gennaio Oggi diceva ancora 30 dicembre).
+   Solo dopo aver letto la rete, mai mentre suona. Meno di tre minuti: si ricomincia oggi, con le scelte di prima. Di più: il giorno dopo la si può ancora finire, poi si chiude da sola alla sua data. */
+let letto=0;const rinnova=()=>{const X=L('oggi',null),s=X&&X.ses;if(!s||s.run||!(s.dd||s.d0)||!(letto||navigator.onLine===false))return;const di=q=>{const x=new Date(q);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`},q=SALTI.oggi(),u=di(s.dd||s.d0);if(u>=q)return;
+ const sec=s.sec||[],tot=sec.reduce((a,b)=>a+(b||0),0);let n;
+ if(tot<180){const d=new Date(q+'T12:00').toDateString();n={ses:{...s,sec:sec.map(()=>0),sz:null,z:null,d0:d,dd:d,az:(s.az||0)+1,run:false}}}
+ else{if(SALTI.piu(u,1)>=q||!letto)return;const g=s.gs||{s:'nola',k:0},f=X.fg;n={giorni:[...(X.giorni||[]),{ric:s.nb&&X.ricO||undefined,a:s.a||undefined,d:di(s.d0||s.dd),s:g.s,k:g.k,sec:Math.round(tot),p:sec.map(x=>Math.round(x||0)),v:X.dur??1,c:X.cg,frase:s.frase,rg:f&&f.r,tx:f&&f.l&&f.l.map((x,i)=>x&&[x[0],x[1],Math.floor((sec[i]||0)/60)]),z:{ses:{...s,run:false},ov:X.ov}}],ses:null,gs:null,ov:null,man:null,...(s.nb?{ricO:X.ricD||null,ricD:null}:{})}}
+ M('oggi',{...X,...n});dispatchEvent(new CustomEvent('oggi-nuovo',{detail:n}));tocca()};
+const vai=()=>giro=giro.then(una).catch(()=>dico('linea')).then(rinnova).catch(()=>{});
 /* dopo una scelta si manda subito; mentre il tempo corre, una volta al minuto */
 const tocca=()=>{const c=segna();if(!c.length)return;const solo=c.every(k=>k==='ses'||k==='man'),X=L('oggi',{}),ms=solo&&X.ses&&X.ses.run?Math.max(1500,60000-(Date.now()-ult)):1200;if(tm&&tm.q<=Date.now()+ms)return;if(tm)clearTimeout(tm.id);tm={q:Date.now()+ms,id:setTimeout(()=>{tm=null;vai()},ms)}};
  /* un file a parte, cifrato, sul ramo «dati»: le registrazioni delle frasi (oggi-voce-<id>.json.enc) */
