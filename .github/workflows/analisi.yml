@@ -1,14 +1,11 @@
-# La principessa e il ranocchio (Paolo, 1/1/2027): separa, trascrive in piu' passate, battute e struttura. Ramo di lavoro: non tocca il sito.
+# All by Myself di Fats Domino riaccordato (il disco e' calante): solo le passate di trascrizione. Ramo di lavoro: non tocca il sito.
 name: Principessa
 on: {push: {branches: [analisi]}}
 permissions: {contents: write}
 jobs:
-  brani:
+  fats:
     runs-on: ubuntu-24.04
-    timeout-minutes: 200
-    strategy:
-      fail-fast: false
-      matrix: {r: [whoopee, chief1, chief2, fats]}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,39 +14,18 @@ jobs:
         env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
         run: |
           pip install -q cryptography
-          mkdir -p /tmp/e /tmp/in /tmp/out && cp sim/${{ matrix.r }}.mp3.enc /tmp/e/ && python io_.py apri /tmp/e /tmp/w && mv /tmp/w/*.mp3 /tmp/in/mix.mp3
+          mkdir -p /tmp/e /tmp/in /tmp/out && cp sim/ft-*.enc /tmp/e/ && python io_.py apri /tmp/e /tmp/w && for f in /tmp/w/ft-*; do mv $f /tmp/in/$(basename $f | cut -c4-); done; ls /tmp/in
       - name: Strumenti
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q transkun soxr mido librosa soundfile piano_transcription_inference "beat_this @ https://github.com/CPJKU/beat_this/archive/main.zip" "numpy<2" "setuptools<80"
-      - name: Separa
-        run: |
-          python -m venv ~/sep && ~/sep/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          ~/sep/bin/pip install -q "audio-separator==0.49.1" onnxruntime audioread
-          ffmpeg -v error -i /tmp/in/mix.mp3 -ar 44100 -ac 2 /tmp/mix.wav
-          ~/sep/bin/python separa_rof.py /tmp/mix.wav /tmp/sep | tee /tmp/r.txt
-          python spezza.py
-      - name: Battiti
-        continue-on-error: true
-        run: |
-          mkdir -p /tmp/b && cp /tmp/mix.wav /tmp/b/ && cp /tmp/in/drums.wav /tmp/b/ && python battute_modelli.py beat /tmp/b && cp /tmp/b/beat.json /tmp/out/
+          pip install -q transkun soxr mido librosa piano_transcription_inference "numpy<2" "setuptools<80"
       - name: Trascrivi
-        continue-on-error: true
         run: python an.py /tmp/in /tmp/out
-      - name: Struttura
-        if: ${{ !startsWith(matrix.r, 'x') }}
-        continue-on-error: true
-        timeout-minutes: 40
-        run: |
-          python -m venv ~/sf && ~/sf/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
-          ~/sf/bin/pip install -q "transformers==4.51.1" "huggingface_hub<1" safetensors einops ema-pytorch x-transformers librosa "numpy<2" scipy msaf omegaconf hydra-core muq accelerate loguru tqdm nnAudio easydict || true
-          ~/sf/bin/python battute_modelli.py forma /tmp/b && cp /tmp/b/forma.json /tmp/out/
       - name: Chiudi
-        if: always()
         env: {SCUOLA_PW: '${{ secrets.SCUOLA_PW }}'}
         run: |
-          python io_.py chiudi /tmp/out fuori/${{ matrix.r }}
+          python io_.py chiudi /tmp/out fuori/fatsT
           git config user.name "Scuola bot"; git config user.email "scuola-bot@users.noreply.github.com"
-          git add fuori && git commit -q -m "Risultati ${{ matrix.r }}"
+          git add fuori && git commit -q -m "Risultati fatsT"
           for i in $(seq 15); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 12 + 3)); done; exit 1
