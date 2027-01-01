@@ -356,10 +356,6 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Anche i sette dischi di base (`tippl`, `tipdj`, `junco`, `jplong`, `lock`, `such76`, `such99`) aprono le loro mani: `b`, `r`, `ma` si aggiungono sopra `goMani`. Tolti gli «Accenti» dal comping (fuori tempo, Paolo 30/12/2026): non rimetterli.
 - Per i dischi senza trascrizione un solo tasto «Salva», con gli stessi tre usi e il nome già proposto («Titolo 1»).
 
-## Brani in arrivo (Paolo, 30/12/2026)
-- **Makin' Whoopee**, versione di Dr. John: da aggiungere tra i brani dei giorni **jazz**.
-- **Big Chief**: tra le versioni, sicuramente quella con **Donald Harrison**, buona per studiare i soli (il link o il file lo manda Paolo).
-
 ## I giorni New Orleans sono un brano solo (Paolo, 30/12/2026)
 - Superata la sera stessa da Paolo: **si comincia da Esplora** (`NBR`, `espN`, `X.esp` con `s:'nola'`), conto alla rovescia di 45 minuti al massimo, sempre obbligatorio nei giorni New Orleans; i minuti usati contano come pratica (tappa 3). È completa, e la luce si accende, quando ci sono le quattro ricette (`RS`): groove o tecnica, comping (un voicing), frase della destra, turnaround. Ognuna va almeno scritta a parole o registrata; la notazione arriverà. «Ruba» non esiste più.
 - Poi una tappa per ricetta (`pRic`, 15′ l'una nella versione da un'ora): comping, frase e turnaround in quattro tonalità, col metronomo (piano solo) o con la band (le mani col piano muto, `X.fu.semi`).
@@ -452,3 +448,11 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - **Tra le stanze** (Paolo, 31/12/2026, 08:49): si passa anche con uno swipe forte e deciso (in `stanze.js`, clicca la barra). Su iPhone la mezza finestra a destra di Domani e quella a sinistra di Oggi sono UNA finestra sola, stessa scena; tra Diario e Domani c'è la parete (`muro-d*.webp`). La barra dell'iPhone sta al centro esatto, anche con la pentola.
 - **Animazioni di rana e coccodrillo**: webp animati, mai più fogli da scorrere: in Oggi `rana3-*`, `cocco3-*` (96 pose), nel Diario `rana5-*`, `cocco5-*` (dorme e legge 72, mangia 120). La rana mangia una zuppa, il coccodrillo la pasta; il coccodrillo dorme lento (6,4 s a respiro). I fotogrammi si calcolano su GitHub Actions da un ramo temporaneo, da cancellare dopo.
 - **Finestre della casa** (Paolo, 31/12/2026, 08:56): le due al piano terra sono SEMPRE aperte sulla cucina di Domani, persiane socchiuse, viste da due angolazioni: l'inverso di quello che si vede da Domani. `casa/larga2-*`, `casa/alta4-*`, fatte da `tools/scene/finestre_casa.py`.
+
+## Brani nuovi ed Esplora jazz e blues (Paolo, 1/1/2027)
+- **La principessa e il ranocchio**: sette canzoni su otto ninfee. «Gonna Take You There» e «Ma Belle Evangeline» NON hanno il piano (`nopiano`, nessuna traccia `piano`, niente «Le mani»). Manca solo «Never Knew I Needed» (Ne-Yo, titoli di coda): non l'ha chiesta. Una sessione di pratica nel bayou: la vuole, ma deve ancora decidere come; non inventarla.
+- **Battute che seguono il tempo vero**: nell'analisi cifrata `beat.mio` = {m, beats, downbeats}, percorso migliore sui due riconoscimenti; `tools/griglia.py` lo usa da solo. Serve per i brani a tempo libero (`friendsontheotherside`) e dove il riconoscimento salta tra metà e doppio.
+- **Dischi non accordati a 440**: il riconoscimento delle note crolla (Fats Domino 1955: 104 note invece di 2333). Misurare l'intonazione, riaccordare le tracce, trascrivere, riportare i tempi a quelli del disco.
+- **Esplora jazz e blues**: due pentole sole, Comping e Lick, blu come la rana (blues) o verde acqua come il coccodrillo (jazz): `oggi/stanza/pentola3-<rana|cocco>-<comp|f>-<0..3>.webp`, `SG`/`CG`/`TG` in `bottino.js`. «Porta a casa» durante quell'Esplora propone solo Comping e Lick. Chiudendo, il comping scelto va in `X.cj.cm[genere]` e compare scritto nella prima scheda della pratica (`CM` in `pJb`), il lick nella seconda.
+- **Registrare un brano in Oggi**: BR, DISCHI, CTL, VERS (riga «brani del 1/1/2027») e `domani/lista.json.enc` (`br`, `ct`).
+- Separazione e passate di trascrizione: ramo `analisi` (workflow «Principessa»), un lavoro per brano, risultati cifrati in `fuori/`.

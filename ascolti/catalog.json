@@ -2289,13 +2289,13 @@
   "cat_sugg": "piano",
   "solo": 1,
   "dvd": 1,
-  "agg": "2026-12-27",
+  "agg": "2027-01-01",
   "tag": [
    "Piano solo",
    "Dr. John"
   ],
   "bar": "Blues di 12 battute",
-  "breve": "Un altro pezzo di Fats Domino, cantato e suonato da solo. Per Dr. John è una di quelle figure facili da suonare mentre si canta, e molto naturale: anche per la band, che ci mette sopra una buona second line. Da qui parte la sua spiegazione di che cosa sia la second line.",
+  "breve": "Di Fats Domino e Dave Bartholomew: nel 1955 arriva al primo posto nella classifica R&B. Nel suo DVD Dr. John la canta e la suona da solo: per lui è una di quelle figure facili da suonare mentre si canta, e molto naturale, anche per la band, che ci mette sopra una buona second line.",
   "r": [
    {
     "id": "rdjdvdv",
@@ -2356,6 +2356,46 @@
     "dur": 124,
     "st": "pronto",
     "v": "drjohn"
+   },
+   {
+    "id": "rfats55",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Fats Domino (1955)",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 144.3,
+    "f": "rfats55/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "fats",
+    "ton": "Do",
+    "disco": "Fats Domino, 1955",
+    "con": "Con la band e il basso"
+   },
+   {
+    "id": "rfats55-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano di Fats Domino",
+    "f": "rfats55/auto.mid.enc",
+    "auto": true,
+    "da": "rfats55",
+    "st": "pronto",
+    "v": "fats",
+    "info": {
+     "note": 2333,
+     "nota": "Il disco è accordato circa mezzo semitono sopra il Do: le note sono scritte in Do, come nella versione di Dr. John."
+    }
    }
   ],
   "v": [
@@ -2363,16 +2403,24 @@
     "id": "drjohn",
     "a": "Dr. John",
     "img": "ver/drjohn.jpg.enc"
+   },
+   {
+    "id": "fats",
+    "a": "Fats Domino"
    }
   ],
   "fonti": [
    {
     "t": "Elderly · Dr. John Teaches New Orleans Piano, DVD 1",
     "u": "https://www.elderly.com/products/dvd-dr-john-teaches-new-orleans-piano-vol-1"
+   },
+   {
+    "t": "Grateful Dead Family Discography · All By Myself",
+    "u": "https://deaddisc.com/songs/All_By_Myself.htm"
    }
   ],
   "apri": "video",
-  "strut": "Cinque giri di 12 battute in Do; il quarto è l’assolo di piano (0:57–1:16). È il brano di riferimento per studiare un assolo in stile New Orleans."
+  "strut": "Giri di 12 battute in Do. Dr. John ne fa cinque e il quarto è l’assolo di piano (0:57–1:16): è il riferimento per studiare un assolo in stile New Orleans. Fats Domino ne fa nove, quattro strumentali."
  },
  "getoutofmylifewoman": {
   "t": "Get Out of My Life, Woman",
@@ -3215,5 +3263,475 @@
    }
   ],
   "strut": "Giri di 8 battute in 12/8, con due soli accordi: quattro battute di Si♭ e quattro di Mi♭. Contati su questa registrazione."
+ },
+ "friendsontheotherside": {
+  "al": "The Princess and the Frog",
+  "anno": 2009,
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "tag": [
+   "Da «La principessa e il ranocchio»"
+  ],
+  "mondo": "principessa",
+  "t": "Friends on the Other Side",
+  "a": "Keith David",
+  "ord": 4,
+  "ton": "La min",
+  "bar": "Swing in La minore, con una parte a tempo libero",
+  "breve": "Scritta da Randy Newman. La canta Keith David, la voce del dottor Facilier: è la canzone del cattivo del film.",
+  "strut": "In La minore: swing veloce all’inizio e alla fine; in mezzo, per quasi due minuti, il tempo è libero.",
+  "fonti": [
+   {
+    "t": "Wikipedia · The Princess and the Frog (soundtrack)",
+    "u": "https://en.wikipedia.org/wiki/The_Princess_and_the_Frog_(soundtrack)"
+   },
+   {
+    "t": "Wikipedia · Friends on the Other Side",
+    "u": "https://en.wikipedia.org/wiki/Friends_on_the_Other_Side"
+   }
+  ],
+  "r": [
+   {
+    "id": "rfofilm",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Keith David, dal film",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 214.99,
+    "f": "rfofilm/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "keith",
+    "ton": "La min",
+    "disco": "Dal film",
+    "con": "Con la band e il basso"
+   },
+   {
+    "id": "rfofilm-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano",
+    "f": "rfofilm/auto.mid.enc",
+    "auto": true,
+    "da": "rfofilm",
+    "st": "pronto",
+    "v": "keith",
+    "info": {
+     "note": 544,
+     "nota": "Da 0:50 a 2:45 il tempo è libero e le battute sono indicative. Dove la band copre tutto il piano tace o si sente poco."
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "keith",
+    "a": "Keith David"
+   }
+  ],
+  "agg": "2027-01-01"
+ },
+ "digalittledeeper": {
+  "al": "The Princess and the Frog",
+  "anno": 2009,
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "tag": [
+   "Da «La principessa e il ranocchio»"
+  ],
+  "mondo": "principessa",
+  "t": "Dig a Little Deeper",
+  "a": "Jenifer Lewis",
+  "ord": 7,
+  "ton": "Do",
+  "bar": "Gospel in Do",
+  "breve": "Scritta da Randy Newman. È il gospel di Mama Odie: lo canta Jenifer Lewis con il Pinnacle Gospel Choir e Anika Noni Rose.",
+  "strut": "Un giro di 16 battute che torna tre volte, con parti da 8 in mezzo.",
+  "fonti": [
+   {
+    "t": "Wikipedia · The Princess and the Frog (soundtrack)",
+    "u": "https://en.wikipedia.org/wiki/The_Princess_and_the_Frog_(soundtrack)"
+   },
+   {
+    "t": "VGMdb · The Princess and the Frog",
+    "u": "https://vgmdb.net/album/86458"
+   }
+  ],
+  "r": [
+   {
+    "id": "rdlfilm",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Jenifer Lewis, dal film",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 163.92,
+    "f": "rdlfilm/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "jenifer",
+    "ton": "Do",
+    "disco": "Dal film",
+    "con": "Con la band, il basso e il coro"
+   },
+   {
+    "id": "rdlfilm-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano",
+    "f": "rdlfilm/auto.mid.enc",
+    "auto": true,
+    "da": "rdlfilm",
+    "st": "pronto",
+    "v": "jenifer",
+    "info": {
+     "note": 1616
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "jenifer",
+    "a": "Jenifer Lewis"
+   }
+  ],
+  "agg": "2027-01-01"
+ },
+ "gonnatakeyouthere": {
+  "al": "The Princess and the Frog",
+  "anno": 2009,
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "tag": [
+   "Da «La principessa e il ranocchio»"
+  ],
+  "mondo": "principessa",
+  "t": "Gonna Take You There",
+  "a": "Jim Cummings",
+  "ord": 5,
+  "ton": "La",
+  "bar": "Zydeco in La, senza piano",
+  "breve": "Scritta da Randy Newman. La canta Jim Cummings, la voce della lucciola Ray, con Terrance Simien alla fisarmonica e al frottoir.",
+  "strut": "Quattro parti di 8 battute, tutte in La. Non c’è il piano.",
+  "fonti": [
+   {
+    "t": "VGMdb · The Princess and the Frog",
+    "u": "https://vgmdb.net/album/86458"
+   },
+   {
+    "t": "Wikipedia · The Princess and the Frog (soundtrack)",
+    "u": "https://en.wikipedia.org/wiki/The_Princess_and_the_Frog_(soundtrack)"
+   }
+  ],
+  "r": [
+   {
+    "id": "rgtfilm",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Jim Cummings, versione sing-along",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": false,
+    "pdf_auto": false,
+    "dur": 77.87,
+    "f": "rgtfilm/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "ray",
+    "ton": "La",
+    "disco": "Versione sing-along del film",
+    "con": "Fisarmonica, basso e batteria, senza piano",
+    "nopiano": true
+   }
+  ],
+  "v": [
+   {
+    "id": "ray",
+    "a": "Jim Cummings"
+   }
+  ],
+  "agg": "2027-01-01"
+ },
+ "mabelleevangeline": {
+  "al": "The Princess and the Frog",
+  "anno": 2009,
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "tag": [
+   "Da «La principessa e il ranocchio»"
+  ],
+  "mondo": "principessa",
+  "t": "Ma Belle Evangeline",
+  "a": "Jim Cummings",
+  "ord": 6,
+  "ton": "Mi♭",
+  "bar": "Valzer in Mi♭, senza piano",
+  "breve": "Scritta da Randy Newman. È il valzer di Ray: lo canta Jim Cummings, con Terence Blanchard alla tromba.",
+  "strut": "Un valzer in Mi♭, con 16 battute strumentali al centro. Non c’è il piano.",
+  "fonti": [
+   {
+    "t": "VGMdb · The Princess and the Frog",
+    "u": "https://vgmdb.net/album/86458"
+   },
+   {
+    "t": "Wikipedia · The Princess and the Frog (soundtrack)",
+    "u": "https://en.wikipedia.org/wiki/The_Princess_and_the_Frog_(soundtrack)"
+   }
+  ],
+  "r": [
+   {
+    "id": "rmbfilm",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Jim Cummings, dal film",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": false,
+    "pdf_auto": false,
+    "dur": 115.72,
+    "f": "rmbfilm/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "ray",
+    "ton": "Mi♭",
+    "disco": "Dal film",
+    "con": "Con la band e la tromba di Terence Blanchard, senza piano",
+    "nopiano": true
+   }
+  ],
+  "v": [
+   {
+    "id": "ray",
+    "a": "Jim Cummings"
+   }
+  ],
+  "agg": "2027-01-01"
+ },
+ "makinwhoopee": {
+  "t": "Makin’ Whoopee",
+  "a": "Dr. John e Rickie Lee Jones",
+  "al": "In a Sentimental Mood",
+  "anno": 1989,
+  "ton": "Mi♭",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "audio",
+  "tag": [
+   "Standard jazz",
+   "Duo di voci"
+  ],
+  "bar": "Forma AABA di 32 battute",
+  "breve": "Uno standard di Gus Kahn e Walter Donaldson. Dr. John e Rickie Lee Jones lo incidono nel 1989 per «In a Sentimental Mood», prodotto da Tommy LiPuma, e vincono il Grammy per la miglior interpretazione vocale jazz in duo o gruppo.",
+  "strut": "Intro di 8 battute, AABA di 32, 8 battute strumentali, un altro AABA e il finale, in Mi♭.",
+  "fonti": [
+   {
+    "t": "Wikipedia · In a Sentimental Mood (Dr. John)",
+    "u": "https://en.wikipedia.org/wiki/In_a_Sentimental_Mood_(Dr._John_album)"
+   },
+   {
+    "t": "Grammy · Best Jazz Vocal Performance, Duo or Group",
+    "u": "https://www.grammy.com/awards/categories/best-jazz-vocal-performance-duo-or-group/"
+   }
+  ],
+  "r": [
+   {
+    "id": "rwhjones",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Dr. John con Rickie Lee Jones (1989)",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 250.67,
+    "f": "rwhjones/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "drjohn",
+    "ton": "Mi♭",
+    "disco": "In a Sentimental Mood, 1989",
+    "con": "Con la band, il basso e i fiati"
+   },
+   {
+    "id": "rwhjones-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano di Dr. John",
+    "f": "rwhjones/auto.mid.enc",
+    "auto": true,
+    "da": "rwhjones",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 918
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "drjohn",
+    "a": "Dr. John",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "agg": "2027-01-01"
+ },
+ "bigchief": {
+  "t": "Big Chief",
+  "a": "Professor Longhair",
+  "al": "Crawfish Fiesta",
+  "anno": 1980,
+  "ton": "Mi♭",
+  "cat": "piano",
+  "cat_sugg": "piano",
+  "apri": "audio",
+  "tag": [
+   "Rumba",
+   "Mardi Gras"
+  ],
+  "bar": "Blues di 12 battute, rumba",
+  "breve": "Scritta da Earl King. Professor Longhair la incide per la prima volta nel 1964 e la riprende in «Crawfish Fiesta», uscito nel 1980, dove alla chitarra c’è Dr. John. È uno dei classici del Carnevale di New Orleans.",
+  "strut": "Giri di 12 battute in Mi♭, con il IV alla quinta battuta. La sinistra segue il 3+3+2.",
+  "fonti": [
+   {
+    "t": "Wikipedia · Big Chief",
+    "u": "https://en.wikipedia.org/wiki/Big_Chief"
+   },
+   {
+    "t": "Wikipedia · Crawfish Fiesta",
+    "u": "https://en.wikipedia.org/wiki/Crawfish_Fiesta"
+   }
+  ],
+  "r": [
+   {
+    "id": "rfiesta",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Professor Longhair · Crawfish Fiesta (1980)",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 194.72,
+    "f": "rfiesta/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "longhair",
+    "ton": "Mi♭",
+    "disco": "Crawfish Fiesta, 1980",
+    "con": "Con la band e il basso"
+   },
+   {
+    "id": "rfiesta-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano di Professor Longhair",
+    "f": "rfiesta/auto.mid.enc",
+    "auto": true,
+    "da": "rfiesta",
+    "st": "pronto",
+    "v": "longhair",
+    "info": {
+     "note": 1729
+    }
+   },
+   {
+    "id": "rharrison",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Dr. John con la band di Donald Harrison (1991)",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 317.6,
+    "f": "rharrison/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "drjohn",
+    "ton": "Mi♭",
+    "disco": "Funky New Orleans, 1991",
+    "con": "Con la band, il basso e il sax"
+   },
+   {
+    "id": "rharrison-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano nella versione con Donald Harrison",
+    "f": "rharrison/auto.mid.enc",
+    "auto": true,
+    "da": "rharrison",
+    "st": "pronto",
+    "v": "drjohn",
+    "info": {
+     "note": 2318,
+     "nota": "Nei crediti del disco i pianisti sono due, Dr. John e Stephen Scott: non è detto chi suona qui."
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "longhair",
+    "a": "Professor Longhair",
+    "img": "ver/longhair.jpg.enc"
+   },
+   {
+    "id": "drjohn",
+    "a": "Dr. John e Donald Harrison",
+    "img": "ver/drjohn.jpg.enc"
+   }
+  ],
+  "agg": "2027-01-01"
  }
 }

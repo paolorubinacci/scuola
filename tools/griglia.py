@@ -3,7 +3,8 @@
 Per ogni registrazione: {b:[battiti], bars:[indici dei primi tempi in b], m, bpm, ton, sez:[{i,n,nome,tag}], nota}
 Le sezioni vengono, in ordine: da tools/griglie-forma.json (controllate a mano sull'armonia del basso e sulla voce),
 altrimenti da SongFormer (se c'e'), altrimenti gruppi di 8 battute. In griglie-forma.json: {"brano/reg": {"sez": [[prima battuta, quante, nome, tag]],
-"ton", "due": true (battute in 2: si tiene un battito ogni due), "unite": true (due battute piccole = una vera, dopo «due»), "doppio": true (ogni battuta riconosciuta ne vale due), "quale": "mix|drums", "fine": ultima battuta, "no": true (niente batteria)}}"""
+"ton", "due": true (battute in 2: si tiene un battito ogni due), "unite": true (due battute piccole = una vera, dopo «due»), "doppio": true (ogni battuta riconosciuta ne vale due), "quale": "mix|drums", "fine": ultima battuta, "no": true (niente batteria)}}
+Se l'analisi ha «mio» ({beats, downbeats, m}: percorso migliore sui due riconoscimenti, anche col tempo che cambia) si usa quello."""
 import sys, os, json, glob, re, subprocess, tempfile
 import numpy as np
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scuola.py')).read().split("cmd=sys.argv[1]")[0])
@@ -23,6 +24,7 @@ def regolari(b):
 
 
 def griglia(a, f):
+    if 'mio' in a['beat'] and not f.get('quale'): return fine(f, a, *libera(a['beat']['mio'], f))  # battiti che seguono il tempo vero, rallentando: gia' battute
     q = a['beat']; k = f.get('quale', 'mix'); b = regolari(q[k]['beats']); m = f.get('m', 4)
     s = np.zeros(len(b))
     for w, p in (('mix', 1), ('drums', .5)):
@@ -39,6 +41,18 @@ def griglia(a, f):
     if 'fine' in f: B = B[:f['fine'] + 1]
     b = b[:min(len(b), B[-1] + m)]
     bar = b[B]; g = {'b': [round(float(t), 3) for t in b], 'bars': B, 'm': m, 'bpm': round(60 / float(np.median(np.diff(b))), 1), 'sicuro': round(sicuro, 1)}
+    return fine(f, a, g, bar)
+
+
+def libera(q, f):
+    b = np.array(q['beats'], float); m = q['m']; B = [int(np.argmin(abs(b - t))) for t in q['downbeats']]
+    if 'fine' in f: B = B[:f['fine'] + 1]
+    b = b[:min(len(b), B[-1] + m)]; B = [i for i in B if i < len(b)]
+    return {'b': [round(float(t), 3) for t in b], 'bars': B, 'm': m, 'bpm': round(60 / float(np.median(np.diff(b))), 1), 'sicuro': 9}, b[B]
+
+
+def fine(f, a, g, bar):
+    B = g['bars']
     if f.get('sez'): sez = [dict(zip(('i', 'n', 'nome', 'tag', 'lev'), x)) for x in f['sez']]
     elif a.get('forma'):
         seg = a['forma'] if isinstance(a['forma'], list) else a['forma'].get('segments', []); sez = []; conta = {}

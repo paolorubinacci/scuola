@@ -1396,5 +1396,499 @@
    ]
   ],
   "nota": "Contate sul basso: parti di 8 battute e blues di 12, tutte in Mi♭. Dove comincia ognuna delle tre canzoni non è segnato."
+ },
+ "friendsontheotherside/rfofilm": {
+  "ton": "La min",
+  "sez": [
+   [
+    0,
+    11,
+    "Intro",
+    "tempo libero"
+   ],
+   [
+    11,
+    12,
+    "Parte 1",
+    "swing"
+   ],
+   [
+    23,
+    16,
+    "Parte 2",
+    "swing"
+   ],
+   [
+    39,
+    12,
+    "Parte 3",
+    "tempo libero"
+   ],
+   [
+    51,
+    11,
+    "Parte 4",
+    "tempo libero"
+   ],
+   [
+    62,
+    13,
+    "Parte 5",
+    "tempo libero"
+   ],
+   [
+    75,
+    20,
+    "Parte 6",
+    "tempo libero"
+   ],
+   [
+    95,
+    13,
+    "Parte 7",
+    "swing"
+   ],
+   [
+    108,
+    17,
+    "Finale",
+    "swing"
+   ]
+  ],
+  "nota": "Swing veloce dal minuto 0:20 e di nuovo da 2:45. In mezzo il tempo è libero: lì le battute sono indicative."
+ },
+ "digalittledeeper/rdlfilm": {
+  "ton": "Do",
+  "sez": [
+   [
+    0,
+    8,
+    "Parte 1"
+   ],
+   [
+    8,
+    8,
+    "Parte 2"
+   ],
+   [
+    16,
+    8,
+    "Parte 3"
+   ],
+   [
+    24,
+    16,
+    "Giro di 16, prima volta"
+   ],
+   [
+    40,
+    4,
+    "Passaggio"
+   ],
+   [
+    44,
+    8,
+    "Parte 4"
+   ],
+   [
+    52,
+    8,
+    "Parte 5"
+   ],
+   [
+    60,
+    16,
+    "Giro di 16, seconda volta"
+   ],
+   [
+    76,
+    8,
+    "Parte 6",
+    "quasi senza batteria"
+   ],
+   [
+    84,
+    8,
+    "Parte 7"
+   ],
+   [
+    92,
+    16,
+    "Giro di 16, terza volta"
+   ],
+   [
+    108,
+    20,
+    "Finale"
+   ]
+  ],
+  "nota": "Il giro di 16 battute si riconosce dall’armonia, che torna uguale tre volte. Le altre parti sono divise in 8."
+ },
+ "gonnatakeyouthere/rgtfilm": {
+  "ton": "La",
+  "sez": [
+   [
+    0,
+    8,
+    "Parte 1"
+   ],
+   [
+    8,
+    8,
+    "Parte 2"
+   ],
+   [
+    16,
+    8,
+    "Parte 3"
+   ],
+   [
+    24,
+    8,
+    "Parte 4"
+   ]
+  ],
+  "nota": "Quattro parti di 8 battute, contate sulla batteria. In questo brano il piano non c’è."
+ },
+ "mabelleevangeline/rmbfilm": {
+  "ton": "Mi♭",
+  "sez": [
+   [
+    0,
+    4,
+    "Intro"
+   ],
+   [
+    4,
+    8,
+    "Parte 1",
+    "cantata"
+   ],
+   [
+    12,
+    8,
+    "Parte 2",
+    "cantata"
+   ],
+   [
+    20,
+    8,
+    "Parte 3",
+    "cantata"
+   ],
+   [
+    28,
+    8,
+    "Parte 4",
+    "cantata"
+   ],
+   [
+    36,
+    8,
+    "Parte 5",
+    "cantata"
+   ],
+   [
+    44,
+    16,
+    "Strumentale"
+   ],
+   [
+    60,
+    8,
+    "Parte 6",
+    "cantata"
+   ],
+   [
+    68,
+    12,
+    "Finale"
+   ]
+  ],
+  "nota": "Un valzer, tre tempi per battuta. In questo brano il piano non c’è."
+ },
+ "makinwhoopee/rwhjones": {
+  "ton": "Mi♭",
+  "sez": [
+   [
+    0,
+    8,
+    "Intro",
+    "strumentale"
+   ],
+   [
+    8,
+    8,
+    "A, prima volta"
+   ],
+   [
+    16,
+    8,
+    "A, seconda volta"
+   ],
+   [
+    24,
+    8,
+    "B"
+   ],
+   [
+    32,
+    8,
+    "A, ultima volta"
+   ],
+   [
+    40,
+    8,
+    "Strumentale"
+   ],
+   [
+    48,
+    8,
+    "A, prima volta, 2"
+   ],
+   [
+    56,
+    8,
+    "A, seconda volta, 2"
+   ],
+   [
+    64,
+    8,
+    "B, 2"
+   ],
+   [
+    72,
+    8,
+    "A, ultima volta, 2"
+   ],
+   [
+    80,
+    11,
+    "Finale"
+   ]
+  ],
+  "nota": "Forma AABA, 8 battute per parte, contata sull’armonia e sulla voce."
+ },
+ "bigchief/rfiesta": {
+  "ton": "Mi♭",
+  "sez": [
+   [
+    0,
+    13,
+    "Giro 1",
+    "strumentale",
+    1
+   ],
+   [
+    13,
+    12,
+    "Giro 2",
+    "strumentale"
+   ],
+   [
+    25,
+    12,
+    "Giro 3",
+    "strumentale"
+   ],
+   [
+    37,
+    12,
+    "Giro 4",
+    "strumentale"
+   ],
+   [
+    49,
+    12,
+    "Giro 5",
+    "strumentale"
+   ],
+   [
+    61,
+    12,
+    "Giro 6",
+    "cantato"
+   ],
+   [
+    73,
+    12,
+    "Giro 7",
+    "cantato"
+   ],
+   [
+    85,
+    12,
+    "Giro 8",
+    "strumentale"
+   ],
+   [
+    97,
+    12,
+    "Giro 9",
+    "strumentale"
+   ],
+   [
+    109,
+    12,
+    "Giro 10",
+    "strumentale"
+   ]
+  ],
+  "nota": "Dieci giri di 12 battute, contati sull’armonia: IV alla quinta battuta. La prima battuta è l’attacco."
+ },
+ "allbymyself/rfats55": {
+  "ton": "Do",
+  "sez": [
+   [
+    0,
+    12,
+    "Giro 1",
+    "cantato"
+   ],
+   [
+    12,
+    12,
+    "Giro 2",
+    "cantato"
+   ],
+   [
+    24,
+    12,
+    "Giro 3",
+    "cantato"
+   ],
+   [
+    36,
+    12,
+    "Giro 4",
+    "strumentale"
+   ],
+   [
+    48,
+    12,
+    "Giro 5",
+    "strumentale"
+   ],
+   [
+    60,
+    12,
+    "Giro 6",
+    "cantato"
+   ],
+   [
+    72,
+    12,
+    "Giro 7",
+    "cantato"
+   ],
+   [
+    84,
+    12,
+    "Giro 8",
+    "strumentale"
+   ],
+   [
+    96,
+    12,
+    "Giro 9",
+    "strumentale"
+   ]
+  ],
+  "nota": "Nove giri di 12 battute, contati sul IV e sul V del basso. Il disco suona a metà tra Do e Re♭."
+ },
+ "bigchief/rharrison": {
+  "ton": "Mi♭",
+  "sez": [
+   [
+    0,
+    12,
+    "Giro 1",
+    "strumentale"
+   ],
+   [
+    12,
+    12,
+    "Giro 2",
+    "strumentale"
+   ],
+   [
+    24,
+    12,
+    "Giro 3",
+    "strumentale"
+   ],
+   [
+    36,
+    12,
+    "Giro 4",
+    "cantato"
+   ],
+   [
+    48,
+    12,
+    "Giro 5",
+    "cantato"
+   ],
+   [
+    60,
+    12,
+    "Giro 6",
+    "cantato"
+   ],
+   [
+    72,
+    12,
+    "Giro 7",
+    "strumentale"
+   ],
+   [
+    84,
+    12,
+    "Giro 8",
+    "strumentale"
+   ],
+   [
+    96,
+    12,
+    "Giro 9",
+    "strumentale"
+   ],
+   [
+    108,
+    12,
+    "Giro 10",
+    "strumentale"
+   ],
+   [
+    120,
+    12,
+    "Giro 11",
+    "strumentale"
+   ],
+   [
+    132,
+    12,
+    "Giro 12",
+    "strumentale"
+   ],
+   [
+    144,
+    12,
+    "Giro 13",
+    "cantato"
+   ],
+   [
+    156,
+    12,
+    "Giro 14",
+    "cantato"
+   ],
+   [
+    168,
+    5,
+    "Finale"
+   ]
+  ],
+  "nota": "Quattordici giri di 12 battute in Mi♭, contati sull’armonia e confermati dal riconoscimento della struttura. Dal settimo al dodicesimo ci sono i soli."
  }
 }
