@@ -509,3 +509,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - I due giri di «All by Myself» presi quella mattina hanno avuto il nome detto da lui in chat («2-beat feel - second line (piano solo)» e «… - variazione»), con una correzione che vale solo per quelli.
 - **Anche lo stile si vede e si cambia** (Paolo, 2/1/2027, 07:00): riga New Orleans / Blues / Jazz sotto la categoria (`stileI` / `o.stile` in `bottino.js`; `botSt`, `scuola-ruba-st` dalla Scuola; `setSt` in Oggi). Una cosa blues o jazz non va mai nei quadri New Orleans: cambiando stile la ricetta lascia il posto a un'altra dello stesso tipo.
 - I passaggi presi da un tutorial hanno come nome di partenza l'etichetta del momento («Le due mani»), non il titolo del brano.
+
+## Correggere ed eliminare una cosa salvata (Paolo, 2/1/2027, 07:19)
+- **Cambia le battute** (o inizio e fine, per i video) ovunque si veda una cosa salvata: `BOT.misura` in `bottino.js`, una finestra sola per la Scuola e per Oggi. Dalla Scuola `botMis` (coda o `scuola-ruba-mis`), in Oggi `setMis` / `misR` (aggiorna anche `ricO` e `ricD`). Note, appunti, nome, ingrediente restano quelli di prima: mai obbligarlo a salvare due volte.
+- **Elimina** ovunque: cestino in ogni riga di «Le mie», riga di comandi in cima alla pagina della cosa (`azB`), quadri e bottino. `eliminaF` chiede conferma e dice se sta in un quadro; `cancF` toglie tutto (lick, ricette, comping scelto). Solo le cose salvate da lui: gli esercizi dei corsi non si cancellano.
