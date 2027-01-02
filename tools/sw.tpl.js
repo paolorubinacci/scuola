@@ -50,14 +50,15 @@ async function flusso(req,k){const [K,T]=await Promise.all([chiave(),testa(k)]);
    Così il lettore non deve tenere in memoria decine di MB (due file grandi insieme davano errore). Il loop lo manda la pagina («anello»). ---- */
 const LC='loop-groove',LOOP={};
 async function anelloMetti(id,b){LOOP[id]=b;const c=await caches.open(LC);await c.put('/anello-'+id,new Response(b));const l=await c.keys();for(const q of l.slice(0,Math.max(0,l.length-4)))await c.delete(q);const m=Object.keys(LOOP);if(m.length>4)delete LOOP[m[0]]}
-async function anello(req,nome){const [id,n0,sr0,ch0,g0]=nome.replace(/\.wav$/,'').split('_'),n=+n0,sr=+sr0,ch=+ch0,D=n*+g0,tot=44+D;
+/* «anello2/…_<byte del conto>»: prima il conto (una volta sola), poi il giro senza fine (Paolo, 2/1/2027: il metronomo perdeva il tempo quando il lettore ricominciava) */
+async function anello(req,nome){const [id,n0,sr0,ch0,g0,c0]=nome.replace(/\.wav$/,'').split('_'),n=+n0,sr=+sr0,ch=+ch0,C0=+(c0||0),D=C0+n*+g0,tot=44+D;
  if(!LOOP[id]){const r=await (await caches.open(LC)).match('/anello-'+id);if(!r)return new Response('manca',{status:404});LOOP[id]=await r.blob()}
  const B=LOOP[id],h=new DataView(new ArrayBuffer(44)),t=(o,z)=>{for(let i=0;i<4;i++)h.setUint8(o+i,z.charCodeAt(i))};
  t(0,'RIFF');h.setUint32(4,36+D,true);t(8,'WAVE');t(12,'fmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,ch,true);h.setUint32(24,sr,true);h.setUint32(28,sr*ch*2,true);h.setUint16(32,ch*2,true);h.setUint16(34,16,true);t(36,'data');h.setUint32(40,D,true);
  const m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');let s=0,e=tot-1;if(m){if(m[1]==='')s=Math.max(0,tot-+m[2]);else{s=+m[1];if(m[2]!=='')e=Math.min(e,+m[2])}}
  if(s>=tot)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+tot}});
  let pos=s;const body=new ReadableStream({async pull(c){try{if(pos>e){c.close();return}let u;
-   if(pos<44)u=new Uint8Array(h.buffer.slice(pos,Math.min(44,e+1)));else{const p=(pos-44)%n;u=new Uint8Array(await B.slice(p,Math.min(n,p+262144,p+e+1-pos)).arrayBuffer())}
+   if(pos<44)u=new Uint8Array(h.buffer.slice(pos,Math.min(44,e+1)));else if(pos-44<C0){const p=pos-44;u=new Uint8Array(await B.slice(p,Math.min(C0,p+262144,p+e+1-pos)).arrayBuffer())}else{const p=(pos-44-C0)%n;u=new Uint8Array(await B.slice(C0+p,C0+Math.min(n,p+262144,p+e+1-pos)).arrayBuffer())}
    pos+=u.length;c.enqueue(u);if(pos>e)c.close()}catch(x){c.error(x)}}},{highWaterMark:1});
  const H={'Content-Type':'audio/wav','Accept-Ranges':'bytes','Content-Length':String(e-s+1),'Cache-Control':'no-store'};if(m)H['Content-Range']=`bytes ${s}-${e}/${tot}`;return new Response(body,{status:m?206:200,headers:H})}
 /* ---- senza rete, o con una rete che non risponde (Wi-Fi dell'aereo, hotspot senza segnale: Paolo, 28/12/2026, app bianca in volo).
@@ -71,7 +72,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  if(u.origin!==location.origin)return;
  const key=decodeURIComponent(u.pathname.replace(/^\//,''))||'./';
  if(key.startsWith('flusso/')){e.respondWith(flusso(r,key.slice(7)).catch(x=>new Response(String(x),{status:503})));return}
- if(key.startsWith('anello/')){e.respondWith(anello(r,key.slice(7)).catch(x=>new Response(String(x),{status:503})));return}
+ if(/^anello2?\//.test(key)){e.respondWith(anello(r,key.replace(/^anello2?\//,'')).catch(x=>new Response(String(x),{status:503})));return}
  if(NET_FIRST(u.pathname)||r.cache==='no-store'||u.searchParams.has('t')){const nav=NET_FIRST(u.pathname);let fine;e.waitUntil(new Promise(o=>fine=o));
   const net=()=>fetch(r.mode==='navigate'?new Request(r.url,{cache:'no-store',credentials:'same-origin'}):new Request(r,{cache:'no-store'})).then(async x=>{if(x.ok&&nav&&!x.redirected){const y=x.clone();caches.open(C).then(c=>c.put(key,y)).catch(()=>{}).then(fine)}else fine();return x},x=>{fine();throw x});
   setTimeout(()=>fine(),20000);
