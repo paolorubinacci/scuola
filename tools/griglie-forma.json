@@ -1890,5 +1890,124 @@
    ]
   ],
   "nota": "Quattordici giri di 12 battute in Mi♭, contati sull’armonia e confermati dal riconoscimento della struttura. Dal settimo al dodicesimo ci sono i soli."
+ },
+ "juncopartner/rmilnera": {
+  "ton": "Sol",
+  "sez": [
+   [
+    0,
+    16,
+    "Chorus 1"
+   ],
+   [
+    16,
+    16,
+    "Chorus 2"
+   ],
+   [
+    32,
+    16,
+    "Chorus 3"
+   ],
+   [
+    48,
+    16,
+    "Parte finale"
+   ],
+   [
+    64,
+    4,
+    "Chiusura"
+   ]
+  ],
+  "nota": "Chorus di 16 battute, divisi come sullo spartito (le doppie stanghette)."
+ },
+ "somebodychangedthelock/rmilnera": {
+  "ton": "Si♭",
+  "sez": [
+   [
+    0,
+    1,
+    "Intro"
+   ],
+   [
+    1,
+    8,
+    "Sezione A, 1"
+   ],
+   [
+    9,
+    8,
+    "Sezione A, 2"
+   ],
+   [
+    17,
+    8,
+    "Sezione B"
+   ],
+   [
+    25,
+    8,
+    "Sezione A, 3"
+   ],
+   [
+    33,
+    3,
+    "Finale"
+   ]
+  ],
+  "nota": "Sezioni di 8 battute, divise come sullo spartito. La registrazione comincia a metà della prima battuta."
+ },
+ "tipitina/rmilnera": {
+  "ton": "Fa",
+  "sez": [
+   [
+    0,
+    15,
+    "Introduzione",
+    "fuori tempo"
+   ],
+   [
+    15,
+    1,
+    "Attacco"
+   ],
+   [
+    16,
+    8,
+    "Chorus 1"
+   ],
+   [
+    24,
+    8,
+    "Chorus 2"
+   ],
+   [
+    32,
+    8,
+    "Chorus 3"
+   ],
+   [
+    40,
+    8,
+    "Chorus 4"
+   ],
+   [
+    48,
+    8,
+    "Chorus 5"
+   ],
+   [
+    56,
+    8,
+    "Chorus 6"
+   ],
+   [
+    64,
+    1,
+    "Chiusura"
+   ]
+  ],
+  "nota": "Chorus di 8 battute, divisi come sullo spartito. L’introduzione è fuori tempo: le sue battute seguono le stanghette dello spartito e durano quanto le suona lui."
  }
 }

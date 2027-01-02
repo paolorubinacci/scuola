@@ -306,7 +306,25 @@
     "st": "pronto",
     "midi_auto": false,
     "pdf_auto": false,
-    "rep": 43.5
+    "rep": 43.5,
+    "disco": "Nel corso, lezione 6",
+    "con": "Da solo",
+    "ton": "Sol"
+   },
+   {
+    "id": "rmilnera-mid",
+    "k": "midi",
+    "c": "Dallo spartito",
+    "t": "Junco Partner · il piano di Paddy Milner",
+    "f": "rmilnera/spartito.mid.enc",
+    "auto": true,
+    "da": "rmilnera",
+    "st": "pronto",
+    "v": "milner",
+    "info": {
+     "note": 2037,
+     "spart": 1
+    }
    },
    {
     "id": "rmilnerp",
@@ -621,7 +639,25 @@
     "st": "pronto",
     "midi_auto": false,
     "pdf_auto": false,
-    "rep": 30
+    "rep": 30,
+    "disco": "Nel corso, lezione 12",
+    "con": "Da solo",
+    "ton": "Si♭"
+   },
+   {
+    "id": "rmilnera-mid",
+    "k": "midi",
+    "c": "Dallo spartito",
+    "t": "Somebody Changed the Lock · il piano di Paddy Milner",
+    "f": "rmilnera/spartito.mid.enc",
+    "auto": true,
+    "da": "rmilnera",
+    "st": "pronto",
+    "v": "milner",
+    "info": {
+     "note": 1147,
+     "spart": 1
+    }
    },
    {
     "id": "rmilnerp",
@@ -1183,7 +1219,25 @@
     "st": "pronto",
     "midi_auto": false,
     "pdf_auto": false,
-    "rep": 45
+    "rep": 45,
+    "disco": "Nel corso, lezione 22",
+    "con": "Da solo",
+    "ton": "Fa"
+   },
+   {
+    "id": "rmilnera-mid",
+    "k": "midi",
+    "c": "Dallo spartito",
+    "t": "Tipitina · il piano di Paddy Milner",
+    "f": "rmilnera/spartito.mid.enc",
+    "auto": true,
+    "da": "rmilnera",
+    "st": "pronto",
+    "v": "milner",
+    "info": {
+     "note": 1714,
+     "spart": 1
+    }
    },
    {
     "id": "rmilnerp",
