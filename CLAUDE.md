@@ -518,3 +518,7 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Ogni quadro New Orleans ha UN principale, che gli dà nome e figura, e quanti extra vuole: `v.ex` = id delle frasi, `v.exd` = tonalità fatte di ognuna. Si scelgono nel menu alla fine di Esplora («+ Extra» accanto a ogni riga) e in `ricSc`. Toccando un extra come principale i due si scambiano.
 - Sul quadro solo un «+1» in alto a destra (`piuB`); nella pagina del quadro (`BOT.vedi`, `schede`) e in quella di esercizio (`pRic`, `.rxt`, `RX`) due schede in cima, Principale ed Extra. Il tempo va alla stessa tappa. Mai un quadro in più, mai due nomi sullo stesso quadro. Eliminando il principale, il primo extra prende il suo posto.
 - **Esplora fatta di notte, a giornata chiusa**: «domani» è la giornata dopo l'alba, quindi le sue ricette stanno in `ricO` (`normQ`, `dormA`; nella Scuola `espQ` per la scritta). Resta aperta finché lui non sceglie. La coda della Scuola si vuota solo dopo aver salvato (`codaR`).
+
+## Esercizi tra i lick (Paolo, 2/1/2027, 07:42)
+- `LIK` con `lk:4`, scritto in `nt`: un esercizio mandato da lui come immagine, ritrascritto nella nostra notazione. Sta in Materiale → Lick → «Esercizi», si può scegliere come lick, ma non si propone MAI da solo (`no1`). Il primo: `sts`, «Seste e terze concatenate».
+- Pagina sua (`pEser`, `ntRigheL`): la frase intera su più righi, mai da scorrere di lato, play e dodici tonalità, niente altro. `nt.gr` = durata di una trave (48 = quattro crome), `nt.am` = accenti.
