@@ -507,3 +507,5 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Il nome si cambia ovunque (Paolo, 2/1/2027, 06:46)
 - Nella pagina di ogni pezzo salvato (bottino, ricette, frasi, esercizio) il **nome** si tocca e si cambia, accanto agli appunti: `nomeI` / `o.rinomina` in `bottino.js`, `nmB` / `setNm` in Oggi (aggiorna anche `ricO` e `ricD`). Dalla Scuola passa con la coda o con `scuola-ruba-nm`. Non togliere mai questa possibilità dove si vede una cosa salvata.
 - I due giri di «All by Myself» presi quella mattina hanno avuto il nome detto da lui in chat («2-beat feel - second line (piano solo)» e «… - variazione»), con una correzione che vale solo per quelli.
+- **Anche lo stile si vede e si cambia** (Paolo, 2/1/2027, 07:00): riga New Orleans / Blues / Jazz sotto la categoria (`stileI` / `o.stile` in `bottino.js`; `botSt`, `scuola-ruba-st` dalla Scuola; `setSt` in Oggi). Una cosa blues o jazz non va mai nei quadri New Orleans: cambiando stile la ricetta lascia il posto a un'altra dello stesso tipo.
+- I passaggi presi da un tutorial hanno come nome di partenza l'etichetta del momento («Le due mani»), non il titolo del brano.
