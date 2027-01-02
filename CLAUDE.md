@@ -522,3 +522,9 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 ## Esercizi tra i lick (Paolo, 2/1/2027, 07:42)
 - `LIK` con `lk:4`, scritto in `nt`: un esercizio mandato da lui come immagine, ritrascritto nella nostra notazione. Sta in Materiale → Lick → «Esercizi», si può scegliere come lick, ma non si propone MAI da solo (`no1`). Il primo: `sts`, «Seste e terze concatenate».
 - Pagina sua (`pEser`, `ntRigheL`): la frase intera su più righi, mai da scorrere di lato, play e dodici tonalità, niente altro. `nt.gr` = durata di una trave (48 = quattro crome), `nt.am` = accenti.
+
+## Il bottino non sta mai su un dispositivo solo (Paolo, 2/1/2027, 08:43–08:45)
+- Successo davvero: esplorazione sull'iPad di notte, al mattino il telefono ha aperto Esplora a tempo finito e l'ha chiusa per tutti; il bottino era solo in `scuola-ruba-coda` dell'iPad. Ora: **a tempo finito Esplora si ferma e resta aperta**, la chiude solo lui (`espN`); mai `espFine` da sola.
+- `oggi-sinc.js`: voci nuove `cop` ({dispositivo: coda}) e `tolte` (id eliminati), in chiavi loro (`GV`), perché Oggi riscrive X dalla sua memoria. `bottega` prepara la lista di questo dispositivo, `assorbi` prende quella degli altri (evento `oggi-coda` → `codaR`). **Le frasi si uniscono sempre** (mai «vince l'elenco più nuovo»): sparisce solo quello che sta in `tolte`. Chi elimina una frase deve passare da `botTogli`. Prova: due dispositivi simulati con un GitHub finto.
+- `esp.pg` = minuti di quell'esplorazione già contati.
+- **Scorrere tra le stanze** è leggero: parte durante il gesto, da 34 px. Annulla lo «swipe forte e deciso» del 31/12.
