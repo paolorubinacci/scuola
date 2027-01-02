@@ -529,3 +529,8 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - `esp.pg` = minuti di quell'esplorazione già contati.
 - **Scorrere tra le stanze** è leggero: parte durante il gesto, da 34 px. Annulla lo «swipe forte e deciso» del 31/12.
 - **Quello che prende in un'esplorazione passa davanti ai quadri vecchi** (Paolo, 2/1/2027, 08:57): in `codaR` sostituisce la ricetta rimasta da prima, salvo che l'abbia scelta lui dopo (`v.sc`, messo da `ricUsa`). `notte2` vale solo per l'esplorazione della notte del 2 gennaio: si può togliere dal 3.
+
+## Blues nel Materiale, non nel Repertorio (Paolo, 2/1/2027)
+- I blues mandati da lui per rubare frasi hanno `mondo:'materiale'` nel catalogo e id che comincia con `mat` (`matcaveau`, `matlyin`): stanno SOLO in Materiale → Lick → «Blues da cui rubare» e nell'Esplora blues; mai in Repertorio, Groove, libreria o giri pronti. In Oggi sono voci di `BR` con `mat:'blues'`. «Porta a casa» li propone già come Blues e la freccia torna a Oggi.
+- `matcaveau`: il pianista non è identificato, non scriverne il nome finché non lo dice Paolo. Forma contata sul contrabbasso. `matlyin`: piano solo, battiti seguiti nota per nota (rubato), prima battuta = attacco.
+- Baule su iPad: accanto alla poltrona, grande in proporzione (`.bauO`, `.bauD`), mai in mezzo al tappeto.

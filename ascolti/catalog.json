@@ -3787,5 +3787,111 @@
    }
   ],
   "agg": "2027-01-01"
+ },
+ "matcaveau": {
+  "t": "Solo blues al Caveau de la Huchette",
+  "a": "Dal vivo al Caveau de la Huchette",
+  "ton": "Re",
+  "bar": "Blues di 12 battute",
+  "cat": "piano",
+  "mondo": "materiale",
+  "agg": "2027-01-02",
+  "r": [
+   {
+    "id": "rlive",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "Solo blues al Caveau de la Huchette",
+    "tipo": "band",
+    "stems": [
+     "drums",
+     "bass",
+     "guitar",
+     "piano",
+     "vocals",
+     "other"
+    ],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 107.94,
+    "f": "rlive/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "chi",
+    "ton": "Re",
+    "disco": "Parigi, video dalle storie di Cecilya Mestres",
+    "con": "Con la band"
+   },
+   {
+    "id": "rlive-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano",
+    "f": "rlive/auto.mid.enc",
+    "auto": true,
+    "da": "rlive",
+    "st": "pronto",
+    "v": "chi",
+    "info": {
+     "note": 1165
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "chi",
+    "a": "Dal vivo al Caveau de la Huchette"
+   }
+  ]
+ },
+ "matlyin": {
+  "t": "I Ain’t Lyin’ No More",
+  "a": "Rikard From",
+  "ton": "Sol",
+  "bar": "Blues di 12 battute",
+  "cat": "piano",
+  "solo": 1,
+  "mondo": "materiale",
+  "agg": "2027-01-02",
+  "r": [
+   {
+    "id": "rfrom",
+    "k": "audio",
+    "c": "Registrazione",
+    "t": "I Ain’t Lyin’ No More",
+    "tipo": "solo",
+    "stems": [],
+    "st": "pronto",
+    "midi_auto": true,
+    "pdf_auto": false,
+    "dur": 169.95,
+    "f": "rfrom/mix.mp3.enc",
+    "sep": "BS-RoFormer SW",
+    "v": "chi",
+    "ton": "Sol",
+    "disco": "Da solo al piano",
+    "con": "Da solo al piano"
+   },
+   {
+    "id": "rfrom-mid",
+    "k": "midi",
+    "c": "Trascrizione automatica",
+    "t": "Il piano",
+    "f": "rfrom/auto.mid.enc",
+    "auto": true,
+    "da": "rfrom",
+    "st": "pronto",
+    "v": "chi",
+    "info": {
+     "note": 1296
+    }
+   }
+  ],
+  "v": [
+   {
+    "id": "chi",
+    "a": "Rikard From"
+   }
+  ]
  }
 }

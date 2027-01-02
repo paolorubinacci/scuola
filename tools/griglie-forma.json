@@ -2009,5 +2009,85 @@
    ]
   ],
   "nota": "Chorus di 8 battute, divisi come sullo spartito. L’introduzione è fuori tempo: le sue battute seguono le stanghette dello spartito e durano quanto le suona lui."
+ },
+ "matcaveau/rlive": {
+  "ton": "Re",
+  "sez": [
+   [
+    0,
+    12,
+    "Giro 1",
+    "la prima battuta è tagliata"
+   ],
+   [
+    12,
+    12,
+    "Giro 2"
+   ],
+   [
+    24,
+    12,
+    "Giro 3"
+   ],
+   [
+    36,
+    12,
+    "Giro 4"
+   ],
+   [
+    48,
+    12,
+    "Giro 5"
+   ],
+   [
+    60,
+    12,
+    "Giro 6"
+   ],
+   [
+    72,
+    12,
+    "Giro 7"
+   ],
+   [
+    84,
+    2,
+    "Inizio del giro 8"
+   ]
+  ],
+  "nota": "Blues di 12 battute in Re, contato sul contrabbasso: alle battute 9 e 10 c’è il II–V (Mi minore, La). Sette giri interi; la prima battuta del video è tagliata."
+ },
+ "matlyin/rfrom": {
+  "ton": "Sol",
+  "sez": [
+   [
+    0,
+    13,
+    "Giro 1",
+    "",
+    1
+   ],
+   [
+    13,
+    12,
+    "Giro 2"
+   ],
+   [
+    25,
+    12,
+    "Giro 3"
+   ],
+   [
+    37,
+    12,
+    "Giro 4"
+   ],
+   [
+    49,
+    1,
+    "Finale"
+   ]
+  ],
+  "nota": "Blues lento di 12 battute in Sol, contato sulla mano sinistra: il Do torna alla battuta 2, oltre che alla 5 e alla 6, poi Re alla 9 e Do alla 10. Quattro giri, e l’accordo finale."
  }
 }
