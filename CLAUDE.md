@@ -462,3 +462,15 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 
 ## Una pratica rimasta aperta non ferma la data (Paolo, 1/1/2027)
 - La data delle tre stanze viene da `ses.d0`: una sessione mai chiusa le teneva ferme al 30 dicembre. Ora `rinnova` (`oggi-sinc.js`), dopo ogni lettura dalla rete: sotto i tre minuti la sessione riparte da oggi (`az` + 1, così vince nella sincronizzazione); dai tre minuti in su resta aperta il giorno dopo, poi si chiude da sola alla sua data.
+
+## Notazione, Materiale, Diario e casa (Paolo, 2/1/2027, 01:41–01:52)
+- **Ingrandire il pentagramma** (`zoom` in `notaEd`): tasti in alto o due dita, che servono anche a spostarsi; un dito scrive. Su iPhone, ingrandendo, il pannello del disco si mette da parte. Classe `ntzm` (`gra` esiste già per altro).
+- **Ottava**: `n.ot` = [{r, t, f, o}] (o = 1 8va, −1 8vb; f = 1e6 fino in fondo). Le note restano dove le ha scritte; `ntSuo(n)` le dà come suonano: usarla SEMPRE prima di ricavare MIDI o suono. Uguale in `nota.js`.
+- **Alterazioni**: quella messa da lui si scrive sempre (terzo valore della nota) e non fa mai il contrario di quello che ha chiesto; con una nota rossa scelta cambia quella. Con due righi si arriva almeno al Fa sotto il violino.
+- **Accordi**: prima il tasto «Accordi» (`T.c`), poi il tocco dove vanno. Spento, la fascia sopra non apre niente; acceso, nessun tocco scrive note.
+- **Tastiera sopra il foglio** (`cascata.js`): solo la zona che serve, con Sinistra / Due mani / Destra. Su iPhone `.cas{height:250px}` tagliava il pannello.
+- **Categorie** (`CATE`, `setTp`, `catB`): Groove, Comping, Lick, Turnaround; «Le mie» è divisa così, i suoi turnaround stanno anche in Materiale → Turnaround. La categoria si cambia dalla pagina della frase.
+- **Esplora jazz e blues**: anche Turnaround. Alla fine di base si salva e basta («Salva nel Materiale»); usarli nella pratica è una scelta, mai un obbligo.
+- **Diario**: il lick è quello suonato davvero (`ses.su` = {id: secondi}), non quello scelto dopo. «Trovato esplorando» elenca quello che ha preso quel giorno (`f.q`); tutto si tocca e si apre (`oggi/#pezzo-…`, `#x-…`; quarto valore di `tx`).
+- **Sfoglio del Diario** (`dSfoglia`): il foglio è fatto di strisce incernierate che si piegano; l'ombra passa da una all'altra senza gradini. Solo trasformazioni e opacità, mai ridisegnare a ogni fotogramma.
+- **Casa**: quattro lampade, come i quadri (`larga3-*`, `alta5-*`); a comping finito il coccodrillo (jazz) o la rana (blues) suona sul tetto sopra Oggi, solo su iPad in orizzontale (`casa/tetto-*.webp`, `aniOggi`). In futuro una posa apposta. Le finestre piccole portano a Domani. Un ritratto per pianista: conta `v.id`.
