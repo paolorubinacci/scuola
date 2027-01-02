@@ -496,3 +496,10 @@ Un tutorial navigabile è una risorsa `k:"video", c:"Tutorial"` con `dati:"<id>/
 - Compaiono dal **giorno di pratica dopo** quello in cui li ha trovati (`t.d < oggi()`), mai lo stesso giorno, e restano per sempre. Dati: `X.tes` (`s` genere, `o` oggetto, `t` il pezzo trovato, `d` giorno).
 - Sedici oggetti (`OGT` in Oggi, `OGN` in `stanze.js`, `premi2.webp`: stesso ordine), estratti a caso tra quelli che manca (`nuovoO`). Finiti i sedici si ripetono. Toccando il baule si apre in grande; toccando un oggetto si legge il nome e da quale pezzo viene.
 - Disegni: `tools/scene/premi2.py` (baule in due strati, `baule-d` e `baule-f`: gli oggetti stanno in mezzo). Fino a quattro oggetti sono grandi, poi prendono il loro posto (`POS`).
+
+## Salvata adesso, completata dopo (Paolo, 2/1/2027, 06:41)
+- In Esplora (per oggi, per domani, New Orleans, jazz o blues) per salvare una cosa **basta il nome**: spartito, spiegazione e registrazione si aggiungono quando vuole, anche giorni dopo. Nel frattempo sta nel quadro di domani e nel Materiale.
+- «Aggiungi lo spartito» e «Aggiungi una spiegazione» ci sono ovunque si veda la cosa: bottino, Materiale, quadro (`pRic`), comping e lick jazz o blues (`pJb`). `completa(f)` porta l'aggiunta nelle ricette di oggi e di domani che la usano (le ricette sono copie: senza, il quadro restava vuoto).
+- Jazz e blues: se alla chiusura di Esplora la cosa ha solo il nome, `f.pm` = genere; l'oggetto per il baule arriva quando la completa.
+- Gli oggetti del baule sono SOLO di Esplora jazz e blues. Quello che prende con New Orleans avrà un altro modo di vedersi: lo decide lui.
+- Provando in locale bloccare `api.github.com`: senza segnatempo lo stato in rete vince e cancella i dati di prova.
